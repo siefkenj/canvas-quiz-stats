@@ -19,6 +19,7 @@ import {
 } from "./gradescope-bridge";
 import { updateRubricTool } from "./rubric/mount";
 import { updateOutlineTool } from "./outline/mount";
+import { updateBlindTool } from "./blind/mount";
 
 // Do required initial work. Gets called every time the URL changes,
 // so that elements can be re-inserted as a user navigates a page with
@@ -41,13 +42,13 @@ async function main() {
 }
 
 if (isGradescope()) {
-    // On Gradescope: link rewriting, the Rubric JSON tool on rubric editor pages, and the Outline
-    // JSON tool on outline editor pages. None uses Canvas's styles (the tools style themselves
-    // inside shadow roots).
+    // On Gradescope: link rewriting, the Rubric JSON tool on rubric editor pages, the Outline JSON
+    // tool on outline editor pages, and the Blinded PDF tool on "Manage Submissions" pages. None
+    // uses Canvas's styles (the tools style themselves inside shadow roots).
     log("Gradescope script started", window.location.href);
     runInGradescope();
     addLocationChangeCallback(() => {
-        for (const update of [updateRubricTool, updateOutlineTool]) {
+        for (const update of [updateRubricTool, updateOutlineTool, updateBlindTool]) {
             try {
                 update();
             } catch (e) {

@@ -1,0 +1,205 @@
+/* The "Blinded PDF" dialog: its text and controls at the top, and the preview below, scrolling by
+   itself. */
+
+dialog.blind-tool main {
+    gap: 0.6em;
+}
+dialog.blind-tool p {
+    margin: 0;
+}
+/* Cancel, then the progress bar with what is being done under it. */
+.blind-progress {
+    flex-wrap: nowrap;
+}
+.blind-progress-bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25em;
+}
+.blind-progress progress {
+    width: 100%;
+}
+
+/* Every message, in one place. */
+.blind-messages {
+    display: flex;
+    flex-direction: column;
+}
+.blind-messages:empty {
+    display: none;
+}
+.blind-messages > .banner {
+    max-height: 6em;
+    overflow: auto;
+}
+
+/* The saved PDFs. */
+.banner.ok p {
+    margin: 0;
+}
+ul.blind-parts {
+    margin: 0.3em 0;
+    padding-left: 1.4em;
+}
+
+/* What to download (the whole assessment, or the chosen questions), and beside it the description. */
+.blind-intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.6em 1.5em;
+}
+.blind-intro > p {
+    flex: 1 1 24em;
+}
+.blind-mode {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3em;
+}
+fieldset.blind-questions {
+    margin: 0;
+    padding: 0.4em 0.75em 0.5em;
+    border: 1px solid #e5e7eb;
+    border-radius: 4px;
+}
+fieldset.blind-questions legend {
+    padding: 0 0.3em;
+}
+/* The questions' checkboxes, in columns: down each column, then on to the next. */
+.blind-question-list {
+    columns: 11em;
+    column-gap: 1em;
+}
+.blind-question-list label {
+    display: block;
+    break-inside: avoid;
+    padding: 0.1em 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* The download button, with the PDF's size, and which submissions go in it. */
+.blind-download button.with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+}
+.blind-download input.blind-range {
+    width: 12em;
+}
+.blind-range-error {
+    color: #b91c1c;
+}
+.blind-estimate {
+    font-weight: normal;
+    opacity: 0.85;
+    /* Room for "· about 1234 MB", so the button doesn't grow when it appears. */
+    display: inline-block;
+    min-width: 8.5em;
+    text-align: left;
+}
+
+/* The preview: the submissions, in a window that scrolls; each one's pages in a row. */
+section.blind-preview-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+    border-top: 1px solid #e5e7eb;
+    padding-top: 0.6em;
+}
+label.blind-grow input[type="range"] {
+    width: 14em;
+}
+label.blind-grow output {
+    min-width: 3.5em;
+    font-variant-numeric: tabular-nums;
+}
+input.blind-index {
+    width: 4em;
+}
+.blind-size,
+.blind-size label {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+.blind-size {
+    margin-left: auto;
+}
+.blind-size button {
+    line-height: 1;
+    min-width: 1.8em;
+}
+.blind-submissions {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 0.5em;
+    background: #f3f4f6;
+    border-radius: 4px;
+}
+/* Every other submission shaded, so that where one ends and the next begins is plain. */
+article.blind-submission {
+    padding: 0.5em 0.6em;
+    border-radius: 4px;
+}
+article.blind-submission:nth-child(even) {
+    background: #e2e5ea;
+}
+article.blind-submission h4 {
+    margin: 0 0 0.3em;
+    display: flex;
+    align-items: baseline;
+    gap: 0.4em;
+}
+.blind-loading {
+    margin-left: auto;
+    font-weight: normal;
+}
+.blind-pages {
+    display: flex;
+    align-items: flex-start;
+    gap: 1em;
+    overflow-x: auto;
+    padding-bottom: 0.25em;
+}
+figure.blind-page {
+    margin: 0;
+    flex: none;
+}
+/* Gradescope's page on a canvas with the box painted at the slider's growth; over it, once made,
+   the page drawn again as in the PDF. */
+.blind-image {
+    position: relative;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+figure.blind-page img,
+figure.blind-page canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+}
+figure.blind-page img.blind-drawn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+figure.blind-page figcaption {
+    font-size: 0.85em;
+    color: var(--muted);
+    margin-top: 0.25em;
+}
+figure.blind-page.redrawn figcaption {
+    color: #111827;
+    font-weight: 600;
+}

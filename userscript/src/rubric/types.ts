@@ -39,6 +39,8 @@ export interface RubricQuestion {
 export interface RubricFile {
     format: typeof RUBRIC_FORMAT;
     version: typeof RUBRIC_FORMAT_VERSION;
+    /** What the file is and how to use it, for whoever reads it (e.g. attached to a blinded PDF). Not uploaded. */
+    about?: string;
     /**
      * The assignment the file is for. Optional: the page says which assignment it is, and this is
      * only a check that the file is not uploaded to another. Leave it out to use one file for

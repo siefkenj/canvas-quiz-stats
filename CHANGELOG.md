@@ -1,5 +1,42 @@
 # Changelog
 
+## 1.11.0 (2026-12-02)
+
+### Added
+
+-   **Blinded PDF** on an assignment's *Manage Submissions* page: one PDF of the submissions' pages
+    (all, or a range such as `1-5, 8`) with the name and student ID regions blacked out (one box
+    around both, bigger on every side by a slider's 0 to 1.5in, on the outline's page and on the
+    one Gradescope found the name on). The page with the regions is drawn again with the box on it
+    (at the quality of Gradescope's image), so what was under the box is not in the PDF; the other
+    pages are Gradescope's images as they are, without their metadata.
+-   Each submission is at a bookmark, in a random order that stays the same in the browser. The PDF
+    is named after the assignment, its estimated size is on the *Download PDF* button, and one over
+    300 MB is split into parts (under 250 MB if it can be).
+-   A preview shows each submission's pages exactly as they go in the PDF, in its order, with the
+    box drawn at once as the slider moves.
+-   *Download individual questions* downloads only the chosen questions' answers (checkboxes, the
+    first checked at first): each submission's on one page, cut from the outline's regions, grown
+    by a slider, one under another, each under its question's number.
+-   The assignment's rubric (`gradescope-rubric.json`) and outline with its regions
+    (`gradescope-outline.json`) are attached to the PDF, each with an `about` that says what it is
+    and how to use it. Rubric files may now have an `about` of their own, which isn't uploaded.
+-   *Embed existing grading information* attaches the grading done on Gradescope
+    (`gradescope-grading.json`): each submission's scores, rubric items, adjustments, comments,
+    tags, and answer groups, with Gradescope's ids and where each answer is in the PDF; nothing
+    about the students, nor who graded.
+-   The blinded pages are kept in the browser while the dialog is open, so that a big download is
+    put together from disk, one that stops goes on where it was, and the same download again saves
+    the PDF already made. Closing the dialog forgets them.
+-   An assignment without name or student ID regions (as when students upload their own work) can
+    be downloaded too, with nothing blacked out; the dialog says so.
+
+### Fixed
+
+-   Questions' parts are read from Gradescope's outline, which nests them in their question
+    (`children`): the Outline JSON tool and the outline attached to a blinded PDF had left them
+    out, taking the question for one without parts.
+
 ## 1.10.1 (2026-11-14)
 
 ### Development

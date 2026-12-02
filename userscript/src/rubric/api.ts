@@ -24,10 +24,15 @@ declare const content: { fetch?: typeof fetch } | undefined;
  * Firefox's `content.fetch` sends the request from the page instead.
  */
 export function pageFetch(): typeof fetch {
-    if (typeof content !== "undefined" && typeof content?.fetch === "function") {
-        return content.fetch.bind(content);
+    if (isContentFetch()) {
+        return content!.fetch!.bind(content);
     }
     return window.fetch.bind(window);
+}
+
+/** Whether `pageFetch` is Firefox's `content.fetch` (in Greasemonkey). */
+export function isContentFetch(): boolean {
+    return typeof content !== "undefined" && typeof content?.fetch === "function";
 }
 
 export class HttpError extends Error {

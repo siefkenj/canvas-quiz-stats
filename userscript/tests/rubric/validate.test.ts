@@ -69,6 +69,12 @@ describe("valid files", () => {
         ]);
     });
 
+    it("accepts a file that says what it is (about), and doesn't upload that", () => {
+        const r = check({ ...validFile(), about: "The midterm's rubric, for a blinded PDF." });
+        expect(messages(r)).toBe("");
+        expect(r.file).not.toBeNull();
+    });
+
     it("accepts a file with no assignment, for the assignment on the page", () => {
         const file = validFile();
         delete file.assignment;
@@ -112,6 +118,7 @@ describe("structural errors", () => {
     const cases: [string, (f: any) => void, RegExp][] = [
         ["invalid JSON", () => {}, /./], // replaced below
         ["unknown top-level key", (f) => (f.extra = 1), /Unknown key "extra"/],
+        ["about not a string", (f) => (f.about = ["text"]), /about: Must be a string/],
         ["wrong format", (f) => (f.format = "rubric"), /format: Must be "gradescope-rubric"/],
         ["string version", (f) => (f.version = "1"), /version: Must be the number 1/],
         ["wrong assignment", (f) => (f.assignment.assignment_id = 2), /this page is assignment 1/],

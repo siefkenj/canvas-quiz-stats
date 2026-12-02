@@ -190,12 +190,111 @@ How the exam becomes an outline:
 
 | Request | Purpose |
 | --- | --- |
-| `GET /courses/:c/assignments/:a/outline/edit` (HTML) | the outline: the `data-react-props` of `[data-react-class="AssignmentOutline"]` (`assignment.id_regions`, `template.pages`, `outline`: questions with `id`, `parent_id`, `weight`, `crop_rect_list`, `index`) |
+| `GET /courses/:c/assignments/:a/outline/edit` (HTML) | the outline: the `data-react-props` of `[data-react-class="AssignmentOutline"]` (`assignment.id_regions`, `template.pages`, `outline`: questions with `id`, `parent_id`, `weight`, `crop_rect_list`, `index`; a question's parts are nested in its `children`) |
 | `GET /courses/:c/assignments/:a/question_grading_data?question_ids[]=:q` | asked before deleting questions; `{}` when they have no grading |
 | `PATCH /courses/:c/assignments/:a/outline/` `{"assignment": {"identification_regions": {name, sid}}, "question_data": [{id?, title, weight, crop_rect_list, children?}]}` | save the whole outline: questions with an `id` are updated, those without are created, and those left out are deleted |
 
 Regions (`crop_rect_list`) are `{x1, x2, y1, y2, page_number}` in percent of the page from its top
 left. A group has a `weight` (its subquestions' total) and a region of its own.
+
+## Blinded PDF of submissions
+
+On an assignment's *Manage Submissions* page, *Canvas Quiz Stats* adds a **Blinded PDF** button. It
+makes one PDF of the submissions' pages (all of them, or a range), without the students' names: for
+grading or review by someone who shouldn't know whose work it is.
+
+- On each submission's page with the name and student ID regions (the outline's; and also the page
+  Gradescope found the name on, `identification_regions_page`, if that is another), a black box
+  covers one rectangle around both regions, bigger on every side by what the *Grow the black box
+  by* slider says (from 0 to 1.5in; 0.1in at first, then what was last chosen, which the browser
+  keeps), and kept on the page. That page is drawn again on a canvas with the box on it and saved
+  as a new JPEG, at the quality of Gradescope's (read from its quantization table), so what was
+  under the box is not in the PDF at all.
+- The dialog's **preview** shows the submissions in a window that scrolls, in the PDF's order, each
+  page exactly as it goes in the PDF (made by the same code). A submission's images
+  are downloaded as it scrolls near, and let go of as it scrolls away. A page with the box is shown
+  on a canvas with the box painted on it at once as the slider moves (never as Gradescope's image,
+  which could be opened or saved, name and all, from the browser's menu); once the slider rests,
+  it is drawn again as in the PDF.
+- The other pages are Gradescope's page images as they are, at Gradescope's resolution, without
+  their metadata (Exif, comments). The PDF has no document information (author, dates, producer).
+- Each submission starts at a bookmark ("Submission 1", "Submission 2", ...). The submissions are
+  in a random order: their order on Gradescope is the order they were scanned in, which may follow
+  the class list. The order is the same each time in the same browser (it keeps a random secret
+  for each assignment), so that PDFs of different ranges fit together; a submission added later
+  goes in somewhere without changing the others' order, though the numbers after it move up.
+- **Download PDF** builds the PDF and saves it as "*assignment title* - blinded.pdf", with a
+  progress bar and *Cancel*. It shows the PDF's size, estimated from the submissions the preview
+  has shown, once they have stopped changing for a second. The box beside it says which submissions go in, as a print dialog's pages:
+  `1-5, 8, 11-13` (`5-` to the end); empty is all. A range keeps the submissions' numbers
+  ("Submission 8" is the same submission in any PDF).
+- A PDF that would be over 300 MB is split, in order, into parts of about the same size, each
+  under 250 MB if it can be (none over 300 MB): "… - blinded part1.pdf", "part2", and so on.
+- While the dialog is open, each submission's blinded pages are kept in the browser (IndexedDB,
+  which it keeps on disk) as they are made, and the PDFs are put together from them once all are
+  made. So a big download doesn't have to fit in memory, a download that stops (cancelled, failed)
+  goes on where it was the next time, and another range uses what is kept. The same download
+  again (same submissions and growth) saves the PDF already made.
+  Pages are made again if the growth, the regions, or the submission's scan have changed. Closing
+  the dialog forgets them. If the browser can't keep them, the pages are held in memory, and the
+  dialog suggests ranges for a PDF over 1 GB.
+- A submission whose download fails is tried again twice (from new links to its pages). One
+  Gradescope hasn't finished processing is left out, and the dialog says which.
+- Two files are attached to the PDF (PDF readers list them as attachments); neither says anything
+  about the students:
+  - `gradescope-rubric.json`: the assignment's rubric, as the *Rubric JSON* tool downloads it,
+    without the assignment it came from, so the PDF can be given to the tool to put the rubric on
+    another assignment (one made from the blinded PDF, say).
+  - `gradescope-outline.json`: the assignment's outline, as Gradescope's outline editor saves it
+    (`PATCH outline/`: the name and student ID regions, and each question's title, weight, and
+    regions, with its subquestions), without the questions' ids; and where each submission starts
+    in the PDF (`submissions`: `blinded`, `first_page`, `pages`; and `part`: `number`, `of`, for a
+    download in parts). Regions are in percent of a page, and `page_number` counts from a
+    submission's first page.
+
+  Each begins with `about`: a few sentences on what it is and how to use it (which page a
+  question's answer is on, what the rubric's fields mean), for whoever reads it, AI agents
+  included. The *Rubric JSON* tool accepts `about` in any rubric file, and ignores it.
+
+  If either can't be read, the PDF is made without it, and the dialog says why.
+- **Download individual questions** (instead of *Download complete assessment*) makes a PDF of
+  only the answers to the questions checked in its list (the first, at first; those graded by themselves: parts, and
+  questions without parts, numbered as Gradescope numbers them; read from the outline when the
+  dialog asks for them). Each submission is one page: each chosen question's regions in the
+  outline, bigger on every side by what the *Grow the question box by* slider says (0.1in at
+  first, then what was last chosen), cut out of its pages and put one under another, in order,
+  each under a band with its question's number. Only the pages with those questions are
+  downloaded. The page is drawn on a canvas (with the black box over whatever of the name and
+  student ID a region takes in), so nothing of the scans is in it but what is drawn; a very tall
+  one is drawn at a lower resolution, so that the browser can draw it. The preview shows each
+  submission's page, at once as the sliders move, and as in the PDF once they rest. The file is
+  "… - blinded questions 2.1, 3.pdf". A submission without a page a question is on leaves it out,
+  and the dialog says which. Only the rubric is attached: the outline's pages are not the PDF's.
+- **Embed existing grading information** attaches `gradescope-grading.json` too: the grading done
+  on Gradescope so far (from its *Export Evaluations*, its rubric, and each question's answer
+  groups). For each submission ("Submission N") and question: the score, the rubric items applied,
+  the point adjustment, the comments and tags, and the answer group it is in; and `where` the
+  answer is in the PDF (its page, and the rectangle on it: the outline's region, or where it is on
+  a page of questions). It has Gradescope's ids (the submission's, each question submission's, the
+  rubric items' and answer groups'), so that it can be matched with Gradescope again: to send
+  grading changed offline back, or to unblind, for whoever can see the course on Gradescope. It has
+  nothing about the students (no names, emails, student IDs, sections, or roster fields) and not
+  who graded; a grader's comment is as the grader wrote it, though. A download of questions has
+  only theirs. Like the other files, it begins with an `about` that says how to read it.
+
+Anything else on the pages that identifies a student (a name written elsewhere, a booklet number
+that a private list matches to a student) is left as it is.
+
+### Gradescope submission endpoints
+
+| Request | Purpose |
+| --- | --- |
+| `GET /courses/:c/assignments/:a/submissions` (HTML) | the `data-react-props` of `[data-react-class="SubmissionsManager"]`: `idRegions` (`name`, `sid`), `detailedSubmissions` (each with `active_user_ids` and its `identification_regions_page`), `students`, `urls` |
+| `GET /courses/:c/assignments/:a/submissions/:s.json` | a submission: `pdf_ready`, and `pdf_attachment.pages` (`number`, `width`, `height` in pixels at 300 dpi, `url`) |
+| `GET` a page's `url` | the page image (JPEG), from Gradescope's storage, which lets pages read it; the link lasts 3 hours, so each submission's is asked for just before its pages are |
+| `GET /courses/:c/assignments/:a/outline/edit` (HTML) and `GET .../rubric/edit.json` | the outline and rubric to attach (as the outline and rubric tools read them) |
+| `GET /courses/:c/assignments/:a/export_evaluations` | *Export Evaluations*: a zip of one CSV for each question graded by itself (`4.1.csv`, `6.1_a.i.csv`), a row for each submission: `Assignment Submission ID`, `Question Submission ID`, `Name`, `SID`, `Email`, `Sections`, roster fields, `Score`, `Submission Time`, a `true`/`false` column for each rubric item (by its description, in the rubric's order), `Adjustment`, `Comments`, `Grader`, `Tags`; then rows of point values and the like |
+| `GET /courses/:c/questions/:q/answer_groups.json` | a question's answer groups: `groups` (`id`, `title`, `internal_title`), and `submissions` (question submissions: `id`, `assignment_submission_id`, `confirmed_group_id`) |
 
 ## Sideffects
 

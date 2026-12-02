@@ -160,7 +160,10 @@ export function validateRubricText(text: string, assignment: Assignment): Valida
         error("(file)", `The file must contain a JSON object, not ${typeName(data)}.`);
         return result(null);
     }
-    checkKeys(data, "(file)", ["format", "version", "questions"], ["assignment"]);
+    checkKeys(data, "(file)", ["format", "version", "questions"], ["about", "assignment"]);
+    if ("about" in data && typeof data.about !== "string") {
+        error("about", `Must be a string, not ${typeName(data.about)}.`);
+    }
     if ("format" in data && data.format !== RUBRIC_FORMAT) {
         error("format", `Must be "${RUBRIC_FORMAT}", not ${JSON.stringify(data.format)}.`);
     }

@@ -155,6 +155,8 @@ export interface GsOutlineQuestion {
     weight: string;
     crop_rect_list: CropRect[] | null;
     index: number;
+    /** A group's subquestions, if they are nested in it rather than listed beside it. */
+    children?: GsOutlineQuestion[] | null;
 }
 
 export interface GsTemplatePage {
@@ -177,7 +179,7 @@ export interface GsOutlineProps {
     };
     has_submissions_and_students: boolean;
     template: { page_count: number; pages: GsTemplatePage[]; filename?: string } | null;
-    /** Flat: subquestions point to their group with `parent_id`. */
+    /** Subquestions point to their group with `parent_id`; they may be in its `children` too (see `existingTree`). */
     outline: GsOutlineQuestion[];
 }
 

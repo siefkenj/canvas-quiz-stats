@@ -578,14 +578,26 @@ export interface ExistingQuestion {
     children: ExistingQuestion[];
 }
 
-/** Gradescope's flat outline as a tree, numbered by position as Gradescope numbers it. */
+/**
+ * Gradescope's outline as a tree, numbered by position as Gradescope numbers it. The outline is
+ * flat (subquestions point to their group with `parent_id`), or has each group's subquestions in
+ * its `children` (as Gradescope's rubric page does), or both.
+ */
 export function existingTree(outline: GsOutlineQuestion[]): ExistingQuestion[] {
+    const flat = new Map<string, GsOutlineQuestion>();
+    for (const q of outline) {
+        flat.set(String(q.id), q);
+        for (const c of q.children ?? []) {
+            flat.set(String(c.id), { ...c, parent_id: c.parent_id ?? q.id });
+        }
+    }
+    const all = [...flat.values()];
     const byIndex = (a: GsOutlineQuestion, b: GsOutlineQuestion) => a.index - b.index;
-    const tops = outline.filter((q) => q.parent_id == null).sort(byIndex);
+    const tops = all.filter((q) => q.parent_id == null).sort(byIndex);
     return tops.map((q, k) => ({
         number: String(k + 1),
         question: q,
-        children: outline
+        children: all
             .filter((c) => c.parent_id != null && String(c.parent_id) === String(q.id))
             .sort(byIndex)
             .map((c, j) => ({ number: `${k + 1}.${j + 1}`, question: c, children: [] })),
