@@ -1,10 +1,13 @@
 /**
  * A small renderer for Gradescope's rubric markdown: paragraphs, line breaks, bullet lists,
- * **bold**, *italic*, `code`, and math ($$inline$$, $$$display$$$). Math is shown as readable
- * Unicode (bundling a real TeX renderer and its fonts would make the userscript much larger);
- * hovering shows the LaTeX source. Builds React elements, never HTML strings.
+ * **bold**, *italic*, `code`, and math ($$inline$$, $$$display$$$). Math is typeset as
+ * Gradescope typesets it, as MathML (made by Temml, which browsers draw with their own math
+ * fonts: none to bundle); LaTeX Temml can't read is shown as readable Unicode instead. Hovering
+ * shows the LaTeX source. Builds React elements, never HTML strings from the text: the only
+ * markup inserted is Temml's MathML, which escapes the text and, untrusted, makes no links.
  */
 import React from "react";
+import temml from "temml";
 
 const SYMBOLS: Record<string, string> = {
     in: "∈", notin: "∉", ni: "∋", subseteq: "⊆", subset: "⊂", supseteq: "⊇", supset: "⊃",
@@ -83,12 +86,26 @@ export function latexToText(tex: string): string {
     return s.replace(/\s+/g, " ").trim();
 }
 
+/** LaTeX math as MathML (a `<math>` element's markup), or null if Temml can't read it. */
+export function latexToMathml(tex: string, display = false): string | null {
+    try {
+        return temml.renderToString(tex, { displayMode: display, throwOnError: true, trust: false });
+    } catch {
+        return null;
+    }
+}
+
 function MathSpan({ tex, display }: { tex: string; display?: boolean }) {
-    return (
-        <span className={display ? "math display" : "math"} title={`LaTeX: ${tex.trim()}`}>
-            {latexToText(tex)}
-        </span>
-    );
+    const mathml = React.useMemo(() => latexToMathml(tex, display), [tex, display]);
+    const className = display ? "math display" : "math";
+    if (mathml === null) {
+        return (
+            <span className={`${className} unread`} title={`LaTeX (not read): ${tex.trim()}`}>
+                {latexToText(tex)}
+            </span>
+        );
+    }
+    return <span className={`${className} typeset`} title={`LaTeX: ${tex.trim()}`} dangerouslySetInnerHTML={{ __html: mathml }} />;
 }
 
 /** Inline markdown without math: **bold**, *italic*, `code`. */

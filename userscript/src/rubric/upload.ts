@@ -5,11 +5,15 @@
  * entries, delete the old ones (and any items a deleted group leaves behind), put the new entries
  * in order, and finally re-read everything and verify it. If creating the new entries fails, the
  * ones already created are removed again, so the question keeps just its old rubric.
+ *
+ * A rubric that keeps every old entry as it is, in order, and only adds entries ("extend") has
+ * only the new entries made, and nothing deleted: the old entries keep their ids, and so the
+ * grading that uses them.
  */
 import { pointsToWeight, sameRubric } from "./assignment";
 import type { GradescopeClient } from "./api";
 import type { GsEntry } from "./types";
-import type { QuestionPlan } from "./validate";
+import { keptEntries, type QuestionPlan } from "./validate";
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const entryKey = (e: GsEntry) => (e.kind === "group" ? `group:${e.group.id}` : `item:${e.item.id}`);
@@ -80,12 +84,21 @@ export async function uploadPlans(
         }
 
         const { scoring } = plan.next;
-        const old = assignment.entries(q.id);
+        const all = assignment.entries(q.id);
+        // A rubric that only adds entries keeps the old ones (and so the grading that uses them).
+        const kept = plan.status === "extend" ? keptEntries(plan.current.rubric, plan.next.rubric) : null;
+        const keep = new Map((kept ?? []).map((at, k) => [at, all[k]]));
+        const old = kept ? [] : all;
         let step = "creating the new rubric";
         try {
             log(`Q${plan.number}: ${step}`);
             const created: { kind: "item" | "group"; id: number }[] = [];
-            for (const e of plan.next.rubric) {
+            for (const [at, e] of plan.next.rubric.entries()) {
+                const existing = keep.get(at);
+                if (existing) {
+                    created.push(existing.kind === "group" ? { kind: "group", id: existing.group.id } : { kind: "item", id: existing.item.id });
+                    continue;
+                }
                 if (e.type === "item") {
                     const id = await client.createItem(q.id, e.description, pointsToWeight(e.points, scoring));
                     created.push({ kind: "item", id });
@@ -126,7 +139,7 @@ export async function uploadPlans(
             // Nothing old was deleted yet: remove whatever new entries were created.
             log(`Q${plan.number}: removing the partly created rubric`);
             try {
-                const oldKeys = new Set(old.map(entryKey));
+                const oldKeys = new Set(all.map(entryKey));
                 const now = await client.load();
                 await deleteEntries(client, q.id, now.entries(q.id).filter((e) => !oldKeys.has(entryKey(e))), pause);
                 results.push({ number: plan.number, ok: false, message: `${failure} The question keeps its old rubric.` });

@@ -21,7 +21,10 @@ import {
     GROW_INCHES,
     hasIdRegions,
     idRegionsFor,
+    keepMadeOrder,
     newOrderSecret,
+    orderKey,
+    savedOrderSecret,
     parseRange,
     PART_LIMITS,
     REDRAWN_RATIO,
@@ -74,9 +77,6 @@ const GROW_STEP = 0.05;
 /** Where the browser keeps the growths last chosen, for next time (on any assignment). */
 const GROW_KEY = "canvas-quiz-stats.blind.grow";
 const QUESTION_GROW_KEY = "canvas-quiz-stats.blind.question-grow";
-/** Where the browser keeps an assignment's order's secret (see `blindOrder`). */
-const orderKey = (assignmentId: number) =>
-    `canvas-quiz-stats.blind.order.${assignmentId}`;
 
 /** The growth last chosen (kept at `key`), if the browser kept it (it may not: private windows, blocked storage). */
 function savedGrow(key: string, otherwise: number): number {
@@ -105,11 +105,11 @@ function saveGrow(key: string, inches: number) {
  * (kept, if the browser lets it be). Whether it is kept, so the order is the same next time.
  */
 function orderSecret(assignmentId: number): { secret: string; kept: boolean } {
+    const saved = savedOrderSecret(assignmentId);
+    if (saved) {
+        return { secret: saved, kept: true };
+    }
     try {
-        const saved = localStorage.getItem(orderKey(assignmentId));
-        if (saved && /^[0-9a-f]{32}$/.test(saved)) {
-            return { secret: saved, kept: true };
-        }
         const secret = newOrderSecret();
         localStorage.setItem(orderKey(assignmentId), secret);
         return { secret, kept: true };
@@ -416,26 +416,30 @@ export function BlindTool({
             // Read each time: the rubric may have changed since the last download.
             const fresh = await readMetadata(gradescopeAssignment);
             controller.signal.throwIfAborted();
-            let grading: Grading | null = null;
             const problems = [...fresh.problems];
-            if (embedGrading) {
-                setPhase({
-                    kind: "building",
-                    step: "Reading the grading…",
-                    ...progress,
-                });
-                grading = await readGrading(
-                    gradescopeAssignment,
-                    controller.signal,
-                ).catch((e) => {
-                    controller.signal.throwIfAborted();
-                    problems.push(
-                        `The grading could not be read, so it is not attached: ${message(e)}`,
-                    );
-                    return null;
-                });
-                problems.push(...(grading?.problems ?? []));
-            }
+            // Read while the pages are made, for the submissions in the PDF only; needed once the
+            // PDFs are put together. Never rejects, so that a cancelled download leaves nothing
+            // unhandled.
+            const gradingRead: Promise<Grading | null> = embedGrading
+                ? readGrading(
+                      client,
+                      gradescopeAssignment,
+                      entries,
+                      questions?.map((q) => q.number) ?? null,
+                      controller.signal,
+                  ).catch((e) => {
+                      if (!controller.signal.aborted) {
+                          problems.push(
+                              `The grading could not be read, so it is not attached: ${message(e)}`,
+                          );
+                      }
+                      return null;
+                  })
+                : Promise.resolve(null);
+            let gradingDone = false;
+            void gradingRead.then(() => (gradingDone = true));
+            /** The progress last shown, to show again while waiting for the grading. */
+            let latest: Extract<Phase, { kind: "building" }> = { kind: "building", step: null, ...progress };
             // Where each question's answer is on a submission's pages (for the grading).
             const questionRegions = new Map(
                 fresh.outline
@@ -454,26 +458,33 @@ export function BlindTool({
                     ? questionRecomposer(questions, questionGrow)
                     : undefined,
                 // Not the outline with questions: its pages aren't the PDF's.
-                attach: (contents, part) => [
-                    ...metadataAttachments(
-                        questions ? { ...fresh, outline: null } : fresh,
-                        contents,
-                        part,
-                    ),
-                    ...(grading
-                        ? [
-                              gradingAttachment(
-                                  gradingFile(grading, contents, entries, {
-                                      part,
-                                      only: questions?.map((q) => q.number),
-                                      regions: questionRegions,
-                                  }),
-                              ),
-                          ]
-                        : []),
-                ],
+                attach: async (contents, part) => {
+                    if (!gradingDone) {
+                        setPhase({ ...latest, step: "Reading the grading…" });
+                    }
+                    const grading = await gradingRead;
+                    setPhase(latest);
+                    return [
+                        ...metadataAttachments(
+                            questions ? { ...fresh, outline: null } : fresh,
+                            contents,
+                            part,
+                        ),
+                        ...(grading
+                            ? [
+                                  gradingAttachment(
+                                      gradingFile(grading, contents, entries, {
+                                          part,
+                                          only: questions?.map((q) => q.number),
+                                          regions: questionRegions,
+                                      }),
+                                  ),
+                              ]
+                            : []),
+                    ];
+                },
                 onProgress: (submissions, pages, reused) =>
-                    setPhase({
+                    setPhase(latest = {
                         kind: "building",
                         step: null,
                         total: entries.length,
@@ -483,6 +494,10 @@ export function BlindTool({
                     }),
             });
             controller.signal.throwIfAborted();
+            const grading = await gradingRead;
+            problems.push(...(grading?.problems ?? []));
+            // Grading asked for but not all read: made again next time, to read what is missing.
+            const gradingIncomplete = embedGrading && (!grading || grading.problems.length > 0);
             const skipped = result.skipped.length;
             if (!result.parts.length) {
                 setPhase({ kind: "start" });
@@ -503,9 +518,11 @@ export function BlindTool({
                 problems,
             };
             // Made again next time if some were left out, as they may be ready by then.
-            if (!skipped) {
+            if (!skipped && !gradingIncomplete) {
                 made.current.set(madeFrom, done);
             }
+            // So that other tools (Upload external grading) number the submissions as this PDF does.
+            keepMadeOrder(page.assignmentId, key.map((k) => k.submission));
             setPhase(done);
             save(done);
         } catch (err) {
@@ -516,6 +533,8 @@ export function BlindTool({
                     : `${message(err)} The submissions done so far are kept until this dialog is closed, so downloading again goes on from there.`,
             );
         } finally {
+            // Stop what is still reading (the grading, after a failed build): nothing needs it now.
+            controller.abort();
             finish();
         }
     }
@@ -654,7 +673,7 @@ export function BlindTool({
                     )}
                     <label
                         className="row tight blind-grading"
-                        title="Attach each submission's scores, rubric items, adjustments, comments, and answer groups from Gradescope, as gradescope-grading.json"
+                        title="Attach each submission's scores, rubric items, adjustments, comments, annotations, and answer groups from Gradescope, as gradescope-grading.json"
                     >
                         <input
                             type="checkbox"

@@ -28,26 +28,33 @@ describe("GsMarkdown", () => {
         expect(out).toContain("<strong>Claim</strong>");
         expect(out).toContain("<em>you</em>");
         expect(out).toContain("<code>x</code>");
-        expect(out).toContain('<span class="math" title="LaTeX: x \\in \\mathbb{Z}">x ∈ ℤ</span>');
+        expect(out).toContain('<span class="math typeset" title="LaTeX: x \\in \\mathbb{Z}"><math><mrow><mi>x</mi><mo>∈</mo>');
     });
 
     it("renders paragraphs, line breaks and lists", () => {
         const out = html("First line\nsecond line\n\n* one $$a$$\n* two\n\nAfter");
         expect(out).toContain("<p>First line<br/>second line</p>");
-        expect(out).toContain('<ul><li>one <span class="math"');
+        expect(out).toContain('<ul><li>one <span class="math typeset"');
         expect(out).toContain("<li>two</li></ul>");
         expect(out).toContain("<p>After</p>");
     });
 
     it("renders display math and keeps math out of emphasis parsing", () => {
         const out = html("$$$a * b * c$$$ and **bold $$x_1$$ here**");
-        expect(out).toContain('<span class="math display"');
-        expect(out).toContain("a * b * c");
-        expect(out).toMatch(/<strong>bold <span class="math"[^>]*>x₁<\/span> here<\/strong>/);
+        expect(out).toContain('<span class="math display typeset"');
+        expect(out).toContain('<math display="block"');
+        expect(out).toMatch(/<strong>bold <span class="math typeset"[^>]*><math><msub><mi>x<\/mi><mn>1<\/mn><\/msub><\/math><\/span> here<\/strong>/);
     });
 
     it("never produces raw HTML from the text", () => {
         expect(html('<img src=x onerror="alert(1)">')).toContain("&lt;img");
+        // (Temml writes the space in \\text as a no-break space.)
+        expect(html("$$\\text{<img src=x>}$$")).toMatch(/<mtext>&lt;img.src=x&gt;<\/mtext>/);
+        expect(html("$$\\href{javascript:alert(1)}{x}$$")).not.toContain("href=");
+    });
+
+    it("shows LaTeX it can't read as Unicode text", () => {
+        expect(html("$$\\frac{1}{4$$")).toContain('<span class="math unread" title="LaTeX (not read): \\frac{1}{4">');
     });
 
     it("unescapes \\$", () => {

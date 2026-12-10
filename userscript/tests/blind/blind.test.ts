@@ -27,7 +27,7 @@ import { findAttachment, pdfAttachments } from "../../src/pdf-attachments";
 import { RUBRICS_ATTACHMENT } from "../../src/rubric/from-examy";
 import { REGIONS_ATTACHMENT } from "../../src/outline/outline";
 import type { CropRect, GsOutlineProps, GsOutlineQuestion } from "../../src/outline/types";
-import { compositeLayout, gradedQuestions, LABEL_HEIGHT, questionRecomposer, type GradedQuestion } from "../../src/blind/questions";
+import { compositeLayout, compositePlaces, gradedQuestions, LABEL_HEIGHT, questionRecomposer, type GradedQuestion } from "../../src/blind/questions";
 import type { RubricFile } from "../../src/rubric/types";
 // A 40×30 color JPEG with Exif ("Name: Jane Student") and a comment ("secret comment"), saved at
 // quality 90; a 16×16 gray one, at 75. Base64, so that they import as text.
@@ -617,13 +617,24 @@ describe("questions", () => {
     it("puts the questions' regions, grown and kept on their page, one under another, each under a band", () => {
         const c = compositeLayout([page(1), page(2), page(3)], questions, 0.1);
         // 10% to 90% across, 0.1in (30px) more on each side: 225 to 2325.
-        expect(c.pieces[0]).toEqual({ question: "1", page: 1, source: { x: 225, y: 300, width: 2100, height: 390 }, y: 0 });
+        expect(c.pieces[0]).toEqual({ question: "1", page: 1, source: { x: 225, y: 300, width: 2100, height: 390 }, region: { x: 255, y: 330, width: 2040, height: 330 }, y: 0 });
         // Kept on the page: from its top.
         expect(c.pieces[1].source.y).toBe(0);
         expect(c.pieces.map((p) => p.y)).toEqual([0, LABEL_HEIGHT + 390, 2 * LABEL_HEIGHT + 390 + 1680]);
         expect(c.width).toBe(2100);
         expect(c.height).toBe(3 * LABEL_HEIGHT + 390 + 1680 + 360);
         expect(c.missing).toEqual([]);
+    });
+
+    it("places each question's region itself (not the piece around it) on the page, with where it is on the scan", () => {
+        const c = compositeLayout([page(1), page(2), page(3)], questions, 0.1);
+        const [first] = compositePlaces(c);
+        // The region is 30px in from the piece's sides, under the band.
+        expect(first).toMatchObject({ question: "1", source: { page: 1, x: 255, y: 330, width: 2040, height: 330 }, shown: { x: 225, y: 300, width: 2100, height: 390 } });
+        expect(first.x1).toBeCloseTo((30 / c.width) * 100, 1);
+        expect(first.x2).toBeCloseTo((2070 / c.width) * 100, 1);
+        expect(first.y1).toBeCloseTo(((LABEL_HEIGHT + 30) / c.height) * 100, 1);
+        expect(first.y2).toBeCloseTo(((LABEL_HEIGHT + 360) / c.height) * 100, 1);
     });
 
     it("says which questions are on pages a submission doesn't have", () => {

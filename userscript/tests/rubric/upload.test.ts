@@ -82,6 +82,26 @@ describe("uploadPlans", () => {
         expect(server.state.payload.rubric_item_groups.some((g) => g.id === 501)).toBe(false);
     });
 
+    it("only adds the new entries of a rubric that keeps the old ones, deleting nothing", async () => {
+        const { server, client } = setup();
+        const before = new Assignment(server.state.payload);
+        const current = before.toRubricQuestion(before.question("2.1")!);
+        const ids = server.state.payload.rubric_items.filter((i) => i.question_id === before.question("2.1")!.id).map((i) => i.id);
+        const extended = { ...current, rubric: [{ type: "item" as const, points: 0, description: "Blank" }, ...current.rubric, { type: "item" as const, points: -1, description: "Sign error" }] };
+        const result = validateRubricText(JSON.stringify(file([extended])), await client.load());
+        expect(result.errors).toEqual([]);
+        expect(result.plans[0].status).toBe("extend");
+        const results = await uploadPlans(client, result.plans, { delayMs: 0 });
+        expect(results).toEqual([{ number: "2.1", ok: true, message: "Uploaded and verified." }]);
+        expect(server.requests.some((r) => r.startsWith("DELETE"))).toBe(false);
+        // The old items are still there, with their ids; the new ones are around them, in order.
+        for (const id of ids) {
+            expect(server.state.payload.rubric_items.some((i) => i.id === id)).toBe(true);
+        }
+        const after = new Assignment(server.state.payload);
+        expect(after.toRubricQuestion(after.question("2.1")!).rubric).toEqual(extended.rubric);
+    });
+
     it("also works when deleting a group deletes its items", async () => {
         const { client } = setup({ cascadeGroupDelete: true });
         const results = await uploadPlans(

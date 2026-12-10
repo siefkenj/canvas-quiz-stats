@@ -76,6 +76,9 @@ entries in green, removed ones in red (struck through), and edited ones in amber
 - questions that only have Gradescope's default item are marked *New*;
 - questions with an existing rubric are marked *Replaces existing rubric*: uploading them deletes
   the old items, including any already applied to submissions;
+- questions whose rubric keeps every existing entry as it is (in order) and only adds entries are
+  marked *Adds entries*: uploading them only makes the new entries, so the existing items keep
+  their grading;
 - questions whose rubric already matches show *No change*.
 
 Every question that would change is ticked; untick the ones to leave as they are (*Select all*
@@ -271,16 +274,23 @@ grading or review by someone who shouldn't know whose work it is.
   "… - blinded questions 2.1, 3.pdf". A submission without a page a question is on leaves it out,
   and the dialog says which. Only the rubric is attached: the outline's pages are not the PDF's.
 - **Embed existing grading information** attaches `gradescope-grading.json` too: the grading done
-  on Gradescope so far (from its *Export Evaluations*, its rubric, and each question's answer
-  groups). For each submission ("Submission N") and question: the score, the rubric items applied,
-  the point adjustment, the comments and tags, and the answer group it is in; and `where` the
-  answer is in the PDF (its page, and the rectangle on it: the outline's region, or where it is on
-  a page of questions). It has Gradescope's ids (the submission's, each question submission's, the
-  rubric items' and answer groups'), so that it can be matched with Gradescope again: to send
-  grading changed offline back, or to unblind, for whoever can see the course on Gradescope. It has
-  nothing about the students (no names, emails, student IDs, sections, or roster fields) and not
-  who graded; a grader's comment is as the grader wrote it, though. A download of questions has
-  only theirs. Like the other files, it begins with an `about` that says how to read it.
+  on Gradescope so far, read for the PDF's submissions only, while their pages download (each
+  submission's grading on every question, the rubric, and the chosen questions' answer groups).
+  For each submission ("Submission N") and question: whether it is graded (a rubric item is
+  applied), the score, the rubric items applied, the point adjustment, the comment, the answer
+  group it is in, and the annotations on its pages (text comments, boxes, pen strokes, and stamps,
+  with the rubric items a comment is linked to); `where` the answer is in the PDF (its page, and
+  the rectangle on it: the outline's region, or where it is on a page of questions); and `where`
+  each annotation is (on a page of questions, if it is in its question's piece). Where Gradescope
+  doesn't give the score (in some courses it doesn't), it is worked out as Gradescope does: from
+  0 (positive scoring) or the question's points (negative scoring), plus the applied items' points
+  and the adjustment, kept between 0 and the question's points. It has Gradescope's ids (the
+  submission's, each question submission's, the rubric items', annotations', and answer groups'),
+  so that it can be matched with Gradescope again: to send grading changed offline back, or to
+  unblind, for whoever can see the course on Gradescope. It has nothing about the students (no
+  names, emails, student IDs, sections, or roster fields) and not who graded; a grader's comment
+  is as the grader wrote it, though. A download of questions has only theirs. Like the other
+  files, it begins with an `about` that says how to read it.
 
 Anything else on the pages that identifies a student (a name written elsewhere, a booklet number
 that a private list matches to a student) is left as it is.
@@ -293,8 +303,111 @@ that a private list matches to a student) is left as it is.
 | `GET /courses/:c/assignments/:a/submissions/:s.json` | a submission: `pdf_ready`, and `pdf_attachment.pages` (`number`, `width`, `height` in pixels at 300 dpi, `url`) |
 | `GET` a page's `url` | the page image (JPEG), from Gradescope's storage, which lets pages read it; the link lasts 3 hours, so each submission's is asked for just before its pages are |
 | `GET /courses/:c/assignments/:a/outline/edit` (HTML) and `GET .../rubric/edit.json` | the outline and rubric to attach (as the outline and rubric tools read them) |
-| `GET /courses/:c/assignments/:a/export_evaluations` | *Export Evaluations*: a zip of one CSV for each question graded by itself (`4.1.csv`, `6.1_a.i.csv`), a row for each submission: `Assignment Submission ID`, `Question Submission ID`, `Name`, `SID`, `Email`, `Sections`, roster fields, `Score`, `Submission Time`, a `true`/`false` column for each rubric item (by its description, in the rubric's order), `Adjustment`, `Comments`, `Grader`, `Tags`; then rows of point values and the like |
-| `GET /courses/:c/questions/:q/answer_groups.json` | a question's answer groups: `groups` (`id`, `title`, `internal_title`), and `submissions` (question submissions: `id`, `assignment_submission_id`, `confirmed_group_id`) |
+| `GET /courses/:c/assignments/:a/submissions/:s.json?content=react` (with `X-Requested-With`) | a submission's grading on every question (the instructors' submission viewer's data): `question_submissions` (`id`, `question_id`, `score` in some courses, `evaluations`: `points` (the adjustment) and `comments`, left out when both are empty; `annotations`: `geometry_type`, `coordinates` in pixels of the page at 300 dpi (x from the page's left, **y from its bottom**; a point may be off the page), `page_number`, `content`, `style`, `links` to rubric items), `rubric_items` (every question's, each with `present`: applied), `pdf_attachment.pages`. Also the students' names and emails (`course_members`), which are not read. An error may come with status 200, as `errors` |
+| `GET /courses/:c/questions/:q/answer_groups.json` | a question's answer groups: `groups` (`id`, `title`, `internal_title`, `hidden`), and `submissions` (the whole class's question submissions: `id`, `assignment_submission_id`, `confirmed_group_id`, which is -1 for one taken out of its group; also Gradescope's suggested group, `unconfirmed_group_id`, with `unconfirmed_group_confidence` and `unconfirmed_group_is_confident`) |
+
+## Upload external grading (experimental)
+
+On an assignment's *Grade Submissions* page, *Canvas Quiz Stats* adds an **Upload external grading**
+button. It uploads grading done outside Gradescope (by an AI agent reading a blinded PDF, say),
+written in a simple JSON format, *offline-grading* (version 1), that knows nothing of
+Gradescope's requests, so that other grading programs can write it too. For experiments.
+
+- **AI instructions** (collapsed at the top; copy or download them) describe the format, with the
+  assignment's questions and their rubric items' ids and points, for the grading program.
+- A file names answers by their Gradescope submission id (`submission_id` in the blinded PDF's
+  `gradescope-grading.json`) and question number, and rubric items by id (or description). For
+  each question it may have:
+  - **groups**: answers graded together, each with a title, the grader's confidence (0 to 1) that
+    the answer belongs, and the group's grade;
+  - **answers** with a grade of their own (then graded by themselves, not with their group) and
+    **annotations**: where a rubric item is earned (`achieved`, linked to the item on Gradescope),
+    where one is missed (`missing`), an `error` in the written solution, or a `note`; at a point
+    or in a box, given as fractions of the answer's region in the outline (the rectangle `where` in
+    `gradescope-grading.json`).
+  - A grade has its rubric items, an adjustment, a comment, and the grader's confidence.
+  - Answers whose scan looks wrong (upside down, cut off, or the wrong page, so the answer has
+    nothing to do with the question) go in a group titled "Possible Incorrect Scanning", not
+    graded, for a person to check the scan (a grade on that group is warned about).
+- The file is checked as you type (unknown keys, wrong types, unknown questions, items, or
+  submissions, an item marked achieved that the grade doesn't apply, and the like are errors).
+  Then the dialog reads the questions' answers from Gradescope and shows, for each question, what
+  the upload does: the groups (made if no group has the title), their answers the least sure first,
+  the grades with their scores, and each answer's annotations. **What the grader is less sure of
+  than a threshold** (0.8 at first; the browser keeps what was last chosen) is boxed in red, as
+  Gradescope boxes its unsure groupings, and left out: such answers aren't put in their group and
+  such grades aren't uploaded, for a person to grade — unless chosen by hand: a member left out
+  is shown faded, saying why, with a + at its top right to put it in anyway (then ✕ leaves it out
+  again), and a doubtful grade's *Include* box uploads it anyway. An answer the file grades whose
+  grade isn't uploaded this way (its own, or its group's, or it isn't put in its graded group)
+  has its annotations left out too, since they explain that grade, and so has one whose grade is
+  left out by hand (unticked, or its part turned off); its checkbox uploads them anyway. An
+  annotation whose grade fails to save isn't added (uploading again adds it), and annotations an
+  upload added aren't added again by another (only what failed of them). Annotations Gradescope has on the answers
+  already are drawn in the previews, grey and dashed, under the new ones; a new one that looks like
+  one of them (the same text, or linked item, within about 0.4 inch) isn't added unless ticked
+  (ticking the answer's box adds them anyway). Gradescope grades a group
+  through all its answers, so a group it already has other answers in (outside the range, or not
+  named by the file) isn't graded unless *Include group grading* is ticked, which grades them too. A question Gradescope has no answer groups page
+  for has its answers read one submission at a time: they are graded and annotated, but its
+  groups can't be made. Every other answer's image and
+  preview has a ✕ at its top right that takes the submission out (the upload puts it in no group
+  and adds no annotations to it; a group Gradescope has it in already keeps it, and an own grade
+  of it in the file is still uploaded; ↶ puts it back). Answers are shown as Gradescope's images of
+  them. Beside each group, whether open or not, its status: *Include this group*, *Include group
+  grading* (which needs the group; ticking it uploads a grade the grader is unsure of anyway), and
+  *Include comments* if its grade has one; under them its grade as Gradescope's grader shows it
+  (the question's rubric with the applied items marked, the adjustment, the comment, the score),
+  greyed if it isn't uploaded. Under each question, indented: its **groups**, each with its number of submissions, and
+  *Ungrouped* (the answers the file names that end up in no group, always shown, and those of
+  the last blinded PDF in the range that the file doesn't name, which are left as they are), in a
+  grid, with answers graded individually marked as such; then its **Annotations and Comments**
+  (the comments placed on the pages), in tabs (All, Ungrouped, then each group), each answer with
+  a card beside it: the grade it gets, its own (overriding its group's) or its group's (said, and
+  faded), with the score and the rubric items applied. Each group, own grade, and annotation has a checkbox to leave it out (the one by
+  *Annotations and Comments* ticks or unticks them all), and each question one (in its tab) to
+  leave it all out. Groups with nothing doubtful start collapsed. In a group, an answer with
+  annotations has ✎ in its image's corner, and one graded individually 👤, each with a checkbox
+  tied to the ones below. Annotations are drawn on the answer's region as Gradescope's grader shows
+  them, with their math typeset. *Upload: groups, group grades, individual grades, annotations* turns each part on or off
+  for every question (the browser keeps the choice). *Submissions* takes a range, as a print
+  dialog's pages (`1-5, 8`; empty is all): only those submissions are previewed and uploaded, and
+  nothing is until the range can be read. They are numbered as in the last blinded PDF this browser
+  made of the assignment ("Submission 7"; the browser keeps each PDF's order), else in the order
+  the file names them; each answer's image shows its number.
+- If the file names rubric items (by description) that a question's rubric doesn't have, *Add them
+  to the rubric…* opens the Rubric JSON dialog over this one, with the question's rubric and the
+  missing items after it (at 0 points: set their points), to upload them (as *Adds entries*: the
+  existing items keep their grading). Closing it checks the file again against the new rubric.
+- *Upload* turns on answer groups for a question that hasn't them (grouped by hand), makes the
+  groups and puts their answers in them, grades each group (on one of its
+  answers: the grade reaches every answer of the group not graded by itself), grades the answers
+  with grades of their own, and adds the annotations (a comment, or a box with a comment at its top
+  right). Nothing is deleted: annotations already there stay, and uploading the same file twice
+  adds its annotations twice. A grade replaces the whole grade, comment included.
+- *Example* puts a small file for the chosen question in the box, with real submissions: a group
+  of two (one of them doubtful), and an answer graded by itself with one annotation of each kind.
+  Try it on a course without students (it changes the grading).
+
+### Gradescope grading endpoints
+
+Recorded from Gradescope's own grader and answer-group pages. All need the page's `X-CSRF-Token`
+and `X-Requested-With: XMLHttpRequest`; an error may come with status 200, as `errors`.
+
+| Request | Purpose |
+| --- | --- |
+| `GET /courses/:c/questions/:q/answer_groups.json` | the question's answers and groups (see above); `question.assisted_grading_type` is null if the question isn't graded with groups |
+| `PATCH /courses/:c/questions/:q` `{"question": {"assisted_grading_type": "complex"}, "custom_mathpix_settings": {}}` | turn on answer groups for a question, grouped by hand (as choosing to group its answers does; response: the question) |
+| `POST /courses/:c/questions/:q/answer_groups` `{"title", "internal_title": null}` | make a group (response: the group, with its `id`) |
+| `POST /courses/:c/questions/:q/answer_group_memberships/many` `{"answer_group_id", "submission_ids": [question submission ids]}` | put answers in a group, from wherever they are (also how Gradescope's suggestions are confirmed) |
+| `PATCH /courses/:c/questions/:q/submissions/:qs/answer_group_membership` `{"answer_group_id": null}` | take an answer out of its group (its `confirmed_group_id` becomes -1) |
+| `POST /courses/:c/questions/:q/submissions/:qs/save_many_grades` | grade the answer's group: every answer of it not graded by itself |
+| `POST /courses/:c/questions/:q/submissions/:qs/save_grade` | grade one answer by itself (`graded_individually` becomes true; its group's grades no longer reach it) |
+| (both) `{"rubric_items": {"<id>": {"score": "true" \| "false"}, …every item of the question}, "question_submission_evaluation": {"points": "-1" \| null, "comments": "…" \| null}}` | the whole grade; `points` is added to the score; with no item applied, the answer isn't graded (response: the answer's `submission` with `graded` and `score`, its `evaluation`, and the items applied) |
+| `POST /courses/:c/questions/:q/submissions/:qs/annotations` `{"annotation": {"geometry_type": "text" \| "box" \| "line" \| "stamp", "coordinates", "annotatable_type": "Page", "annotatable_id": <page id>, "page_number", "content"?, "style"?}}` | add an annotation (response: it, with its `id`); coordinates are pixels of the page at 300 dpi, x from its left, y from its bottom; a text's are its anchor (two points 65.625 apart across), a box's its corners from the top left round and back (five points), a pen stroke's its path, a stamp's one point (`content` the emoji, `style` `{type: "emoji", scale, rotate}`) |
+| `POST /courses/:c/questions/:q/submissions/:qs/annotations/:id/links` `{"annotation_link": {"linkable_id": <rubric item id>, "linkable_type": "RubricItem"}}` | link an annotation to a rubric item (Gradescope's grader then applies the item; deleting the annotation un-applies it) |
+| `DELETE /courses/:c/questions/:q/submissions/:qs/annotations/:id` | delete an annotation |
+| `GET /courses/:c/questions/:q/submissions/:qs/grade` (JSON with `X-Requested-With`) | the grader's data for one answer (its grade, annotations, group); **marks you as grading it**, until `DELETE …/submissions/:qs/graders/:user` |
 
 ## Sideffects
 

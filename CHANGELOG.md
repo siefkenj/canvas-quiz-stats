@@ -1,5 +1,47 @@
 # Changelog
 
+## 1.12.0 (2026-12-10)
+
+### Changed
+
+-   *Embed existing grading information* reads the grading of the PDF's submissions only, one
+    request per submission, while their pages download, instead of Gradescope's *Export
+    Evaluations* of the whole class before any page: a few submissions of a large class download
+    quickly. Only the chosen questions' answer groups are read.
+-   `gradescope-grading.json` (version 2) has each answer's **annotations** (text comments, boxes,
+    pen strokes, stamps; the rubric items a comment is linked to; where each is on the scan and in
+    the PDF, also on a page of questions) and whether it is `graded`. Where Gradescope doesn't give
+    a score, it is worked out as Gradescope does. Tags are no longer included.
+-   `gradescope-grading.json` also says which answer group Gradescope's automatic grouping
+    suggests for each answer, how sure it is, and whether it counts that as sure. On a page of
+    questions, `where` is now the answer's region itself, not the box shown around it.
+
+### Added
+
+-   **Upload external grading** (experimental) on an assignment's *Grade Submissions* page: upload
+    grading done outside Gradescope, written in a simple JSON format (*offline-grading*) with AI
+    instructions for it — groups of answers with the grader's confidence, grades, and annotations
+    where rubric items are earned or missed and where the written solution has errors. A preview
+    shows what the upload does, with what the grader is unsure of boxed in red and left out.
+    Rubric items the file names that don't exist can be added from it, in the Rubric JSON dialog.
+    An answer whose grade is left out that way, or by hand, has its annotations left out with it
+    (they can be ticked to upload anyway); one whose grade fails to save doesn't get them either.
+    Uploading again doesn't add the annotations already added (only what failed of them). A grade
+    for a group Gradescope already has other answers in, outside the upload, isn't uploaded unless
+    ticked (it would grade them too). Each question's result opens its log, step by step. The
+    answers' annotations already on Gradescope are shown in the previews, and a new one that looks
+    like one of them isn't added again unless ticked.
+-   Math in rubric items, comments and annotations is typeset (as MathML, by Temml, with the
+    browser's math fonts) instead of shown as Unicode text; LaTeX it can't read is still shown as
+    Unicode text.
+-   The tools' dialogs fill nearly the whole window.
+-   Worked-out scores (in `gradescope-grading.json`, and the upload's preview) follow a question's
+    floor and ceiling: one allowing extra credit, or a negative score, isn't kept between 0 and
+    its points. A question missing from a submission's grading is reported.
+-   `gradescope-grading.json` keeps Gradescope's score of an answer with no rubric item applied.
+-   The Rubric JSON tool uploads a rubric that keeps every existing entry and only adds entries
+    (*Adds entries*) by making just the new entries: the existing items keep their grading.
+
 ## 1.11.0 (2026-12-02)
 
 ### Added
@@ -33,6 +75,10 @@
 
 ### Fixed
 
+-   When Gradescope's session times out inside Canvas, the Canvas address bar keeps the last
+    Gradescope page instead of switching to the timeout page (`?reason=timeout&lti_timeout=true`),
+    so reloading opens that page again. A link already pointing at the timeout page opens
+    Gradescope as usual.
 -   Questions' parts are read from Gradescope's outline, which nests them in their question
     (`children`): the Outline JSON tool and the outline attached to a blinded PDF had left them
     out, taking the question for one without parts.

@@ -30,6 +30,8 @@ export type PlanStatus =
     | "create"
     /** The question's rubric already equals the uploaded one: nothing to do. */
     | "unchanged"
+    /** The question has other rubric content, all of it kept as it is (in order), with entries added: only those are made. */
+    | "extend"
     /** The question has other rubric content: uploading replaces it. */
     | "conflict";
 
@@ -511,11 +513,14 @@ export function validateRubricText(text: string, assignment: Assignment): Valida
     for (const next of validQuestions) {
         const question = assignment.question(next.number)!;
         const current = assignment.toRubricQuestion(question);
+        // Keeping every entry (the default one too) and adding some only adds them: the entries kept keep their grading.
         const status: PlanStatus = sameRubric(current.rubric, next.rubric)
             ? "unchanged"
-            : assignment.hasOnlyDefaultRubric(question.id)
-              ? "create"
-              : "conflict";
+            : current.rubric.length > 0 && keptEntries(current.rubric, next.rubric)
+              ? "extend"
+              : assignment.hasOnlyDefaultRubric(question.id)
+                ? "create"
+                : "conflict";
         plans.push({ number: next.number, question, current, next, status });
     }
     // Report content problems, except for questions that will not change.
@@ -527,6 +532,25 @@ export function validateRubricText(text: string, assignment: Assignment): Valida
         }
     }
     return result(errors.length === 0 ? (data as unknown as RubricFile) : null);
+}
+
+/**
+ * Where each of `current`'s entries is in `next`, if `next` keeps them all as they are and in
+ * their order, only adding entries (before, between, or after them); else null.
+ */
+export function keptEntries(current: RubricEntry[], next: RubricEntry[]): number[] | null {
+    const at: number[] = [];
+    let k = 0;
+    for (const entry of current) {
+        while (k < next.length && !sameRubric([entry], [next[k]])) {
+            k++;
+        }
+        if (k === next.length) {
+            return null;
+        }
+        at.push(k++);
+    }
+    return at;
 }
 
 /** The most points obtainable from positive items (an exclusive group counts its best item). */

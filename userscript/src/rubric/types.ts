@@ -64,6 +64,9 @@ export interface GsQuestion {
     title: string;
     weight: string;
     scoring_type: Scoring;
+    /** Whether the score is kept at or above 0 (`floor`) and at or below the weight (`ceiling`); both, unless changed (missing: both). */
+    floor?: boolean;
+    ceiling?: boolean;
     children: GsQuestion[] | null;
 }
 

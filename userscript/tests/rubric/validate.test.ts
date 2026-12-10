@@ -106,6 +106,24 @@ describe("valid files", () => {
         expect(check(file).plans[0].status).toBe("create");
     });
 
+    it("only adds to a question with just the default item when the file keeps it (its grading is kept)", () => {
+        const file = validFile();
+        file.questions = [
+            {
+                number: "1",
+                weight: 2,
+                scoring: "positive",
+                rubric: [
+                    { type: "item", points: 0, description: "Correct" },
+                    { type: "item", points: 1, description: "Neat" },
+                ],
+            },
+        ];
+        expect(check(file).plans[0].status).toBe("extend");
+        // Replacing the default item still makes the rubric anew.
+        expect(check(validFile()).plans[0].status).toBe("create");
+    });
+
     it("accepts a byte-order mark and Windows line endings", () => {
         const file = validFile();
         file.questions[0].rubric[1].description = "Incorrect.\r\n\r\nSee the solutions.";

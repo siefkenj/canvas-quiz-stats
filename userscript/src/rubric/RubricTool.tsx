@@ -56,11 +56,22 @@ const VIEWS: { id: View; label: string; title: string }[] = [
 const MIN_REFERENCE_HEIGHT = { one: 170, both: 336 };
 const MIN_UPLOAD_HEIGHT = 220;
 
-export function RubricTool({ client }: { client: GradescopeClient }) {
+/**
+ * The dialog opened from another tool (the Upload external grading tool's "Edit the rubric"):
+ * open at once, without a launcher, with `text` in the box and `note` above it; `onClose` is told
+ * whether a rubric was uploaded.
+ */
+export interface EmbeddedRubricTool {
+    text: string;
+    note?: string;
+    onClose: (uploaded: boolean) => void;
+}
+
+export function RubricTool({ client, embedded }: { client: GradescopeClient; embedded?: EmbeddedRubricTool }) {
     const dialog = React.useRef<HTMLDialogElement>(null);
     const mainRef = React.useRef<HTMLElement>(null);
     const referencesRef = React.useRef<HTMLDivElement>(null);
-    const [open, setOpen] = React.useState(false);
+    const [open, setOpen] = React.useState(!!embedded);
     const [busy, setBusy] = React.useState<string | null>(null);
     const [error, setError] = React.useState<string | null>(null);
     const [notice, setNotice] = React.useState<string | null>(null);
@@ -112,6 +123,21 @@ export function RubricTool({ client }: { client: GradescopeClient }) {
             },
             { keepError }
         );
+
+    // Opened from another tool: load the rubric, fill the box; tell it when closed.
+    React.useEffect(() => {
+        if (embedded) {
+            reload();
+            setText(embedded.text);
+        }
+    }, []);
+    const wasOpen = React.useRef(open);
+    React.useEffect(() => {
+        if (embedded && wasOpen.current && !open) {
+            embedded.onClose(uploaded);
+        }
+        wasOpen.current = open;
+    }, [open]);
 
     function openDialog() {
         // The reference sections start collapsed, so the dialog opens on the new rubric.
@@ -324,9 +350,11 @@ export function RubricTool({ client }: { client: GradescopeClient }) {
 
     return (
         <>
-            <button className="launcher" type="button" onClick={openDialog} title="Download, preview, or upload this rubric as JSON">
-                Rubric JSON
-            </button>
+            {!embedded && (
+                <button className="launcher" type="button" onClick={openDialog} title="Download, preview, or upload this rubric as JSON">
+                    Rubric JSON
+                </button>
+            )}
             <dialog
                 ref={dialog}
                 className="tool"
@@ -345,6 +373,7 @@ export function RubricTool({ client }: { client: GradescopeClient }) {
                 </header>
 
                 <main ref={mainRef}>
+                    {embedded?.note && <p className="banner warning">{embedded.note}</p>}
                     {busy && <p className="status" title="Working">{busy}</p>}
                     {error && <p className="banner error" title="Error">{error}</p>}
                     {notice && <p className="banner ok">{notice}</p>}
@@ -561,7 +590,11 @@ export function RubricTool({ client }: { client: GradescopeClient }) {
                     >
                         {blockedReason ? "Upload" : `Upload ${plural(summary.selected, "question")}`}
                     </button>
-                    {uploaded ? (
+                    {embedded ? (
+                        <button type="button" className={uploaded ? "primary" : ""} title="Close this dialog, back to the tool it was opened from" onClick={() => setOpen(false)}>
+                            {uploaded ? "Done" : "Close"}
+                        </button>
+                    ) : uploaded ? (
                         <>
                             <button type="button" title="Close this dialog; Gradescope's editor keeps showing the old rubric" onClick={() => setOpen(false)}>
                                 Close without reloading
@@ -873,6 +906,10 @@ function PreviewQuestion(props: { plan: QuestionPlan; errors: Issue[]; checked: 
         ) : plan.status === "create" ? (
             <span className="tag new" title="This question only has Gradescope's default item (or none), so the rubric is filled in">
                 New
+            </span>
+        ) : plan.status === "extend" ? (
+            <span className="tag new" title="The rubric on Gradescope is kept as it is (its items keep their grading); only the new entries are added">
+                Adds entries
             </span>
         ) : (
             <span className="tag conflict" title="This question already has a different rubric. Uploading it deletes the old items and adds these.">

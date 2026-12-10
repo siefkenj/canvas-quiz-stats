@@ -52,6 +52,31 @@ function whenReady(callback: () => void) {
     }
 }
 
+/**
+ * Gradescope's "session timed out" page (`/?reason=timeout&lti_timeout=true`), where it sends the
+ * iframe when the LTI session has expired. It isn't kept in the Canvas address bar, nor opened
+ * from a link: reloading would show the timeout again instead of a Gradescope page.
+ */
+export function isTimeoutPage(url: string) {
+    try {
+        const { searchParams } = new URL(url);
+        return searchParams.get("lti_timeout") === "true" || searchParams.get("reason") === "timeout";
+    } catch {
+        return false;
+    }
+}
+
+/** The Canvas page Gradescope is embedded in, once Canvas has said (see `runInGradescope`). */
+let embeddingCanvasUrl: string | null = null;
+
+/**
+ * A link to Gradescope page `gradescopeUrl` that works from a new tab: through the Canvas page
+ * Gradescope is embedded in (it launches Gradescope, then shows the page), if it is; else the page.
+ */
+export function gradescopeLink(gradescopeUrl: string): string {
+    return embeddingCanvasUrl ? canvasLinkFor(embeddingCanvasUrl, gradescopeUrl) : gradescopeUrl;
+}
+
 export function isGradescope() {
     return GRADESCOPE_ORIGINS.includes(window.location.origin);
 }
@@ -67,6 +92,10 @@ export function runInCanvas() {
     let pending = new URLSearchParams(window.location.hash.slice(1)).get(
         HASH_KEY
     );
+    // A link saved from the timeout page: launch as usual and stay on the page Gradescope opens.
+    if (pending && isTimeoutPage(pending)) {
+        pending = null;
+    }
 
     window.addEventListener("message", (e) => {
         const msg = bridgeMessage(e);
@@ -83,11 +112,14 @@ export function runInCanvas() {
             pending = null;
             return;
         }
-        history.replaceState(
-            history.state,
-            "",
-            canvasLinkFor(canvasUrl(), msg.url)
-        );
+        // Keep the last page in the address bar rather than the timeout page.
+        if (!isTimeoutPage(msg.url)) {
+            history.replaceState(
+                history.state,
+                "",
+                canvasLinkFor(canvasUrl(), msg.url)
+            );
+        }
         reply({ type: "canvasUrl", url: canvasUrl() });
     });
 
@@ -139,6 +171,7 @@ export function runInGradescope() {
             }
         } else if (msg.type === "canvasUrl" && !canvasUrl) {
             canvasUrl = msg.url;
+            embeddingCanvasUrl = msg.url;
             whenReady(startRewriting);
         }
     });

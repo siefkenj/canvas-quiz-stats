@@ -50,8 +50,10 @@ export interface Piece {
     question: string;
     /** Its page's number. */
     page: number;
-    /** Where it is on its page, in Gradescope's pixels. */
+    /** Where it is on its page, in Gradescope's pixels: the region grown. */
     source: Box;
+    /** The region itself (not grown), in Gradescope's pixels. */
+    region: Box;
     /** The top of its band on the composite page; the region goes under the band. */
     y: number;
 }
@@ -86,7 +88,7 @@ export function compositeLayout(pages: GsPage[], questions: GradedQuestion[], gr
             if (source.width <= 0 || source.height <= 0) {
                 continue;
             }
-            pieces.push({ question: q.number, page: page.number, source, y });
+            pieces.push({ question: q.number, page: page.number, source, region: regionBox(r, page.width, page.height, 0), y });
             y += LABEL_HEIGHT + source.height;
             width = Math.max(width, source.width);
         }
@@ -196,14 +198,24 @@ export function questionRecomposer(questions: GradedQuestion[], grow: number): R
     };
 }
 
-/** Where each piece's region is on composite page `c` (not its band), in percent of the page. */
+/**
+ * Where each piece's region is on composite page `c` (the region itself, in the piece, which shows
+ * a little around it; not its band), in percent of the page, with the region and the piece on the
+ * submission's page.
+ */
 export function compositePlaces(c: Composite): Place[] {
     const percent = (n: number, of: number) => Math.round((n / of) * 1e4) / 100;
-    return c.pieces.map((p) => ({
-        question: p.question,
-        x1: 0,
-        x2: percent(p.source.width, c.width),
-        y1: percent(p.y + LABEL_HEIGHT, c.height),
-        y2: percent(p.y + LABEL_HEIGHT + p.source.height, c.height),
-    }));
+    return c.pieces.map((p) => {
+        const left = p.region.x - p.source.x;
+        const top = p.y + LABEL_HEIGHT + p.region.y - p.source.y;
+        return {
+            question: p.question,
+            x1: percent(left, c.width),
+            x2: percent(left + p.region.width, c.width),
+            y1: percent(top, c.height),
+            y2: percent(top + p.region.height, c.height),
+            source: { page: p.page, ...p.region },
+            shown: p.source,
+        };
+    });
 }

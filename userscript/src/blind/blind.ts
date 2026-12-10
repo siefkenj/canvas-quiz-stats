@@ -11,6 +11,7 @@ import { isContentFetch, pageFetch, HttpError } from "../rubric/api";
 import type { CropRect } from "../outline/types";
 import { jpegInfo, jpegQuality, stripJpegMetadata, type JpegInfo } from "./jpeg";
 import { PdfWriter, type PdfAttachment } from "./pdf";
+import type { GsSubmissionViewer } from "./grading";
 
 /** Gradescope's page images are 300 pixels to the inch (a letter page is 2550 by 3300). */
 export const GRADESCOPE_DPI = 300;
@@ -178,6 +179,24 @@ export class BlindClient {
         return [...pages].sort((a, b) => a.number - b.number);
     }
 
+    /**
+     * The grading of submission `id` on every question: its submission viewer's data
+     * (`…/submissions/:id.json?content=react`), of which only the grading is read (it also has the
+     * students' names). Gradescope may answer an error with status 200, as `errors`.
+     */
+    async viewer(id: number, signal?: AbortSignal): Promise<GsSubmissionViewer> {
+        const url = `${this.options.origin}${this.options.submissionPath}/${id}.json?content=react`;
+        const res = await this.fetch(url, { credentials: "include", headers: { Accept: "application/json, text/javascript, */*; q=0.01", "X-Requested-With": "XMLHttpRequest" } }, signal);
+        if (!res.ok) {
+            throw new HttpError("GET", url, res.status, res.statusText);
+        }
+        const data = (await abortable(res.json(), signal)) as GsSubmissionViewer;
+        if (data?.errors) {
+            throw new Error(`Gradescope answered: ${typeof data.errors === "string" ? data.errors : JSON.stringify(data.errors)}`);
+        }
+        return data;
+    }
+
     /** A page image's bytes. */
     async image(url: string, signal?: AbortSignal): Promise<Uint8Array> {
         const res = await this.fetch(url, {}, signal);
@@ -257,6 +276,44 @@ function hash53(text: string): number {
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
     h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
     return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+}
+
+/** Where the browser keeps an assignment's order's secret (see `blindOrder`). */
+export const orderKey = (assignmentId: number) => `canvas-quiz-stats.blind.order.${assignmentId}`;
+
+/** The secret this browser kept for assignment `assignmentId`'s blinded order, if it kept one; null if not. */
+export function savedOrderSecret(assignmentId: number): string | null {
+    try {
+        const saved = localStorage.getItem(orderKey(assignmentId));
+        return saved && /^[0-9a-f]{32}$/.test(saved) ? saved : null;
+    } catch {
+        return null;
+    }
+}
+
+/** Where the browser keeps the order of the last blinded PDF it made of an assignment. */
+const madeOrderKey = (assignmentId: number) => `canvas-quiz-stats.blind.made-order.${assignmentId}`;
+
+/**
+ * Keep the order of a blinded PDF just made of assignment `assignmentId`: its submissions' ids, by
+ * their numbers ("Submission N" is `order[N - 1]`), for tools that name submissions as the PDF does.
+ */
+export function keepMadeOrder(assignmentId: number, order: number[]) {
+    try {
+        localStorage.setItem(madeOrderKey(assignmentId), JSON.stringify(order));
+    } catch {
+        // Not kept: other tools number the submissions their own way.
+    }
+}
+
+/** The order of the last blinded PDF this browser made of assignment `assignmentId` (see `keepMadeOrder`); null if none. */
+export function madeOrder(assignmentId: number): number[] | null {
+    try {
+        const saved = JSON.parse(localStorage.getItem(madeOrderKey(assignmentId)) ?? "null");
+        return Array.isArray(saved) && saved.length && saved.every((id) => Number.isInteger(id)) ? saved : null;
+    } catch {
+        return null;
+    }
 }
 
 /**
@@ -472,7 +529,7 @@ export const RETRY_DELAYS = [1000, 4000];
  * `f(attempt)`, tried again after each of `retryDelays` if it fails, unless the submission isn't
  * processed yet or `signal` stops it.
  */
-async function retrying<T>(f: (attempt: number) => Promise<T>, signal?: AbortSignal, retryDelays = RETRY_DELAYS): Promise<T> {
+export async function retrying<T>(f: (attempt: number) => Promise<T>, signal?: AbortSignal, retryDelays = RETRY_DELAYS): Promise<T> {
     for (let attempt = 0; ; attempt++) {
         try {
             return await f(attempt);
@@ -567,6 +624,10 @@ export interface Place {
     x2: number;
     y1: number;
     y2: number;
+    /** The region of the submission's page `page` that x1–y2 is (on a page of questions), in Gradescope's pixels. */
+    source?: Box & { page: number };
+    /** The part of that page shown around it (the region grown), in Gradescope's pixels. */
+    shown?: Box;
 }
 
 /** A blinded submission's page as kept between builds (see store.ts). */
@@ -673,7 +734,7 @@ export interface BlindedPdfOptions {
     onProgress?: (submissions: number, pages: number, reused: number) => void;
     grow?: number;
     /** Given where each submission is in a PDF, and which part of the download it is, the files to attach to it. */
-    attach?: (contents: PdfContents[], part: PartOf) => PdfAttachment[];
+    attach?: (contents: PdfContents[], part: PartOf) => PdfAttachment[] | Promise<PdfAttachment[]>;
     /** Where to keep the pages as they are made, and find those made before. */
     store?: PageStore;
     /** How long to wait before trying a submission's download again. */
@@ -777,7 +838,8 @@ export async function blindedPdf(
 
     const sizes = made.map((m) => m.pages.reduce((n, p) => n + p.jpeg.size + PAGE_OVERHEAD, 0));
     const groups = partition(sizes, limits);
-    const parts = groups.map((indexes, g): BlindedPart => {
+    const parts: BlindedPart[] = [];
+    for (const [g, indexes] of groups.entries()) {
         const pdf = new PdfWriter();
         const contents: PdfContents[] = [];
         for (const { entry, pages } of indexes.map((k) => made[k])) {
@@ -791,11 +853,12 @@ export async function blindedPdf(
             const placed = places.get(entry.submission);
             contents.push({ blinded: entry.blinded, first_page: first + 1, pages: pdf.pageCount - first, ...(placed && pdf.pageCount > first ? { places: placed } : {}) });
         }
-        for (const file of attach?.(contents, { number: g + 1, of: groups.length }) ?? []) {
+        for (const file of (await attach?.(contents, { number: g + 1, of: groups.length })) ?? []) {
             pdf.attach(file);
         }
-        return { pdf: pdf.finish(), key: indexes.map((k) => made[k].entry), pages: pdf.pageCount };
-    });
+        signal?.throwIfAborted();
+        parts.push({ pdf: pdf.finish(), key: indexes.map((k) => made[k].entry), pages: pdf.pageCount });
+    }
     lacking.sort((a, b) => a.entry.blinded - b.entry.blinded);
     return { parts, skipped, reused, storeProblem, lacking };
 }

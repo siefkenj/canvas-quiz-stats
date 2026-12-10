@@ -128,10 +128,12 @@ button.link:hover:not(:disabled) {
 
 /* The dialog has a fixed height and never scrolls as a whole: its sections share the height and
    each scrolls by itself (see "layout" below). */
+/* Nearly the whole window (Gradescope's frame, inside Canvas): a thin margin all round shows it is a dialog. */
 dialog {
-    width: min(1200px, 96vw);
-    height: 92vh;
-    max-height: 92vh;
+    width: 97vw;
+    max-width: 97vw;
+    height: 96vh;
+    max-height: 96vh;
     overflow: hidden;
     padding: 0;
     border: none;
@@ -862,13 +864,24 @@ section.upload .upload-grid {
     text-align: center;
     margin: 0.2em 0;
 }
+/* Typeset (MathML): the browser's math font, at the text's size. */
+.math.typeset {
+    font-family: inherit;
+    font-size: 1em;
+    white-space: normal;
+}
+.math.typeset math {
+    font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", math;
+    font-size: 1.08em;
+}
 
 /* ------------------------------------------------------------------- uniform rubric dialog */
 
 dialog.uniform {
-    width: min(860px, 94vw);
+    width: 90vw;
+    max-width: 90vw;
     height: auto;
-    max-height: 90vh;
+    max-height: 96vh;
 }
 dialog.uniform main {
     display: block;

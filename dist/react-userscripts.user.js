@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name     Canvas Quiz Stats
 // @namespace https://github.com/siefkenj/crowdmark-addons
-// @version  1.11.0
+// @version  1.12.0
 // @description A sample userscript built using react
 // @include https://q.utoronto.ca/courses/*
 // @include https://www.gradescope.ca/*
@@ -89,7 +89,7 @@
     function O(a) {
       return "object" === typeof a && null !== a && a.$$typeof === l;
     }
-    function escape(a) {
+    function escape2(a) {
       var b = { "=": "=0", ":": "=2" };
       return "$" + a.replace(/[=:]/g, function(a2) {
         return b[a2];
@@ -97,7 +97,7 @@
     }
     var P = /\/+/g;
     function Q(a, b) {
-      return "object" === typeof a && null !== a && null != a.key ? escape("" + a.key) : b.toString(36);
+      return "object" === typeof a && null !== a && null != a.key ? escape2("" + a.key) : b.toString(36);
     }
     function R(a, b, e, d, c) {
       var k = typeof a;
@@ -16566,12 +16566,12 @@
     return ownerWindow(node).getComputedStyle(node, psuedoElement);
   }
   var rUpper = /([A-Z])/g;
-  function hyphenate(string) {
+  function hyphenate$1(string) {
     return string.replace(rUpper, "-$1").toLowerCase();
   }
   var msPattern = /^ms-/;
   function hyphenateStyleName(string) {
-    return hyphenate(string).replace(msPattern, "-ms-");
+    return hyphenate$1(string).replace(msPattern, "-ms-");
   }
   var supportedTransforms = /^((translate|rotate|scale)(X|Y|Z|3d)?|matrix(3d)?|perspective|skew(X|Y)?)$/i;
   function isTransform(value) {
@@ -16873,7 +16873,7 @@
         setTimeout(this.nextCallback, timeout2);
       }
     };
-    _proto.render = function render() {
+    _proto.render = function render2() {
       var status = this.state.status;
       if (status === UNMOUNTED) {
         return null;
@@ -16988,14 +16988,14 @@
     var mult = str.indexOf("ms") === -1 ? 1e3 : 1;
     return parseFloat(str) * mult;
   }
-  function emulateTransitionEnd(element, duration, padding) {
-    if (padding === void 0) {
-      padding = 5;
+  function emulateTransitionEnd(element, duration, padding2) {
+    if (padding2 === void 0) {
+      padding2 = 5;
     }
     var called = false;
     var handle = setTimeout(function() {
       if (!called) triggerEvent(element, "transitionend", true);
-    }, duration + padding);
+    }, duration + padding2);
     var remove = listen(element, "transitionend", function() {
       called = true;
     }, {
@@ -17006,9 +17006,9 @@
       remove();
     };
   }
-  function transitionEnd(element, handler, duration, padding) {
+  function transitionEnd(element, handler, duration, padding2) {
     if (duration == null) duration = parseDuration$1(element) || 0;
-    var removeEmulate = emulateTransitionEnd(element, duration, padding);
+    var removeEmulate = emulateTransitionEnd(element, duration, padding2);
     var remove = listen(element, "transitionend", handler);
     return function() {
       removeEmulate();
@@ -17517,7 +17517,7 @@
       getControllerId = tabContext.getControllerId;
     }
     var listNode = reactExports.useRef(null);
-    var getNextActiveChild = function getNextActiveChild2(offset) {
+    var getNextActiveChild = function getNextActiveChild2(offset2) {
       var currentListNode = listNode.current;
       if (!currentListNode) return null;
       var items = qsa(currentListNode, "[data-rb-event-key]:not(.disabled)");
@@ -17525,7 +17525,7 @@
       if (!activeChild) return null;
       var index = items.indexOf(activeChild);
       if (index === -1) return null;
-      var nextIndex = index + offset;
+      var nextIndex = index + offset2;
       if (nextIndex >= items.length) nextIndex = 0;
       if (nextIndex < 0) nextIndex = items.length - 1;
       return items[nextIndex];
@@ -18645,7 +18645,7 @@
       return _React$Component.apply(this, arguments) || this;
     }
     var _proto = Tab2.prototype;
-    _proto.render = function render() {
+    _proto.render = function render2() {
       throw new Error("ReactBootstrap: The `Tab` component is not meant to be rendered! It's an abstract component that is only valid as a direct Child of the `Tabs` Component. For custom tabs components use TabPane and TabsContainer directly");
     };
     return Tab2;
@@ -19502,9 +19502,9 @@
     return /* @__PURE__ */ React.createElement("div", { className: "group-container" }, /* @__PURE__ */ React.createElement("h4", null, "Question Group (Pick ", pick_count, " of ", questions.length, ";", " ", question_points, " points each)"), /* @__PURE__ */ React.createElement("div", { className: "question-group" }, questions.map((question, i) => /* @__PURE__ */ React.createElement(Question, { data: question, key: i }))));
   }
   function Answer({ data, extraClass }) {
-    let { text, html, weight } = data;
+    let { text: text2, html, weight } = data;
     if (!html) {
-      html = text;
+      html = text2;
     }
     return /* @__PURE__ */ React.createElement(
       "div",
@@ -20014,12 +20014,12 @@
           return lexer2;
         })();
         parser2.lexer = lexer;
-        function Parser() {
+        function Parser2() {
           this.yy = {};
         }
-        Parser.prototype = parser2;
-        parser2.Parser = Parser;
-        return new Parser();
+        Parser2.prototype = parser2;
+        parser2.Parser = Parser2;
+        return new Parser2();
       })();
       if (typeof commonjsRequire !== "undefined" && true) {
         exports.parser = parser;
@@ -20227,7 +20227,7 @@
   function requireRoute() {
     if (hasRequiredRoute) return route;
     hasRequiredRoute = 1;
-    var Parser = requireParser(), RegexpVisitor = requireRegexp(), ReverseVisitor = requireReverse();
+    var Parser2 = requireParser(), RegexpVisitor = requireRegexp(), ReverseVisitor = requireReverse();
     Route.prototype = /* @__PURE__ */ Object.create(null);
     Route.prototype.match = function(path) {
       var re = RegexpVisitor.visit(this.ast), matched = re.match(path);
@@ -20247,7 +20247,7 @@
         throw new Error("A route spec is required");
       }
       route2.spec = spec;
-      route2.ast = Parser.parse(spec);
+      route2.ast = Parser2.parse(spec);
       return route2;
     }
     route = Route;
@@ -20614,6 +20614,18 @@
       callback();
     }
   }
+  function isTimeoutPage(url) {
+    try {
+      const { searchParams } = new URL(url);
+      return searchParams.get("lti_timeout") === "true" || searchParams.get("reason") === "timeout";
+    } catch {
+      return false;
+    }
+  }
+  let embeddingCanvasUrl = null;
+  function gradescopeLink(gradescopeUrl) {
+    return embeddingCanvasUrl ? canvasLinkFor(embeddingCanvasUrl, gradescopeUrl) : gradescopeUrl;
+  }
   function isGradescope() {
     return GRADESCOPE_ORIGINS.includes(window.location.origin);
   }
@@ -20626,6 +20638,9 @@
     let pending = new URLSearchParams(window.location.hash.slice(1)).get(
       HASH_KEY
     );
+    if (pending && isTimeoutPage(pending)) {
+      pending = null;
+    }
     window.addEventListener("message", (e) => {
       const msg = bridgeMessage(e);
       if (!GRADESCOPE_ORIGINS.includes(e.origin) || (msg == null ? void 0 : msg.type) !== "loaded") {
@@ -20638,11 +20653,13 @@
         pending = null;
         return;
       }
-      history.replaceState(
-        history.state,
-        "",
-        canvasLinkFor(canvasUrl(), msg.url)
-      );
+      if (!isTimeoutPage(msg.url)) {
+        history.replaceState(
+          history.state,
+          "",
+          canvasLinkFor(canvasUrl(), msg.url)
+        );
+      }
       reply({ type: "canvasUrl", url: canvasUrl() });
     });
     for (const frame of document.querySelectorAll("iframe")) {
@@ -20680,6 +20697,7 @@
         }
       } else if (msg.type === "canvasUrl" && !canvasUrl) {
         canvasUrl = msg.url;
+        embeddingCanvasUrl = msg.url;
         whenReady(startRewriting);
       }
     });
@@ -20891,10 +20909,12 @@ button.link:hover:not(:disabled) {
 
 /* The dialog has a fixed height and never scrolls as a whole: its sections share the height and
    each scrolls by itself (see "layout" below). */
+/* Nearly the whole window (Gradescope's frame, inside Canvas): a thin margin all round shows it is a dialog. */
 dialog {
-    width: min(1200px, 96vw);
-    height: 92vh;
-    max-height: 92vh;
+    width: 97vw;
+    max-width: 97vw;
+    height: 96vh;
+    max-height: 96vh;
     overflow: hidden;
     padding: 0;
     border: none;
@@ -21625,13 +21645,24 @@ section.upload .upload-grid {
     text-align: center;
     margin: 0.2em 0;
 }
+/* Typeset (MathML): the browser's math font, at the text's size. */
+.math.typeset {
+    font-family: inherit;
+    font-size: 1em;
+    white-space: normal;
+}
+.math.typeset math {
+    font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", math;
+    font-size: 1.08em;
+}
 
 /* ------------------------------------------------------------------- uniform rubric dialog */
 
 dialog.uniform {
-    width: min(860px, 94vw);
+    width: 90vw;
+    max-width: 90vw;
     height: auto;
-    max-height: 90vh;
+    max-height: 96vh;
 }
 dialog.uniform main {
     display: block;
@@ -21787,8 +21818,8 @@ label.check-line {
     get title() {
       return this.payload.assignment.title;
     }
-    question(number2) {
-      return this.byNumber.get(number2);
+    question(number) {
+      return this.byNumber.get(number);
     }
     isParent(q) {
       return asArray(q.children).length > 0;
@@ -21875,14 +21906,14 @@ label.check-line {
     }
   }
   function sameRubric(a, b) {
-    const text = (s) => s.replace(/\r\n/g, "\n").trim();
-    const sameItem = (x, y) => x.type === "item" && y.type === "item" && x.points === y.points && text(x.description) === text(y.description);
+    const text2 = (s) => s.replace(/\r\n/g, "\n").trim();
+    const sameItem = (x, y) => x.type === "item" && y.type === "item" && x.points === y.points && text2(x.description) === text2(y.description);
     return a.length === b.length && a.every((x, n) => {
       const y = b[n];
       if (x.type === "item") {
         return sameItem(x, y);
       }
-      return y.type === "group" && text(x.description) === text(y.description) && x.mutually_exclusive === y.mutually_exclusive && x.items.length === y.items.length && x.items.every((i, k) => sameItem(i, y.items[k]));
+      return y.type === "group" && text2(x.description) === text2(y.description) && x.mutually_exclusive === y.mutually_exclusive && x.items.length === y.items.length && x.items.every((i, k) => sameItem(i, y.items[k]));
     });
   }
   function pageFetch() {
@@ -21927,11 +21958,11 @@ label.check-line {
       if (!res.ok) {
         throw new HttpError(method, absolute, res.status, res.statusText);
       }
-      const text = await res.text();
+      const text2 = await res.text();
       try {
-        return text ? JSON.parse(text) : null;
+        return text2 ? JSON.parse(text2) : null;
       } catch {
-        return text;
+        return text2;
       }
     }
     /** Fetch the assignment's questions and rubric. */
@@ -22187,6 +22218,7 @@ label.check-line {
     );
   }
   const DownloadIcon = () => /* @__PURE__ */ React.createElement(Icon, null, /* @__PURE__ */ React.createElement("path", { d: "M12 3v12" }), /* @__PURE__ */ React.createElement("path", { d: "M7 10l5 5 5-5" }), /* @__PURE__ */ React.createElement("path", { d: "M5 21h14" }));
+  const ExternalLinkIcon = () => /* @__PURE__ */ React.createElement(Icon, null, /* @__PURE__ */ React.createElement("path", { d: "M14 4h6v6" }), /* @__PURE__ */ React.createElement("path", { d: "M20 4l-9 9" }), /* @__PURE__ */ React.createElement("path", { d: "M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" }));
   const CopyIcon = () => /* @__PURE__ */ React.createElement(Icon, null, /* @__PURE__ */ React.createElement("rect", { x: "9", y: "9", width: "12", height: "12", rx: "2" }), /* @__PURE__ */ React.createElement("path", { d: "M5 15V5a2 2 0 0 1 2-2h10" }));
   const RefreshIcon = () => /* @__PURE__ */ React.createElement(Icon, null, /* @__PURE__ */ React.createElement("path", { d: "M21 12a9 9 0 1 1-3-6.7" }), /* @__PURE__ */ React.createElement("path", { d: "M21 3v6h-6" }));
   const ChevronDownIcon = () => /* @__PURE__ */ React.createElement(Icon, null, /* @__PURE__ */ React.createElement("path", { d: "M6 9l6 6 6-6" }));
@@ -22368,6 +22400,12774 @@ page and sees a preview of every question before anything is changed:
   are.
 `;
   }
+  class ParseError {
+    constructor(message2, token) {
+      let error = " " + message2;
+      let start;
+      const loc = token && token.loc;
+      if (loc && loc.start <= loc.end) {
+        const input = loc.lexer.input;
+        start = loc.start;
+        const end = loc.end;
+        if (start === input.length) {
+          error += " at end of input: ";
+        } else {
+          error += " at position " + (start + 1) + ": \n";
+        }
+        const underlined = input.slice(start, end).replace(/[^]/g, "$&̲");
+        let left;
+        if (start > 15) {
+          left = "…" + input.slice(start - 15, start);
+        } else {
+          left = input.slice(0, start);
+        }
+        let right;
+        if (end + 15 < input.length) {
+          right = input.slice(end, end + 15) + "…";
+        } else {
+          right = input.slice(end);
+        }
+        error += left + underlined + right;
+      }
+      const self2 = new Error(error);
+      self2.name = "ParseError";
+      self2.__proto__ = ParseError.prototype;
+      self2.position = start;
+      return self2;
+    }
+  }
+  ParseError.prototype.__proto__ = Error.prototype;
+  const deflt = function(options2, key, defaultIfUndefined) {
+    if (!Object.prototype.hasOwnProperty.call(options2, key)) {
+      return defaultIfUndefined;
+    }
+    const setting = options2[key];
+    return setting === void 0 ? defaultIfUndefined : setting;
+  };
+  const uppercase = /([A-Z])/g;
+  const hyphenate = function(str) {
+    return str.replace(uppercase, "-$1").toLowerCase();
+  };
+  const ESCAPE_LOOKUP = {
+    "&": "&amp;",
+    ">": "&gt;",
+    "<": "&lt;",
+    '"': "&quot;",
+    "'": "&#x27;"
+  };
+  const ESCAPE_REGEX = /[&><"']/g;
+  function escape(text2) {
+    return String(text2).replace(ESCAPE_REGEX, (match) => ESCAPE_LOOKUP[match]);
+  }
+  const getBaseElem = function(group) {
+    if (group.type === "ordgroup") {
+      if (group.body.length === 1) {
+        return getBaseElem(group.body[0]);
+      } else {
+        return group;
+      }
+    } else if (group.type === "color") {
+      if (group.body.length === 1) {
+        return getBaseElem(group.body[0]);
+      } else {
+        return group;
+      }
+    } else if (group.type === "font") {
+      return getBaseElem(group.body);
+    } else {
+      return group;
+    }
+  };
+  const isCharacterBox = function(group) {
+    const baseElem = getBaseElem(group);
+    return baseElem.type === "mathord" || baseElem.type === "textord" || baseElem.type === "atom";
+  };
+  const assert = function(value) {
+    if (!value) {
+      throw new Error("Expected non-null, but got " + String(value));
+    }
+    return value;
+  };
+  const protocolFromUrl = function(url) {
+    const protocol = /^[\x00-\x20]*([^\\/#?]*?)(:|&#0*58|&#x0*3a|&colon)/i.exec(url);
+    if (!protocol) {
+      return "_relative";
+    }
+    if (protocol[2] !== ":") {
+      return null;
+    }
+    if (!/^[a-zA-Z][a-zA-Z0-9+\-.]*$/.test(protocol[1])) {
+      return null;
+    }
+    return protocol[1].toLowerCase();
+  };
+  const round = function(n) {
+    return +n.toFixed(4);
+  };
+  const smalls = "acegıȷmnopqrsuvwxyzαγεηικμνοπρςστυχωϕ𝐚𝐜𝐞𝐠𝐦𝐧𝐨𝐩𝐪𝐫𝐬𝐮𝐯𝐰𝐱𝐲𝐳";
+  const FORBIDDEN_MACRO_KEYS = ["__proto__", "prototype", "constructor"];
+  const sanitizeMacros = (macros2) => {
+    if (macros2 == null || typeof macros2 !== "object") {
+      return /* @__PURE__ */ Object.create(null);
+    }
+    for (const key of FORBIDDEN_MACRO_KEYS) {
+      if (Object.prototype.hasOwnProperty.call(macros2, key)) {
+        delete macros2[key];
+      }
+    }
+    return Object.setPrototypeOf(macros2, null);
+  };
+  class Settings {
+    constructor(options2) {
+      options2 = options2 || {};
+      this.displayMode = deflt(options2, "displayMode", false);
+      this.annotate = deflt(options2, "annotate", false);
+      this.leqno = deflt(options2, "leqno", false);
+      this.throwOnError = deflt(options2, "throwOnError", false);
+      this.errorColor = deflt(options2, "errorColor", "#b22222");
+      this.macros = sanitizeMacros(
+        Object.prototype.hasOwnProperty.call(options2, "macros") ? options2.macros : void 0
+      );
+      this.wrap = deflt(options2, "wrap", "none");
+      this.xml = deflt(options2, "xml", false);
+      this.colorIsTextColor = deflt(options2, "colorIsTextColor", false);
+      this.strict = deflt(options2, "strict", false);
+      this.trust = deflt(options2, "trust", false);
+      const maxSize = Object.prototype.hasOwnProperty.call(options2, "maxSize") ? options2.maxSize : void 0;
+      this.maxSize = maxSize === void 0 ? [Infinity, Infinity] : Array.isArray(maxSize) ? maxSize : [Infinity, Infinity];
+      this.maxExpand = Math.max(0, deflt(options2, "maxExpand", 1e3));
+    }
+    /**
+     * Check whether to test potentially dangerous input, and return
+     * `true` (trusted) or `false` (untrusted).  The sole argument `context`
+     * should be an object with `command` field specifying the relevant LaTeX
+     * command (as a string starting with `\`), and any other arguments, etc.
+     * If `context` has a `url` field, a `protocol` field will automatically
+     * get added by this function (changing the specified object).
+     */
+    isTrusted(context2) {
+      if (context2.url && !context2.protocol) {
+        const protocol = protocolFromUrl(context2.url);
+        if (protocol == null) {
+          return false;
+        }
+        context2.protocol = protocol;
+      }
+      const trust = typeof this.trust === "function" ? this.trust(context2) : this.trust;
+      return Boolean(trust);
+    }
+  }
+  const _functions = {};
+  const _mathmlGroupBuilders = {};
+  function defineFunction({
+    type,
+    names,
+    props,
+    handler,
+    mathmlBuilder: mathmlBuilder2
+  }) {
+    const data = {
+      type,
+      numArgs: props.numArgs,
+      argTypes: props.argTypes,
+      allowedInArgument: !!props.allowedInArgument,
+      allowedInText: !!props.allowedInText,
+      allowedInMath: props.allowedInMath === void 0 ? true : props.allowedInMath,
+      numOptionalArgs: props.numOptionalArgs || 0,
+      infix: !!props.infix,
+      primitive: !!props.primitive,
+      handler
+    };
+    for (let i = 0; i < names.length; ++i) {
+      _functions[names[i]] = data;
+    }
+    if (type) {
+      if (mathmlBuilder2) {
+        _mathmlGroupBuilders[type] = mathmlBuilder2;
+      }
+    }
+  }
+  function defineFunctionBuilders({ type, mathmlBuilder: mathmlBuilder2 }) {
+    defineFunction({
+      type,
+      names: [],
+      props: { numArgs: 0 },
+      handler() {
+        throw new Error("Should never be called.");
+      },
+      mathmlBuilder: mathmlBuilder2
+    });
+  }
+  const normalizeArgument = function(arg) {
+    return arg.type === "ordgroup" && arg.body.length === 1 ? arg.body[0] : arg;
+  };
+  const ordargument = function(arg) {
+    return arg.type === "ordgroup" ? arg.body : [arg];
+  };
+  class DocumentFragment {
+    constructor(children) {
+      this.children = children;
+      this.classes = [];
+      this.style = {};
+    }
+    hasClass(className) {
+      return this.classes.includes(className);
+    }
+    /** Convert the fragment into a node. */
+    toNode() {
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < this.children.length; i++) {
+        frag.appendChild(this.children[i].toNode());
+      }
+      return frag;
+    }
+    /** Convert the fragment into HTML markup. */
+    toMarkup() {
+      let markup = "";
+      for (let i = 0; i < this.children.length; i++) {
+        markup += this.children[i].toMarkup();
+      }
+      return markup;
+    }
+    /**
+     * Converts the math node into a string, similar to innerText. Applies to
+     * MathDomNode's only.
+     */
+    toText() {
+      const toText = (child) => child.toText();
+      return this.children.map(toText).join("");
+    }
+  }
+  const createClass = function(classes) {
+    return classes.filter((cls) => cls).join(" ");
+  };
+  const initNode = function(classes, style2) {
+    this.classes = classes || [];
+    this.attributes = {};
+    this.style = style2 || {};
+  };
+  const toNode = function(tagName) {
+    const node = document.createElement(tagName);
+    node.className = createClass(this.classes);
+    for (const style2 in this.style) {
+      if (Object.prototype.hasOwnProperty.call(this.style, style2)) {
+        node.style[style2] = this.style[style2];
+      }
+    }
+    for (const attr in this.attributes) {
+      if (Object.prototype.hasOwnProperty.call(this.attributes, attr)) {
+        node.setAttribute(attr, this.attributes[attr]);
+      }
+    }
+    for (let i = 0; i < this.children.length; i++) {
+      node.appendChild(this.children[i].toNode());
+    }
+    return node;
+  };
+  const toMarkup = function(tagName) {
+    let markup = `<${tagName}`;
+    if (this.classes.length) {
+      markup += ` class="${escape(createClass(this.classes))}"`;
+    }
+    let styles = "";
+    for (const style2 in this.style) {
+      if (Object.prototype.hasOwnProperty.call(this.style, style2)) {
+        styles += `${hyphenate(style2)}:${this.style[style2]};`;
+      }
+    }
+    if (styles) {
+      markup += ` style="${styles}"`;
+    }
+    for (const attr in this.attributes) {
+      if (Object.prototype.hasOwnProperty.call(this.attributes, attr)) {
+        markup += ` ${attr}="${escape(this.attributes[attr])}"`;
+      }
+    }
+    markup += ">";
+    for (let i = 0; i < this.children.length; i++) {
+      markup += this.children[i].toMarkup();
+    }
+    markup += `</${tagName}>`;
+    return markup;
+  };
+  class Span {
+    constructor(classes, children, style2) {
+      initNode.call(this, classes, style2);
+      this.children = children || [];
+    }
+    setAttribute(attribute, value) {
+      this.attributes[attribute] = value;
+    }
+    toNode() {
+      return toNode.call(this, "span");
+    }
+    toMarkup() {
+      return toMarkup.call(this, "span");
+    }
+  }
+  let TextNode$1 = class TextNode {
+    constructor(text2) {
+      this.text = text2;
+    }
+    toNode() {
+      return document.createTextNode(this.text);
+    }
+    toMarkup() {
+      return escape(this.text);
+    }
+  };
+  class AnchorNode {
+    constructor(href, classes, children) {
+      this.href = href;
+      this.classes = classes;
+      this.children = children || [];
+    }
+    toNode() {
+      const node = document.createElement("a");
+      node.setAttribute("href", this.href);
+      if (this.classes.length > 0) {
+        node.className = createClass(this.classes);
+      }
+      for (let i = 0; i < this.children.length; i++) {
+        node.appendChild(this.children[i].toNode());
+      }
+      return node;
+    }
+    toMarkup() {
+      let markup = `<a href='${escape(this.href)}'`;
+      if (this.classes.length > 0) {
+        markup += ` class="${escape(createClass(this.classes))}"`;
+      }
+      markup += ">";
+      for (let i = 0; i < this.children.length; i++) {
+        markup += this.children[i].toMarkup();
+      }
+      markup += "</a>";
+      return markup;
+    }
+  }
+  class Img {
+    constructor(src, alt, style2) {
+      this.alt = alt;
+      this.src = src;
+      this.classes = ["mord"];
+      this.style = style2;
+    }
+    hasClass(className) {
+      return this.classes.includes(className);
+    }
+    toNode() {
+      const node = document.createElement("img");
+      node.src = this.src;
+      node.alt = this.alt;
+      node.className = "mord";
+      for (const style2 in this.style) {
+        if (Object.prototype.hasOwnProperty.call(this.style, style2)) {
+          node.style[style2] = this.style[style2];
+        }
+      }
+      return node;
+    }
+    toMarkup() {
+      let markup = `<img src='${this.src}' alt='${this.alt}'`;
+      let styles = "";
+      for (const style2 in this.style) {
+        if (Object.prototype.hasOwnProperty.call(this.style, style2)) {
+          styles += `${hyphenate(style2)}:${this.style[style2]};`;
+        }
+      }
+      if (styles) {
+        markup += ` style="${escape(styles)}"`;
+      }
+      markup += ">";
+      return markup;
+    }
+  }
+  function newDocumentFragment(children) {
+    return new DocumentFragment(children);
+  }
+  class MathNode {
+    constructor(type, children, classes, style2) {
+      this.type = type;
+      this.attributes = {};
+      this.children = children || [];
+      this.classes = classes || [];
+      this.style = style2 || {};
+      this.label = "";
+    }
+    /**
+     * Sets an attribute on a MathML node. MathML depends on attributes to convey a
+     * semantic content, so this is used heavily.
+     */
+    setAttribute(name, value) {
+      this.attributes[name] = value;
+    }
+    /**
+     * Gets an attribute on a MathML node.
+     */
+    getAttribute(name) {
+      return this.attributes[name];
+    }
+    setLabel(value) {
+      this.label = value;
+    }
+    /**
+     * Converts the math node into a MathML-namespaced DOM element.
+     */
+    toNode() {
+      const node = document.createElementNS("http://www.w3.org/1998/Math/MathML", this.type);
+      for (const attr in this.attributes) {
+        if (Object.prototype.hasOwnProperty.call(this.attributes, attr)) {
+          node.setAttribute(attr, this.attributes[attr]);
+        }
+      }
+      if (this.classes.length > 0) {
+        node.className = createClass(this.classes);
+      }
+      for (const style2 in this.style) {
+        if (Object.prototype.hasOwnProperty.call(this.style, style2)) {
+          node.style[style2] = this.style[style2];
+        }
+      }
+      for (let i = 0; i < this.children.length; i++) {
+        node.appendChild(this.children[i].toNode());
+      }
+      return node;
+    }
+    /**
+     * Converts the math node into an HTML markup string.
+     */
+    toMarkup() {
+      let markup = "<" + this.type;
+      for (const attr in this.attributes) {
+        if (Object.prototype.hasOwnProperty.call(this.attributes, attr)) {
+          markup += " " + attr + '="';
+          markup += escape(this.attributes[attr]);
+          markup += '"';
+        }
+      }
+      if (this.classes.length > 0) {
+        markup += ` class="${escape(createClass(this.classes))}"`;
+      }
+      let styles = "";
+      for (const style2 in this.style) {
+        if (Object.prototype.hasOwnProperty.call(this.style, style2)) {
+          styles += `${hyphenate(style2)}:${this.style[style2]};`;
+        }
+      }
+      if (styles) {
+        markup += ` style="${styles}"`;
+      }
+      markup += ">";
+      for (let i = 0; i < this.children.length; i++) {
+        markup += this.children[i].toMarkup();
+      }
+      markup += "</" + this.type + ">";
+      return markup;
+    }
+    /**
+     * Converts the math node into a string, similar to innerText, but escaped.
+     */
+    toText() {
+      return this.children.map((child) => child.toText()).join("");
+    }
+  }
+  class TextNode {
+    constructor(text2) {
+      this.text = text2;
+    }
+    /**
+     * Converts the text node into a DOM text node.
+     */
+    toNode() {
+      return document.createTextNode(this.text);
+    }
+    /**
+     * Converts the text node into escaped HTML markup
+     * (representing the text itself).
+     */
+    toMarkup() {
+      return escape(this.toText());
+    }
+    /**
+     * Converts the text node into a string
+     * (representing the text itself).
+     */
+    toText() {
+      return this.text;
+    }
+  }
+  const wrapWithMstyle = (expression) => {
+    let node;
+    if (expression.length === 1 && expression[0].type === "mrow") {
+      node = expression.pop();
+      node.type = "mstyle";
+    } else {
+      node = new MathNode("mstyle", expression);
+    }
+    return node;
+  };
+  const estimatedWidth = (node) => {
+    let width = 0;
+    if (node.body && Array.isArray(node.body)) {
+      for (const item of node.body) {
+        width += estimatedWidth(item);
+      }
+    } else if (node.body) {
+      width += estimatedWidth(node.body);
+    } else if (node.type === "supsub") {
+      if (node.base) {
+        width += estimatedWidth(node.base);
+      }
+      if (node.sub) {
+        width += 0.7 * estimatedWidth(node.sub);
+      }
+      if (node.sup) {
+        width += 0.7 * estimatedWidth(node.sup);
+      }
+    } else if (node.type === "mathord" || node.type === "textord") {
+      for (const ch of node.text.split("")) {
+        const codePoint = ch.codePointAt(0);
+        if (96 < codePoint && codePoint < 123 || 944 < codePoint && codePoint < 970) {
+          width += 0.56;
+        } else if (47 < codePoint && codePoint < 58) {
+          width += 0.5;
+        } else {
+          width += 0.92;
+        }
+      }
+    } else {
+      width += 1;
+    }
+    return width;
+  };
+  const stretchyCodePoint = {
+    widehat: "ˆ",
+    // Shorter than \u005e, which is appropriate for an accent.
+    widecheck: "ˇ",
+    widetilde: "~",
+    wideparen: "⏜",
+    // \u23dc
+    utilde: "~",
+    overleftarrow: "←",
+    underleftarrow: "←",
+    xleftarrow: "←",
+    overrightarrow: "→",
+    underrightarrow: "→",
+    xrightarrow: "→",
+    underbrace: "⏟",
+    overbrace: "⏞",
+    overbracket: "⎴",
+    underbracket: "⎵",
+    overgroup: "⏠",
+    overparen: "⏜",
+    undergroup: "⏡",
+    underparen: "⏝",
+    overleftrightarrow: "↔",
+    underleftrightarrow: "↔",
+    xleftrightarrow: "↔",
+    Overrightarrow: "⇒",
+    xRightarrow: "⇒",
+    overleftharpoon: "↼",
+    xleftharpoonup: "↼",
+    overrightharpoon: "⇀",
+    xrightharpoonup: "⇀",
+    xLeftarrow: "⇐",
+    xLeftrightarrow: "⇔",
+    xhookleftarrow: "↩",
+    xhookrightarrow: "↪",
+    xmapsto: "↦",
+    xrightharpoondown: "⇁",
+    xleftharpoondown: "↽",
+    xtwoheadleftarrow: "↞",
+    xtwoheadrightarrow: "↠",
+    xlongequal: "=",
+    xrightleftarrows: "⇄",
+    xtofrom: "⇄",
+    xleftrightharpoons: "⇋",
+    xrightleftharpoons: "⇌",
+    yields: "→",
+    yieldsLeft: "←",
+    mesomerism: "↔",
+    longrightharpoonup: "⇀",
+    longleftharpoondown: "↽",
+    eqrightharpoonup: "⇀",
+    eqleftharpoondown: "↽",
+    "\\cdrightarrow": "→",
+    "\\cdleftarrow": "←",
+    "\\cdlongequal": "=",
+    yieldsLeftRight: "⇄",
+    chemequilibrium: "⇌"
+  };
+  const mathMLnode = function(label) {
+    const child = new TextNode(stretchyCodePoint[label.slice(1)]);
+    const node = new MathNode("mo", [child]);
+    node.setAttribute("stretchy", "true");
+    return node;
+  };
+  const wideHats = ["\\widehat", "\\widecheck"];
+  const accentNode = (group) => {
+    const mo = mathMLnode(group.label);
+    if (group.label.indexOf("tilde") > -1) {
+      const width = estimatedWidth(group.base);
+      if (1 < width && width < 1.6) {
+        mo.classes.push("tml-tilde-2");
+      } else if (1.6 <= width && width < 2.5) {
+        mo.classes.push("tml-tilde-3");
+      } else if (2.5 <= width) {
+        mo.classes.push("tml-tilde-4");
+      }
+    } else if (wideHats.includes(group.label)) {
+      const width = estimatedWidth(group.base);
+      if (0 < width && width <= 1) {
+        mo.classes.push("tml-hat-1");
+      } else if (1 < width && width < 1.6) {
+        mo.classes.push("tml-hat-2");
+      } else if (1.6 <= width && width < 2.5) {
+        mo.classes.push("tml-hat-3");
+      } else if (2.5 <= width) {
+        mo.classes.push("tml-hat-4");
+      }
+    }
+    return mo;
+  };
+  const ATOMS = {
+    bin: 1,
+    close: 1,
+    inner: 1,
+    open: 1,
+    punct: 1,
+    rel: 1
+  };
+  const NON_ATOMS = {
+    "accent-token": 1,
+    mathord: 1,
+    "op-token": 1,
+    spacing: 1,
+    textord: 1
+  };
+  const symbols = /* @__PURE__ */ Object.create(null);
+  symbols.math = /* @__PURE__ */ Object.create(null);
+  symbols.text = /* @__PURE__ */ Object.create(null);
+  function defineSymbol(mode, group, replace, name, acceptUnicodeChar) {
+    if (mode !== "math" && mode !== "text") {
+      throw new TypeError(`Invalid mode: ${mode} called in defineSymbol`);
+    }
+    const entry = { group, replace };
+    symbols[mode][name] = entry;
+    if (acceptUnicodeChar && replace) {
+      symbols[mode][replace] = entry;
+    }
+  }
+  const math = "math";
+  const text = "text";
+  const accent = "accent-token";
+  const bin = "bin";
+  const close = "close";
+  const inner = "inner";
+  const mathord = "mathord";
+  const op = "op-token";
+  const open$1 = "open";
+  const punct = "punct";
+  const rel = "rel";
+  const spacing = "spacing";
+  const textord = "textord";
+  defineSymbol(math, rel, "≡", "\\equiv", true);
+  defineSymbol(math, rel, "≺", "\\prec", true);
+  defineSymbol(math, rel, "≻", "\\succ", true);
+  defineSymbol(math, rel, "∼", "\\sim", true);
+  defineSymbol(math, rel, "⟂", "\\perp", true);
+  defineSymbol(math, rel, "⪯", "\\preceq", true);
+  defineSymbol(math, rel, "⪰", "\\succeq", true);
+  defineSymbol(math, rel, "≃", "\\simeq", true);
+  defineSymbol(math, rel, "≌", "\\backcong", true);
+  defineSymbol(math, rel, "|", "\\mid", true);
+  defineSymbol(math, rel, "≪", "\\ll", true);
+  defineSymbol(math, rel, "≫", "\\gg", true);
+  defineSymbol(math, rel, "≍", "\\asymp", true);
+  defineSymbol(math, rel, "∥", "\\parallel");
+  defineSymbol(math, rel, "⌣", "\\smile", true);
+  defineSymbol(math, rel, "⊑", "\\sqsubseteq", true);
+  defineSymbol(math, rel, "⊒", "\\sqsupseteq", true);
+  defineSymbol(math, rel, "≐", "\\doteq", true);
+  defineSymbol(math, rel, "⌢", "\\frown", true);
+  defineSymbol(math, rel, "∋", "\\ni", true);
+  defineSymbol(math, rel, "∌", "\\notni", true);
+  defineSymbol(math, rel, "∝", "\\propto", true);
+  defineSymbol(math, rel, "⊢", "\\vdash", true);
+  defineSymbol(math, rel, "⊣", "\\dashv", true);
+  defineSymbol(math, rel, "∋", "\\owns");
+  defineSymbol(math, rel, "≘", "\\arceq", true);
+  defineSymbol(math, rel, "≙", "\\wedgeq", true);
+  defineSymbol(math, rel, "≚", "\\veeeq", true);
+  defineSymbol(math, rel, "≛", "\\stareq", true);
+  defineSymbol(math, rel, "≝", "\\eqdef", true);
+  defineSymbol(math, rel, "≞", "\\measeq", true);
+  defineSymbol(math, rel, "≟", "\\questeq", true);
+  defineSymbol(math, rel, "≠", "\\ne", true);
+  defineSymbol(math, rel, "≠", "\\neq");
+  defineSymbol(math, rel, "⩵", "\\eqeq", true);
+  defineSymbol(math, rel, "⩶", "\\eqeqeq", true);
+  defineSymbol(math, rel, "∷", "\\dblcolon", true);
+  defineSymbol(math, rel, "≔", "\\coloneqq", true);
+  defineSymbol(math, rel, "≕", "\\eqqcolon", true);
+  defineSymbol(math, rel, "∹", "\\eqcolon", true);
+  defineSymbol(math, rel, "⩴", "\\Coloneqq", true);
+  defineSymbol(math, punct, ".", "\\ldotp");
+  defineSymbol(math, punct, "·", "\\cdotp");
+  defineSymbol(math, textord, "#", "\\#");
+  defineSymbol(text, textord, "#", "\\#");
+  defineSymbol(math, textord, "&", "\\&");
+  defineSymbol(text, textord, "&", "\\&");
+  defineSymbol(math, textord, "ℵ", "\\aleph", true);
+  defineSymbol(math, textord, "∀", "\\forall", true);
+  defineSymbol(math, textord, "ℏ", "\\hbar", true);
+  defineSymbol(math, textord, "∃", "\\exists", true);
+  defineSymbol(math, open$1, "∇", "\\nabla", true);
+  defineSymbol(math, textord, "♭", "\\flat", true);
+  defineSymbol(math, textord, "ℓ", "\\ell", true);
+  defineSymbol(math, textord, "♮", "\\natural", true);
+  defineSymbol(math, textord, "Å", "\\Angstrom", true);
+  defineSymbol(text, textord, "Å", "\\Angstrom", true);
+  defineSymbol(math, textord, "♣", "\\clubsuit", true);
+  defineSymbol(math, textord, "♧", "\\varclubsuit", true);
+  defineSymbol(math, textord, "℘", "\\wp", true);
+  defineSymbol(math, textord, "♯", "\\sharp", true);
+  defineSymbol(math, textord, "♢", "\\diamondsuit", true);
+  defineSymbol(math, textord, "♦", "\\vardiamondsuit", true);
+  defineSymbol(math, textord, "ℜ", "\\Re", true);
+  defineSymbol(math, textord, "♡", "\\heartsuit", true);
+  defineSymbol(math, textord, "♥", "\\varheartsuit", true);
+  defineSymbol(math, textord, "ℑ", "\\Im", true);
+  defineSymbol(math, textord, "♠", "\\spadesuit", true);
+  defineSymbol(math, textord, "♤", "\\varspadesuit", true);
+  defineSymbol(math, textord, "♀", "\\female", true);
+  defineSymbol(math, textord, "♂", "\\male", true);
+  defineSymbol(math, textord, "§", "\\S", true);
+  defineSymbol(text, textord, "§", "\\S");
+  defineSymbol(math, textord, "¶", "\\P", true);
+  defineSymbol(text, textord, "¶", "\\P");
+  defineSymbol(text, textord, "☺", "\\smiley", true);
+  defineSymbol(math, textord, "☺", "\\smiley", true);
+  defineSymbol(math, textord, "†", "\\dag");
+  defineSymbol(text, textord, "†", "\\dag");
+  defineSymbol(text, textord, "†", "\\textdagger");
+  defineSymbol(math, textord, "‡", "\\ddag");
+  defineSymbol(text, textord, "‡", "\\ddag");
+  defineSymbol(text, textord, "‡", "\\textdaggerdbl");
+  defineSymbol(math, close, "⎱", "\\rmoustache", true);
+  defineSymbol(math, open$1, "⎰", "\\lmoustache", true);
+  defineSymbol(math, close, "⟯", "\\rgroup", true);
+  defineSymbol(math, open$1, "⟮", "\\lgroup", true);
+  defineSymbol(math, bin, "∓", "\\mp", true);
+  defineSymbol(math, bin, "⊖", "\\ominus", true);
+  defineSymbol(math, bin, "⊎", "\\uplus", true);
+  defineSymbol(math, bin, "⊓", "\\sqcap", true);
+  defineSymbol(math, bin, "∗", "\\ast");
+  defineSymbol(math, bin, "⊔", "\\sqcup", true);
+  defineSymbol(math, bin, "◯", "\\bigcirc", true);
+  defineSymbol(math, bin, "∙", "\\bullet", true);
+  defineSymbol(math, bin, "‡", "\\ddagger");
+  defineSymbol(math, bin, "≀", "\\wr", true);
+  defineSymbol(math, bin, "⨿", "\\amalg");
+  defineSymbol(math, bin, "&", "\\And");
+  defineSymbol(math, bin, "⫽", "\\sslash", true);
+  defineSymbol(math, rel, "⟵", "\\longleftarrow", true);
+  defineSymbol(math, rel, "⇐", "\\Leftarrow", true);
+  defineSymbol(math, rel, "⟸", "\\Longleftarrow", true);
+  defineSymbol(math, rel, "⟶", "\\longrightarrow", true);
+  defineSymbol(math, rel, "⇒", "\\Rightarrow", true);
+  defineSymbol(math, rel, "⟹", "\\Longrightarrow", true);
+  defineSymbol(math, rel, "↔", "\\leftrightarrow", true);
+  defineSymbol(math, rel, "⟷", "\\longleftrightarrow", true);
+  defineSymbol(math, rel, "⇔", "\\Leftrightarrow", true);
+  defineSymbol(math, rel, "⟺", "\\Longleftrightarrow", true);
+  defineSymbol(math, rel, "↤", "\\mapsfrom", true);
+  defineSymbol(math, rel, "↦", "\\mapsto", true);
+  defineSymbol(math, rel, "⟼", "\\longmapsto", true);
+  defineSymbol(math, rel, "↗", "\\nearrow", true);
+  defineSymbol(math, rel, "↩", "\\hookleftarrow", true);
+  defineSymbol(math, rel, "↪", "\\hookrightarrow", true);
+  defineSymbol(math, rel, "↘", "\\searrow", true);
+  defineSymbol(math, rel, "↼", "\\leftharpoonup", true);
+  defineSymbol(math, rel, "⇀", "\\rightharpoonup", true);
+  defineSymbol(math, rel, "↙", "\\swarrow", true);
+  defineSymbol(math, rel, "↽", "\\leftharpoondown", true);
+  defineSymbol(math, rel, "⇁", "\\rightharpoondown", true);
+  defineSymbol(math, rel, "↖", "\\nwarrow", true);
+  defineSymbol(math, rel, "⇌", "\\rightleftharpoons", true);
+  defineSymbol(math, mathord, "↯", "\\lightning", true);
+  defineSymbol(math, mathord, "∎", "\\QED", true);
+  defineSymbol(math, mathord, "‰", "\\permil", true);
+  defineSymbol(text, textord, "‰", "\\permil");
+  defineSymbol(math, mathord, "☉", "\\astrosun", true);
+  defineSymbol(math, mathord, "☼", "\\sun", true);
+  defineSymbol(math, mathord, "☾", "\\leftmoon", true);
+  defineSymbol(math, mathord, "☽", "\\rightmoon", true);
+  defineSymbol(math, mathord, "⊕", "\\Earth");
+  defineSymbol(math, rel, "≮", "\\nless", true);
+  defineSymbol(math, rel, "⪇", "\\lneq", true);
+  defineSymbol(math, rel, "≨", "\\lneqq", true);
+  defineSymbol(math, rel, "≨︀", "\\lvertneqq");
+  defineSymbol(math, rel, "⋦", "\\lnsim", true);
+  defineSymbol(math, rel, "⪉", "\\lnapprox", true);
+  defineSymbol(math, rel, "⊀", "\\nprec", true);
+  defineSymbol(math, rel, "⋠", "\\npreceq", true);
+  defineSymbol(math, rel, "⋨", "\\precnsim", true);
+  defineSymbol(math, rel, "⪹", "\\precnapprox", true);
+  defineSymbol(math, rel, "≁", "\\nsim", true);
+  defineSymbol(math, rel, "∤", "\\nmid", true);
+  defineSymbol(math, rel, "∤", "\\nshortmid");
+  defineSymbol(math, rel, "⊬", "\\nvdash", true);
+  defineSymbol(math, rel, "⊭", "\\nvDash", true);
+  defineSymbol(math, rel, "⋪", "\\ntriangleleft");
+  defineSymbol(math, rel, "⋬", "\\ntrianglelefteq", true);
+  defineSymbol(math, rel, "⊄", "\\nsubset", true);
+  defineSymbol(math, rel, "⊅", "\\nsupset", true);
+  defineSymbol(math, rel, "⊊", "\\subsetneq", true);
+  defineSymbol(math, rel, "⊊︀", "\\varsubsetneq");
+  defineSymbol(math, rel, "⫋", "\\subsetneqq", true);
+  defineSymbol(math, rel, "⫋︀", "\\varsubsetneqq");
+  defineSymbol(math, rel, "≯", "\\ngtr", true);
+  defineSymbol(math, rel, "⪈", "\\gneq", true);
+  defineSymbol(math, rel, "≩", "\\gneqq", true);
+  defineSymbol(math, rel, "≩︀", "\\gvertneqq");
+  defineSymbol(math, rel, "⋧", "\\gnsim", true);
+  defineSymbol(math, rel, "⪊", "\\gnapprox", true);
+  defineSymbol(math, rel, "⊁", "\\nsucc", true);
+  defineSymbol(math, rel, "⋡", "\\nsucceq", true);
+  defineSymbol(math, rel, "⋩", "\\succnsim", true);
+  defineSymbol(math, rel, "⪺", "\\succnapprox", true);
+  defineSymbol(math, rel, "≆", "\\ncong", true);
+  defineSymbol(math, rel, "∦", "\\nparallel", true);
+  defineSymbol(math, rel, "∦", "\\nshortparallel");
+  defineSymbol(math, rel, "⊯", "\\nVDash", true);
+  defineSymbol(math, rel, "⋫", "\\ntriangleright");
+  defineSymbol(math, rel, "⋭", "\\ntrianglerighteq", true);
+  defineSymbol(math, rel, "⊋", "\\supsetneq", true);
+  defineSymbol(math, rel, "⊋", "\\varsupsetneq");
+  defineSymbol(math, rel, "⫌", "\\supsetneqq", true);
+  defineSymbol(math, rel, "⫌︀", "\\varsupsetneqq");
+  defineSymbol(math, rel, "⊮", "\\nVdash", true);
+  defineSymbol(math, rel, "⪵", "\\precneqq", true);
+  defineSymbol(math, rel, "⪶", "\\succneqq", true);
+  defineSymbol(math, bin, "⊴", "\\unlhd");
+  defineSymbol(math, bin, "⊵", "\\unrhd");
+  defineSymbol(math, rel, "↚", "\\nleftarrow", true);
+  defineSymbol(math, rel, "↛", "\\nrightarrow", true);
+  defineSymbol(math, rel, "⇍", "\\nLeftarrow", true);
+  defineSymbol(math, rel, "⇏", "\\nRightarrow", true);
+  defineSymbol(math, rel, "↮", "\\nleftrightarrow", true);
+  defineSymbol(math, rel, "⇎", "\\nLeftrightarrow", true);
+  defineSymbol(math, rel, "△", "\\vartriangle");
+  defineSymbol(math, textord, "ℏ", "\\hslash");
+  defineSymbol(math, textord, "▽", "\\triangledown");
+  defineSymbol(math, textord, "◊", "\\lozenge");
+  defineSymbol(math, textord, "Ⓢ", "\\circledS");
+  defineSymbol(math, textord, "®", "\\circledR", true);
+  defineSymbol(text, textord, "®", "\\circledR");
+  defineSymbol(text, textord, "®", "\\textregistered");
+  defineSymbol(math, textord, "∡", "\\measuredangle", true);
+  defineSymbol(math, textord, "∄", "\\nexists");
+  defineSymbol(math, textord, "℧", "\\mho");
+  defineSymbol(math, textord, "Ⅎ", "\\Finv", true);
+  defineSymbol(math, textord, "⅁", "\\Game", true);
+  defineSymbol(math, textord, "‵", "\\backprime");
+  defineSymbol(math, textord, "‶", "\\backdprime");
+  defineSymbol(math, textord, "‷", "\\backtrprime");
+  defineSymbol(math, textord, "▲", "\\blacktriangle");
+  defineSymbol(math, textord, "▼", "\\blacktriangledown");
+  defineSymbol(math, textord, "■", "\\blacksquare");
+  defineSymbol(math, textord, "⧫", "\\blacklozenge");
+  defineSymbol(math, textord, "★", "\\bigstar");
+  defineSymbol(math, textord, "∢", "\\sphericalangle", true);
+  defineSymbol(math, textord, "∁", "\\complement", true);
+  defineSymbol(math, textord, "╱", "\\diagup");
+  defineSymbol(math, textord, "╲", "\\diagdown");
+  defineSymbol(math, textord, "□", "\\square");
+  defineSymbol(math, textord, "□", "\\Box");
+  defineSymbol(math, textord, "◊", "\\Diamond");
+  defineSymbol(math, textord, "¥", "\\yen", true);
+  defineSymbol(text, textord, "¥", "\\yen", true);
+  defineSymbol(math, textord, "✓", "\\checkmark", true);
+  defineSymbol(text, textord, "✓", "\\checkmark");
+  defineSymbol(math, textord, "✗", "\\ballotx", true);
+  defineSymbol(text, textord, "✗", "\\ballotx");
+  defineSymbol(text, textord, "•", "\\textbullet");
+  defineSymbol(math, textord, "ℶ", "\\beth", true);
+  defineSymbol(math, textord, "ℸ", "\\daleth", true);
+  defineSymbol(math, textord, "ℷ", "\\gimel", true);
+  defineSymbol(math, textord, "ϝ", "\\digamma", true);
+  defineSymbol(math, textord, "ϰ", "\\varkappa");
+  defineSymbol(math, open$1, "⌜", "\\ulcorner", true);
+  defineSymbol(math, close, "⌝", "\\urcorner", true);
+  defineSymbol(math, open$1, "⌞", "\\llcorner", true);
+  defineSymbol(math, close, "⌟", "\\lrcorner", true);
+  defineSymbol(math, rel, "≦", "\\leqq", true);
+  defineSymbol(math, rel, "⩽", "\\leqslant", true);
+  defineSymbol(math, rel, "⪕", "\\eqslantless", true);
+  defineSymbol(math, rel, "≲", "\\lesssim", true);
+  defineSymbol(math, rel, "⪅", "\\lessapprox", true);
+  defineSymbol(math, rel, "≊", "\\approxeq", true);
+  defineSymbol(math, bin, "⋖", "\\lessdot");
+  defineSymbol(math, rel, "⋘", "\\lll", true);
+  defineSymbol(math, rel, "≶", "\\lessgtr", true);
+  defineSymbol(math, rel, "⋚", "\\lesseqgtr", true);
+  defineSymbol(math, rel, "⪋", "\\lesseqqgtr", true);
+  defineSymbol(math, rel, "≑", "\\doteqdot");
+  defineSymbol(math, rel, "≓", "\\risingdotseq", true);
+  defineSymbol(math, rel, "≒", "\\fallingdotseq", true);
+  defineSymbol(math, rel, "∽", "\\backsim", true);
+  defineSymbol(math, rel, "⋍", "\\backsimeq", true);
+  defineSymbol(math, rel, "⫅", "\\subseteqq", true);
+  defineSymbol(math, rel, "⋐", "\\Subset", true);
+  defineSymbol(math, rel, "⊏", "\\sqsubset", true);
+  defineSymbol(math, rel, "≼", "\\preccurlyeq", true);
+  defineSymbol(math, rel, "⋞", "\\curlyeqprec", true);
+  defineSymbol(math, rel, "≾", "\\precsim", true);
+  defineSymbol(math, rel, "⪷", "\\precapprox", true);
+  defineSymbol(math, rel, "⊲", "\\vartriangleleft");
+  defineSymbol(math, rel, "⊴", "\\trianglelefteq");
+  defineSymbol(math, rel, "⊨", "\\vDash", true);
+  defineSymbol(math, rel, "⊫", "\\VDash", true);
+  defineSymbol(math, rel, "⊪", "\\Vvdash", true);
+  defineSymbol(math, rel, "⌣", "\\smallsmile");
+  defineSymbol(math, rel, "⌢", "\\smallfrown");
+  defineSymbol(math, rel, "≏", "\\bumpeq", true);
+  defineSymbol(math, rel, "≎", "\\Bumpeq", true);
+  defineSymbol(math, rel, "≧", "\\geqq", true);
+  defineSymbol(math, rel, "⩾", "\\geqslant", true);
+  defineSymbol(math, rel, "⪖", "\\eqslantgtr", true);
+  defineSymbol(math, rel, "≳", "\\gtrsim", true);
+  defineSymbol(math, rel, "⪆", "\\gtrapprox", true);
+  defineSymbol(math, bin, "⋗", "\\gtrdot");
+  defineSymbol(math, rel, "⋙", "\\ggg", true);
+  defineSymbol(math, rel, "≷", "\\gtrless", true);
+  defineSymbol(math, rel, "⋛", "\\gtreqless", true);
+  defineSymbol(math, rel, "⪌", "\\gtreqqless", true);
+  defineSymbol(math, rel, "≖", "\\eqcirc", true);
+  defineSymbol(math, rel, "≗", "\\circeq", true);
+  defineSymbol(math, rel, "≜", "\\triangleq", true);
+  defineSymbol(math, rel, "∼", "\\thicksim");
+  defineSymbol(math, rel, "≈", "\\thickapprox");
+  defineSymbol(math, rel, "⫆", "\\supseteqq", true);
+  defineSymbol(math, rel, "⋑", "\\Supset", true);
+  defineSymbol(math, rel, "⊐", "\\sqsupset", true);
+  defineSymbol(math, rel, "≽", "\\succcurlyeq", true);
+  defineSymbol(math, rel, "⋟", "\\curlyeqsucc", true);
+  defineSymbol(math, rel, "≿", "\\succsim", true);
+  defineSymbol(math, rel, "⪸", "\\succapprox", true);
+  defineSymbol(math, rel, "⊳", "\\vartriangleright");
+  defineSymbol(math, rel, "⊵", "\\trianglerighteq");
+  defineSymbol(math, rel, "⊩", "\\Vdash", true);
+  defineSymbol(math, rel, "∣", "\\shortmid");
+  defineSymbol(math, rel, "∥", "\\shortparallel");
+  defineSymbol(math, rel, "≬", "\\between", true);
+  defineSymbol(math, rel, "⋔", "\\pitchfork", true);
+  defineSymbol(math, rel, "∝", "\\varpropto");
+  defineSymbol(math, rel, "◀", "\\blacktriangleleft");
+  defineSymbol(math, rel, "∴", "\\therefore", true);
+  defineSymbol(math, rel, "∍", "\\backepsilon");
+  defineSymbol(math, rel, "▶", "\\blacktriangleright");
+  defineSymbol(math, rel, "∵", "\\because", true);
+  defineSymbol(math, rel, "⋘", "\\llless");
+  defineSymbol(math, rel, "⋙", "\\gggtr");
+  defineSymbol(math, bin, "⊲", "\\lhd");
+  defineSymbol(math, bin, "⊳", "\\rhd");
+  defineSymbol(math, rel, "≂", "\\eqsim", true);
+  defineSymbol(math, rel, "≑", "\\Doteq", true);
+  defineSymbol(math, rel, "⥽", "\\strictif", true);
+  defineSymbol(math, rel, "⥼", "\\strictfi", true);
+  defineSymbol(math, bin, "∔", "\\dotplus", true);
+  defineSymbol(math, bin, "∖", "\\smallsetminus");
+  defineSymbol(math, bin, "⋒", "\\Cap", true);
+  defineSymbol(math, bin, "⋓", "\\Cup", true);
+  defineSymbol(math, bin, "⩞", "\\doublebarwedge", true);
+  defineSymbol(math, bin, "⊟", "\\boxminus", true);
+  defineSymbol(math, bin, "⊞", "\\boxplus", true);
+  defineSymbol(math, bin, "⧄", "\\boxslash", true);
+  defineSymbol(math, bin, "⋇", "\\divideontimes", true);
+  defineSymbol(math, bin, "⋉", "\\ltimes", true);
+  defineSymbol(math, bin, "⋊", "\\rtimes", true);
+  defineSymbol(math, bin, "⋋", "\\leftthreetimes", true);
+  defineSymbol(math, bin, "⋌", "\\rightthreetimes", true);
+  defineSymbol(math, bin, "⋏", "\\curlywedge", true);
+  defineSymbol(math, bin, "⋎", "\\curlyvee", true);
+  defineSymbol(math, bin, "⊝", "\\circleddash", true);
+  defineSymbol(math, bin, "⊛", "\\circledast", true);
+  defineSymbol(math, bin, "⊺", "\\intercal", true);
+  defineSymbol(math, bin, "⋒", "\\doublecap");
+  defineSymbol(math, bin, "⋓", "\\doublecup");
+  defineSymbol(math, bin, "⊠", "\\boxtimes", true);
+  defineSymbol(math, bin, "⋈", "\\bowtie", true);
+  defineSymbol(math, bin, "⋈", "\\Join");
+  defineSymbol(math, bin, "⟕", "\\leftouterjoin", true);
+  defineSymbol(math, bin, "⟖", "\\rightouterjoin", true);
+  defineSymbol(math, bin, "⟗", "\\fullouterjoin", true);
+  defineSymbol(math, bin, "∸", "\\dotminus", true);
+  defineSymbol(math, bin, "⟑", "\\wedgedot", true);
+  defineSymbol(math, bin, "⟇", "\\veedot", true);
+  defineSymbol(math, bin, "⩢", "\\doublebarvee", true);
+  defineSymbol(math, bin, "⩣", "\\veedoublebar", true);
+  defineSymbol(math, bin, "⩟", "\\wedgebar", true);
+  defineSymbol(math, bin, "⩠", "\\wedgedoublebar", true);
+  defineSymbol(math, bin, "⩔", "\\Vee", true);
+  defineSymbol(math, bin, "⩓", "\\Wedge", true);
+  defineSymbol(math, bin, "⩃", "\\barcap", true);
+  defineSymbol(math, bin, "⩂", "\\barcup", true);
+  defineSymbol(math, bin, "⩈", "\\capbarcup", true);
+  defineSymbol(math, bin, "⩀", "\\capdot", true);
+  defineSymbol(math, bin, "⩇", "\\capovercup", true);
+  defineSymbol(math, bin, "⩆", "\\cupovercap", true);
+  defineSymbol(math, bin, "⩍", "\\closedvarcap", true);
+  defineSymbol(math, bin, "⩌", "\\closedvarcup", true);
+  defineSymbol(math, bin, "⨪", "\\minusdot", true);
+  defineSymbol(math, bin, "⨫", "\\minusfdots", true);
+  defineSymbol(math, bin, "⨬", "\\minusrdots", true);
+  defineSymbol(math, bin, "⊻", "\\Xor", true);
+  defineSymbol(math, bin, "⊼", "\\Nand", true);
+  defineSymbol(math, bin, "⊽", "\\Nor", true);
+  defineSymbol(math, bin, "⊽", "\\barvee");
+  defineSymbol(math, bin, "⫴", "\\interleave", true);
+  defineSymbol(math, bin, "⧢", "\\shuffle", true);
+  defineSymbol(math, bin, "⫶", "\\threedotcolon", true);
+  defineSymbol(math, bin, "⦂", "\\typecolon", true);
+  defineSymbol(math, bin, "∾", "\\invlazys", true);
+  defineSymbol(math, bin, "⩋", "\\twocaps", true);
+  defineSymbol(math, bin, "⩊", "\\twocups", true);
+  defineSymbol(math, bin, "⩎", "\\Sqcap", true);
+  defineSymbol(math, bin, "⩏", "\\Sqcup", true);
+  defineSymbol(math, bin, "⩖", "\\veeonvee", true);
+  defineSymbol(math, bin, "⩕", "\\wedgeonwedge", true);
+  defineSymbol(math, bin, "⧗", "\\blackhourglass", true);
+  defineSymbol(math, bin, "⧆", "\\boxast", true);
+  defineSymbol(math, bin, "⧈", "\\boxbox", true);
+  defineSymbol(math, bin, "⧇", "\\boxcircle", true);
+  defineSymbol(math, bin, "⊜", "\\circledequal", true);
+  defineSymbol(math, bin, "⦷", "\\circledparallel", true);
+  defineSymbol(math, bin, "⦶", "\\circledvert", true);
+  defineSymbol(math, bin, "⦵", "\\circlehbar", true);
+  defineSymbol(math, bin, "⟡", "\\concavediamond", true);
+  defineSymbol(math, bin, "⟢", "\\concavediamondtickleft", true);
+  defineSymbol(math, bin, "⟣", "\\concavediamondtickright", true);
+  defineSymbol(math, bin, "⋄", "\\diamond", true);
+  defineSymbol(math, bin, "⧖", "\\hourglass", true);
+  defineSymbol(math, bin, "⟠", "\\lozengeminus", true);
+  defineSymbol(math, bin, "⌽", "\\obar", true);
+  defineSymbol(math, bin, "⦸", "\\obslash", true);
+  defineSymbol(math, bin, "⨸", "\\odiv", true);
+  defineSymbol(math, bin, "⧁", "\\ogreaterthan", true);
+  defineSymbol(math, bin, "⧀", "\\olessthan", true);
+  defineSymbol(math, bin, "⦹", "\\operp", true);
+  defineSymbol(math, bin, "⨷", "\\Otimes", true);
+  defineSymbol(math, bin, "⨶", "\\otimeshat", true);
+  defineSymbol(math, bin, "⋆", "\\star", true);
+  defineSymbol(math, bin, "△", "\\triangle", true);
+  defineSymbol(math, bin, "⨺", "\\triangleminus", true);
+  defineSymbol(math, bin, "⨹", "\\triangleplus", true);
+  defineSymbol(math, bin, "⨻", "\\triangletimes", true);
+  defineSymbol(math, bin, "⟤", "\\whitesquaretickleft", true);
+  defineSymbol(math, bin, "⟥", "\\whitesquaretickright", true);
+  defineSymbol(math, bin, "⨳", "\\smashtimes", true);
+  defineSymbol(math, rel, "⇢", "\\dashrightarrow", true);
+  defineSymbol(math, rel, "⇠", "\\dashleftarrow", true);
+  defineSymbol(math, rel, "⇇", "\\leftleftarrows", true);
+  defineSymbol(math, rel, "⇆", "\\leftrightarrows", true);
+  defineSymbol(math, rel, "⇚", "\\Lleftarrow", true);
+  defineSymbol(math, rel, "↞", "\\twoheadleftarrow", true);
+  defineSymbol(math, rel, "↢", "\\leftarrowtail", true);
+  defineSymbol(math, rel, "↫", "\\looparrowleft", true);
+  defineSymbol(math, rel, "⇋", "\\leftrightharpoons", true);
+  defineSymbol(math, rel, "↶", "\\curvearrowleft", true);
+  defineSymbol(math, rel, "↺", "\\circlearrowleft", true);
+  defineSymbol(math, rel, "↰", "\\Lsh", true);
+  defineSymbol(math, rel, "⇈", "\\upuparrows", true);
+  defineSymbol(math, rel, "↿", "\\upharpoonleft", true);
+  defineSymbol(math, rel, "⇃", "\\downharpoonleft", true);
+  defineSymbol(math, rel, "⊶", "\\origof", true);
+  defineSymbol(math, rel, "⊷", "\\imageof", true);
+  defineSymbol(math, rel, "⊸", "\\multimap", true);
+  defineSymbol(math, rel, "↭", "\\leftrightsquigarrow", true);
+  defineSymbol(math, rel, "⇉", "\\rightrightarrows", true);
+  defineSymbol(math, rel, "⇄", "\\rightleftarrows", true);
+  defineSymbol(math, rel, "↠", "\\twoheadrightarrow", true);
+  defineSymbol(math, rel, "↣", "\\rightarrowtail", true);
+  defineSymbol(math, rel, "↬", "\\looparrowright", true);
+  defineSymbol(math, rel, "↷", "\\curvearrowright", true);
+  defineSymbol(math, rel, "↻", "\\circlearrowright", true);
+  defineSymbol(math, rel, "↱", "\\Rsh", true);
+  defineSymbol(math, rel, "⇊", "\\downdownarrows", true);
+  defineSymbol(math, rel, "↾", "\\upharpoonright", true);
+  defineSymbol(math, rel, "⇂", "\\downharpoonright", true);
+  defineSymbol(math, rel, "⇝", "\\rightsquigarrow", true);
+  defineSymbol(math, rel, "⇝", "\\leadsto");
+  defineSymbol(math, rel, "⇛", "\\Rrightarrow", true);
+  defineSymbol(math, rel, "↾", "\\restriction");
+  defineSymbol(math, textord, "‘", "`");
+  defineSymbol(math, textord, "$", "\\$");
+  defineSymbol(text, textord, "$", "\\$");
+  defineSymbol(text, textord, "$", "\\textdollar");
+  defineSymbol(math, textord, "¢", "\\cent");
+  defineSymbol(text, textord, "¢", "\\cent");
+  defineSymbol(math, textord, "%", "\\%");
+  defineSymbol(text, textord, "%", "\\%");
+  defineSymbol(math, textord, "_", "\\_");
+  defineSymbol(text, textord, "_", "\\_");
+  defineSymbol(text, textord, "_", "\\textunderscore");
+  defineSymbol(text, textord, "␣", "\\textvisiblespace", true);
+  defineSymbol(math, textord, "∠", "\\angle", true);
+  defineSymbol(math, textord, "∞", "\\infty", true);
+  defineSymbol(math, textord, "′", "\\prime");
+  defineSymbol(math, textord, "″", "\\dprime");
+  defineSymbol(math, textord, "‴", "\\trprime");
+  defineSymbol(math, textord, "⁗", "\\qprime");
+  defineSymbol(math, textord, "△", "\\triangle");
+  defineSymbol(text, textord, "Α", "\\Alpha", true);
+  defineSymbol(text, textord, "Β", "\\Beta", true);
+  defineSymbol(text, textord, "Γ", "\\Gamma", true);
+  defineSymbol(text, textord, "Δ", "\\Delta", true);
+  defineSymbol(text, textord, "Ε", "\\Epsilon", true);
+  defineSymbol(text, textord, "Ζ", "\\Zeta", true);
+  defineSymbol(text, textord, "Η", "\\Eta", true);
+  defineSymbol(text, textord, "Θ", "\\Theta", true);
+  defineSymbol(text, textord, "Ι", "\\Iota", true);
+  defineSymbol(text, textord, "Κ", "\\Kappa", true);
+  defineSymbol(text, textord, "Λ", "\\Lambda", true);
+  defineSymbol(text, textord, "Μ", "\\Mu", true);
+  defineSymbol(text, textord, "Ν", "\\Nu", true);
+  defineSymbol(text, textord, "Ξ", "\\Xi", true);
+  defineSymbol(text, textord, "Ο", "\\Omicron", true);
+  defineSymbol(text, textord, "Π", "\\Pi", true);
+  defineSymbol(text, textord, "Ρ", "\\Rho", true);
+  defineSymbol(text, textord, "Σ", "\\Sigma", true);
+  defineSymbol(text, textord, "Τ", "\\Tau", true);
+  defineSymbol(text, textord, "Υ", "\\Upsilon", true);
+  defineSymbol(text, textord, "Φ", "\\Phi", true);
+  defineSymbol(text, textord, "Χ", "\\Chi", true);
+  defineSymbol(text, textord, "Ψ", "\\Psi", true);
+  defineSymbol(text, textord, "Ω", "\\Omega", true);
+  defineSymbol(math, mathord, "Α", "\\Alpha", true);
+  defineSymbol(math, mathord, "Β", "\\Beta", true);
+  defineSymbol(math, mathord, "Γ", "\\Gamma", true);
+  defineSymbol(math, mathord, "Δ", "\\Delta", true);
+  defineSymbol(math, mathord, "Ε", "\\Epsilon", true);
+  defineSymbol(math, mathord, "Ζ", "\\Zeta", true);
+  defineSymbol(math, mathord, "Η", "\\Eta", true);
+  defineSymbol(math, mathord, "Θ", "\\Theta", true);
+  defineSymbol(math, mathord, "Ι", "\\Iota", true);
+  defineSymbol(math, mathord, "Κ", "\\Kappa", true);
+  defineSymbol(math, mathord, "Λ", "\\Lambda", true);
+  defineSymbol(math, mathord, "Μ", "\\Mu", true);
+  defineSymbol(math, mathord, "Ν", "\\Nu", true);
+  defineSymbol(math, mathord, "Ξ", "\\Xi", true);
+  defineSymbol(math, mathord, "Ο", "\\Omicron", true);
+  defineSymbol(math, mathord, "Π", "\\Pi", true);
+  defineSymbol(math, mathord, "Ρ", "\\Rho", true);
+  defineSymbol(math, mathord, "Σ", "\\Sigma", true);
+  defineSymbol(math, mathord, "Τ", "\\Tau", true);
+  defineSymbol(math, mathord, "Υ", "\\Upsilon", true);
+  defineSymbol(math, mathord, "Φ", "\\Phi", true);
+  defineSymbol(math, mathord, "Χ", "\\Chi", true);
+  defineSymbol(math, mathord, "Ψ", "\\Psi", true);
+  defineSymbol(math, mathord, "Ω", "\\Omega", true);
+  defineSymbol(math, open$1, "¬", "\\neg", true);
+  defineSymbol(math, open$1, "¬", "\\lnot");
+  defineSymbol(math, textord, "⊤", "\\top");
+  defineSymbol(math, textord, "⊥", "\\bot");
+  defineSymbol(math, textord, "∅", "\\emptyset");
+  defineSymbol(math, textord, "⌀", "\\varnothing");
+  defineSymbol(math, mathord, "α", "\\alpha", true);
+  defineSymbol(math, mathord, "β", "\\beta", true);
+  defineSymbol(math, mathord, "γ", "\\gamma", true);
+  defineSymbol(math, mathord, "δ", "\\delta", true);
+  defineSymbol(math, mathord, "ϵ", "\\epsilon", true);
+  defineSymbol(math, mathord, "ζ", "\\zeta", true);
+  defineSymbol(math, mathord, "η", "\\eta", true);
+  defineSymbol(math, mathord, "θ", "\\theta", true);
+  defineSymbol(math, mathord, "ι", "\\iota", true);
+  defineSymbol(math, mathord, "κ", "\\kappa", true);
+  defineSymbol(math, mathord, "λ", "\\lambda", true);
+  defineSymbol(math, mathord, "μ", "\\mu", true);
+  defineSymbol(math, mathord, "ν", "\\nu", true);
+  defineSymbol(math, mathord, "ξ", "\\xi", true);
+  defineSymbol(math, mathord, "ο", "\\omicron", true);
+  defineSymbol(math, mathord, "π", "\\pi", true);
+  defineSymbol(math, mathord, "ρ", "\\rho", true);
+  defineSymbol(math, mathord, "σ", "\\sigma", true);
+  defineSymbol(math, mathord, "τ", "\\tau", true);
+  defineSymbol(math, mathord, "υ", "\\upsilon", true);
+  defineSymbol(math, mathord, "ϕ", "\\phi", true);
+  defineSymbol(math, mathord, "χ", "\\chi", true);
+  defineSymbol(math, mathord, "ψ", "\\psi", true);
+  defineSymbol(math, mathord, "ω", "\\omega", true);
+  defineSymbol(math, mathord, "ε", "\\varepsilon", true);
+  defineSymbol(math, mathord, "ϑ", "\\vartheta", true);
+  defineSymbol(math, mathord, "ϖ", "\\varpi", true);
+  defineSymbol(math, mathord, "ϱ", "\\varrho", true);
+  defineSymbol(math, mathord, "ς", "\\varsigma", true);
+  defineSymbol(math, mathord, "φ", "\\varphi", true);
+  defineSymbol(math, mathord, "Ϙ", "\\Coppa", true);
+  defineSymbol(math, mathord, "ϙ", "\\coppa", true);
+  defineSymbol(math, mathord, "ϙ", "\\varcoppa", true);
+  defineSymbol(math, mathord, "Ϟ", "\\Koppa", true);
+  defineSymbol(math, mathord, "ϟ", "\\koppa", true);
+  defineSymbol(math, mathord, "Ϡ", "\\Sampi", true);
+  defineSymbol(math, mathord, "ϡ", "\\sampi", true);
+  defineSymbol(math, mathord, "Ϛ", "\\Stigma", true);
+  defineSymbol(math, mathord, "ϛ", "\\stigma", true);
+  defineSymbol(math, mathord, "⫫", "\\Bot");
+  defineSymbol(math, textord, "ð", "\\eth", true);
+  defineSymbol(text, textord, "ð", "ð");
+  defineSymbol(math, textord, "Å", "\\AA");
+  defineSymbol(text, textord, "Å", "\\AA", true);
+  defineSymbol(math, textord, "Æ", "\\AE", true);
+  defineSymbol(text, textord, "Æ", "\\AE", true);
+  defineSymbol(math, textord, "Ð", "\\DH", true);
+  defineSymbol(text, textord, "Ð", "\\DH", true);
+  defineSymbol(math, textord, "Þ", "\\TH", true);
+  defineSymbol(text, textord, "Þ", "\\TH", true);
+  defineSymbol(math, textord, "ß", "\\ss", true);
+  defineSymbol(text, textord, "ß", "\\ss", true);
+  defineSymbol(math, textord, "å", "\\aa");
+  defineSymbol(text, textord, "å", "\\aa", true);
+  defineSymbol(math, textord, "æ", "\\ae", true);
+  defineSymbol(text, textord, "æ", "\\ae", true);
+  defineSymbol(math, textord, "ð", "\\dh");
+  defineSymbol(text, textord, "ð", "\\dh", true);
+  defineSymbol(math, textord, "þ", "\\th", true);
+  defineSymbol(text, textord, "þ", "\\th", true);
+  defineSymbol(math, textord, "Đ", "\\DJ", true);
+  defineSymbol(text, textord, "Đ", "\\DJ", true);
+  defineSymbol(math, textord, "đ", "\\dj", true);
+  defineSymbol(text, textord, "đ", "\\dj", true);
+  defineSymbol(math, textord, "Ł", "\\L", true);
+  defineSymbol(text, textord, "Ł", "\\L", true);
+  defineSymbol(math, textord, "Ł", "\\l", true);
+  defineSymbol(text, textord, "Ł", "\\l", true);
+  defineSymbol(math, textord, "Ŋ", "\\NG", true);
+  defineSymbol(text, textord, "Ŋ", "\\NG", true);
+  defineSymbol(math, textord, "ŋ", "\\ng", true);
+  defineSymbol(text, textord, "ŋ", "\\ng", true);
+  defineSymbol(math, textord, "Œ", "\\OE", true);
+  defineSymbol(text, textord, "Œ", "\\OE", true);
+  defineSymbol(math, textord, "œ", "\\oe", true);
+  defineSymbol(text, textord, "œ", "\\oe", true);
+  defineSymbol(math, bin, "∗", "∗", true);
+  defineSymbol(math, bin, "+", "+");
+  defineSymbol(math, bin, "∗", "*");
+  defineSymbol(math, bin, "⁄", "/", true);
+  defineSymbol(math, bin, "⁄", "⁄");
+  defineSymbol(math, bin, "−", "-", true);
+  defineSymbol(math, bin, "⋅", "\\cdot", true);
+  defineSymbol(math, bin, "∘", "\\circ", true);
+  defineSymbol(math, bin, "÷", "\\div", true);
+  defineSymbol(math, bin, "±", "\\pm", true);
+  defineSymbol(math, bin, "×", "\\times", true);
+  defineSymbol(math, bin, "∩", "\\cap", true);
+  defineSymbol(math, bin, "∪", "\\cup", true);
+  defineSymbol(math, bin, "∖", "\\setminus", true);
+  defineSymbol(math, bin, "∧", "\\land");
+  defineSymbol(math, bin, "∨", "\\lor");
+  defineSymbol(math, bin, "∧", "\\wedge", true);
+  defineSymbol(math, bin, "∨", "\\vee", true);
+  defineSymbol(math, open$1, "⟦", "\\llbracket", true);
+  defineSymbol(math, close, "⟧", "\\rrbracket", true);
+  defineSymbol(math, open$1, "⟨", "\\langle", true);
+  defineSymbol(math, open$1, "⟪", "\\lAngle", true);
+  defineSymbol(math, open$1, "⦉", "\\llangle", true);
+  defineSymbol(math, open$1, "|", "\\lvert");
+  defineSymbol(math, open$1, "‖", "\\lVert", true);
+  defineSymbol(math, textord, "!", "\\oc");
+  defineSymbol(math, textord, "?", "\\wn");
+  defineSymbol(math, textord, "↓", "\\shpos");
+  defineSymbol(math, textord, "↕", "\\shift");
+  defineSymbol(math, textord, "↑", "\\shneg");
+  defineSymbol(math, close, "?", "?");
+  defineSymbol(math, close, "!", "!");
+  defineSymbol(math, close, "‼", "‼");
+  defineSymbol(math, close, "⟩", "\\rangle", true);
+  defineSymbol(math, close, "⟫", "\\rAngle", true);
+  defineSymbol(math, close, "⦊", "\\rrangle", true);
+  defineSymbol(math, close, "|", "\\rvert");
+  defineSymbol(math, close, "‖", "\\rVert");
+  defineSymbol(math, open$1, "⦃", "\\lBrace", true);
+  defineSymbol(math, close, "⦄", "\\rBrace", true);
+  defineSymbol(math, rel, "=", "\\equal", true);
+  defineSymbol(math, rel, ":", ":");
+  defineSymbol(math, rel, "≈", "\\approx", true);
+  defineSymbol(math, rel, "≅", "\\cong", true);
+  defineSymbol(math, rel, "≥", "\\ge");
+  defineSymbol(math, rel, "≥", "\\geq", true);
+  defineSymbol(math, rel, "←", "\\gets");
+  defineSymbol(math, rel, ">", "\\gt", true);
+  defineSymbol(math, rel, "∈", "\\in", true);
+  defineSymbol(math, rel, "∉", "\\notin", true);
+  defineSymbol(math, rel, "", "\\@not");
+  defineSymbol(math, rel, "⊂", "\\subset", true);
+  defineSymbol(math, rel, "⊃", "\\supset", true);
+  defineSymbol(math, rel, "⊆", "\\subseteq", true);
+  defineSymbol(math, rel, "⊇", "\\supseteq", true);
+  defineSymbol(math, rel, "⊈", "\\nsubseteq", true);
+  defineSymbol(math, rel, "⊈", "\\nsubseteqq");
+  defineSymbol(math, rel, "⊉", "\\nsupseteq", true);
+  defineSymbol(math, rel, "⊉", "\\nsupseteqq");
+  defineSymbol(math, rel, "⊨", "\\models");
+  defineSymbol(math, rel, "←", "\\leftarrow", true);
+  defineSymbol(math, rel, "≤", "\\le");
+  defineSymbol(math, rel, "≤", "\\leq", true);
+  defineSymbol(math, rel, "<", "\\lt", true);
+  defineSymbol(math, rel, "→", "\\rightarrow", true);
+  defineSymbol(math, rel, "→", "\\to");
+  defineSymbol(math, rel, "≱", "\\ngeq", true);
+  defineSymbol(math, rel, "≱", "\\ngeqq");
+  defineSymbol(math, rel, "≱", "\\ngeqslant");
+  defineSymbol(math, rel, "≰", "\\nleq", true);
+  defineSymbol(math, rel, "≰", "\\nleqq");
+  defineSymbol(math, rel, "≰", "\\nleqslant");
+  defineSymbol(math, rel, "⫫", "\\Perp", true);
+  defineSymbol(math, spacing, " ", "\\ ");
+  defineSymbol(math, spacing, " ", "\\space");
+  defineSymbol(math, spacing, " ", "\\nobreakspace");
+  defineSymbol(text, spacing, " ", "\\ ");
+  defineSymbol(text, spacing, " ", " ");
+  defineSymbol(text, spacing, " ", "\\space");
+  defineSymbol(text, spacing, " ", "\\nobreakspace");
+  defineSymbol(math, spacing, null, "\\nobreak");
+  defineSymbol(math, spacing, null, "\\allowbreak");
+  defineSymbol(math, punct, ",", ",");
+  defineSymbol(text, punct, ":", ":");
+  defineSymbol(math, punct, ";", ";");
+  defineSymbol(math, bin, "⊼", "\\barwedge");
+  defineSymbol(math, bin, "⊻", "\\veebar");
+  defineSymbol(math, bin, "⊙", "\\odot", true);
+  defineSymbol(math, bin, "⊕︎", "\\oplus");
+  defineSymbol(math, bin, "⊗", "\\otimes", true);
+  defineSymbol(math, textord, "∂", "\\partial", true);
+  defineSymbol(math, bin, "⊘", "\\oslash", true);
+  defineSymbol(math, bin, "⊚", "\\circledcirc", true);
+  defineSymbol(math, bin, "⊡", "\\boxdot", true);
+  defineSymbol(math, bin, "△", "\\bigtriangleup");
+  defineSymbol(math, bin, "▽", "\\bigtriangledown");
+  defineSymbol(math, bin, "†", "\\dagger");
+  defineSymbol(math, bin, "⋄", "\\diamond");
+  defineSymbol(math, bin, "◃", "\\triangleleft");
+  defineSymbol(math, bin, "▹", "\\triangleright");
+  defineSymbol(math, open$1, "{", "\\{");
+  defineSymbol(text, textord, "{", "\\{");
+  defineSymbol(text, textord, "{", "\\textbraceleft");
+  defineSymbol(math, close, "}", "\\}");
+  defineSymbol(text, textord, "}", "\\}");
+  defineSymbol(text, textord, "}", "\\textbraceright");
+  defineSymbol(math, open$1, "{", "\\lbrace");
+  defineSymbol(math, close, "}", "\\rbrace");
+  defineSymbol(math, open$1, "[", "\\lbrack", true);
+  defineSymbol(text, textord, "[", "\\lbrack", true);
+  defineSymbol(math, close, "]", "\\rbrack", true);
+  defineSymbol(text, textord, "]", "\\rbrack", true);
+  defineSymbol(math, open$1, "(", "\\lparen", true);
+  defineSymbol(math, close, ")", "\\rparen", true);
+  defineSymbol(math, open$1, "⦇", "\\llparenthesis", true);
+  defineSymbol(math, close, "⦈", "\\rrparenthesis", true);
+  defineSymbol(text, textord, "<", "\\textless", true);
+  defineSymbol(text, textord, ">", "\\textgreater", true);
+  defineSymbol(math, open$1, "⌊", "\\lfloor", true);
+  defineSymbol(math, close, "⌋", "\\rfloor", true);
+  defineSymbol(math, open$1, "⌈", "\\lceil", true);
+  defineSymbol(math, close, "⌉", "\\rceil", true);
+  defineSymbol(math, textord, "\\", "\\backslash");
+  defineSymbol(math, textord, "|", "|");
+  defineSymbol(math, textord, "|", "\\vert");
+  defineSymbol(text, textord, "|", "\\textbar", true);
+  defineSymbol(math, textord, "‖", "\\|");
+  defineSymbol(math, textord, "‖", "\\Vert");
+  defineSymbol(text, textord, "‖", "\\textbardbl");
+  defineSymbol(text, textord, "~", "\\textasciitilde");
+  defineSymbol(text, textord, "\\", "\\textbackslash");
+  defineSymbol(text, textord, "^", "\\textasciicircum");
+  defineSymbol(math, rel, "↑", "\\uparrow", true);
+  defineSymbol(math, rel, "⇑", "\\Uparrow", true);
+  defineSymbol(math, rel, "↓", "\\downarrow", true);
+  defineSymbol(math, rel, "⇓", "\\Downarrow", true);
+  defineSymbol(math, rel, "↕", "\\updownarrow", true);
+  defineSymbol(math, rel, "⇕", "\\Updownarrow", true);
+  defineSymbol(math, op, "∐", "\\coprod");
+  defineSymbol(math, op, "⋁", "\\bigvee");
+  defineSymbol(math, op, "⋀", "\\bigwedge");
+  defineSymbol(math, op, "⨄", "\\biguplus");
+  defineSymbol(math, op, "⨄", "\\bigcupplus");
+  defineSymbol(math, op, "⨃", "\\bigcupdot");
+  defineSymbol(math, op, "⨇", "\\bigdoublevee");
+  defineSymbol(math, op, "⨈", "\\bigdoublewedge");
+  defineSymbol(math, op, "⋂", "\\bigcap");
+  defineSymbol(math, op, "⋃", "\\bigcup");
+  defineSymbol(math, op, "∫", "\\int");
+  defineSymbol(math, op, "∫", "\\intop");
+  defineSymbol(math, op, "∬", "\\iint");
+  defineSymbol(math, op, "∭", "\\iiint");
+  defineSymbol(math, op, "∏", "\\prod");
+  defineSymbol(math, op, "∑", "\\sum");
+  defineSymbol(math, op, "⨂", "\\bigotimes");
+  defineSymbol(math, op, "⨁", "\\bigoplus");
+  defineSymbol(math, op, "⨀", "\\bigodot");
+  defineSymbol(math, op, "⨉", "\\bigtimes");
+  defineSymbol(math, op, "∮", "\\oint");
+  defineSymbol(math, op, "∯", "\\oiint");
+  defineSymbol(math, op, "∰", "\\oiiint");
+  defineSymbol(math, op, "∱", "\\intclockwise");
+  defineSymbol(math, op, "∲", "\\varointclockwise");
+  defineSymbol(math, op, "⨌", "\\iiiint");
+  defineSymbol(math, op, "⨍", "\\intbar");
+  defineSymbol(math, op, "⨎", "\\intBar");
+  defineSymbol(math, op, "⨏", "\\fint");
+  defineSymbol(math, op, "⨒", "\\rppolint");
+  defineSymbol(math, op, "⨓", "\\scpolint");
+  defineSymbol(math, op, "⨕", "\\pointint");
+  defineSymbol(math, op, "⨖", "\\sqint");
+  defineSymbol(math, op, "⨗", "\\intlarhk");
+  defineSymbol(math, op, "⨘", "\\intx");
+  defineSymbol(math, op, "⨙", "\\intcap");
+  defineSymbol(math, op, "⨚", "\\intcup");
+  defineSymbol(math, op, "⨅", "\\bigsqcap");
+  defineSymbol(math, op, "⨆", "\\bigsqcup");
+  defineSymbol(math, op, "∫", "\\smallint");
+  defineSymbol(text, inner, "…", "\\textellipsis");
+  defineSymbol(math, inner, "…", "\\mathellipsis");
+  defineSymbol(text, inner, "…", "\\ldots", true);
+  defineSymbol(math, inner, "…", "\\dotso");
+  defineSymbol(math, inner, "…", "\\dotsc");
+  defineSymbol(math, inner, "…", "\\ldots", true);
+  defineSymbol(math, inner, "⋰", "\\iddots", true);
+  defineSymbol(math, inner, "⋯", "\\cdots", true);
+  defineSymbol(math, inner, "⋱", "\\ddots", true);
+  defineSymbol(math, textord, "⋮", "\\varvdots");
+  defineSymbol(text, textord, "⋮", "\\varvdots");
+  defineSymbol(math, accent, "´", "\\acute");
+  defineSymbol(math, accent, "`", "\\grave");
+  defineSymbol(math, accent, "¨", "\\ddot");
+  defineSymbol(math, accent, "…", "\\dddot");
+  defineSymbol(math, accent, "….", "\\ddddot");
+  defineSymbol(math, accent, "~", "\\tilde");
+  defineSymbol(math, accent, "‾", "\\bar");
+  defineSymbol(math, accent, "˘", "\\breve");
+  defineSymbol(math, accent, "ˇ", "\\check");
+  defineSymbol(math, accent, "ˆ", "\\hat");
+  defineSymbol(math, accent, "→", "\\vec");
+  defineSymbol(math, accent, "˙", "\\dot");
+  defineSymbol(math, accent, "˚", "\\mathring");
+  defineSymbol(math, mathord, "ı", "\\imath", true);
+  defineSymbol(math, mathord, "ȷ", "\\jmath", true);
+  defineSymbol(math, textord, "ı", "ı");
+  defineSymbol(math, textord, "ȷ", "ȷ");
+  defineSymbol(text, textord, "ı", "\\i", true);
+  defineSymbol(text, textord, "ȷ", "\\j", true);
+  defineSymbol(text, textord, "ø", "\\o", true);
+  defineSymbol(math, mathord, "ø", "\\o", true);
+  defineSymbol(text, textord, "Ø", "\\O", true);
+  defineSymbol(math, mathord, "Ø", "\\O", true);
+  defineSymbol(text, accent, "ˊ", "\\'");
+  defineSymbol(text, accent, "ˋ", "\\`");
+  defineSymbol(text, accent, "ˆ", "\\^");
+  defineSymbol(text, accent, "~", "\\~");
+  defineSymbol(text, accent, "ˉ", "\\=");
+  defineSymbol(text, accent, "˘", "\\u");
+  defineSymbol(text, accent, "˙", "\\.");
+  defineSymbol(text, accent, "¸", "\\c");
+  defineSymbol(text, accent, "˚", "\\r");
+  defineSymbol(text, accent, "ˇ", "\\v");
+  defineSymbol(text, accent, "¨", '\\"');
+  defineSymbol(text, accent, "˝", "\\H");
+  defineSymbol(math, accent, "ˊ", "\\'");
+  defineSymbol(math, accent, "ˋ", "\\`");
+  defineSymbol(math, accent, "ˆ", "\\^");
+  defineSymbol(math, accent, "~", "\\~");
+  defineSymbol(math, accent, "ˉ", "\\=");
+  defineSymbol(math, accent, "˘", "\\u");
+  defineSymbol(math, accent, "˙", "\\.");
+  defineSymbol(math, accent, "¸", "\\c");
+  defineSymbol(math, accent, "˚", "\\r");
+  defineSymbol(math, accent, "ˇ", "\\v");
+  defineSymbol(math, accent, "¨", '\\"');
+  defineSymbol(math, accent, "˝", "\\H");
+  const ligatures = {
+    "--": true,
+    "---": true,
+    "``": true,
+    "''": true
+  };
+  defineSymbol(text, textord, "–", "--", true);
+  defineSymbol(text, textord, "–", "\\textendash");
+  defineSymbol(text, textord, "—", "---", true);
+  defineSymbol(text, textord, "—", "\\textemdash");
+  defineSymbol(text, textord, "‘", "`", true);
+  defineSymbol(text, textord, "‘", "\\textquoteleft");
+  defineSymbol(text, textord, "’", "'", true);
+  defineSymbol(text, textord, "’", "\\textquoteright");
+  defineSymbol(text, textord, "“", "``", true);
+  defineSymbol(text, textord, "“", "\\textquotedblleft");
+  defineSymbol(text, textord, "”", "''", true);
+  defineSymbol(text, textord, "”", "\\textquotedblright");
+  defineSymbol(math, textord, "°", "\\degree", true);
+  defineSymbol(text, textord, "°", "\\degree");
+  defineSymbol(text, textord, "°", "\\textdegree", true);
+  defineSymbol(math, textord, "£", "\\pounds");
+  defineSymbol(math, textord, "£", "\\mathsterling", true);
+  defineSymbol(text, textord, "£", "\\pounds");
+  defineSymbol(text, textord, "£", "\\textsterling", true);
+  defineSymbol(math, textord, "✠", "\\maltese");
+  defineSymbol(text, textord, "✠", "\\maltese");
+  defineSymbol(math, textord, "€", "\\euro", true);
+  defineSymbol(text, textord, "€", "\\euro", true);
+  defineSymbol(text, textord, "€", "\\texteuro");
+  defineSymbol(math, textord, "©", "\\copyright", true);
+  defineSymbol(text, textord, "©", "\\textcopyright");
+  defineSymbol(math, textord, "⌀", "\\diameter", true);
+  defineSymbol(text, textord, "⌀", "\\diameter");
+  defineSymbol(math, textord, "𝛤", "\\varGamma");
+  defineSymbol(math, textord, "𝛥", "\\varDelta");
+  defineSymbol(math, textord, "𝛩", "\\varTheta");
+  defineSymbol(math, textord, "𝛬", "\\varLambda");
+  defineSymbol(math, textord, "𝛯", "\\varXi");
+  defineSymbol(math, textord, "𝛱", "\\varPi");
+  defineSymbol(math, textord, "𝛴", "\\varSigma");
+  defineSymbol(math, textord, "𝛶", "\\varUpsilon");
+  defineSymbol(math, textord, "𝛷", "\\varPhi");
+  defineSymbol(math, textord, "𝛹", "\\varPsi");
+  defineSymbol(math, textord, "𝛺", "\\varOmega");
+  defineSymbol(text, textord, "𝛤", "\\varGamma");
+  defineSymbol(text, textord, "𝛥", "\\varDelta");
+  defineSymbol(text, textord, "𝛩", "\\varTheta");
+  defineSymbol(text, textord, "𝛬", "\\varLambda");
+  defineSymbol(text, textord, "𝛯", "\\varXi");
+  defineSymbol(text, textord, "𝛱", "\\varPi");
+  defineSymbol(text, textord, "𝛴", "\\varSigma");
+  defineSymbol(text, textord, "𝛶", "\\varUpsilon");
+  defineSymbol(text, textord, "𝛷", "\\varPhi");
+  defineSymbol(text, textord, "𝛹", "\\varPsi");
+  defineSymbol(text, textord, "𝛺", "\\varOmega");
+  const mathTextSymbols = '0123456789/@."';
+  for (let i = 0; i < mathTextSymbols.length; i++) {
+    const ch = mathTextSymbols.charAt(i);
+    defineSymbol(math, textord, ch, ch);
+  }
+  const textSymbols = '0123456789!@*()-=+";:?/.,';
+  for (let i = 0; i < textSymbols.length; i++) {
+    const ch = textSymbols.charAt(i);
+    defineSymbol(text, textord, ch, ch);
+  }
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
+  for (let i = 0; i < letters.length; i++) {
+    const ch = letters.charAt(i);
+    defineSymbol(math, mathord, ch, ch);
+    defineSymbol(text, textord, ch, ch);
+  }
+  const narrow = "ÇÐÞçþℂℍℕℙℚℝℤℎℏℊℋℌℐℑℒℓ℘ℛℜℬℰℱℳℭℨ";
+  for (let i = 0; i < narrow.length; i++) {
+    const ch = narrow.charAt(i);
+    defineSymbol(math, mathord, ch, ch);
+    defineSymbol(text, textord, ch, ch);
+  }
+  let wideChar = "";
+  for (let i = 0; i < letters.length; i++) {
+    wideChar = String.fromCharCode(55349, 56320 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 56372 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 56424 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 56580 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 56736 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 56788 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 56840 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 56944 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 56632 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    const ch = letters.charAt(i);
+    wideChar = String.fromCharCode(55349, 56476 + i);
+    defineSymbol(math, mathord, ch, wideChar);
+    defineSymbol(text, textord, ch, wideChar);
+  }
+  for (let i = 0; i < 10; i++) {
+    wideChar = String.fromCharCode(55349, 57294 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 57314 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 57324 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+    wideChar = String.fromCharCode(55349, 57334 + i);
+    defineSymbol(math, mathord, wideChar, wideChar);
+    defineSymbol(text, textord, wideChar, wideChar);
+  }
+  function setLineBreaks(expression, wrapMode, isDisplayMode) {
+    const mtrs = [];
+    let mrows = [];
+    let block = [];
+    let numTopLevelEquals = 0;
+    let i = 0;
+    while (i < expression.length) {
+      while (expression[i] instanceof DocumentFragment) {
+        expression.splice(i, 1, ...expression[i].children);
+      }
+      const node = expression[i];
+      if (node.attributes && node.attributes.linebreak && node.attributes.linebreak === "newline") {
+        if (block.length > 0) {
+          mrows.push(new MathNode("mrow", block));
+        }
+        mrows.push(node);
+        block = [];
+        const mtd = new MathNode("mtd", mrows);
+        mtd.style.textAlign = "left";
+        mtrs.push(new MathNode("mtr", [mtd]));
+        mrows = [];
+        i += 1;
+        continue;
+      }
+      block.push(node);
+      if (node.type && node.type === "mo" && node.children.length === 1 && !(node.attributes.form && node.attributes.form === "prefix") && // unary operators
+      !Object.prototype.hasOwnProperty.call(node.attributes, "movablelimits")) {
+        const ch = node.children[0].text;
+        if (wrapMode === "=" && ch === "=") {
+          numTopLevelEquals += 1;
+          if (numTopLevelEquals > 1) {
+            block.pop();
+            const element = new MathNode("mrow", block);
+            mrows.push(element);
+            block = [node];
+          }
+        } else if (wrapMode === "tex") {
+          const next = i < expression.length - 1 ? expression[i + 1] : null;
+          let glueIsFreeOfNobreak = true;
+          if (!(next && next.type === "mtext" && next.attributes.linebreak && next.attributes.linebreak === "nobreak")) {
+            for (let j = i + 1; j < expression.length; j++) {
+              const nd = expression[j];
+              if (nd.type && nd.type === "mspace" && !(nd.attributes.linebreak && nd.attributes.linebreak === "newline")) {
+                block.push(nd);
+                i += 1;
+                if (nd.attributes && nd.attributes.linebreak && nd.attributes.linebreak === "nobreak") {
+                  glueIsFreeOfNobreak = false;
+                }
+              } else {
+                break;
+              }
+            }
+          }
+          if (glueIsFreeOfNobreak) {
+            const element = new MathNode("mrow", block);
+            mrows.push(element);
+            block = [];
+          }
+        }
+      }
+      i += 1;
+    }
+    if (block.length > 0) {
+      const element = new MathNode("mrow", block);
+      mrows.push(element);
+    }
+    if (mtrs.length > 0) {
+      const mtd = new MathNode("mtd", mrows);
+      mtd.style.textAlign = "left";
+      const mtr = new MathNode("mtr", [mtd]);
+      mtrs.push(mtr);
+      const mtable = new MathNode("mtable", mtrs);
+      if (!isDisplayMode) {
+        mtable.setAttribute("columnalign", "left");
+        mtable.setAttribute("rowspacing", "0em");
+      }
+      return mtable;
+    }
+    return newDocumentFragment(mrows);
+  }
+  const makeText = function(text2, mode, style2) {
+    if (symbols[mode][text2] && symbols[mode][text2].replace && text2.charCodeAt(0) !== 55349 && !(Object.prototype.hasOwnProperty.call(ligatures, text2) && style2 && (style2.fontFamily && style2.fontFamily.slice(4, 6) === "tt" || style2.font && style2.font.slice(4, 6) === "tt"))) {
+      text2 = symbols[mode][text2].replace;
+    }
+    return new TextNode(text2);
+  };
+  const copyChar = (newRow, child) => {
+    if (newRow.children.length === 0 || newRow.children[newRow.children.length - 1].type !== "mtext") {
+      const mtext = new MathNode(
+        "mtext",
+        [new TextNode(child.children[0].text)]
+      );
+      newRow.children.push(mtext);
+    } else {
+      newRow.children[newRow.children.length - 1].children[0].text += child.children[0].text;
+    }
+  };
+  const consolidateText = (mrow) => {
+    if (mrow.type !== "mrow" && mrow.type !== "mstyle") {
+      return mrow;
+    }
+    if (mrow.children.length === 0) {
+      return mrow;
+    }
+    const newRow = new MathNode("mrow");
+    for (let i = 0; i < mrow.children.length; i++) {
+      const child = mrow.children[i];
+      if (child.type === "mtext" && Object.keys(child.attributes).length === 0) {
+        copyChar(newRow, child);
+      } else if (child.type === "mrow") {
+        let canConsolidate = true;
+        for (let j = 0; j < child.children.length; j++) {
+          const grandChild = child.children[j];
+          if (grandChild.type !== "mtext" || Object.keys(child.attributes).length !== 0) {
+            canConsolidate = false;
+            break;
+          }
+        }
+        if (canConsolidate) {
+          for (let j = 0; j < child.children.length; j++) {
+            const grandChild = child.children[j];
+            copyChar(newRow, grandChild);
+          }
+        } else {
+          newRow.children.push(child);
+        }
+      } else {
+        newRow.children.push(child);
+      }
+    }
+    for (let i = 0; i < newRow.children.length; i++) {
+      if (newRow.children[i].type === "mtext") {
+        const mtext = newRow.children[i];
+        if (mtext.children[0].text.charAt(0) === " ") {
+          mtext.children[0].text = " " + mtext.children[0].text.slice(1);
+        }
+        const L = mtext.children[0].text.length;
+        if (L > 0 && mtext.children[0].text.charAt(L - 1) === " ") {
+          mtext.children[0].text = mtext.children[0].text.slice(0, -1) + " ";
+        }
+        for (const [key, value] of Object.entries(mrow.attributes)) {
+          mtext.attributes[key] = value;
+        }
+      }
+    }
+    if (newRow.children.length === 1 && newRow.children[0].type === "mtext") {
+      return newRow.children[0];
+    } else {
+      return newRow;
+    }
+  };
+  const makeRow = function(body, semisimple = false) {
+    if (body.length === 1 && !(body[0] instanceof DocumentFragment)) {
+      return body[0];
+    } else if (!semisimple) {
+      if (body[0] instanceof MathNode && body[0].type === "mo" && !body[0].attributes.fence) {
+        body[0].attributes.lspace = "0em";
+        body[0].attributes.rspace = "0em";
+      }
+      const end = body.length - 1;
+      if (body[end] instanceof MathNode && body[end].type === "mo" && !body[end].attributes.fence) {
+        body[end].attributes.lspace = "0em";
+        body[end].attributes.rspace = "0em";
+      }
+    }
+    return new MathNode("mrow", body);
+  };
+  function isNumberPunctuation(group) {
+    if (!group) {
+      return false;
+    }
+    if (group.type === "mi" && group.children.length === 1) {
+      const child = group.children[0];
+      return child instanceof TextNode && child.text === ".";
+    } else if (group.type === "mtext" && group.children.length === 1) {
+      const child = group.children[0];
+      return child instanceof TextNode && child.text === " ";
+    } else if (group.type === "mo" && group.children.length === 1 && group.getAttribute("separator") === "true" && group.getAttribute("lspace") === "0em" && group.getAttribute("rspace") === "0em") {
+      const child = group.children[0];
+      return child instanceof TextNode && child.text === ",";
+    } else {
+      return false;
+    }
+  }
+  const isComma = (expression, i) => {
+    const node = expression[i];
+    const followingNode = expression[i + 1];
+    return node.type === "atom" && node.text === "," && // Don't consolidate if there is a space after the comma.
+    // (In strict mode, the caller never consolidates a bare comma. TeX compatibility.)
+    node.loc && followingNode.loc && node.loc.end === followingNode.loc.start;
+  };
+  const isRel = (item) => {
+    return item.type === "atom" && item.family === "rel" || item.type === "mclass" && item.mclass === "mrel";
+  };
+  const buildExpression = function(expression, style2, semisimple = false) {
+    if (!semisimple && expression.length === 1) {
+      const group = buildGroup$1(expression[0], style2);
+      if (group instanceof MathNode && group.type === "mo") {
+        group.setAttribute("lspace", "0em");
+        group.setAttribute("rspace", "0em");
+      }
+      return [group];
+    }
+    const groups = [];
+    const groupArray = [];
+    let lastGroup;
+    for (let i = 0; i < expression.length; i++) {
+      groupArray.push(buildGroup$1(expression[i], style2));
+    }
+    for (let i = 0; i < groupArray.length; i++) {
+      const group = groupArray[i];
+      if (i < expression.length - 1 && isRel(expression[i]) && isRel(expression[i + 1])) {
+        group.setAttribute("rspace", "0em");
+      }
+      if (i > 0 && isRel(expression[i]) && isRel(expression[i - 1])) {
+        group.setAttribute("lspace", "0em");
+      }
+      if (group.type === "mn" && lastGroup && lastGroup.type === "mn") {
+        lastGroup.children.push(...group.children);
+        continue;
+      } else if (isNumberPunctuation(group) && lastGroup && lastGroup.type === "mn") {
+        lastGroup.children.push(...group.children);
+        continue;
+      } else if (!style2.strict && lastGroup && lastGroup.type === "mn" && i < groupArray.length - 1 && groupArray[i + 1].type === "mn" && isComma(expression, i)) {
+        lastGroup.children.push(...group.children);
+        continue;
+      } else if (group.type === "mn" && isNumberPunctuation(lastGroup)) {
+        group.children = [...lastGroup.children, ...group.children];
+        groups.pop();
+      } else if ((group.type === "msup" || group.type === "msub") && group.children.length >= 1 && lastGroup && (lastGroup.type === "mn" || isNumberPunctuation(lastGroup))) {
+        const base = group.children[0];
+        if (base instanceof MathNode && base.type === "mn" && lastGroup) {
+          base.children = [...lastGroup.children, ...base.children];
+          groups.pop();
+        }
+      }
+      groups.push(group);
+      lastGroup = group;
+    }
+    return groups;
+  };
+  const buildExpressionRow = function(expression, style2, semisimple = false) {
+    return makeRow(buildExpression(expression, style2, semisimple), semisimple);
+  };
+  const buildGroup$1 = function(group, style2) {
+    if (!group) {
+      return new MathNode("mrow");
+    }
+    if (_mathmlGroupBuilders[group.type]) {
+      const result = _mathmlGroupBuilders[group.type](group, style2);
+      return result;
+    } else {
+      throw new ParseError("Got group of unknown type: '" + group.type + "'");
+    }
+  };
+  const glue$1 = (_) => {
+    return new MathNode("mtd", [], [], { padding: "0", width: "50%" });
+  };
+  const labelContainers = ["mrow", "mtd", "mtable", "mtr"];
+  const getLabel = (parent) => {
+    for (const node of parent.children) {
+      if (node.type && labelContainers.includes(node.type)) {
+        if (node.classes && node.classes[0] === "tml-label") {
+          const label = node.label;
+          return label;
+        } else {
+          const label = getLabel(node);
+          if (label) {
+            return label;
+          }
+        }
+      } else if (!node.type) {
+        const label = getLabel(node);
+        if (label) {
+          return label;
+        }
+      }
+    }
+  };
+  const taggedExpression = (expression, tag, style2, leqno) => {
+    tag = buildExpressionRow(tag[0].body, style2);
+    tag = consolidateText(tag);
+    tag.classes.push("tml-tag");
+    const label = getLabel(expression);
+    expression = new MathNode("mtd", [expression]);
+    const rowArray = [glue$1(), expression, glue$1()];
+    rowArray[leqno ? 0 : 2].children.push(tag);
+    const mtr = new MathNode("mtr", rowArray, ["tml-tageqn"]);
+    if (label) {
+      mtr.setAttribute("id", label);
+    }
+    const table = new MathNode("mtable", [mtr]);
+    table.style.width = "100%";
+    table.setAttribute("displaystyle", "true");
+    return table;
+  };
+  function buildMathML(tree, texExpression, style2, settings) {
+    let tag = null;
+    if (tree.length === 1 && tree[0].type === "tag") {
+      tag = tree[0].tag;
+      tree = tree[0].body;
+    }
+    const expression = buildExpression(tree, style2);
+    if (expression.length === 1 && expression[0] instanceof AnchorNode) {
+      return expression[0];
+    }
+    const wrap = settings.displayMode || settings.annotate ? "none" : settings.wrap;
+    const n1 = expression.length === 0 ? null : expression[0];
+    let wrapper = expression.length === 1 && tag === null && n1 instanceof MathNode ? expression[0] : setLineBreaks(expression, wrap, settings.displayMode);
+    if (tag) {
+      wrapper = taggedExpression(wrapper, tag, style2, settings.leqno);
+    }
+    if (settings.annotate) {
+      const annotation = new MathNode(
+        "annotation",
+        [new TextNode(texExpression)]
+      );
+      annotation.setAttribute("encoding", "application/x-tex");
+      wrapper = new MathNode("semantics", [wrapper, annotation]);
+    }
+    const math2 = new MathNode("math", [wrapper]);
+    if (settings.xml) {
+      math2.setAttribute("xmlns", "http://www.w3.org/1998/Math/MathML");
+    }
+    if (settings.displayMode) {
+      math2.setAttribute("display", "block");
+      math2.style.display = "block math";
+      math2.classes = ["tml-display"];
+    }
+    return math2;
+  }
+  const smallNudge = "DHKLUcegorsuvxyzΠΥΨαδηιμνοτυχϵ";
+  const mediumNudge = "BCEGIMNOPQRSTXZlpqtwΓΘΞΣΦΩβεζθξρςφψϑϕϱ";
+  const largeNudge = "AFJdfΔΛ";
+  const mathmlBuilder$a = (group, style2) => {
+    const accentNode$1 = group.isStretchy ? accentNode(group) : new MathNode("mo", [makeText(group.label, group.mode)]);
+    if (!group.isStretchy) {
+      accentNode$1.setAttribute("stretchy", "false");
+    }
+    if (group.label !== "\\vec") {
+      accentNode$1.style.mathDepth = "0";
+    }
+    const tag = group.label === "\\c" ? "munder" : "mover";
+    const needsWbkVertShift = needsWebkitVerticalShift.has(group.label);
+    if (tag === "mover" && group.mode === "math" && !group.isStretchy && group.base.text && group.base.text.length === 1) {
+      const text2 = group.base.text;
+      const isVec = group.label === "\\vec";
+      const vecPostfix = isVec === "\\vec" ? "-vec" : "";
+      if (isVec) {
+        accentNode$1.classes.push("tml-vec");
+      }
+      const wbkPostfix = isVec ? "-vec" : needsWbkVertShift ? "-acc" : "";
+      if (smallNudge.indexOf(text2) > -1) {
+        accentNode$1.classes.push(`chr-sml${vecPostfix}`);
+        accentNode$1.classes.push(`wbk-sml${wbkPostfix}`);
+      } else if (mediumNudge.indexOf(text2) > -1) {
+        accentNode$1.classes.push(`chr-med${vecPostfix}`);
+        accentNode$1.classes.push(`wbk-med${wbkPostfix}`);
+      } else if (largeNudge.indexOf(text2) > -1) {
+        accentNode$1.classes.push(`chr-lrg${vecPostfix}`);
+        accentNode$1.classes.push(`wbk-lrg${wbkPostfix}`);
+      } else if (isVec) {
+        accentNode$1.classes.push(`wbk-vec`);
+      } else if (needsWbkVertShift) {
+        accentNode$1.classes.push(`wbk-acc`);
+      }
+    } else if (needsWbkVertShift) {
+      accentNode$1.classes.push("wbk-acc");
+    }
+    const node = new MathNode(tag, [buildGroup$1(group.base, style2), accentNode$1]);
+    return node;
+  };
+  const nonStretchyAccents = /* @__PURE__ */ new Set([
+    "\\acute",
+    "\\check",
+    "\\grave",
+    "\\ddot",
+    "\\dddot",
+    "\\ddddot",
+    "\\tilde",
+    "\\bar",
+    "\\breve",
+    "\\check",
+    "\\hat",
+    "\\vec",
+    "\\dot",
+    "\\mathring"
+  ]);
+  const needsWebkitVerticalShift = /* @__PURE__ */ new Set([
+    "\\acute",
+    "\\bar",
+    "\\breve",
+    "\\check",
+    "\\dot",
+    "\\ddot",
+    "\\grave",
+    "\\hat",
+    "\\mathring",
+    "\\`",
+    "\\'",
+    "\\^",
+    "\\=",
+    "\\u",
+    "\\.",
+    '\\"',
+    "\\r",
+    "\\H",
+    "\\v"
+  ]);
+  const combiningChar = {
+    "\\`": "̀",
+    "\\'": "́",
+    "\\^": "̂",
+    "\\~": "̃",
+    "\\=": "̄",
+    "\\u": "̆",
+    "\\.": "̇",
+    '\\"': "̈",
+    "\\r": "̊",
+    "\\H": "̋",
+    "\\v": "̌",
+    "\\c": "̧"
+  };
+  defineFunction({
+    type: "accent",
+    names: [
+      "\\acute",
+      "\\grave",
+      "\\ddot",
+      "\\dddot",
+      "\\ddddot",
+      "\\tilde",
+      "\\bar",
+      "\\breve",
+      "\\check",
+      "\\hat",
+      "\\vec",
+      "\\dot",
+      "\\mathring",
+      "\\overparen",
+      "\\widecheck",
+      "\\widehat",
+      "\\wideparen",
+      "\\widetilde",
+      "\\overrightarrow",
+      "\\overleftarrow",
+      "\\Overrightarrow",
+      "\\overleftrightarrow",
+      "\\overgroup",
+      "\\overleftharpoon",
+      "\\overrightharpoon"
+    ],
+    props: {
+      numArgs: 1
+    },
+    handler: (context2, args) => {
+      const base = normalizeArgument(args[0]);
+      const isStretchy = !nonStretchyAccents.has(context2.funcName);
+      return {
+        type: "accent",
+        mode: context2.parser.mode,
+        label: context2.funcName,
+        isStretchy,
+        base
+      };
+    },
+    mathmlBuilder: mathmlBuilder$a
+  });
+  defineFunction({
+    type: "accent",
+    names: ["\\'", "\\`", "\\^", "\\~", "\\=", "\\c", "\\u", "\\.", '\\"', "\\r", "\\H", "\\v"],
+    props: {
+      numArgs: 1,
+      allowedInText: true,
+      allowedInMath: true,
+      argTypes: ["primitive"]
+    },
+    handler: (context2, args) => {
+      const base = normalizeArgument(args[0]);
+      const mode = context2.parser.mode;
+      if (mode === "math" && context2.parser.settings.strict) {
+        console.log(`Temml parse error: Command ${context2.funcName} is invalid in math mode.`);
+      }
+      if (mode === "text" && base.text && base.text.length === 1 && context2.funcName in combiningChar && smalls.indexOf(base.text) > -1) {
+        return {
+          type: "textord",
+          mode: "text",
+          text: base.text + combiningChar[context2.funcName]
+        };
+      } else if (context2.funcName === "\\c" && mode === "text" && base.text && base.text.length === 1) {
+        return { type: "textord", mode: "text", text: base.text + "̧" };
+      } else {
+        return {
+          type: "accent",
+          mode,
+          label: context2.funcName,
+          isStretchy: false,
+          base
+        };
+      }
+    },
+    mathmlBuilder: mathmlBuilder$a
+  });
+  defineFunction({
+    type: "accentUnder",
+    names: [
+      "\\underleftarrow",
+      "\\underrightarrow",
+      "\\underleftrightarrow",
+      "\\undergroup",
+      "\\underparen",
+      "\\utilde"
+    ],
+    props: {
+      numArgs: 1
+    },
+    handler: ({ parser, funcName }, args) => {
+      const base = args[0];
+      return {
+        type: "accentUnder",
+        mode: parser.mode,
+        label: funcName,
+        base
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const accentNode$1 = accentNode(group);
+      accentNode$1.style["math-depth"] = 0;
+      const node = new MathNode("munder", [
+        buildGroup$1(group.base, style2),
+        accentNode$1
+      ]);
+      return node;
+    }
+  });
+  const ptPerUnit = {
+    // Convert to CSS (Postscipt) points, not TeX points
+    // https://en.wikibooks.org/wiki/LaTeX/Lengths and
+    // https://tex.stackexchange.com/a/8263
+    pt: 800 / 803,
+    // convert TeX point to CSS (Postscript) point
+    pc: 12 * 800 / 803,
+    // pica
+    dd: 1238 / 1157 * 800 / 803,
+    // didot
+    cc: 14856 / 1157 * 800 / 803,
+    // cicero (12 didot)
+    nd: 685 / 642 * 800 / 803,
+    // new didot
+    nc: 1370 / 107 * 800 / 803,
+    // new cicero (12 new didot)
+    sp: 1 / 65536 * 800 / 803,
+    // scaled point (TeX's internal smallest unit)
+    mm: 25.4 / 72,
+    cm: 2.54 / 72,
+    in: 1 / 72,
+    px: 96 / 72
+  };
+  const validUnits = [
+    "em",
+    "ex",
+    "mu",
+    "pt",
+    "mm",
+    "cm",
+    "in",
+    "px",
+    "bp",
+    "pc",
+    "dd",
+    "cc",
+    "nd",
+    "nc",
+    "sp"
+  ];
+  const validUnit = function(unit) {
+    if (typeof unit !== "string") {
+      unit = unit.unit;
+    }
+    return validUnits.indexOf(unit) > -1;
+  };
+  const emScale = (styleLevel) => {
+    const scriptLevel2 = Math.max(styleLevel - 1, 0);
+    return [1, 0.7, 0.5][scriptLevel2];
+  };
+  const calculateSize = function(sizeValue, style2) {
+    let number = sizeValue.number;
+    if (style2.maxSize[0] < 0 && number > 0) {
+      return { number: 0, unit: "em" };
+    }
+    const unit = sizeValue.unit;
+    switch (unit) {
+      case "mm":
+      case "cm":
+      case "in":
+      case "px": {
+        const numInCssPts = number * ptPerUnit[unit];
+        if (numInCssPts > style2.maxSize[1]) {
+          return { number: style2.maxSize[1], unit: "pt" };
+        }
+        return { number, unit };
+      }
+      case "em":
+      case "ex": {
+        if (unit === "ex") {
+          number *= 0.431;
+        }
+        number = Math.min(number / emScale(style2.level), style2.maxSize[0]);
+        return { number: round(number), unit: "em" };
+      }
+      case "bp": {
+        if (number > style2.maxSize[1]) {
+          number = style2.maxSize[1];
+        }
+        return { number, unit: "pt" };
+      }
+      case "pt":
+      case "pc":
+      case "dd":
+      case "cc":
+      case "nd":
+      case "nc":
+      case "sp": {
+        number = Math.min(number * ptPerUnit[unit], style2.maxSize[1]);
+        return { number: round(number), unit: "pt" };
+      }
+      case "mu": {
+        number = Math.min(number / 18, style2.maxSize[0]);
+        return { number: round(number), unit: "em" };
+      }
+      default:
+        throw new ParseError("Invalid unit: '" + unit + "'");
+    }
+  };
+  const padding = (width) => {
+    const node = new MathNode("mspace");
+    node.setAttribute("width", width + "em");
+    return node;
+  };
+  const paddedNode = (group, lspace = 0.3, rspace = 0, mustSmash = false) => {
+    if (group == null && rspace === 0) {
+      return padding(lspace);
+    }
+    const row = group ? [group] : [];
+    if (lspace !== 0) {
+      row.unshift(padding(lspace));
+    }
+    if (rspace > 0) {
+      row.push(padding(rspace));
+    }
+    if (mustSmash) {
+      const mpadded = new MathNode("mpadded", row);
+      mpadded.setAttribute("height", "0.1px");
+      return mpadded;
+    } else {
+      return new MathNode("mrow", row);
+    }
+  };
+  const labelSize = (size2, scriptLevel2) => Number(size2) / emScale(scriptLevel2);
+  const munderoverNode = (fName, body, below, style2) => {
+    const arrowNode = mathMLnode(fName);
+    const isEq = fName.slice(1, 3) === "eq";
+    const minWidth = fName.charAt(1) === "x" ? "1.75" : fName.slice(2, 4) === "cd" ? "3.0" : isEq ? "1.0" : "2.0";
+    arrowNode.setAttribute("lspace", "0");
+    arrowNode.setAttribute("rspace", isEq ? "0.5em" : "0");
+    const labelStyle = style2.withLevel(style2.level < 2 ? 2 : 3);
+    const minArrowWidth = labelSize(minWidth, labelStyle.level);
+    const dummyWidth = labelSize(minWidth, 3);
+    const emptyLabel = paddedNode(null, minArrowWidth.toFixed(4), 0);
+    const dummyNode = paddedNode(null, dummyWidth.toFixed(4), 0);
+    const space = labelSize(isEq ? 0 : 0.3, labelStyle.level).toFixed(4);
+    let upperNode;
+    let lowerNode;
+    const gotUpper = body && body.body && // \hphantom        visible content
+    (body.body.body || body.body.length > 0);
+    if (gotUpper) {
+      let label = buildGroup$1(body, labelStyle);
+      const mustSmash = fName === "\\\\cdrightarrow" || fName === "\\\\cdleftarrow";
+      label = paddedNode(label, space, space, mustSmash);
+      upperNode = new MathNode("mover", [label, dummyNode]);
+    }
+    const gotLower = below && below.body && (below.body.body || below.body.length > 0);
+    if (gotLower) {
+      let label = buildGroup$1(below, labelStyle);
+      label = paddedNode(label, space, space);
+      lowerNode = new MathNode("munder", [label, dummyNode]);
+    }
+    let node;
+    if (!gotUpper && !gotLower) {
+      node = new MathNode("mover", [arrowNode, emptyLabel]);
+    } else if (gotUpper && gotLower) {
+      node = new MathNode("munderover", [arrowNode, lowerNode, upperNode]);
+    } else if (gotUpper) {
+      node = new MathNode("mover", [arrowNode, upperNode]);
+    } else {
+      node = new MathNode("munder", [arrowNode, lowerNode]);
+    }
+    if (minWidth === "3.0") {
+      node.style.height = "1em";
+    }
+    node.setAttribute("accent", "false");
+    return node;
+  };
+  defineFunction({
+    type: "xArrow",
+    names: [
+      "\\xleftarrow",
+      "\\xrightarrow",
+      "\\xLeftarrow",
+      "\\xRightarrow",
+      "\\xleftrightarrow",
+      "\\xLeftrightarrow",
+      "\\xhookleftarrow",
+      "\\xhookrightarrow",
+      "\\xmapsto",
+      "\\xrightharpoondown",
+      "\\xrightharpoonup",
+      "\\xleftharpoondown",
+      "\\xleftharpoonup",
+      "\\xlongequal",
+      "\\xtwoheadrightarrow",
+      "\\xtwoheadleftarrow",
+      "\\xtofrom",
+      // expfeil
+      "\\xleftrightharpoons",
+      // mathtools
+      "\\xrightleftharpoons",
+      // mathtools
+      // The next 7 functions are here only to support mhchem
+      "\\yields",
+      "\\yieldsLeft",
+      "\\mesomerism",
+      "\\longrightharpoonup",
+      "\\longleftharpoondown",
+      "\\yieldsLeftRight",
+      "\\chemequilibrium",
+      // The next 3 functions are here only to support the {CD} environment.
+      "\\\\cdrightarrow",
+      "\\\\cdleftarrow",
+      "\\\\cdlongequal"
+    ],
+    props: {
+      numArgs: 1,
+      numOptionalArgs: 1
+    },
+    handler({ parser, funcName }, args, optArgs) {
+      return {
+        type: "xArrow",
+        mode: parser.mode,
+        name: funcName,
+        body: args[0],
+        below: optArgs[0]
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const node = munderoverNode(group.name, group.body, group.below, style2);
+      const row = [node];
+      row.unshift(padding(0.2778));
+      row.push(padding(0.2778));
+      return new MathNode("mrow", row);
+    }
+  });
+  const arrowComponent = {
+    "\\equilibriumRight": ["\\longrightharpoonup", "\\eqleftharpoondown"],
+    "\\equilibriumLeft": ["\\eqrightharpoonup", "\\longleftharpoondown"]
+  };
+  defineFunction({
+    type: "stackedArrow",
+    names: [
+      "\\equilibriumRight",
+      "\\equilibriumLeft"
+    ],
+    props: {
+      numArgs: 1,
+      numOptionalArgs: 1
+    },
+    handler({ parser, funcName }, args, optArgs) {
+      const lowerArrowBody = args[0] ? {
+        type: "hphantom",
+        mode: parser.mode,
+        body: args[0]
+      } : null;
+      const upperArrowBelow = optArgs[0] ? {
+        type: "hphantom",
+        mode: parser.mode,
+        body: optArgs[0]
+      } : null;
+      return {
+        type: "stackedArrow",
+        mode: parser.mode,
+        name: funcName,
+        body: args[0],
+        upperArrowBelow,
+        lowerArrowBody,
+        below: optArgs[0]
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const topLabel = arrowComponent[group.name][0];
+      const botLabel = arrowComponent[group.name][1];
+      const topArrow = munderoverNode(topLabel, group.body, group.upperArrowBelow, style2);
+      const botArrow = munderoverNode(botLabel, group.lowerArrowBody, group.below, style2);
+      let wrapper;
+      const raiseNode = new MathNode("mpadded", [topArrow]);
+      raiseNode.setAttribute("voffset", "0.3em");
+      raiseNode.setAttribute("height", "+0.3em");
+      raiseNode.setAttribute("depth", "-0.3em");
+      if (group.name === "\\equilibriumLeft") {
+        const botNode = new MathNode("mpadded", [botArrow]);
+        botNode.setAttribute("width", "0.5em");
+        wrapper = new MathNode(
+          "mpadded",
+          [padding(0.2778), botNode, raiseNode, padding(0.2778)]
+        );
+      } else {
+        raiseNode.setAttribute("width", group.name === "\\equilibriumRight" ? "0.5em" : "0");
+        wrapper = new MathNode(
+          "mpadded",
+          [padding(0.2778), raiseNode, botArrow, padding(0.2778)]
+        );
+      }
+      wrapper.setAttribute("voffset", "-0.18em");
+      wrapper.setAttribute("height", "-0.18em");
+      wrapper.setAttribute("depth", "+0.18em");
+      return wrapper;
+    }
+  });
+  const _environments = {};
+  function defineEnvironment({ type, names, props, handler, mathmlBuilder: mathmlBuilder2 }) {
+    const data = {
+      type,
+      numArgs: props.numArgs || 0,
+      allowedInText: false,
+      numOptionalArgs: 0,
+      handler
+    };
+    for (let i = 0; i < names.length; ++i) {
+      _environments[names[i]] = data;
+    }
+    if (mathmlBuilder2) {
+      _mathmlGroupBuilders[type] = mathmlBuilder2;
+    }
+  }
+  function assertNodeType(node, type) {
+    if (!node || node.type !== type) {
+      throw new Error(
+        `Expected node of type ${type}, but got ` + (node ? `node of type ${node.type}` : String(node))
+      );
+    }
+    return node;
+  }
+  function assertSymbolNodeType(node) {
+    const typedNode = checkSymbolNodeType(node);
+    if (!typedNode) {
+      throw new Error(
+        `Expected node of symbol group type, but got ` + (node ? `node of type ${node.type}` : String(node))
+      );
+    }
+    return typedNode;
+  }
+  function checkSymbolNodeType(node) {
+    if (node && (node.type === "atom" || node.type === "delimiter" || Object.prototype.hasOwnProperty.call(NON_ATOMS, node.type))) {
+      return node;
+    }
+    return null;
+  }
+  const cdArrowFunctionName = {
+    ">": "\\\\cdrightarrow",
+    "<": "\\\\cdleftarrow",
+    "=": "\\\\cdlongequal",
+    A: "\\uparrow",
+    V: "\\downarrow",
+    "|": "\\Vert",
+    ".": "no arrow"
+  };
+  const newCell = () => {
+    return { type: "styling", body: [], mode: "math", scriptLevel: "display" };
+  };
+  const isStartOfArrow = (node) => {
+    return node.type === "textord" && node.text === "@";
+  };
+  const isLabelEnd = (node, endChar) => {
+    return (node.type === "mathord" || node.type === "atom") && node.text === endChar;
+  };
+  function cdArrow(arrowChar, labels, parser) {
+    const funcName = cdArrowFunctionName[arrowChar];
+    switch (funcName) {
+      case "\\\\cdrightarrow":
+      case "\\\\cdleftarrow":
+        return parser.callFunction(funcName, [labels[0]], [labels[1]]);
+      case "\\uparrow":
+      case "\\downarrow": {
+        const leftLabel = parser.callFunction("\\\\cdleft", [labels[0]], []);
+        const bareArrow = {
+          type: "atom",
+          text: funcName,
+          mode: "math",
+          family: "rel"
+        };
+        const sizedArrow = parser.callFunction("\\Big", [bareArrow], []);
+        const rightLabel = parser.callFunction("\\\\cdright", [labels[1]], []);
+        const arrowGroup = {
+          type: "ordgroup",
+          mode: "math",
+          body: [leftLabel, sizedArrow, rightLabel],
+          semisimple: true
+        };
+        return parser.callFunction("\\\\cdparent", [arrowGroup], []);
+      }
+      case "\\\\cdlongequal":
+        return parser.callFunction("\\\\cdlongequal", [], []);
+      case "\\Vert": {
+        const arrow = { type: "textord", text: "\\Vert", mode: "math" };
+        return parser.callFunction("\\Big", [arrow], []);
+      }
+      default:
+        return { type: "textord", text: " ", mode: "math" };
+    }
+  }
+  function parseCD(parser) {
+    const parsedRows = [];
+    parser.gullet.beginGroup();
+    parser.gullet.macros.set("\\cr", "\\\\\\relax");
+    parser.gullet.beginGroup();
+    while (true) {
+      parsedRows.push(parser.parseExpression(false, "\\\\"));
+      parser.gullet.endGroup();
+      parser.gullet.beginGroup();
+      const next = parser.fetch().text;
+      if (next === "&" || next === "\\\\") {
+        parser.consume();
+      } else if (next === "\\end") {
+        if (parsedRows[parsedRows.length - 1].length === 0) {
+          parsedRows.pop();
+        }
+        break;
+      } else {
+        throw new ParseError("Expected \\\\ or \\cr or \\end", parser.nextToken);
+      }
+    }
+    let row = [];
+    const body = [row];
+    for (let i = 0; i < parsedRows.length; i++) {
+      const rowNodes = parsedRows[i];
+      let cell2 = newCell();
+      for (let j = 0; j < rowNodes.length; j++) {
+        if (!isStartOfArrow(rowNodes[j])) {
+          cell2.body.push(rowNodes[j]);
+        } else {
+          row.push(cell2);
+          j += 1;
+          const arrowChar = assertSymbolNodeType(rowNodes[j]).text;
+          const labels = new Array(2);
+          labels[0] = { type: "ordgroup", mode: "math", body: [] };
+          labels[1] = { type: "ordgroup", mode: "math", body: [] };
+          if ("=|.".indexOf(arrowChar) > -1) ;
+          else if ("<>AV".indexOf(arrowChar) > -1) {
+            for (let labelNum = 0; labelNum < 2; labelNum++) {
+              let inLabel = true;
+              for (let k = j + 1; k < rowNodes.length; k++) {
+                if (isLabelEnd(rowNodes[k], arrowChar)) {
+                  inLabel = false;
+                  j = k;
+                  break;
+                }
+                if (isStartOfArrow(rowNodes[k])) {
+                  throw new ParseError(
+                    "Missing a " + arrowChar + " character to complete a CD arrow.",
+                    rowNodes[k]
+                  );
+                }
+                labels[labelNum].body.push(rowNodes[k]);
+              }
+              if (inLabel) {
+                throw new ParseError(
+                  "Missing a " + arrowChar + " character to complete a CD arrow.",
+                  rowNodes[j]
+                );
+              }
+            }
+          } else {
+            throw new ParseError(`Expected one of "<>AV=|." after @.`);
+          }
+          const arrow = cdArrow(arrowChar, labels, parser);
+          row.push(arrow);
+          cell2 = newCell();
+        }
+      }
+      if (i % 2 === 0) {
+        row.push(cell2);
+      } else {
+        row.shift();
+      }
+      row = [];
+      body.push(row);
+    }
+    body.pop();
+    parser.gullet.endGroup();
+    parser.gullet.endGroup();
+    return {
+      type: "array",
+      mode: "math",
+      body,
+      tags: null,
+      labels: new Array(body.length + 1).fill(""),
+      envClasses: ["jot", "cd"],
+      cols: [],
+      hLinesBeforeRow: new Array(body.length + 1).fill([])
+    };
+  }
+  defineFunction({
+    type: "cdlabel",
+    names: ["\\\\cdleft", "\\\\cdright"],
+    props: {
+      numArgs: 1
+    },
+    handler({ parser, funcName }, args) {
+      return {
+        type: "cdlabel",
+        mode: parser.mode,
+        side: funcName.slice(4),
+        label: args[0]
+      };
+    },
+    mathmlBuilder(group, style2) {
+      if (group.label.body.length === 0) {
+        return new MathNode("mrow", style2);
+      }
+      const mrow = buildGroup$1(group.label, style2);
+      if (group.side === "left") {
+        mrow.classes.push("tml-shift-left");
+      }
+      const mtd = new MathNode("mtd", [mrow]);
+      mtd.style.padding = "0";
+      const mtr = new MathNode("mtr", [mtd]);
+      const mtable = new MathNode("mtable", [mtr]);
+      const label = new MathNode("mpadded", [mtable]);
+      label.setAttribute("width", "0.1px");
+      label.setAttribute("displaystyle", "false");
+      label.setAttribute("scriptlevel", "1");
+      return label;
+    }
+  });
+  defineFunction({
+    type: "cdlabelparent",
+    names: ["\\\\cdparent"],
+    props: {
+      numArgs: 1
+    },
+    handler({ parser }, args) {
+      return {
+        type: "cdlabelparent",
+        mode: parser.mode,
+        fragment: args[0]
+      };
+    },
+    mathmlBuilder(group, style2) {
+      return new MathNode("mrow", [buildGroup$1(group.fragment, style2)]);
+    }
+  });
+  const ordGroup = (body) => {
+    return {
+      "type": "ordgroup",
+      "mode": "math",
+      "body": body,
+      "semisimple": true
+    };
+  };
+  const phantom = (body, type) => {
+    return {
+      "type": type,
+      "mode": "math",
+      "body": ordGroup(body)
+    };
+  };
+  const arrayNode = (body, numCols, arraycolsep) => {
+    return {
+      type: "array",
+      mode: "math",
+      body,
+      cols: new Array(numCols).fill({ type: "align", align: "c" }),
+      rowGaps: new Array(body.length - 1).fill(null),
+      hLinesBeforeRow: new Array(body.length + 1).fill().map(() => []),
+      envClasses: [],
+      scriptLevel: "text",
+      arraystretch: 1,
+      labels: new Array(body.length).fill(""),
+      arraycolsep
+    };
+  };
+  const overset = (baseBody, sup) => {
+    return {
+      type: "supsub",
+      mode: "math",
+      stack: true,
+      base: {
+        type: "op",
+        // The base of a TeX \overset
+        mode: "math",
+        limits: true,
+        alwaysHandleSupSub: true,
+        parentIsSupSub: true,
+        symbol: false,
+        suppressBaseShift: true,
+        body: baseBody
+      },
+      sup: {
+        type: "styling",
+        mode: "math",
+        scriptLevel: "text",
+        // Must set this explicitly.
+        body: [sup]
+        // Default level is "script".
+      },
+      sub: null
+    };
+  };
+  const bordermatrixParseTree = (matrix, delimiters2) => {
+    const body = matrix.body;
+    const topLeft = body[0].shift();
+    const hasTopLeft = Boolean(topLeft && topLeft.body && topLeft.body.length > 0);
+    const leftColumnBody = new Array(body.length - 1).fill().map(() => []);
+    for (let i = 1; i < body.length; i++) {
+      leftColumnBody[i - 1].push(body[i].shift());
+      const phantomBody = [];
+      for (let j = 0; j < body[i].length; j++) {
+        phantomBody.push(body[i][j]);
+      }
+      leftColumnBody[i - 1].push(phantom(phantomBody, "vphantom"));
+    }
+    const topRowBody = new Array(body.length).fill().map(() => []);
+    for (let j = 0; j < body[0].length; j++) {
+      topRowBody[0].push(body[0][j]);
+    }
+    const leftTopBody = new Array(body.length).fill().map(() => []);
+    if (hasTopLeft) {
+      leftTopBody[0].push(topLeft);
+      leftTopBody[0].push(phantom(topRowBody[0].slice(), "vphantom"));
+      for (let i = 1; i < body.length; i++) {
+        const label = leftColumnBody[i - 1][0];
+        leftTopBody[i].push(phantom(label ? label.body : [], "hphantom"));
+        leftTopBody[i].push(phantom([], "hphantom"));
+      }
+      if (topRowBody[0].length > 0) {
+        topRowBody[0][0] = ordGroup([topRowBody[0][0], phantom([topLeft], "vphantom")]);
+      }
+    }
+    for (let i = 1; i < body.length; i++) {
+      for (let j = 0; j < body[0].length; j++) {
+        topRowBody[i].push(phantom(body[i][j].body, "hphantom"));
+      }
+    }
+    for (let j = 0; j < body[0].length; j++) {
+      body[0][j] = phantom(body[0][j].body, "hphantom");
+    }
+    const leftColumn = arrayNode(leftColumnBody, 1, { "number": 0.04, unit: "em" });
+    const topRow = arrayNode(topRowBody, topRowBody.length, null);
+    const container = {
+      type: "leftright",
+      mode: "math",
+      body: [matrix],
+      left: delimiters2 ? delimiters2[0] : "(",
+      right: delimiters2 ? delimiters2[1] : ")",
+      rightColor: void 0
+    };
+    const mover = overset([container], topRow);
+    if (!hasTopLeft) {
+      return ordGroup([leftColumn, mover]);
+    }
+    const leftTop = arrayNode(leftTopBody, 1, { "number": 0.04, unit: "em" });
+    const leftBase = ordGroup([leftColumn, phantom([container], "vphantom")]);
+    const leftMover = overset([leftBase], leftTop);
+    return ordGroup([leftMover, mover]);
+  };
+  class SourceLocation {
+    constructor(lexer, start, end) {
+      this.lexer = lexer;
+      this.start = start;
+      this.end = end;
+    }
+    /**
+     * Merges two `SourceLocation`s from location providers, given they are
+     * provided in order of appearance.
+     * - Returns the first one's location if only the first is provided.
+     * - Returns a merged range of the first and the last if both are provided
+     *   and their lexers match.
+     * - Otherwise, returns null.
+     */
+    static range(first, second) {
+      if (!second) {
+        return first && first.loc;
+      } else if (!first || !first.loc || !second.loc || first.loc.lexer !== second.loc.lexer) {
+        return null;
+      } else {
+        return new SourceLocation(first.loc.lexer, first.loc.start, second.loc.end);
+      }
+    }
+  }
+  class Token {
+    constructor(text2, loc) {
+      this.text = text2;
+      this.loc = loc;
+    }
+    /**
+     * Given a pair of tokens (this and endToken), compute a `Token` encompassing
+     * the whole input range enclosed by these two.
+     */
+    range(endToken, text2) {
+      return new Token(text2, SourceLocation.range(this, endToken));
+    }
+  }
+  const StyleLevel = {
+    DISPLAY: 0,
+    TEXT: 1,
+    SCRIPT: 2,
+    SCRIPTSCRIPT: 3
+  };
+  const _macros = /* @__PURE__ */ Object.create(null);
+  function defineMacro(name, body) {
+    _macros[name] = body;
+  }
+  const macros = _macros;
+  defineMacro("\\noexpand", function(context2) {
+    const t = context2.popToken();
+    if (context2.isExpandable(t.text)) {
+      t.noexpand = true;
+      t.treatAsRelax = true;
+    }
+    return { tokens: [t], numArgs: 0 };
+  });
+  defineMacro("\\expandafter", function(context2) {
+    const t = context2.popToken();
+    context2.expandOnce(true);
+    return { tokens: [t], numArgs: 0 };
+  });
+  defineMacro("\\@firstoftwo", function(context2) {
+    const args = context2.consumeArgs(2);
+    return { tokens: args[0], numArgs: 0 };
+  });
+  defineMacro("\\@secondoftwo", function(context2) {
+    const args = context2.consumeArgs(2);
+    return { tokens: args[1], numArgs: 0 };
+  });
+  defineMacro("\\@ifnextchar", function(context2) {
+    const args = context2.consumeArgs(3);
+    context2.consumeSpaces();
+    const nextToken = context2.future();
+    if (args[0].length === 1 && args[0][0].text === nextToken.text) {
+      return { tokens: args[1], numArgs: 0 };
+    } else {
+      return { tokens: args[2], numArgs: 0 };
+    }
+  });
+  defineMacro("\\@ifstar", "\\@ifnextchar *{\\@firstoftwo{#1}}");
+  defineMacro("\\TextOrMath", function(context2) {
+    const args = context2.consumeArgs(2);
+    if (context2.mode === "text") {
+      return { tokens: args[0], numArgs: 0 };
+    } else {
+      return { tokens: args[1], numArgs: 0 };
+    }
+  });
+  const stringFromArg = (arg) => {
+    let str = "";
+    for (let i = arg.length - 1; i > -1; i--) {
+      str += arg[i].text;
+    }
+    return str;
+  };
+  const digitToNumber = {
+    0: 0,
+    1: 1,
+    2: 2,
+    3: 3,
+    4: 4,
+    5: 5,
+    6: 6,
+    7: 7,
+    8: 8,
+    9: 9,
+    a: 10,
+    A: 10,
+    b: 11,
+    B: 11,
+    c: 12,
+    C: 12,
+    d: 13,
+    D: 13,
+    e: 14,
+    E: 14,
+    f: 15,
+    F: 15
+  };
+  const nextCharNumber = (context2) => {
+    const numStr = context2.future().text;
+    if (numStr === "EOF") {
+      return [null, ""];
+    }
+    return [digitToNumber[numStr.charAt(0)], numStr];
+  };
+  const appendCharNumbers = (number, numStr, base) => {
+    for (let i = 1; i < numStr.length; i++) {
+      const digit = digitToNumber[numStr.charAt(i)];
+      number *= base;
+      number += digit;
+    }
+    return number;
+  };
+  defineMacro("\\char", function(context2) {
+    let token = context2.popToken();
+    let base;
+    let number = "";
+    if (token.text === "'") {
+      base = 8;
+      token = context2.popToken();
+    } else if (token.text === '"') {
+      base = 16;
+      token = context2.popToken();
+    } else if (token.text === "`") {
+      token = context2.popToken();
+      if (token.text[0] === "\\") {
+        number = token.text.charCodeAt(1);
+      } else if (token.text === "EOF") {
+        throw new ParseError("\\char` missing argument");
+      } else {
+        number = token.text.charCodeAt(0);
+      }
+    } else {
+      base = 10;
+    }
+    if (base) {
+      let numStr = token.text;
+      number = digitToNumber[numStr.charAt(0)];
+      if (number == null || number >= base) {
+        throw new ParseError(`Invalid base-${base} digit ${token.text}`);
+      }
+      number = appendCharNumbers(number, numStr, base);
+      let digit;
+      [digit, numStr] = nextCharNumber(context2);
+      while (digit != null && digit < base) {
+        number *= base;
+        number += digit;
+        number = appendCharNumbers(number, numStr, base);
+        context2.popToken();
+        [digit, numStr] = nextCharNumber(context2);
+      }
+    }
+    return `\\@char{${number}}`;
+  });
+  function recreateArgStr(context2) {
+    const tokens = context2.consumeArgs(1)[0];
+    let str = "";
+    let expectedLoc = tokens[tokens.length - 1].loc.start;
+    for (let i = tokens.length - 1; i >= 0; i--) {
+      const actualLoc = tokens[i].loc.start;
+      if (actualLoc > expectedLoc) {
+        str += " ";
+        expectedLoc = actualLoc;
+      }
+      str += tokens[i].text;
+      expectedLoc += tokens[i].text.length;
+    }
+    return str;
+  }
+  defineMacro("\\surd", "\\sqrt{\\vphantom{|}}");
+  defineMacro("⊕", "\\oplus");
+  defineMacro("\\long", "");
+  defineMacro("\\bgroup", "{");
+  defineMacro("\\egroup", "}");
+  defineMacro("~", "\\nobreakspace");
+  defineMacro("\\lq", "`");
+  defineMacro("\\rq", "'");
+  defineMacro("\\aa", "\\r a");
+  defineMacro("\\Bbbk", "\\Bbb{k}");
+  defineMacro("\\mathstrut", "\\vphantom{(}");
+  defineMacro("\\underbar", "\\underline{\\text{#1}}");
+  defineMacro("\\vdots", "{\\varvdots\\rule{0pt}{15pt}}");
+  defineMacro("⋮", "\\vdots");
+  defineMacro("\\arraystretch", "1");
+  defineMacro("\\arraycolsep", "6pt");
+  defineMacro("\\substack", "\\begin{subarray}{c}#1\\end{subarray}");
+  defineMacro("\\iff", "\\DOTSB\\;\\Longleftrightarrow\\;");
+  defineMacro("\\implies", "\\DOTSB\\;\\Longrightarrow\\;");
+  defineMacro("\\impliedby", "\\DOTSB\\;\\Longleftarrow\\;");
+  const dotsByToken = {
+    ",": "\\dotsc",
+    "\\not": "\\dotsb",
+    // \keybin@ checks for the following:
+    "+": "\\dotsb",
+    "=": "\\dotsb",
+    "<": "\\dotsb",
+    ">": "\\dotsb",
+    "-": "\\dotsb",
+    "*": "\\dotsb",
+    ":": "\\dotsb",
+    // Symbols whose definition starts with \DOTSB:
+    "\\DOTSB": "\\dotsb",
+    "\\coprod": "\\dotsb",
+    "\\bigvee": "\\dotsb",
+    "\\bigwedge": "\\dotsb",
+    "\\biguplus": "\\dotsb",
+    "\\bigcap": "\\dotsb",
+    "\\bigcup": "\\dotsb",
+    "\\prod": "\\dotsb",
+    "\\sum": "\\dotsb",
+    "\\bigotimes": "\\dotsb",
+    "\\bigoplus": "\\dotsb",
+    "\\bigodot": "\\dotsb",
+    "\\bigsqcap": "\\dotsb",
+    "\\bigsqcup": "\\dotsb",
+    "\\bigtimes": "\\dotsb",
+    "\\And": "\\dotsb",
+    "\\longrightarrow": "\\dotsb",
+    "\\Longrightarrow": "\\dotsb",
+    "\\longleftarrow": "\\dotsb",
+    "\\Longleftarrow": "\\dotsb",
+    "\\longleftrightarrow": "\\dotsb",
+    "\\Longleftrightarrow": "\\dotsb",
+    "\\mapsto": "\\dotsb",
+    "\\longmapsto": "\\dotsb",
+    "\\hookrightarrow": "\\dotsb",
+    "\\doteq": "\\dotsb",
+    // Symbols whose definition starts with \mathbin:
+    "\\mathbin": "\\dotsb",
+    // Symbols whose definition starts with \mathrel:
+    "\\mathrel": "\\dotsb",
+    "\\relbar": "\\dotsb",
+    "\\Relbar": "\\dotsb",
+    "\\xrightarrow": "\\dotsb",
+    "\\xleftarrow": "\\dotsb",
+    // Symbols whose definition starts with \DOTSI:
+    "\\DOTSI": "\\dotsi",
+    "\\int": "\\dotsi",
+    "\\oint": "\\dotsi",
+    "\\iint": "\\dotsi",
+    "\\iiint": "\\dotsi",
+    "\\iiiint": "\\dotsi",
+    // Symbols whose definition starts with \DOTSX:
+    "\\DOTSX": "\\dotsx"
+  };
+  defineMacro("\\dots", function(context2) {
+    let thedots = "\\dotso";
+    const next = context2.expandAfterFuture().text;
+    if (next in dotsByToken) {
+      thedots = dotsByToken[next];
+    } else if (next.slice(0, 4) === "\\not") {
+      thedots = "\\dotsb";
+    } else if (next in symbols.math) {
+      if (["bin", "rel"].includes(symbols.math[next].group)) {
+        thedots = "\\dotsb";
+      }
+    }
+    return thedots;
+  });
+  defineMacro("\\dotsb", "\\cdots");
+  defineMacro("\\dotsm", "\\cdots");
+  defineMacro("\\dotsi", "\\!\\cdots");
+  defineMacro("\\idotsint", "\\int\\!\\cdots\\!\\int");
+  defineMacro("\\dotsx", "\\ldots\\,");
+  defineMacro("\\DOTSI", "\\relax");
+  defineMacro("\\DOTSB", "\\relax");
+  defineMacro("\\DOTSX", "\\relax");
+  defineMacro("\\tmspace", "\\TextOrMath{\\kern#1#3}{\\mskip#1#2}\\relax");
+  defineMacro("\\,", "{\\tmspace+{3mu}{.1667em}}");
+  defineMacro("\\thinspace", "\\,");
+  defineMacro("\\>", "\\mskip{4mu}");
+  defineMacro("\\:", "{\\tmspace+{4mu}{.2222em}}");
+  defineMacro("\\medspace", "\\:");
+  defineMacro("\\;", "{\\tmspace+{5mu}{.2777em}}");
+  defineMacro("\\thickspace", "\\;");
+  defineMacro("\\!", "{\\tmspace-{3mu}{.1667em}}");
+  defineMacro("\\negthinspace", "\\!");
+  defineMacro("\\negmedspace", "{\\tmspace-{4mu}{.2222em}}");
+  defineMacro("\\negthickspace", "{\\tmspace-{5mu}{.277em}}");
+  defineMacro("\\enspace", "\\kern.5em ");
+  defineMacro("\\enskip", "\\hskip.5em\\relax");
+  defineMacro("\\quad", "\\hskip1em\\relax");
+  defineMacro("\\qquad", "\\hskip2em\\relax");
+  defineMacro("\\AA", "\\TextOrMath{\\Angstrom}{\\mathring{A}}\\relax");
+  defineMacro("\\tag", "\\@ifstar\\tag@literal\\tag@paren");
+  defineMacro("\\tag@paren", "\\tag@literal{({#1})}");
+  defineMacro("\\tag@literal", (context2) => {
+    if (context2.macros.get("\\df@tag")) {
+      throw new ParseError("Multiple \\tag");
+    }
+    return "\\gdef\\df@tag{\\text{#1}}";
+  });
+  defineMacro("\\notag", "\\nonumber");
+  defineMacro("\\nonumber", "\\gdef\\@eqnsw{0}");
+  defineMacro("\\bmod", "\\mathbin{\\text{mod}}");
+  defineMacro(
+    "\\pod",
+    "\\allowbreak\\mathchoice{\\mkern18mu}{\\mkern8mu}{\\mkern8mu}{\\mkern8mu}(#1)"
+  );
+  defineMacro("\\pmod", "\\pod{{\\rm mod}\\mkern6mu#1}");
+  defineMacro(
+    "\\mod",
+    "\\allowbreak\\mathchoice{\\mkern18mu}{\\mkern12mu}{\\mkern12mu}{\\mkern12mu}{\\rm mod}\\,\\,#1"
+  );
+  defineMacro("\\newline", "\\\\\\relax");
+  defineMacro("\\TeX", "\\textrm{T}\\kern-.1667em\\raisebox{-.5ex}{E}\\kern-.125em\\textrm{X}");
+  defineMacro(
+    "\\LaTeX",
+    "\\textrm{L}\\kern-.35em\\raisebox{0.2em}{\\scriptstyle A}\\kern-.15em\\TeX"
+  );
+  defineMacro(
+    "\\Temml",
+    // eslint-disable-next-line max-len
+    "\\textrm{T}\\kern-0.2em\\lower{0.2em}{\\textrm{E}}\\kern-0.08em{\\textrm{M}\\kern-0.08em\\raise{0.2em}\\textrm{M}\\kern-0.08em\\textrm{L}}"
+  );
+  defineMacro("\\hspace", "\\@ifstar\\@hspacer\\@hspace");
+  defineMacro("\\@hspace", "\\hskip #1\\relax");
+  defineMacro("\\@hspacer", "\\rule{0pt}{0pt}\\hskip #1\\relax");
+  defineMacro("\\colon", `\\mathpunct{\\char"3a}`);
+  defineMacro("\\prescript", "\\pres@cript{^{#1}_{#2}}{}{#3}");
+  defineMacro("\\ordinarycolon", `\\char"3a`);
+  defineMacro("\\vcentcolon", "\\mathrel{\\raisebox{0.035em}{\\ordinarycolon}}");
+  defineMacro("\\coloneq", '\\mathrel{\\raisebox{0.035em}{\\ordinarycolon}\\char"2212}');
+  defineMacro("\\Coloneq", '\\mathrel{\\char"2237\\char"2212}');
+  defineMacro("\\Eqqcolon", '\\mathrel{\\char"3d\\char"2237}');
+  defineMacro("\\Eqcolon", '\\mathrel{\\char"2212\\char"2237}');
+  defineMacro("\\colonapprox", '\\mathrel{\\raisebox{0.035em}{\\ordinarycolon}\\char"2248}');
+  defineMacro("\\Colonapprox", '\\mathrel{\\char"2237\\char"2248}');
+  defineMacro("\\colonsim", '\\mathrel{\\raisebox{0.035em}{\\ordinarycolon}\\char"223c}');
+  defineMacro("\\Colonsim", '\\mathrel{\\raisebox{0.035em}{\\ordinarycolon}\\char"223c}');
+  defineMacro("\\ratio", "\\vcentcolon");
+  defineMacro("\\coloncolon", "\\dblcolon");
+  defineMacro("\\colonequals", "\\coloneqq");
+  defineMacro("\\coloncolonequals", "\\Coloneqq");
+  defineMacro("\\equalscolon", "\\eqqcolon");
+  defineMacro("\\equalscoloncolon", "\\Eqqcolon");
+  defineMacro("\\colonminus", "\\coloneq");
+  defineMacro("\\coloncolonminus", "\\Coloneq");
+  defineMacro("\\minuscolon", "\\eqcolon");
+  defineMacro("\\minuscoloncolon", "\\Eqcolon");
+  defineMacro("\\coloncolonapprox", "\\Colonapprox");
+  defineMacro("\\coloncolonsim", "\\Colonsim");
+  defineMacro("\\notni", "\\mathrel{\\char`∌}");
+  defineMacro("\\limsup", "\\DOTSB\\operatorname*{lim\\,sup}");
+  defineMacro("\\liminf", "\\DOTSB\\operatorname*{lim\\,inf}");
+  defineMacro("\\injlim", "\\DOTSB\\operatorname*{inj\\,lim}");
+  defineMacro("\\projlim", "\\DOTSB\\operatorname*{proj\\,lim}");
+  defineMacro("\\varlimsup", "\\DOTSB\\operatorname*{\\overline{\\text{lim}}}");
+  defineMacro("\\varliminf", "\\DOTSB\\operatorname*{\\underline{\\text{lim}}}");
+  defineMacro("\\varinjlim", "\\DOTSB\\operatorname*{\\underrightarrow{\\text{lim}}}");
+  defineMacro("\\varprojlim", "\\DOTSB\\operatorname*{\\underleftarrow{\\text{lim}}}");
+  defineMacro("\\centerdot", "{\\medspace\\rule{0.167em}{0.189em}\\medspace}");
+  defineMacro("\\argmin", "\\DOTSB\\operatorname*{arg\\,min}");
+  defineMacro("\\argmax", "\\DOTSB\\operatorname*{arg\\,max}");
+  defineMacro("\\plim", "\\DOTSB\\operatorname*{plim}");
+  defineMacro("\\leftmodels", "\\mathop{\\reflectbox{$\\models$}}");
+  defineMacro("\\bra", "\\mathinner{\\langle{#1}|}");
+  defineMacro("\\ket", "\\mathinner{|{#1}\\rangle}");
+  defineMacro("\\braket", "\\mathinner{\\langle{#1}\\rangle}");
+  defineMacro("\\Bra", "\\left\\langle#1\\right|");
+  defineMacro("\\Ket", "\\left|#1\\right\\rangle");
+  const replaceVert = (argStr, match) => {
+    const ch = match[0] === "|" ? "\\vert" : "\\Vert";
+    const replaceStr = `}\\,\\middle${ch}\\,{`;
+    return argStr.slice(0, match.index) + replaceStr + argStr.slice(match.index + match[0].length);
+  };
+  defineMacro("\\Braket", function(context2) {
+    let argStr = recreateArgStr(context2);
+    const regEx = /\|\||\||\\\|/g;
+    let match;
+    while ((match = regEx.exec(argStr)) !== null) {
+      argStr = replaceVert(argStr, match);
+    }
+    return "\\left\\langle{" + argStr + "}\\right\\rangle";
+  });
+  defineMacro("\\Set", function(context2) {
+    let argStr = recreateArgStr(context2);
+    const match = /\|\||\||\\\|/.exec(argStr);
+    if (match) {
+      argStr = replaceVert(argStr, match);
+    }
+    return "\\left\\{\\:{" + argStr + "}\\:\\right\\}";
+  });
+  defineMacro("\\set", function(context2) {
+    const argStr = recreateArgStr(context2);
+    return "\\{{" + argStr.replace(/\|/, "}\\mid{") + "}\\}";
+  });
+  defineMacro("\\angln", "{\\angl n}");
+  defineMacro("\\odv", "\\@ifstar\\odv@next\\odv@numerator");
+  defineMacro("\\odv@numerator", "\\frac{\\mathrm{d}#1}{\\mathrm{d}#2}");
+  defineMacro("\\odv@next", "\\frac{\\mathrm{d}}{\\mathrm{d}#2}#1");
+  defineMacro("\\pdv", "\\@ifstar\\pdv@next\\pdv@numerator");
+  const pdvHelper = (args) => {
+    const numerator = stringFromArg(args[0]);
+    const denoms = stringFromArg(args[1]).split(",");
+    const power = String(denoms.length);
+    const numOp = power === "1" ? "\\partial" : `\\partial^${power}`;
+    let denominator = "";
+    denoms.map((e) => {
+      denominator += "\\partial " + e.trim() + "\\,";
+    });
+    return [numerator, numOp, denominator.replace(/\\,$/, "")];
+  };
+  defineMacro("\\pdv@numerator", function(context2) {
+    const [numerator, numOp, denominator] = pdvHelper(context2.consumeArgs(2));
+    return `\\frac{${numOp} ${numerator}}{${denominator}}`;
+  });
+  defineMacro("\\pdv@next", function(context2) {
+    const [numerator, numOp, denominator] = pdvHelper(context2.consumeArgs(2));
+    return `\\frac{${numOp}}{${denominator}} ${numerator}`;
+  });
+  defineMacro("\\upalpha", "\\up@greek{\\alpha}");
+  defineMacro("\\upbeta", "\\up@greek{\\beta}");
+  defineMacro("\\upgamma", "\\up@greek{\\gamma}");
+  defineMacro("\\updelta", "\\up@greek{\\delta}");
+  defineMacro("\\upepsilon", "\\up@greek{\\epsilon}");
+  defineMacro("\\upzeta", "\\up@greek{\\zeta}");
+  defineMacro("\\upeta", "\\up@greek{\\eta}");
+  defineMacro("\\uptheta", "\\up@greek{\\theta}");
+  defineMacro("\\upiota", "\\up@greek{\\iota}");
+  defineMacro("\\upkappa", "\\up@greek{\\kappa}");
+  defineMacro("\\uplambda", "\\up@greek{\\lambda}");
+  defineMacro("\\upmu", "\\up@greek{\\mu}");
+  defineMacro("\\upnu", "\\up@greek{\\nu}");
+  defineMacro("\\upxi", "\\up@greek{\\xi}");
+  defineMacro("\\upomicron", "\\up@greek{\\omicron}");
+  defineMacro("\\uppi", "\\up@greek{\\pi}");
+  defineMacro("\\upalpha", "\\up@greek{\\alpha}");
+  defineMacro("\\uprho", "\\up@greek{\\rho}");
+  defineMacro("\\upsigma", "\\up@greek{\\sigma}");
+  defineMacro("\\uptau", "\\up@greek{\\tau}");
+  defineMacro("\\upupsilon", "\\up@greek{\\upsilon}");
+  defineMacro("\\upphi", "\\up@greek{\\phi}");
+  defineMacro("\\upchi", "\\up@greek{\\chi}");
+  defineMacro("\\uppsi", "\\up@greek{\\psi}");
+  defineMacro("\\upomega", "\\up@greek{\\omega}");
+  defineMacro("\\invamp", '\\mathbin{\\char"214b}');
+  defineMacro("\\parr", '\\mathbin{\\char"214b}');
+  defineMacro("\\upand", '\\mathbin{\\char"214b}');
+  defineMacro("\\with", '\\mathbin{\\char"26}');
+  defineMacro("\\multimapinv", '\\mathrel{\\char"27dc}');
+  defineMacro("\\multimapboth", '\\mathrel{\\char"29df}');
+  defineMacro("\\scoh", '{\\mkern5mu\\char"2322\\mkern5mu}');
+  defineMacro("\\sincoh", '{\\mkern5mu\\char"2323\\mkern5mu}');
+  defineMacro("\\coh", `{\\mkern5mu\\rule{}{0.7em}\\mathrlap{\\smash{\\raise2mu{\\char"2322}}}
+{\\smash{\\lower4mu{\\char"2323}}}\\mkern5mu}`);
+  defineMacro("\\incoh", `{\\mkern5mu\\rule{}{0.7em}\\mathrlap{\\smash{\\raise2mu{\\char"2323}}}
+{\\smash{\\lower4mu{\\char"2322}}}\\mkern5mu}`);
+  defineMacro("\\standardstate", "\\text{\\tiny\\char`⦵}");
+  defineMacro("\\ce", function(context2) {
+    return chemParse(context2.consumeArgs(1)[0], "ce");
+  });
+  defineMacro("\\pu", function(context2) {
+    return chemParse(context2.consumeArgs(1)[0], "pu");
+  });
+  defineMacro("\\uniDash", `{\\rule{0.672em}{0.06em}}`);
+  defineMacro("\\triDash", `{\\rule{0.15em}{0.06em}\\kern2mu\\rule{0.15em}{0.06em}\\kern2mu\\rule{0.15em}{0.06em}}`);
+  defineMacro("\\tripleDash", `\\kern0.075em\\raise0.25em{\\triDash}\\kern0.075em`);
+  defineMacro("\\tripleDashOverLine", `\\kern0.075em\\mathrlap{\\raise0.125em{\\uniDash}}\\raise0.34em{\\triDash}\\kern0.075em`);
+  defineMacro("\\tripleDashOverDoubleLine", `\\kern0.075em\\mathrlap{\\mathrlap{\\raise0.48em{\\triDash}}\\raise0.27em{\\uniDash}}{\\raise0.05em{\\uniDash}}\\kern0.075em`);
+  defineMacro("\\tripleDashBetweenDoubleLine", `\\kern0.075em\\mathrlap{\\mathrlap{\\raise0.48em{\\uniDash}}\\raise0.27em{\\triDash}}{\\raise0.05em{\\uniDash}}\\kern0.075em`);
+  var chemParse = function(tokens, stateMachine) {
+    var str = "";
+    var expectedLoc = tokens.length && tokens[tokens.length - 1].loc.start;
+    for (var i = tokens.length - 1; i >= 0; i--) {
+      if (tokens[i].loc.start > expectedLoc) {
+        str += " ";
+        expectedLoc = tokens[i].loc.start;
+      }
+      str += tokens[i].text;
+      expectedLoc += tokens[i].text.length;
+    }
+    var tex = texify.go(mhchemParser.go(str, stateMachine));
+    return tex;
+  };
+  var mhchemParser = {
+    //
+    // Parses mchem \ce syntax
+    //
+    // Call like
+    //   go("H2O");
+    //
+    go: function(input, stateMachine) {
+      if (!input) {
+        return [];
+      }
+      if (stateMachine === void 0) {
+        stateMachine = "ce";
+      }
+      var state = "0";
+      var buffer = {};
+      buffer["parenthesisLevel"] = 0;
+      input = input.replace(/\n/g, " ");
+      input = input.replace(/[\u2212\u2013\u2014\u2010]/g, "-");
+      input = input.replace(/[\u2026]/g, "...");
+      var lastInput;
+      var watchdog = 10;
+      var output = [];
+      while (true) {
+        if (lastInput !== input) {
+          watchdog = 10;
+          lastInput = input;
+        } else {
+          watchdog--;
+        }
+        var machine = mhchemParser.stateMachines[stateMachine];
+        var t = machine.transitions[state] || machine.transitions["*"];
+        iterateTransitions:
+          for (var i = 0; i < t.length; i++) {
+            var matches = mhchemParser.patterns.match_(t[i].pattern, input);
+            if (matches) {
+              var task = t[i].task;
+              for (var iA = 0; iA < task.action_.length; iA++) {
+                var o;
+                if (machine.actions[task.action_[iA].type_]) {
+                  o = machine.actions[task.action_[iA].type_](buffer, matches.match_, task.action_[iA].option);
+                } else if (mhchemParser.actions[task.action_[iA].type_]) {
+                  o = mhchemParser.actions[task.action_[iA].type_](buffer, matches.match_, task.action_[iA].option);
+                } else {
+                  throw ["MhchemBugA", "mhchem bug A. Please report. (" + task.action_[iA].type_ + ")"];
+                }
+                mhchemParser.concatArray(output, o);
+              }
+              state = task.nextState || state;
+              if (input.length > 0) {
+                if (!task.revisit) {
+                  input = matches.remainder;
+                }
+                if (!task.toContinue) {
+                  break iterateTransitions;
+                }
+              } else {
+                return output;
+              }
+            }
+          }
+        if (watchdog <= 0) {
+          throw ["MhchemBugU", "mhchem bug U. Please report."];
+        }
+      }
+    },
+    concatArray: function(a, b) {
+      if (b) {
+        if (Array.isArray(b)) {
+          for (var iB = 0; iB < b.length; iB++) {
+            a.push(b[iB]);
+          }
+        } else {
+          a.push(b);
+        }
+      }
+    },
+    patterns: {
+      //
+      // Matching patterns
+      // either regexps or function that return null or {match_:"a", remainder:"bc"}
+      //
+      patterns: {
+        // property names must not look like integers ("2") for correct property traversal order, later on
+        "empty": /^$/,
+        "else": /^./,
+        "else2": /^./,
+        "space": /^\s/,
+        "space A": /^\s(?=[A-Z\\$])/,
+        "space$": /^\s$/,
+        "a-z": /^[a-z]/,
+        "x": /^x/,
+        "x$": /^x$/,
+        "i$": /^i$/,
+        "letters": /^(?:[a-zA-Z\u03B1-\u03C9\u0391-\u03A9?@]|(?:\\(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega)(?:\s+|\{\}|(?![a-zA-Z]))))+/,
+        "\\greek": /^\\(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Upsilon|Phi|Psi|Omega)(?:\s+|\{\}|(?![a-zA-Z]))/,
+        "one lowercase latin letter $": /^(?:([a-z])(?:$|[^a-zA-Z]))$/,
+        "$one lowercase latin letter$ $": /^\$(?:([a-z])(?:$|[^a-zA-Z]))\$$/,
+        "one lowercase greek letter $": /^(?:\$?[\u03B1-\u03C9]\$?|\$?\\(?:alpha|beta|gamma|delta|epsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|omicron|pi|rho|sigma|tau|upsilon|phi|chi|psi|omega)\s*\$?)(?:\s+|\{\}|(?![a-zA-Z]))$/,
+        "digits": /^[0-9]+/,
+        "-9.,9": /^[+\-]?(?:[0-9]+(?:[,.][0-9]+)?|[0-9]*(?:\.[0-9]+))/,
+        "-9.,9 no missing 0": /^[+\-]?[0-9]+(?:[.,][0-9]+)?/,
+        "(-)(9.,9)(e)(99)": function(input) {
+          var m = input.match(/^(\+\-|\+\/\-|\+|\-|\\pm\s?)?([0-9]+(?:[,.][0-9]+)?|[0-9]*(?:\.[0-9]+))?(\((?:[0-9]+(?:[,.][0-9]+)?|[0-9]*(?:\.[0-9]+))\))?(?:([eE]|\s*(\*|x|\\times|\u00D7)\s*10\^)([+\-]?[0-9]+|\{[+\-]?[0-9]+\}))?/);
+          if (m && m[0]) {
+            return { match_: m.splice(1), remainder: input.substr(m[0].length) };
+          }
+          return null;
+        },
+        "(-)(9)^(-9)": function(input) {
+          var m = input.match(/^(\+\-|\+\/\-|\+|\-|\\pm\s?)?([0-9]+(?:[,.][0-9]+)?|[0-9]*(?:\.[0-9]+)?)\^([+\-]?[0-9]+|\{[+\-]?[0-9]+\})/);
+          if (m && m[0]) {
+            return { match_: m.splice(1), remainder: input.substr(m[0].length) };
+          }
+          return null;
+        },
+        "state of aggregation $": function(input) {
+          var a = mhchemParser.patterns.findObserveGroups(input, "", /^\([a-z]{1,3}(?=[\),])/, ")", "");
+          if (a && a.remainder.match(/^($|[\s,;\)\]\}])/)) {
+            return a;
+          }
+          var m = input.match(/^(?:\((?:\\ca\s?)?\$[amothc]\$\))/);
+          if (m) {
+            return { match_: m[0], remainder: input.substr(m[0].length) };
+          }
+          return null;
+        },
+        "_{(state of aggregation)}$": /^_\{(\([a-z]{1,3}\))\}/,
+        "{[(": /^(?:\\\{|\[|\()/,
+        ")]}": /^(?:\)|\]|\\\})/,
+        ", ": /^[,;]\s*/,
+        ",": /^[,;]/,
+        ".": /^[.]/,
+        ". ": /^([.\u22C5\u00B7\u2022])\s*/,
+        "...": /^\.\.\.(?=$|[^.])/,
+        "* ": /^([*])\s*/,
+        "^{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "^{", "", "", "}");
+        },
+        "^($...$)": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "^", "$", "$", "");
+        },
+        "^a": /^\^([0-9]+|[^\\_])/,
+        "^\\x{}{}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "^", /^\\[a-zA-Z]+\{/, "}", "", "", "{", "}", "", true);
+        },
+        "^\\x{}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "^", /^\\[a-zA-Z]+\{/, "}", "");
+        },
+        "^\\x": /^\^(\\[a-zA-Z]+)\s*/,
+        "^(-1)": /^\^(-?\d+)/,
+        "'": /^'/,
+        "_{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "_{", "", "", "}");
+        },
+        "_($...$)": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "_", "$", "$", "");
+        },
+        "_9": /^_([+\-]?[0-9]+|[^\\])/,
+        "_\\x{}{}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "_", /^\\[a-zA-Z]+\{/, "}", "", "", "{", "}", "", true);
+        },
+        "_\\x{}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "_", /^\\[a-zA-Z]+\{/, "}", "");
+        },
+        "_\\x": /^_(\\[a-zA-Z]+)\s*/,
+        "^_": /^(?:\^(?=_)|\_(?=\^)|[\^_]$)/,
+        "{}": /^\{\}/,
+        "{...}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "", "{", "}", "");
+        },
+        "{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "{", "", "", "}");
+        },
+        "$...$": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "", "$", "$", "");
+        },
+        "${(...)}$": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "${", "", "", "}$");
+        },
+        "$(...)$": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "$", "", "", "$");
+        },
+        "=<>": /^[=<>]/,
+        "#": /^[#\u2261]/,
+        "+": /^\+/,
+        "-$": /^-(?=[\s_},;\]/]|$|\([a-z]+\))/,
+        // -space -, -; -] -/ -$ -state-of-aggregation
+        "-9": /^-(?=[0-9])/,
+        "- orbital overlap": /^-(?=(?:[spd]|sp)(?:$|[\s,;\)\]\}]))/,
+        "-": /^-/,
+        "pm-operator": /^(?:\\pm|\$\\pm\$|\+-|\+\/-)/,
+        "operator": /^(?:\+|(?:[\-=<>]|<<|>>|\\approx|\$\\approx\$)(?=\s|$|-?[0-9]))/,
+        "arrowUpDown": /^(?:v|\(v\)|\^|\(\^\))(?=$|[\s,;\)\]\}])/,
+        "\\bond{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\bond{", "", "", "}");
+        },
+        "->": /^(?:<->|<-->|->|<-|<=>>|<<=>|<=>|[\u2192\u27F6\u21CC])/,
+        "CMT": /^[CMT](?=\[)/,
+        "[(...)]": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "[", "", "", "]");
+        },
+        "1st-level escape": /^(&|\\\\|\\hline)\s*/,
+        "\\,": /^(?:\\[,\ ;:])/,
+        // \\x - but output no space before
+        "\\x{}{}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "", /^\\[a-zA-Z]+\{/, "}", "", "", "{", "}", "", true);
+        },
+        "\\x{}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "", /^\\[a-zA-Z]+\{/, "}", "");
+        },
+        "\\ca": /^\\ca(?:\s+|(?![a-zA-Z]))/,
+        "\\x": /^(?:\\[a-zA-Z]+\s*|\\[_&{}%])/,
+        "orbital": /^(?:[0-9]{1,2}[spdfgh]|[0-9]{0,2}sp)(?=$|[^a-zA-Z])/,
+        // only those with numbers in front, because the others will be formatted correctly anyway
+        "others": /^[\/~|]/,
+        "\\frac{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\frac{", "", "", "}", "{", "", "", "}");
+        },
+        "\\overset{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\overset{", "", "", "}", "{", "", "", "}");
+        },
+        "\\underset{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\underset{", "", "", "}", "{", "", "", "}");
+        },
+        "\\underbrace{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\underbrace{", "", "", "}_", "{", "", "", "}");
+        },
+        "\\color{(...)}0": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\color{", "", "", "}");
+        },
+        "\\color{(...)}{(...)}1": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\color{", "", "", "}", "{", "", "", "}");
+        },
+        "\\color(...){(...)}2": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\color", "\\", "", /^(?=\{)/, "{", "", "", "}");
+        },
+        "\\ce{(...)}": function(input) {
+          return mhchemParser.patterns.findObserveGroups(input, "\\ce{", "", "", "}");
+        },
+        "oxidation$": /^(?:[+-][IVX]+|\\pm\s*0|\$\\pm\$\s*0)$/,
+        "d-oxidation$": /^(?:[+-]?\s?[IVX]+|\\pm\s*0|\$\\pm\$\s*0)$/,
+        // 0 could be oxidation or charge
+        "roman numeral": /^[IVX]+/,
+        "1/2$": /^[+\-]?(?:[0-9]+|\$[a-z]\$|[a-z])\/[0-9]+(?:\$[a-z]\$|[a-z])?$/,
+        "amount": function(input) {
+          var match;
+          match = input.match(/^(?:(?:(?:\([+\-]?[0-9]+\/[0-9]+\)|[+\-]?(?:[0-9]+|\$[a-z]\$|[a-z])\/[0-9]+|[+\-]?[0-9]+[.,][0-9]+|[+\-]?\.[0-9]+|[+\-]?[0-9]+)(?:[a-z](?=\s*[A-Z]))?)|[+\-]?[a-z](?=\s*[A-Z])|\+(?!\s))/);
+          if (match) {
+            return { match_: match[0], remainder: input.substr(match[0].length) };
+          }
+          var a = mhchemParser.patterns.findObserveGroups(input, "", "$", "$", "");
+          if (a) {
+            match = a.match_.match(/^\$(?:\(?[+\-]?(?:[0-9]*[a-z]?[+\-])?[0-9]*[a-z](?:[+\-][0-9]*[a-z]?)?\)?|\+|-)\$$/);
+            if (match) {
+              return { match_: match[0], remainder: input.substr(match[0].length) };
+            }
+          }
+          return null;
+        },
+        "amount2": function(input) {
+          return this["amount"](input);
+        },
+        "(KV letters),": /^(?:[A-Z][a-z]{0,2}|i)(?=,)/,
+        "formula$": function(input) {
+          if (input.match(/^\([a-z]+\)$/)) {
+            return null;
+          }
+          var match = input.match(/^(?:[a-z]|(?:[0-9\ \+\-\,\.\(\)]+[a-z])+[0-9\ \+\-\,\.\(\)]*|(?:[a-z][0-9\ \+\-\,\.\(\)]+)+[a-z]?)$/);
+          if (match) {
+            return { match_: match[0], remainder: input.substr(match[0].length) };
+          }
+          return null;
+        },
+        "uprightEntities": /^(?:pH|pOH|pC|pK|iPr|iBu)(?=$|[^a-zA-Z])/,
+        "/": /^\s*(\/)\s*/,
+        "//": /^\s*(\/\/)\s*/,
+        "*": /^\s*[*.]\s*/
+      },
+      findObserveGroups: function(input, begExcl, begIncl, endIncl, endExcl, beg2Excl, beg2Incl, end2Incl, end2Excl, combine) {
+        var _match = function(input2, pattern) {
+          if (typeof pattern === "string") {
+            if (input2.indexOf(pattern) !== 0) {
+              return null;
+            }
+            return pattern;
+          } else {
+            var match2 = input2.match(pattern);
+            if (!match2) {
+              return null;
+            }
+            return match2[0];
+          }
+        };
+        var _findObserveGroups = function(input2, i, endChars) {
+          var braces = 0;
+          while (i < input2.length) {
+            var a = input2.charAt(i);
+            var match2 = _match(input2.substr(i), endChars);
+            if (match2 !== null && braces === 0) {
+              return { endMatchBegin: i, endMatchEnd: i + match2.length };
+            } else if (a === "{") {
+              braces++;
+            } else if (a === "}") {
+              if (braces === 0) {
+                throw ["ExtraCloseMissingOpen", "Extra close brace or missing open brace"];
+              } else {
+                braces--;
+              }
+            }
+            i++;
+          }
+          if (braces > 0) {
+            return null;
+          }
+          return null;
+        };
+        var match = _match(input, begExcl);
+        if (match === null) {
+          return null;
+        }
+        input = input.substr(match.length);
+        match = _match(input, begIncl);
+        if (match === null) {
+          return null;
+        }
+        var e = _findObserveGroups(input, match.length, endIncl || endExcl);
+        if (e === null) {
+          return null;
+        }
+        var match1 = input.substring(0, endIncl ? e.endMatchEnd : e.endMatchBegin);
+        if (!(beg2Excl || beg2Incl)) {
+          return {
+            match_: match1,
+            remainder: input.substr(e.endMatchEnd)
+          };
+        } else {
+          var group2 = this.findObserveGroups(input.substr(e.endMatchEnd), beg2Excl, beg2Incl, end2Incl, end2Excl);
+          if (group2 === null) {
+            return null;
+          }
+          var matchRet = [match1, group2.match_];
+          return {
+            match_: combine ? matchRet.join("") : matchRet,
+            remainder: group2.remainder
+          };
+        }
+      },
+      //
+      // Matching function
+      // e.g. match("a", input) will look for the regexp called "a" and see if it matches
+      // returns null or {match_:"a", remainder:"bc"}
+      //
+      match_: function(m, input) {
+        var pattern = mhchemParser.patterns.patterns[m];
+        if (pattern === void 0) {
+          throw ["MhchemBugP", "mhchem bug P. Please report. (" + m + ")"];
+        } else if (typeof pattern === "function") {
+          return mhchemParser.patterns.patterns[m](input);
+        } else {
+          var match = input.match(pattern);
+          if (match) {
+            var mm;
+            if (match[2]) {
+              mm = [match[1], match[2]];
+            } else if (match[1]) {
+              mm = match[1];
+            } else {
+              mm = match[0];
+            }
+            return { match_: mm, remainder: input.substr(match[0].length) };
+          }
+          return null;
+        }
+      }
+    },
+    //
+    // Generic state machine actions
+    //
+    actions: {
+      "a=": function(buffer, m) {
+        buffer.a = (buffer.a || "") + m;
+      },
+      "b=": function(buffer, m) {
+        buffer.b = (buffer.b || "") + m;
+      },
+      "p=": function(buffer, m) {
+        buffer.p = (buffer.p || "") + m;
+      },
+      "o=": function(buffer, m) {
+        buffer.o = (buffer.o || "") + m;
+      },
+      "q=": function(buffer, m) {
+        buffer.q = (buffer.q || "") + m;
+      },
+      "d=": function(buffer, m) {
+        buffer.d = (buffer.d || "") + m;
+      },
+      "rm=": function(buffer, m) {
+        buffer.rm = (buffer.rm || "") + m;
+      },
+      "text=": function(buffer, m) {
+        buffer.text_ = (buffer.text_ || "") + m;
+      },
+      "insert": function(buffer, m, a) {
+        return { type_: a };
+      },
+      "insert+p1": function(buffer, m, a) {
+        return { type_: a, p1: m };
+      },
+      "insert+p1+p2": function(buffer, m, a) {
+        return { type_: a, p1: m[0], p2: m[1] };
+      },
+      "copy": function(buffer, m) {
+        return m;
+      },
+      "rm": function(buffer, m) {
+        return { type_: "rm", p1: m || "" };
+      },
+      "text": function(buffer, m) {
+        return mhchemParser.go(m, "text");
+      },
+      "{text}": function(buffer, m) {
+        var ret = ["{"];
+        mhchemParser.concatArray(ret, mhchemParser.go(m, "text"));
+        ret.push("}");
+        return ret;
+      },
+      "tex-math": function(buffer, m) {
+        return mhchemParser.go(m, "tex-math");
+      },
+      "tex-math tight": function(buffer, m) {
+        return mhchemParser.go(m, "tex-math tight");
+      },
+      "bond": function(buffer, m, k) {
+        return { type_: "bond", kind_: k || m };
+      },
+      "color0-output": function(buffer, m) {
+        return { type_: "color0", color: m[0] };
+      },
+      "ce": function(buffer, m) {
+        return mhchemParser.go(m);
+      },
+      "1/2": function(buffer, m) {
+        var ret = [];
+        if (m.match(/^[+\-]/)) {
+          ret.push(m.substr(0, 1));
+          m = m.substr(1);
+        }
+        var n = m.match(/^([0-9]+|\$[a-z]\$|[a-z])\/([0-9]+)(\$[a-z]\$|[a-z])?$/);
+        n[1] = n[1].replace(/\$/g, "");
+        ret.push({ type_: "frac", p1: n[1], p2: n[2] });
+        if (n[3]) {
+          n[3] = n[3].replace(/\$/g, "");
+          ret.push({ type_: "tex-math", p1: n[3] });
+        }
+        return ret;
+      },
+      "9,9": function(buffer, m) {
+        return mhchemParser.go(m, "9,9");
+      }
+    },
+    //
+    // createTransitions
+    // convert  { 'letter': { 'state': { action_: 'output' } } }  to  { 'state' => [ { pattern: 'letter', task: { action_: [{type_: 'output'}] } } ] }
+    // with expansion of 'a|b' to 'a' and 'b' (at 2 places)
+    //
+    createTransitions: function(o) {
+      var pattern, state;
+      var stateArray;
+      var i;
+      var transitions = {};
+      for (pattern in o) {
+        for (state in o[pattern]) {
+          stateArray = state.split("|");
+          o[pattern][state].stateArray = stateArray;
+          for (i = 0; i < stateArray.length; i++) {
+            transitions[stateArray[i]] = [];
+          }
+        }
+      }
+      for (pattern in o) {
+        for (state in o[pattern]) {
+          stateArray = o[pattern][state].stateArray || [];
+          for (i = 0; i < stateArray.length; i++) {
+            var p = o[pattern][state];
+            if (p.action_) {
+              p.action_ = [].concat(p.action_);
+              for (var k = 0; k < p.action_.length; k++) {
+                if (typeof p.action_[k] === "string") {
+                  p.action_[k] = { type_: p.action_[k] };
+                }
+              }
+            } else {
+              p.action_ = [];
+            }
+            var patternArray = pattern.split("|");
+            for (var j = 0; j < patternArray.length; j++) {
+              if (stateArray[i] === "*") {
+                for (var t in transitions) {
+                  transitions[t].push({ pattern: patternArray[j], task: p });
+                }
+              } else {
+                transitions[stateArray[i]].push({ pattern: patternArray[j], task: p });
+              }
+            }
+          }
+        }
+      }
+      return transitions;
+    },
+    stateMachines: {}
+  };
+  mhchemParser.stateMachines = {
+    //
+    // \ce state machines
+    //
+    //#region ce
+    "ce": {
+      // main parser
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": { action_: "output" }
+        },
+        "else": {
+          "0|1|2": { action_: "beginsWithBond=false", revisit: true, toContinue: true }
+        },
+        "oxidation$": {
+          "0": { action_: "oxidation-output" }
+        },
+        "CMT": {
+          "r": { action_: "rdt=", nextState: "rt" },
+          "rd": { action_: "rqt=", nextState: "rdt" }
+        },
+        "arrowUpDown": {
+          "0|1|2|as": { action_: ["sb=false", "output", "operator"], nextState: "1" }
+        },
+        "uprightEntities": {
+          "0|1|2": { action_: ["o=", "output"], nextState: "1" }
+        },
+        "orbital": {
+          "0|1|2|3": { action_: "o=", nextState: "o" }
+        },
+        "->": {
+          "0|1|2|3": { action_: "r=", nextState: "r" },
+          "a|as": { action_: ["output", "r="], nextState: "r" },
+          "*": { action_: ["output", "r="], nextState: "r" }
+        },
+        "+": {
+          "o": { action_: "d= kv", nextState: "d" },
+          "d|D": { action_: "d=", nextState: "d" },
+          "q": { action_: "d=", nextState: "qd" },
+          "qd|qD": { action_: "d=", nextState: "qd" },
+          "dq": { action_: ["output", "d="], nextState: "d" },
+          "3": { action_: ["sb=false", "output", "operator"], nextState: "0" }
+        },
+        "amount": {
+          "0|2": { action_: "a=", nextState: "a" }
+        },
+        "pm-operator": {
+          "0|1|2|a|as": { action_: ["sb=false", "output", { type_: "operator", option: "\\pm" }], nextState: "0" }
+        },
+        "operator": {
+          "0|1|2|a|as": { action_: ["sb=false", "output", "operator"], nextState: "0" }
+        },
+        "-$": {
+          "o|q": { action_: ["charge or bond", "output"], nextState: "qd" },
+          "d": { action_: "d=", nextState: "d" },
+          "D": { action_: ["output", { type_: "bond", option: "-" }], nextState: "3" },
+          "q": { action_: "d=", nextState: "qd" },
+          "qd": { action_: "d=", nextState: "qd" },
+          "qD|dq": { action_: ["output", { type_: "bond", option: "-" }], nextState: "3" }
+        },
+        "-9": {
+          "3|o": { action_: ["output", { type_: "insert", option: "hyphen" }], nextState: "3" }
+        },
+        "- orbital overlap": {
+          "o": { action_: ["output", { type_: "insert", option: "hyphen" }], nextState: "2" },
+          "d": { action_: ["output", { type_: "insert", option: "hyphen" }], nextState: "2" }
+        },
+        "-": {
+          "0|1|2": { action_: [{ type_: "output", option: 1 }, "beginsWithBond=true", { type_: "bond", option: "-" }], nextState: "3" },
+          "3": { action_: { type_: "bond", option: "-" } },
+          "a": { action_: ["output", { type_: "insert", option: "hyphen" }], nextState: "2" },
+          "as": { action_: [{ type_: "output", option: 2 }, { type_: "bond", option: "-" }], nextState: "3" },
+          "b": { action_: "b=" },
+          "o": { action_: { type_: "- after o/d", option: false }, nextState: "2" },
+          "q": { action_: { type_: "- after o/d", option: false }, nextState: "2" },
+          "d|qd|dq": { action_: { type_: "- after o/d", option: true }, nextState: "2" },
+          "D|qD|p": { action_: ["output", { type_: "bond", option: "-" }], nextState: "3" }
+        },
+        "amount2": {
+          "1|3": { action_: "a=", nextState: "a" }
+        },
+        "letters": {
+          "0|1|2|3|a|as|b|p|bp|o": { action_: "o=", nextState: "o" },
+          "q|dq": { action_: ["output", "o="], nextState: "o" },
+          "d|D|qd|qD": { action_: "o after d", nextState: "o" }
+        },
+        "digits": {
+          "o": { action_: "q=", nextState: "q" },
+          "d|D": { action_: "q=", nextState: "dq" },
+          "q": { action_: ["output", "o="], nextState: "o" },
+          "a": { action_: "o=", nextState: "o" }
+        },
+        "space A": {
+          "b|p|bp": {}
+        },
+        "space": {
+          "a": { nextState: "as" },
+          "0": { action_: "sb=false" },
+          "1|2": { action_: "sb=true" },
+          "r|rt|rd|rdt|rdq": { action_: "output", nextState: "0" },
+          "*": { action_: ["output", "sb=true"], nextState: "1" }
+        },
+        "1st-level escape": {
+          "1|2": { action_: ["output", { type_: "insert+p1", option: "1st-level escape" }] },
+          "*": { action_: ["output", { type_: "insert+p1", option: "1st-level escape" }], nextState: "0" }
+        },
+        "[(...)]": {
+          "r|rt": { action_: "rd=", nextState: "rd" },
+          "rd|rdt": { action_: "rq=", nextState: "rdq" }
+        },
+        "...": {
+          "o|d|D|dq|qd|qD": { action_: ["output", { type_: "bond", option: "..." }], nextState: "3" },
+          "*": { action_: [{ type_: "output", option: 1 }, { type_: "insert", option: "ellipsis" }], nextState: "1" }
+        },
+        ". |* ": {
+          "*": { action_: ["output", { type_: "insert", option: "addition compound" }], nextState: "1" }
+        },
+        "state of aggregation $": {
+          "*": { action_: ["output", "state of aggregation"], nextState: "1" }
+        },
+        "{[(": {
+          "a|as|o": { action_: ["o=", "output", "parenthesisLevel++"], nextState: "2" },
+          "0|1|2|3": { action_: ["o=", "output", "parenthesisLevel++"], nextState: "2" },
+          "*": { action_: ["output", "o=", "output", "parenthesisLevel++"], nextState: "2" }
+        },
+        ")]}": {
+          "0|1|2|3|b|p|bp|o": { action_: ["o=", "parenthesisLevel--"], nextState: "o" },
+          "a|as|d|D|q|qd|qD|dq": { action_: ["output", "o=", "parenthesisLevel--"], nextState: "o" }
+        },
+        ", ": {
+          "*": { action_: ["output", "comma"], nextState: "0" }
+        },
+        "^_": {
+          // ^ and _ without a sensible argument
+          "*": {}
+        },
+        "^{(...)}|^($...$)": {
+          "0|1|2|as": { action_: "b=", nextState: "b" },
+          "p": { action_: "b=", nextState: "bp" },
+          "3|o": { action_: "d= kv", nextState: "D" },
+          "q": { action_: "d=", nextState: "qD" },
+          "d|D|qd|qD|dq": { action_: ["output", "d="], nextState: "D" }
+        },
+        "^a|^\\x{}{}|^\\x{}|^\\x|'": {
+          "0|1|2|as": { action_: "b=", nextState: "b" },
+          "p": { action_: "b=", nextState: "bp" },
+          "3|o": { action_: "d= kv", nextState: "d" },
+          "q": { action_: "d=", nextState: "qd" },
+          "d|qd|D|qD": { action_: "d=" },
+          "dq": { action_: ["output", "d="], nextState: "d" }
+        },
+        "_{(state of aggregation)}$": {
+          "d|D|q|qd|qD|dq": { action_: ["output", "q="], nextState: "q" }
+        },
+        "_{(...)}|_($...$)|_9|_\\x{}{}|_\\x{}|_\\x": {
+          "0|1|2|as": { action_: "p=", nextState: "p" },
+          "b": { action_: "p=", nextState: "bp" },
+          "3|o": { action_: "q=", nextState: "q" },
+          "d|D": { action_: "q=", nextState: "dq" },
+          "q|qd|qD|dq": { action_: ["output", "q="], nextState: "q" }
+        },
+        "=<>": {
+          "0|1|2|3|a|as|o|q|d|D|qd|qD|dq": { action_: [{ type_: "output", option: 2 }, "bond"], nextState: "3" }
+        },
+        "#": {
+          "0|1|2|3|a|as|o": { action_: [{ type_: "output", option: 2 }, { type_: "bond", option: "#" }], nextState: "3" }
+        },
+        "{}": {
+          "*": { action_: { type_: "output", option: 1 }, nextState: "1" }
+        },
+        "{...}": {
+          "0|1|2|3|a|as|b|p|bp": { action_: "o=", nextState: "o" },
+          "o|d|D|q|qd|qD|dq": { action_: ["output", "o="], nextState: "o" }
+        },
+        "$...$": {
+          "a": { action_: "a=" },
+          // 2$n$
+          "0|1|2|3|as|b|p|bp|o": { action_: "o=", nextState: "o" },
+          // not 'amount'
+          "as|o": { action_: "o=" },
+          "q|d|D|qd|qD|dq": { action_: ["output", "o="], nextState: "o" }
+        },
+        "\\bond{(...)}": {
+          "*": { action_: [{ type_: "output", option: 2 }, "bond"], nextState: "3" }
+        },
+        "\\frac{(...)}": {
+          "*": { action_: [{ type_: "output", option: 1 }, "frac-output"], nextState: "3" }
+        },
+        "\\overset{(...)}": {
+          "*": { action_: [{ type_: "output", option: 2 }, "overset-output"], nextState: "3" }
+        },
+        "\\underset{(...)}": {
+          "*": { action_: [{ type_: "output", option: 2 }, "underset-output"], nextState: "3" }
+        },
+        "\\underbrace{(...)}": {
+          "*": { action_: [{ type_: "output", option: 2 }, "underbrace-output"], nextState: "3" }
+        },
+        "\\color{(...)}{(...)}1|\\color(...){(...)}2": {
+          "*": { action_: [{ type_: "output", option: 2 }, "color-output"], nextState: "3" }
+        },
+        "\\color{(...)}0": {
+          "*": { action_: [{ type_: "output", option: 2 }, "color0-output"] }
+        },
+        "\\ce{(...)}": {
+          "*": { action_: [{ type_: "output", option: 2 }, "ce"], nextState: "3" }
+        },
+        "\\,": {
+          "*": { action_: [{ type_: "output", option: 1 }, "copy"], nextState: "1" }
+        },
+        "\\x{}{}|\\x{}|\\x": {
+          "0|1|2|3|a|as|b|p|bp|o|c0": { action_: ["o=", "output"], nextState: "3" },
+          "*": { action_: ["output", "o=", "output"], nextState: "3" }
+        },
+        "others": {
+          "*": { action_: [{ type_: "output", option: 1 }, "copy"], nextState: "3" }
+        },
+        "else2": {
+          "a": { action_: "a to o", nextState: "o", revisit: true },
+          "as": { action_: ["output", "sb=true"], nextState: "1", revisit: true },
+          "r|rt|rd|rdt|rdq": { action_: ["output"], nextState: "0", revisit: true },
+          "*": { action_: ["output", "copy"], nextState: "3" }
+        }
+      }),
+      actions: {
+        "o after d": function(buffer, m) {
+          var ret;
+          if ((buffer.d || "").match(/^[0-9]+$/)) {
+            var tmp = buffer.d;
+            buffer.d = void 0;
+            ret = this["output"](buffer);
+            buffer.b = tmp;
+          } else {
+            ret = this["output"](buffer);
+          }
+          mhchemParser.actions["o="](buffer, m);
+          return ret;
+        },
+        "d= kv": function(buffer, m) {
+          buffer.d = m;
+          buffer.dType = "kv";
+        },
+        "charge or bond": function(buffer, m) {
+          if (buffer["beginsWithBond"]) {
+            var ret = [];
+            mhchemParser.concatArray(ret, this["output"](buffer));
+            mhchemParser.concatArray(ret, mhchemParser.actions["bond"](buffer, m, "-"));
+            return ret;
+          } else {
+            buffer.d = m;
+          }
+        },
+        "- after o/d": function(buffer, m, isAfterD) {
+          var c1 = mhchemParser.patterns.match_("orbital", buffer.o || "");
+          var c2 = mhchemParser.patterns.match_("one lowercase greek letter $", buffer.o || "");
+          var c3 = mhchemParser.patterns.match_("one lowercase latin letter $", buffer.o || "");
+          var c4 = mhchemParser.patterns.match_("$one lowercase latin letter$ $", buffer.o || "");
+          var hyphenFollows = m === "-" && (c1 && c1.remainder === "" || c2 || c3 || c4);
+          if (hyphenFollows && !buffer.a && !buffer.b && !buffer.p && !buffer.d && !buffer.q && !c1 && c3) {
+            buffer.o = "$" + buffer.o + "$";
+          }
+          var ret = [];
+          if (hyphenFollows) {
+            mhchemParser.concatArray(ret, this["output"](buffer));
+            ret.push({ type_: "hyphen" });
+          } else {
+            c1 = mhchemParser.patterns.match_("digits", buffer.d || "");
+            if (isAfterD && c1 && c1.remainder === "") {
+              mhchemParser.concatArray(ret, mhchemParser.actions["d="](buffer, m));
+              mhchemParser.concatArray(ret, this["output"](buffer));
+            } else {
+              mhchemParser.concatArray(ret, this["output"](buffer));
+              mhchemParser.concatArray(ret, mhchemParser.actions["bond"](buffer, m, "-"));
+            }
+          }
+          return ret;
+        },
+        "a to o": function(buffer) {
+          buffer.o = buffer.a;
+          buffer.a = void 0;
+        },
+        "sb=true": function(buffer) {
+          buffer.sb = true;
+        },
+        "sb=false": function(buffer) {
+          buffer.sb = false;
+        },
+        "beginsWithBond=true": function(buffer) {
+          buffer["beginsWithBond"] = true;
+        },
+        "beginsWithBond=false": function(buffer) {
+          buffer["beginsWithBond"] = false;
+        },
+        "parenthesisLevel++": function(buffer) {
+          buffer["parenthesisLevel"]++;
+        },
+        "parenthesisLevel--": function(buffer) {
+          buffer["parenthesisLevel"]--;
+        },
+        "state of aggregation": function(buffer, m) {
+          return { type_: "state of aggregation", p1: mhchemParser.go(m, "o") };
+        },
+        "comma": function(buffer, m) {
+          var a = m.replace(/\s*$/, "");
+          var withSpace = a !== m;
+          if (withSpace && buffer["parenthesisLevel"] === 0) {
+            return { type_: "comma enumeration L", p1: a };
+          } else {
+            return { type_: "comma enumeration M", p1: a };
+          }
+        },
+        "output": function(buffer, m, entityFollows) {
+          var ret;
+          if (!buffer.r) {
+            ret = [];
+            if (!buffer.a && !buffer.b && !buffer.p && !buffer.o && !buffer.q && !buffer.d && !entityFollows) ;
+            else {
+              if (buffer.sb) {
+                ret.push({ type_: "entitySkip" });
+              }
+              if (!buffer.o && !buffer.q && !buffer.d && !buffer.b && !buffer.p && entityFollows !== 2) {
+                buffer.o = buffer.a;
+                buffer.a = void 0;
+              } else if (!buffer.o && !buffer.q && !buffer.d && (buffer.b || buffer.p)) {
+                buffer.o = buffer.a;
+                buffer.d = buffer.b;
+                buffer.q = buffer.p;
+                buffer.a = buffer.b = buffer.p = void 0;
+              } else {
+                if (buffer.o && buffer.dType === "kv" && mhchemParser.patterns.match_("d-oxidation$", buffer.d || "")) {
+                  buffer.dType = "oxidation";
+                } else if (buffer.o && buffer.dType === "kv" && !buffer.q) {
+                  buffer.dType = void 0;
+                }
+              }
+              ret.push({
+                type_: "chemfive",
+                a: mhchemParser.go(buffer.a, "a"),
+                b: mhchemParser.go(buffer.b, "bd"),
+                p: mhchemParser.go(buffer.p, "pq"),
+                o: mhchemParser.go(buffer.o, "o"),
+                q: mhchemParser.go(buffer.q, "pq"),
+                d: mhchemParser.go(buffer.d, buffer.dType === "oxidation" ? "oxidation" : "bd"),
+                dType: buffer.dType
+              });
+            }
+          } else {
+            var rd;
+            if (buffer.rdt === "M") {
+              rd = mhchemParser.go(buffer.rd, "tex-math");
+            } else if (buffer.rdt === "T") {
+              rd = [{ type_: "text", p1: buffer.rd || "" }];
+            } else {
+              rd = mhchemParser.go(buffer.rd);
+            }
+            var rq;
+            if (buffer.rqt === "M") {
+              rq = mhchemParser.go(buffer.rq, "tex-math");
+            } else if (buffer.rqt === "T") {
+              rq = [{ type_: "text", p1: buffer.rq || "" }];
+            } else {
+              rq = mhchemParser.go(buffer.rq);
+            }
+            ret = {
+              type_: "arrow",
+              r: buffer.r,
+              rd,
+              rq
+            };
+          }
+          for (var p in buffer) {
+            if (p !== "parenthesisLevel" && p !== "beginsWithBond") {
+              delete buffer[p];
+            }
+          }
+          return ret;
+        },
+        "oxidation-output": function(buffer, m) {
+          var ret = ["{"];
+          mhchemParser.concatArray(ret, mhchemParser.go(m, "oxidation"));
+          ret.push("}");
+          return ret;
+        },
+        "frac-output": function(buffer, m) {
+          return { type_: "frac-ce", p1: mhchemParser.go(m[0]), p2: mhchemParser.go(m[1]) };
+        },
+        "overset-output": function(buffer, m) {
+          return { type_: "overset", p1: mhchemParser.go(m[0]), p2: mhchemParser.go(m[1]) };
+        },
+        "underset-output": function(buffer, m) {
+          return { type_: "underset", p1: mhchemParser.go(m[0]), p2: mhchemParser.go(m[1]) };
+        },
+        "underbrace-output": function(buffer, m) {
+          return { type_: "underbrace", p1: mhchemParser.go(m[0]), p2: mhchemParser.go(m[1]) };
+        },
+        "color-output": function(buffer, m) {
+          return { type_: "color", color1: m[0], color2: mhchemParser.go(m[1]) };
+        },
+        "r=": function(buffer, m) {
+          buffer.r = m;
+        },
+        "rdt=": function(buffer, m) {
+          buffer.rdt = m;
+        },
+        "rd=": function(buffer, m) {
+          buffer.rd = m;
+        },
+        "rqt=": function(buffer, m) {
+          buffer.rqt = m;
+        },
+        "rq=": function(buffer, m) {
+          buffer.rq = m;
+        },
+        "operator": function(buffer, m, p1) {
+          return { type_: "operator", kind_: p1 || m };
+        }
+      }
+    },
+    "a": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": {}
+        },
+        "1/2$": {
+          "0": { action_: "1/2" }
+        },
+        "else": {
+          "0": { nextState: "1", revisit: true }
+        },
+        "$(...)$": {
+          "*": { action_: "tex-math tight", nextState: "1" }
+        },
+        ",": {
+          "*": { action_: { type_: "insert", option: "commaDecimal" } }
+        },
+        "else2": {
+          "*": { action_: "copy" }
+        }
+      }),
+      actions: {}
+    },
+    "o": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": {}
+        },
+        "1/2$": {
+          "0": { action_: "1/2" }
+        },
+        "else": {
+          "0": { nextState: "1", revisit: true }
+        },
+        "letters": {
+          "*": { action_: "rm" }
+        },
+        "\\ca": {
+          "*": { action_: { type_: "insert", option: "circa" } }
+        },
+        "\\x{}{}|\\x{}|\\x": {
+          "*": { action_: "copy" }
+        },
+        "${(...)}$|$(...)$": {
+          "*": { action_: "tex-math" }
+        },
+        "{(...)}": {
+          "*": { action_: "{text}" }
+        },
+        "else2": {
+          "*": { action_: "copy" }
+        }
+      }),
+      actions: {}
+    },
+    "text": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": { action_: "output" }
+        },
+        "{...}": {
+          "*": { action_: "text=" }
+        },
+        "${(...)}$|$(...)$": {
+          "*": { action_: "tex-math" }
+        },
+        "\\greek": {
+          "*": { action_: ["output", "rm"] }
+        },
+        "\\,|\\x{}{}|\\x{}|\\x": {
+          "*": { action_: ["output", "copy"] }
+        },
+        "else": {
+          "*": { action_: "text=" }
+        }
+      }),
+      actions: {
+        "output": function(buffer) {
+          if (buffer.text_) {
+            var ret = { type_: "text", p1: buffer.text_ };
+            for (var p in buffer) {
+              delete buffer[p];
+            }
+            return ret;
+          }
+        }
+      }
+    },
+    "pq": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": {}
+        },
+        "state of aggregation $": {
+          "*": { action_: "state of aggregation" }
+        },
+        "i$": {
+          "0": { nextState: "!f", revisit: true }
+        },
+        "(KV letters),": {
+          "0": { action_: "rm", nextState: "0" }
+        },
+        "formula$": {
+          "0": { nextState: "f", revisit: true }
+        },
+        "1/2$": {
+          "0": { action_: "1/2" }
+        },
+        "else": {
+          "0": { nextState: "!f", revisit: true }
+        },
+        "${(...)}$|$(...)$": {
+          "*": { action_: "tex-math" }
+        },
+        "{(...)}": {
+          "*": { action_: "text" }
+        },
+        "a-z": {
+          "f": { action_: "tex-math" }
+        },
+        "letters": {
+          "*": { action_: "rm" }
+        },
+        "-9.,9": {
+          "*": { action_: "9,9" }
+        },
+        ",": {
+          "*": { action_: { type_: "insert+p1", option: "comma enumeration S" } }
+        },
+        "\\color{(...)}{(...)}1|\\color(...){(...)}2": {
+          "*": { action_: "color-output" }
+        },
+        "\\color{(...)}0": {
+          "*": { action_: "color0-output" }
+        },
+        "\\ce{(...)}": {
+          "*": { action_: "ce" }
+        },
+        "\\,|\\x{}{}|\\x{}|\\x": {
+          "*": { action_: "copy" }
+        },
+        "else2": {
+          "*": { action_: "copy" }
+        }
+      }),
+      actions: {
+        "state of aggregation": function(buffer, m) {
+          return { type_: "state of aggregation subscript", p1: mhchemParser.go(m, "o") };
+        },
+        "color-output": function(buffer, m) {
+          return { type_: "color", color1: m[0], color2: mhchemParser.go(m[1], "pq") };
+        }
+      }
+    },
+    "bd": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": {}
+        },
+        "x$": {
+          "0": { nextState: "!f", revisit: true }
+        },
+        "formula$": {
+          "0": { nextState: "f", revisit: true }
+        },
+        "else": {
+          "0": { nextState: "!f", revisit: true }
+        },
+        "-9.,9 no missing 0": {
+          "*": { action_: "9,9" }
+        },
+        ".": {
+          "*": { action_: { type_: "insert", option: "electron dot" } }
+        },
+        "a-z": {
+          "f": { action_: "tex-math" }
+        },
+        "x": {
+          "*": { action_: { type_: "insert", option: "KV x" } }
+        },
+        "letters": {
+          "*": { action_: "rm" }
+        },
+        "'": {
+          "*": { action_: { type_: "insert", option: "prime" } }
+        },
+        "${(...)}$|$(...)$": {
+          "*": { action_: "tex-math" }
+        },
+        "{(...)}": {
+          "*": { action_: "text" }
+        },
+        "\\color{(...)}{(...)}1|\\color(...){(...)}2": {
+          "*": { action_: "color-output" }
+        },
+        "\\color{(...)}0": {
+          "*": { action_: "color0-output" }
+        },
+        "\\ce{(...)}": {
+          "*": { action_: "ce" }
+        },
+        "\\,|\\x{}{}|\\x{}|\\x": {
+          "*": { action_: "copy" }
+        },
+        "else2": {
+          "*": { action_: "copy" }
+        }
+      }),
+      actions: {
+        "color-output": function(buffer, m) {
+          return { type_: "color", color1: m[0], color2: mhchemParser.go(m[1], "bd") };
+        }
+      }
+    },
+    "oxidation": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": {}
+        },
+        "roman numeral": {
+          "*": { action_: "roman-numeral" }
+        },
+        "${(...)}$|$(...)$": {
+          "*": { action_: "tex-math" }
+        },
+        "else": {
+          "*": { action_: "copy" }
+        }
+      }),
+      actions: {
+        "roman-numeral": function(buffer, m) {
+          return { type_: "roman numeral", p1: m || "" };
+        }
+      }
+    },
+    "tex-math": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": { action_: "output" }
+        },
+        "\\ce{(...)}": {
+          "*": { action_: ["output", "ce"] }
+        },
+        "{...}|\\,|\\x{}{}|\\x{}|\\x": {
+          "*": { action_: "o=" }
+        },
+        "else": {
+          "*": { action_: "o=" }
+        }
+      }),
+      actions: {
+        "output": function(buffer) {
+          if (buffer.o) {
+            var ret = { type_: "tex-math", p1: buffer.o };
+            for (var p in buffer) {
+              delete buffer[p];
+            }
+            return ret;
+          }
+        }
+      }
+    },
+    "tex-math tight": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": { action_: "output" }
+        },
+        "\\ce{(...)}": {
+          "*": { action_: ["output", "ce"] }
+        },
+        "{...}|\\,|\\x{}{}|\\x{}|\\x": {
+          "*": { action_: "o=" }
+        },
+        "-|+": {
+          "*": { action_: "tight operator" }
+        },
+        "else": {
+          "*": { action_: "o=" }
+        }
+      }),
+      actions: {
+        "tight operator": function(buffer, m) {
+          buffer.o = (buffer.o || "") + "{" + m + "}";
+        },
+        "output": function(buffer) {
+          if (buffer.o) {
+            var ret = { type_: "tex-math", p1: buffer.o };
+            for (var p in buffer) {
+              delete buffer[p];
+            }
+            return ret;
+          }
+        }
+      }
+    },
+    "9,9": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": {}
+        },
+        ",": {
+          "*": { action_: "comma" }
+        },
+        "else": {
+          "*": { action_: "copy" }
+        }
+      }),
+      actions: {
+        "comma": function() {
+          return { type_: "commaDecimal" };
+        }
+      }
+    },
+    //#endregion
+    //
+    // \pu state machines
+    //
+    //#region pu
+    "pu": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": { action_: "output" }
+        },
+        "space$": {
+          "*": { action_: ["output", "space"] }
+        },
+        "{[(|)]}": {
+          "0|a": { action_: "copy" }
+        },
+        "(-)(9)^(-9)": {
+          "0": { action_: "number^", nextState: "a" }
+        },
+        "(-)(9.,9)(e)(99)": {
+          "0": { action_: "enumber", nextState: "a" }
+        },
+        "space": {
+          "0|a": {}
+        },
+        "pm-operator": {
+          "0|a": { action_: { type_: "operator", option: "\\pm" }, nextState: "0" }
+        },
+        "operator": {
+          "0|a": { action_: "copy", nextState: "0" }
+        },
+        "//": {
+          "d": { action_: "o=", nextState: "/" }
+        },
+        "/": {
+          "d": { action_: "o=", nextState: "/" }
+        },
+        "{...}|else": {
+          "0|d": { action_: "d=", nextState: "d" },
+          "a": { action_: ["space", "d="], nextState: "d" },
+          "/|q": { action_: "q=", nextState: "q" }
+        }
+      }),
+      actions: {
+        "enumber": function(buffer, m) {
+          var ret = [];
+          if (m[0] === "+-" || m[0] === "+/-") {
+            ret.push("\\pm ");
+          } else if (m[0]) {
+            ret.push(m[0]);
+          }
+          if (m[1]) {
+            mhchemParser.concatArray(ret, mhchemParser.go(m[1], "pu-9,9"));
+            if (m[2]) {
+              if (m[2].match(/[,.]/)) {
+                mhchemParser.concatArray(ret, mhchemParser.go(m[2], "pu-9,9"));
+              } else {
+                ret.push(m[2]);
+              }
+            }
+            m[3] = m[4] || m[3];
+            if (m[3]) {
+              m[3] = m[3].trim();
+              if (m[3] === "e" || m[3].substr(0, 1) === "*") {
+                ret.push({ type_: "cdot" });
+              } else {
+                ret.push({ type_: "times" });
+              }
+            }
+          }
+          if (m[3]) {
+            ret.push("10^{" + m[5] + "}");
+          }
+          return ret;
+        },
+        "number^": function(buffer, m) {
+          var ret = [];
+          if (m[0] === "+-" || m[0] === "+/-") {
+            ret.push("\\pm ");
+          } else if (m[0]) {
+            ret.push(m[0]);
+          }
+          mhchemParser.concatArray(ret, mhchemParser.go(m[1], "pu-9,9"));
+          ret.push("^{" + m[2] + "}");
+          return ret;
+        },
+        "operator": function(buffer, m, p1) {
+          return { type_: "operator", kind_: p1 || m };
+        },
+        "space": function() {
+          return { type_: "pu-space-1" };
+        },
+        "output": function(buffer) {
+          var ret;
+          var md = mhchemParser.patterns.match_("{(...)}", buffer.d || "");
+          if (md && md.remainder === "") {
+            buffer.d = md.match_;
+          }
+          var mq = mhchemParser.patterns.match_("{(...)}", buffer.q || "");
+          if (mq && mq.remainder === "") {
+            buffer.q = mq.match_;
+          }
+          if (buffer.d) {
+            buffer.d = buffer.d.replace(/\u00B0C|\^oC|\^{o}C/g, "{}^{\\circ}C");
+            buffer.d = buffer.d.replace(/\u00B0F|\^oF|\^{o}F/g, "{}^{\\circ}F");
+          }
+          if (buffer.q) {
+            buffer.q = buffer.q.replace(/\u00B0C|\^oC|\^{o}C/g, "{}^{\\circ}C");
+            buffer.q = buffer.q.replace(/\u00B0F|\^oF|\^{o}F/g, "{}^{\\circ}F");
+            var b5 = {
+              d: mhchemParser.go(buffer.d, "pu"),
+              q: mhchemParser.go(buffer.q, "pu")
+            };
+            if (buffer.o === "//") {
+              ret = { type_: "pu-frac", p1: b5.d, p2: b5.q };
+            } else {
+              ret = b5.d;
+              if (b5.d.length > 1 || b5.q.length > 1) {
+                ret.push({ type_: " / " });
+              } else {
+                ret.push({ type_: "/" });
+              }
+              mhchemParser.concatArray(ret, b5.q);
+            }
+          } else {
+            ret = mhchemParser.go(buffer.d, "pu-2");
+          }
+          for (var p in buffer) {
+            delete buffer[p];
+          }
+          return ret;
+        }
+      }
+    },
+    "pu-2": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "*": { action_: "output" }
+        },
+        "*": {
+          "*": { action_: ["output", "cdot"], nextState: "0" }
+        },
+        "\\x": {
+          "*": { action_: "rm=" }
+        },
+        "space": {
+          "*": { action_: ["output", "space"], nextState: "0" }
+        },
+        "^{(...)}|^(-1)": {
+          "1": { action_: "^(-1)" }
+        },
+        "-9.,9": {
+          "0": { action_: "rm=", nextState: "0" },
+          "1": { action_: "^(-1)", nextState: "0" }
+        },
+        "{...}|else": {
+          "*": { action_: "rm=", nextState: "1" }
+        }
+      }),
+      actions: {
+        "cdot": function() {
+          return { type_: "tight cdot" };
+        },
+        "^(-1)": function(buffer, m) {
+          buffer.rm += "^{" + m + "}";
+        },
+        "space": function() {
+          return { type_: "pu-space-2" };
+        },
+        "output": function(buffer) {
+          var ret = [];
+          if (buffer.rm) {
+            var mrm = mhchemParser.patterns.match_("{(...)}", buffer.rm || "");
+            if (mrm && mrm.remainder === "") {
+              ret = mhchemParser.go(mrm.match_, "pu");
+            } else {
+              ret = { type_: "rm", p1: buffer.rm };
+            }
+          }
+          for (var p in buffer) {
+            delete buffer[p];
+          }
+          return ret;
+        }
+      }
+    },
+    "pu-9,9": {
+      transitions: mhchemParser.createTransitions({
+        "empty": {
+          "0": { action_: "output-0" },
+          "o": { action_: "output-o" }
+        },
+        ",": {
+          "0": { action_: ["output-0", "comma"], nextState: "o" }
+        },
+        ".": {
+          "0": { action_: ["output-0", "copy"], nextState: "o" }
+        },
+        "else": {
+          "*": { action_: "text=" }
+        }
+      }),
+      actions: {
+        "comma": function() {
+          return { type_: "commaDecimal" };
+        },
+        "output-0": function(buffer) {
+          var ret = [];
+          buffer.text_ = buffer.text_ || "";
+          if (buffer.text_.length > 4) {
+            var a = buffer.text_.length % 3;
+            if (a === 0) {
+              a = 3;
+            }
+            for (var i = buffer.text_.length - 3; i > 0; i -= 3) {
+              ret.push(buffer.text_.substr(i, 3));
+              ret.push({ type_: "1000 separator" });
+            }
+            ret.push(buffer.text_.substr(0, a));
+            ret.reverse();
+          } else {
+            ret.push(buffer.text_);
+          }
+          for (var p in buffer) {
+            delete buffer[p];
+          }
+          return ret;
+        },
+        "output-o": function(buffer) {
+          var ret = [];
+          buffer.text_ = buffer.text_ || "";
+          if (buffer.text_.length > 4) {
+            var a = buffer.text_.length - 3;
+            for (var i = 0; i < a; i += 3) {
+              ret.push(buffer.text_.substr(i, 3));
+              ret.push({ type_: "1000 separator" });
+            }
+            ret.push(buffer.text_.substr(i));
+          } else {
+            ret.push(buffer.text_);
+          }
+          for (var p in buffer) {
+            delete buffer[p];
+          }
+          return ret;
+        }
+      }
+    }
+    //#endregion
+  };
+  var texify = {
+    go: function(input, isInner) {
+      if (!input) {
+        return "";
+      }
+      var res = "";
+      var cee = false;
+      for (var i = 0; i < input.length; i++) {
+        var inputi = input[i];
+        if (typeof inputi === "string") {
+          res += inputi;
+        } else {
+          res += texify._go2(inputi);
+          if (inputi.type_ === "1st-level escape") {
+            cee = true;
+          }
+        }
+      }
+      if (!isInner && !cee && res) {
+        res = "{" + res + "}";
+      }
+      return res;
+    },
+    _goInner: function(input) {
+      if (!input) {
+        return input;
+      }
+      return texify.go(input, true);
+    },
+    _go2: function(buf) {
+      var res;
+      switch (buf.type_) {
+        case "chemfive":
+          res = "";
+          var b5 = {
+            a: texify._goInner(buf.a),
+            b: texify._goInner(buf.b),
+            p: texify._goInner(buf.p),
+            o: texify._goInner(buf.o),
+            q: texify._goInner(buf.q),
+            d: texify._goInner(buf.d)
+          };
+          if (b5.a) {
+            if (b5.a.match(/^[+\-]/)) {
+              b5.a = "{" + b5.a + "}";
+            }
+            res += b5.a + "\\,";
+          }
+          if (b5.b || b5.p) {
+            res += "{\\vphantom{X}}";
+            res += "^{\\hphantom{" + (b5.b || "") + "}}_{\\hphantom{" + (b5.p || "") + "}}";
+            res += "{\\vphantom{X}}";
+            res += "^{\\vphantom{2}\\mathllap{" + (b5.b || "") + "}}";
+            res += "_{\\vphantom{2}\\mathllap{" + (b5.p || "") + "}}";
+          }
+          if (b5.o) {
+            if (b5.o.match(/^[+\-]/)) {
+              b5.o = "{" + b5.o + "}";
+            }
+            res += b5.o;
+          }
+          if (buf.dType === "kv") {
+            if (b5.d || b5.q) {
+              res += "{\\vphantom{X}}";
+            }
+            if (b5.d) {
+              res += "^{" + b5.d + "}";
+            }
+            if (b5.q) {
+              res += "_{" + b5.q + "}";
+            }
+          } else if (buf.dType === "oxidation") {
+            if (b5.d) {
+              res += "{\\vphantom{X}}";
+              res += "^{" + b5.d + "}";
+            }
+            if (b5.q) {
+              res += "{{}}";
+              res += "_{" + b5.q + "}";
+            }
+          } else {
+            if (b5.q) {
+              res += "{{}}";
+              res += "_{" + b5.q + "}";
+            }
+            if (b5.d) {
+              res += "{{}}";
+              res += "^{" + b5.d + "}";
+            }
+          }
+          break;
+        case "rm":
+          res = "\\mathrm{" + buf.p1 + "}";
+          break;
+        case "text":
+          if (buf.p1.match(/[\^_]/)) {
+            buf.p1 = buf.p1.replace(" ", "~").replace("-", "\\text{-}");
+            res = "\\mathrm{" + buf.p1 + "}";
+          } else {
+            res = "\\text{" + buf.p1 + "}";
+          }
+          break;
+        case "roman numeral":
+          res = "\\mathrm{" + buf.p1 + "}";
+          break;
+        case "state of aggregation":
+          res = "\\mskip2mu " + texify._goInner(buf.p1);
+          break;
+        case "state of aggregation subscript":
+          res = "\\mskip1mu " + texify._goInner(buf.p1);
+          break;
+        case "bond":
+          res = texify._getBond(buf.kind_);
+          if (!res) {
+            throw ["MhchemErrorBond", "mhchem Error. Unknown bond type (" + buf.kind_ + ")"];
+          }
+          break;
+        case "frac":
+          var c = "\\frac{" + buf.p1 + "}{" + buf.p2 + "}";
+          res = "\\mathchoice{\\textstyle" + c + "}{" + c + "}{" + c + "}{" + c + "}";
+          break;
+        case "pu-frac":
+          var d = "\\frac{" + texify._goInner(buf.p1) + "}{" + texify._goInner(buf.p2) + "}";
+          res = "\\mathchoice{\\textstyle" + d + "}{" + d + "}{" + d + "}{" + d + "}";
+          break;
+        case "tex-math":
+          res = buf.p1 + " ";
+          break;
+        case "frac-ce":
+          res = "\\frac{" + texify._goInner(buf.p1) + "}{" + texify._goInner(buf.p2) + "}";
+          break;
+        case "overset":
+          res = "\\overset{" + texify._goInner(buf.p1) + "}{" + texify._goInner(buf.p2) + "}";
+          break;
+        case "underset":
+          res = "\\underset{" + texify._goInner(buf.p1) + "}{" + texify._goInner(buf.p2) + "}";
+          break;
+        case "underbrace":
+          res = "\\underbrace{" + texify._goInner(buf.p1) + "}_{" + texify._goInner(buf.p2) + "}";
+          break;
+        case "color":
+          res = "{\\color{" + buf.color1 + "}{" + texify._goInner(buf.color2) + "}}";
+          break;
+        case "color0":
+          res = "\\color{" + buf.color + "}";
+          break;
+        case "arrow":
+          var b6 = {
+            rd: texify._goInner(buf.rd),
+            rq: texify._goInner(buf.rq)
+          };
+          var arrow = texify._getArrow(buf.r);
+          if (b6.rq) {
+            arrow += "[{\\rm " + b6.rq + "}]";
+          }
+          if (b6.rd) {
+            arrow += "{\\rm " + b6.rd + "}";
+          } else {
+            arrow += "{}";
+          }
+          res = arrow;
+          break;
+        case "operator":
+          res = texify._getOperator(buf.kind_);
+          break;
+        case "1st-level escape":
+          res = buf.p1 + " ";
+          break;
+        case "space":
+          res = " ";
+          break;
+        case "entitySkip":
+          res = "~";
+          break;
+        case "pu-space-1":
+          res = "~";
+          break;
+        case "pu-space-2":
+          res = "\\mkern3mu ";
+          break;
+        case "1000 separator":
+          res = "\\mkern2mu ";
+          break;
+        case "commaDecimal":
+          res = "{,}";
+          break;
+        case "comma enumeration L":
+          res = "{" + buf.p1 + "}\\mkern6mu ";
+          break;
+        case "comma enumeration M":
+          res = "{" + buf.p1 + "}\\mkern3mu ";
+          break;
+        case "comma enumeration S":
+          res = "{" + buf.p1 + "}\\mkern1mu ";
+          break;
+        case "hyphen":
+          res = "\\text{-}";
+          break;
+        case "addition compound":
+          res = "\\,{\\cdot}\\,";
+          break;
+        case "electron dot":
+          res = "\\mkern1mu \\text{\\textbullet}\\mkern1mu ";
+          break;
+        case "KV x":
+          res = "{\\times}";
+          break;
+        case "prime":
+          res = "\\prime ";
+          break;
+        case "cdot":
+          res = "\\cdot ";
+          break;
+        case "tight cdot":
+          res = "\\mkern1mu{\\cdot}\\mkern1mu ";
+          break;
+        case "times":
+          res = "\\times ";
+          break;
+        case "circa":
+          res = "{\\sim}";
+          break;
+        case "^":
+          res = "uparrow";
+          break;
+        case "v":
+          res = "downarrow";
+          break;
+        case "ellipsis":
+          res = "\\ldots ";
+          break;
+        case "/":
+          res = "/";
+          break;
+        case " / ":
+          res = "\\,/\\,";
+          break;
+        default:
+          throw ["MhchemBugT", "mhchem bug T. Please report."];
+      }
+      return res;
+    },
+    _getArrow: function(a) {
+      switch (a) {
+        case "->":
+          return "\\yields";
+        case "→":
+          return "\\yields";
+        case "⟶":
+          return "\\yields";
+        case "<-":
+          return "\\yieldsLeft";
+        case "<->":
+          return "\\mesomerism";
+        case "<-->":
+          return "\\yieldsLeftRight";
+        case "<=>":
+          return "\\chemequilibrium";
+        case "⇌":
+          return "\\chemequilibrium";
+        case "<=>>":
+          return "\\equilibriumRight";
+        case "<<=>":
+          return "\\equilibriumLeft";
+        default:
+          throw ["MhchemBugT", "mhchem bug T. Please report."];
+      }
+    },
+    _getBond: function(a) {
+      switch (a) {
+        case "-":
+          return "{-}";
+        case "1":
+          return "{-}";
+        case "=":
+          return "{=}";
+        case "2":
+          return "{=}";
+        case "#":
+          return "{\\equiv}";
+        case "3":
+          return "{\\equiv}";
+        case "~":
+          return "{\\tripleDash}";
+        case "~-":
+          return "{\\tripleDashOverLine}";
+        case "~=":
+          return "{\\tripleDashOverDoubleLine}";
+        case "~--":
+          return "{\\tripleDashOverDoubleLine}";
+        case "-~-":
+          return "{\\tripleDashBetweenDoubleLine}";
+        case "...":
+          return "{{\\cdot}{\\cdot}{\\cdot}}";
+        case "....":
+          return "{{\\cdot}{\\cdot}{\\cdot}{\\cdot}}";
+        case "->":
+          return "{\\rightarrow}";
+        case "<-":
+          return "{\\leftarrow}";
+        case "<":
+          return "{<}";
+        case ">":
+          return "{>}";
+        default:
+          throw ["MhchemBugT", "mhchem bug T. Please report."];
+      }
+    },
+    _getOperator: function(a) {
+      switch (a) {
+        case "+":
+          return " {}+{} ";
+        case "-":
+          return " {}-{} ";
+        case "=":
+          return " {}={} ";
+        case "<":
+          return " {}<{} ";
+        case ">":
+          return " {}>{} ";
+        case "<<":
+          return " {}\\ll{} ";
+        case ">>":
+          return " {}\\gg{} ";
+        case "\\pm":
+          return " {}\\pm{} ";
+        case "\\approx":
+          return " {}\\approx{} ";
+        case "$\\approx$":
+          return " {}\\approx{} ";
+        case "v":
+          return " \\downarrow{} ";
+        case "(v)":
+          return " \\downarrow{} ";
+        case "^":
+          return " \\uparrow{} ";
+        case "(^)":
+          return " \\uparrow{} ";
+        default:
+          throw ["MhchemBugT", "mhchem bug T. Please report."];
+      }
+    }
+  };
+  defineMacro("\\darr", "\\downarrow");
+  defineMacro("\\dArr", "\\Downarrow");
+  defineMacro("\\Darr", "\\Downarrow");
+  defineMacro("\\lang", "\\langle");
+  defineMacro("\\rang", "\\rangle");
+  defineMacro("\\uarr", "\\uparrow");
+  defineMacro("\\uArr", "\\Uparrow");
+  defineMacro("\\Uarr", "\\Uparrow");
+  defineMacro("\\N", "\\mathbb{N}");
+  defineMacro("\\R", "\\mathbb{R}");
+  defineMacro("\\Z", "\\mathbb{Z}");
+  defineMacro("\\alef", "\\aleph");
+  defineMacro("\\alefsym", "\\aleph");
+  defineMacro("\\bull", "\\bullet");
+  defineMacro("\\clubs", "\\clubsuit");
+  defineMacro("\\cnums", "\\mathbb{C}");
+  defineMacro("\\Complex", "\\mathbb{C}");
+  defineMacro("\\Dagger", "\\ddagger");
+  defineMacro("\\diamonds", "\\diamondsuit");
+  defineMacro("\\empty", "\\emptyset");
+  defineMacro("\\exist", "\\exists");
+  defineMacro("\\harr", "\\leftrightarrow");
+  defineMacro("\\hArr", "\\Leftrightarrow");
+  defineMacro("\\Harr", "\\Leftrightarrow");
+  defineMacro("\\hearts", "\\heartsuit");
+  defineMacro("\\image", "\\Im");
+  defineMacro("\\infin", "\\infty");
+  defineMacro("\\isin", "\\in");
+  defineMacro("\\larr", "\\leftarrow");
+  defineMacro("\\lArr", "\\Leftarrow");
+  defineMacro("\\Larr", "\\Leftarrow");
+  defineMacro("\\lrarr", "\\leftrightarrow");
+  defineMacro("\\lrArr", "\\Leftrightarrow");
+  defineMacro("\\Lrarr", "\\Leftrightarrow");
+  defineMacro("\\natnums", "\\mathbb{N}");
+  defineMacro("\\plusmn", "\\pm");
+  defineMacro("\\rarr", "\\rightarrow");
+  defineMacro("\\rArr", "\\Rightarrow");
+  defineMacro("\\Rarr", "\\Rightarrow");
+  defineMacro("\\real", "\\Re");
+  defineMacro("\\reals", "\\mathbb{R}");
+  defineMacro("\\Reals", "\\mathbb{R}");
+  defineMacro("\\sdot", "\\cdot");
+  defineMacro("\\sect", "\\S");
+  defineMacro("\\spades", "\\spadesuit");
+  defineMacro("\\sub", "\\subset");
+  defineMacro("\\sube", "\\subseteq");
+  defineMacro("\\supe", "\\supseteq");
+  defineMacro("\\thetasym", "\\vartheta");
+  defineMacro("\\weierp", "\\wp");
+  defineMacro("\\quantity", "{\\left\\{ #1 \\right\\}}");
+  defineMacro("\\qty", "{\\left\\{ #1 \\right\\}}");
+  defineMacro("\\pqty", "{\\left( #1 \\right)}");
+  defineMacro("\\bqty", "{\\left[ #1 \\right]}");
+  defineMacro("\\vqty", "{\\left\\vert #1 \\right\\vert}");
+  defineMacro("\\Bqty", "{\\left\\{ #1 \\right\\}}");
+  defineMacro("\\absolutevalue", "{\\left\\vert #1 \\right\\vert}");
+  defineMacro("\\abs", "{\\left\\vert #1 \\right\\vert}");
+  defineMacro("\\norm", "{\\left\\Vert #1 \\right\\Vert}");
+  defineMacro("\\evaluated", "{\\left.#1 \\right\\vert}");
+  defineMacro("\\eval", "{\\left.#1 \\right\\vert}");
+  defineMacro("\\order", "{\\mathcal{O} \\left( #1 \\right)}");
+  defineMacro("\\commutator", "{\\left[ #1 , #2 \\right]}");
+  defineMacro("\\comm", "{\\left[ #1 , #2 \\right]}");
+  defineMacro("\\anticommutator", "{\\left\\{ #1 , #2 \\right\\}}");
+  defineMacro("\\acomm", "{\\left\\{ #1 , #2 \\right\\}}");
+  defineMacro("\\poissonbracket", "{\\left\\{ #1 , #2 \\right\\}}");
+  defineMacro("\\pb", "{\\left\\{ #1 , #2 \\right\\}}");
+  defineMacro("\\vectorbold", "{\\boldsymbol{ #1 }}");
+  defineMacro("\\vb", "{\\boldsymbol{ #1 }}");
+  defineMacro("\\vectorarrow", "{\\vec{\\boldsymbol{ #1 }}}");
+  defineMacro("\\va", "{\\vec{\\boldsymbol{ #1 }}}");
+  defineMacro("\\vectorunit", "{{\\boldsymbol{\\hat{ #1 }}}}");
+  defineMacro("\\vu", "{{\\boldsymbol{\\hat{ #1 }}}}");
+  defineMacro("\\dotproduct", "\\mathbin{\\boldsymbol\\cdot}");
+  defineMacro("\\vdot", "{\\boldsymbol\\cdot}");
+  defineMacro("\\crossproduct", "\\mathbin{\\boldsymbol\\times}");
+  defineMacro("\\cross", "\\mathbin{\\boldsymbol\\times}");
+  defineMacro("\\cp", "\\mathbin{\\boldsymbol\\times}");
+  defineMacro("\\gradient", "{\\boldsymbol\\nabla}");
+  defineMacro("\\grad", "{\\boldsymbol\\nabla}");
+  defineMacro("\\divergence", "{\\grad\\vdot}");
+  defineMacro("\\curl", "{\\grad\\cross}");
+  defineMacro("\\laplacian", "\\nabla^2");
+  defineMacro("\\tr", "{\\operatorname{tr}}");
+  defineMacro("\\Tr", "{\\operatorname{Tr}}");
+  defineMacro("\\rank", "{\\operatorname{rank}}");
+  defineMacro("\\erf", "{\\operatorname{erf}}");
+  defineMacro("\\Res", "{\\operatorname{Res}}");
+  defineMacro("\\principalvalue", "{\\mathcal{P}}");
+  defineMacro("\\pv", "{\\mathcal{P}}");
+  defineMacro("\\PV", "{\\operatorname{P.V.}}");
+  defineMacro("\\qqtext", "{\\quad\\text{ #1 }\\quad}");
+  defineMacro("\\qq", "{\\quad\\text{ #1 }\\quad}");
+  defineMacro("\\qcomma", "{\\text{,}\\quad}");
+  defineMacro("\\qc", "{\\text{,}\\quad}");
+  defineMacro("\\qcc", "{\\quad\\text{c.c.}\\quad}");
+  defineMacro("\\qif", "{\\quad\\text{if}\\quad}");
+  defineMacro("\\qthen", "{\\quad\\text{then}\\quad}");
+  defineMacro("\\qelse", "{\\quad\\text{else}\\quad}");
+  defineMacro("\\qotherwise", "{\\quad\\text{otherwise}\\quad}");
+  defineMacro("\\qunless", "{\\quad\\text{unless}\\quad}");
+  defineMacro("\\qgiven", "{\\quad\\text{given}\\quad}");
+  defineMacro("\\qusing", "{\\quad\\text{using}\\quad}");
+  defineMacro("\\qassume", "{\\quad\\text{assume}\\quad}");
+  defineMacro("\\qsince", "{\\quad\\text{since}\\quad}");
+  defineMacro("\\qlet", "{\\quad\\text{let}\\quad}");
+  defineMacro("\\qfor", "{\\quad\\text{for}\\quad}");
+  defineMacro("\\qall", "{\\quad\\text{all}\\quad}");
+  defineMacro("\\qeven", "{\\quad\\text{even}\\quad}");
+  defineMacro("\\qodd", "{\\quad\\text{odd}\\quad}");
+  defineMacro("\\qinteger", "{\\quad\\text{integer}\\quad}");
+  defineMacro("\\qand", "{\\quad\\text{and}\\quad}");
+  defineMacro("\\qor", "{\\quad\\text{or}\\quad}");
+  defineMacro("\\qas", "{\\quad\\text{as}\\quad}");
+  defineMacro("\\qin", "{\\quad\\text{in}\\quad}");
+  defineMacro("\\differential", "{\\text{d}}");
+  defineMacro("\\dd", "{\\text{d}}");
+  defineMacro("\\derivative", "{\\frac{\\text{d}{ #1 }}{\\text{d}{ #2 }}}");
+  defineMacro("\\dv", "{\\frac{\\text{d}{ #1 }}{\\text{d}{ #2 }}}");
+  defineMacro("\\partialderivative", "{\\frac{\\partial{ #1 }}{\\partial{ #2 }}}");
+  defineMacro("\\variation", "{\\delta}");
+  defineMacro("\\var", "{\\delta}");
+  defineMacro("\\functionalderivative", "{\\frac{\\delta{ #1 }}{\\delta{ #2 }}}");
+  defineMacro("\\fdv", "{\\frac{\\delta{ #1 }}{\\delta{ #2 }}}");
+  defineMacro("\\innerproduct", "{\\left\\langle {#1} \\mid { #2} \\right\\rangle}");
+  defineMacro(
+    "\\outerproduct",
+    "{\\left\\vert { #1 } \\right\\rangle\\left\\langle { #2} \\right\\vert}"
+  );
+  defineMacro(
+    "\\dyad",
+    "{\\left\\vert { #1 } \\right\\rangle\\left\\langle { #2} \\right\\vert}"
+  );
+  defineMacro(
+    "\\ketbra",
+    "{\\left\\vert { #1 } \\right\\rangle\\left\\langle { #2} \\right\\vert}"
+  );
+  defineMacro(
+    "\\op",
+    "{\\left\\vert { #1 } \\right\\rangle\\left\\langle { #2} \\right\\vert}"
+  );
+  defineMacro("\\expectationvalue", "{\\left\\langle {#1 } \\right\\rangle}");
+  defineMacro("\\expval", "{\\left\\langle {#1 } \\right\\rangle}");
+  defineMacro("\\ev", "{\\left\\langle {#1 } \\right\\rangle}");
+  defineMacro(
+    "\\matrixelement",
+    "{\\left\\langle{ #1 }\\right\\vert{ #2 }\\left\\vert{#3}\\right\\rangle}"
+  );
+  defineMacro(
+    "\\matrixel",
+    "{\\left\\langle{ #1 }\\right\\vert{ #2 }\\left\\vert{#3}\\right\\rangle}"
+  );
+  defineMacro(
+    "\\mel",
+    "{\\left\\langle{ #1 }\\right\\vert{ #2 }\\left\\vert{#3}\\right\\rangle}"
+  );
+  function getHLines(parser) {
+    const hlineInfo = [];
+    parser.consumeSpaces();
+    let nxt = parser.fetch().text;
+    if (nxt === "\\relax") {
+      parser.consume();
+      parser.consumeSpaces();
+      nxt = parser.fetch().text;
+    }
+    while (nxt === "\\hline" || nxt === "\\hdashline") {
+      parser.consume();
+      hlineInfo.push(nxt === "\\hdashline");
+      parser.consumeSpaces();
+      nxt = parser.fetch().text;
+    }
+    return hlineInfo;
+  }
+  const validateAmsEnvironmentContext = (context2) => {
+    const settings = context2.parser.settings;
+    if (!settings.displayMode) {
+      throw new ParseError(`{${context2.envName}} can be used only in display mode.`);
+    }
+  };
+  const sizeRegEx$1 = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/;
+  const arrayGaps = (macros2) => {
+    let arraystretch = macros2.get("\\arraystretch");
+    if (typeof arraystretch !== "string") {
+      arraystretch = stringFromArg(arraystretch.tokens);
+    }
+    arraystretch = isNaN(arraystretch) ? null : Number(arraystretch);
+    let arraycolsepStr = macros2.get("\\arraycolsep");
+    if (typeof arraycolsepStr !== "string") {
+      arraycolsepStr = stringFromArg(arraycolsepStr.tokens);
+    }
+    const match = sizeRegEx$1.exec(arraycolsepStr);
+    const arraycolsep = match ? { number: +(match[1] + match[2]), unit: match[3] } : null;
+    return [arraystretch, arraycolsep];
+  };
+  const checkCellForLabels = (cell2) => {
+    let rowLabel = "";
+    for (let i = 0; i < cell2.length; i++) {
+      if (cell2[i].type === "label") {
+        if (rowLabel) {
+          throw new ParseError("Multiple \\labels in one row");
+        }
+        rowLabel = cell2[i].string;
+      }
+    }
+    return rowLabel;
+  };
+  function getAutoTag(name) {
+    if (name.indexOf("ed") === -1) {
+      return name.indexOf("*") === -1;
+    }
+  }
+  function parseArray(parser, {
+    cols,
+    // [{ type: string , align: l|c|r|null }]
+    envClasses,
+    // align(ed|at|edat) | array | cases | cd | small | multline
+    autoTag,
+    // boolean
+    singleRow,
+    // boolean
+    emptySingleRow,
+    // boolean
+    maxNumCols,
+    // number
+    leqno,
+    // boolean
+    arraystretch,
+    // number  | null
+    arraycolsep
+    // size value | null
+  }, scriptLevel2) {
+    const endToken = envClasses && envClasses.includes("bordermatrix") ? "}" : "\\end";
+    parser.gullet.beginGroup();
+    if (!singleRow) {
+      parser.gullet.macros.set("\\cr", "\\\\\\relax");
+    }
+    parser.gullet.beginGroup();
+    let row = [];
+    const body = [row];
+    const rowGaps = [];
+    const labels = [];
+    const hLinesBeforeRow = [];
+    const tags = autoTag != null ? [] : void 0;
+    function beginRow() {
+      if (autoTag) {
+        parser.gullet.macros.set("\\@eqnsw", "1", true);
+      }
+    }
+    function endRow() {
+      if (tags) {
+        if (parser.gullet.macros.get("\\df@tag")) {
+          tags.push(parser.subparse([new Token("\\df@tag")]));
+          parser.gullet.macros.set("\\df@tag", void 0, true);
+        } else {
+          tags.push(Boolean(autoTag) && parser.gullet.macros.get("\\@eqnsw") === "1");
+        }
+      }
+    }
+    beginRow();
+    hLinesBeforeRow.push(getHLines(parser));
+    while (true) {
+      let cell2 = parser.parseExpression(false, singleRow ? "\\end" : "\\\\");
+      parser.gullet.endGroup();
+      parser.gullet.beginGroup();
+      cell2 = {
+        type: "ordgroup",
+        mode: parser.mode,
+        body: cell2,
+        semisimple: true
+      };
+      row.push(cell2);
+      const next = parser.fetch().text;
+      if (next === "&") {
+        if (maxNumCols && row.length === maxNumCols) {
+          if (envClasses.includes("array")) {
+            if (parser.settings.strict) {
+              throw new ParseError(
+                "Too few columns specified in the {array} column argument.",
+                parser.nextToken
+              );
+            }
+          } else if (maxNumCols === 2) {
+            throw new ParseError(
+              "The split environment accepts no more than two columns",
+              parser.nextToken
+            );
+          } else {
+            throw new ParseError(
+              "The equation environment accepts only one column",
+              parser.nextToken
+            );
+          }
+        }
+        parser.consume();
+      } else if (next === endToken) {
+        endRow();
+        if (row.length === 1 && cell2.body.length === 0 && (body.length > 1 || !emptySingleRow)) {
+          body.pop();
+        }
+        labels.push(checkCellForLabels(cell2.body));
+        if (hLinesBeforeRow.length < body.length + 1) {
+          hLinesBeforeRow.push([]);
+        }
+        break;
+      } else if (next === "\\\\") {
+        parser.consume();
+        let size2;
+        if (parser.gullet.future().text !== " ") {
+          size2 = parser.parseSizeGroup(true);
+        }
+        rowGaps.push(size2 ? size2.value : null);
+        endRow();
+        labels.push(checkCellForLabels(cell2.body));
+        hLinesBeforeRow.push(getHLines(parser));
+        row = [];
+        body.push(row);
+        beginRow();
+      } else {
+        throw new ParseError("Expected & or \\\\ or \\cr or " + endToken, parser.nextToken);
+      }
+    }
+    parser.gullet.endGroup();
+    parser.gullet.endGroup();
+    return {
+      type: "array",
+      mode: parser.mode,
+      body,
+      cols,
+      rowGaps,
+      hLinesBeforeRow,
+      envClasses,
+      autoTag,
+      scriptLevel: scriptLevel2,
+      tags,
+      labels,
+      leqno,
+      arraystretch,
+      arraycolsep
+    };
+  }
+  function dCellStyle(envName) {
+    return envName.slice(0, 1) === "d" ? "display" : "text";
+  }
+  const alignMap = {
+    c: "center ",
+    l: "left ",
+    r: "right "
+  };
+  const glue = (group) => {
+    const glueNode = new MathNode("mtd", []);
+    glueNode.style = { padding: "0", width: "50%" };
+    if (group.envClasses.includes("multline")) {
+      glueNode.style.width = "7.5%";
+    }
+    return glueNode;
+  };
+  const mathmlBuilder$9 = function(group, style2) {
+    const tbl = [];
+    const numRows = group.body.length;
+    const hlines = group.hLinesBeforeRow;
+    const tagIsPresent = group.tags && group.tags.some((tag) => tag);
+    for (let i = 0; i < numRows; i++) {
+      const rw = group.body[i];
+      const row = [];
+      const cellLevel = group.scriptLevel === "text" ? StyleLevel.TEXT : group.scriptLevel === "script" ? StyleLevel.SCRIPT : StyleLevel.DISPLAY;
+      for (let j = 0; j < rw.length; j++) {
+        const mtd = new MathNode(
+          "mtd",
+          [buildGroup$1(rw[j], style2.withLevel(cellLevel))]
+        );
+        if (group.envClasses.includes("multline")) {
+          const align = i === 0 ? "left" : i === numRows - 1 ? "right" : "center";
+          if (align !== "center") {
+            mtd.classes.push("tml-" + align);
+          }
+        }
+        row.push(mtd);
+      }
+      const numColumns = group.body[0].length;
+      for (let k = 0; k < numColumns - rw.length; k++) {
+        row.push(new MathNode("mtd", [], [], style2));
+      }
+      if (tagIsPresent) {
+        const tag = group.tags[i];
+        let tagElement;
+        if (tag === true) {
+          tagElement = new MathNode("mtext", [new Span(["tml-eqn"])]);
+        } else if (tag === false) {
+          tagElement = new MathNode("mtext", [], []);
+        } else {
+          tagElement = buildExpressionRow(tag[0].body, style2.withLevel(cellLevel), true);
+          tagElement = consolidateText(tagElement);
+          tagElement.classes = ["tml-tag"];
+        }
+        if (tagElement) {
+          row.unshift(glue(group));
+          row.push(glue(group));
+          if (group.leqno) {
+            row[0].children.push(tagElement);
+          } else {
+            row[row.length - 1].children.push(tagElement);
+          }
+        }
+      }
+      const mtr = new MathNode("mtr", row, []);
+      const label = group.labels.shift();
+      if (label && group.tags && group.tags[i]) {
+        mtr.setAttribute("id", label);
+        if (Array.isArray(group.tags[i])) {
+          mtr.classes.push("tml-tageqn");
+        }
+      }
+      if (i === 0 && hlines[0].length > 0) {
+        if (hlines[0].length === 2) {
+          mtr.children.forEach((cell2) => {
+            cell2.style.borderTop = "0.15em double";
+          });
+        } else {
+          mtr.children.forEach((cell2) => {
+            cell2.style.borderTop = hlines[0][0] ? "0.06em dashed" : "0.06em solid";
+          });
+        }
+      }
+      if (hlines[i + 1].length > 0) {
+        if (hlines[i + 1].length === 2) {
+          mtr.children.forEach((cell2) => {
+            cell2.style.borderBottom = "0.15em double";
+          });
+        } else {
+          mtr.children.forEach((cell2) => {
+            cell2.style.borderBottom = hlines[i + 1][0] ? "0.06em dashed" : "0.06em solid";
+          });
+        }
+      }
+      let mustSquashRow = true;
+      for (let j = 0; j < mtr.children.length; j++) {
+        const child = mtr.children[j].children[0];
+        if (!(child && child.type === "mpadded" && child.attributes.height === "0px")) {
+          mustSquashRow = false;
+          break;
+        }
+      }
+      if (mustSquashRow) {
+        mtr.classes.push("ff-squash");
+        for (let j = 0; j < mtr.children.length; j++) {
+          mtr.children[j].style.paddingTop = "0";
+          mtr.children[j].style.paddingBottom = "0";
+        }
+      }
+      tbl.push(mtr);
+    }
+    if (group.arraystretch && group.arraystretch !== 1) {
+      const pad = String(1.4 * group.arraystretch - 0.8) + "ex";
+      for (let i = 0; i < tbl.length; i++) {
+        for (let j = 0; j < tbl[i].children.length; j++) {
+          tbl[i].children[j].style.paddingTop = pad;
+          tbl[i].children[j].style.paddingBottom = pad;
+        }
+      }
+    }
+    let sidePadding;
+    let sidePadUnit;
+    if (group.envClasses.length > 0) {
+      sidePadding = group.envClasses.includes("abut") ? "0" : group.envClasses.includes("cases") ? "0" : group.envClasses.includes("small") ? "0.1389" : group.envClasses.includes("cd") ? "0.25" : "0.4";
+      sidePadUnit = "em";
+    }
+    if (group.arraycolsep) {
+      const arraySidePad = calculateSize(group.arraycolsep, style2);
+      sidePadding = arraySidePad.number.toFixed(4);
+      sidePadUnit = arraySidePad.unit;
+    }
+    if (sidePadding) {
+      const numCols = tbl.length === 0 ? 0 : tbl[0].children.length;
+      const sidePad = (j, hand) => {
+        if (j === 0 && hand === 0) {
+          return "0";
+        }
+        if (j === numCols - 1 && hand === 1) {
+          return "0";
+        }
+        if (group.envClasses[0] !== "align") {
+          return sidePadding;
+        }
+        if (hand === 1) {
+          return "0";
+        }
+        if (tagIsPresent) {
+          return j % 2 ? "1" : "0";
+        } else {
+          return j % 2 ? "0" : "1";
+        }
+      };
+      for (let i = 0; i < tbl.length; i++) {
+        for (let j = 0; j < tbl[i].children.length; j++) {
+          tbl[i].children[j].style.paddingLeft = `${sidePad(j, 0)}${sidePadUnit}`;
+          tbl[i].children[j].style.paddingRight = `${sidePad(j, 1)}${sidePadUnit}`;
+        }
+      }
+    }
+    if (group.envClasses.length === 0) {
+      for (let i = 0; i < tbl.length; i++) {
+        tbl[i].children[0].style.paddingLeft = "0em";
+        if (tbl[i].children.length === tbl[0].children.length) {
+          tbl[i].children[tbl[i].children.length - 1].style.paddingRight = "0em";
+        }
+      }
+    }
+    if (group.envClasses.length > 0) {
+      const align = group.envClasses.includes("align") || group.envClasses.includes("alignat");
+      for (let i = 0; i < tbl.length; i++) {
+        const row = tbl[i];
+        if (align) {
+          for (let j = 0; j < row.children.length; j++) {
+            row.children[j].classes = ["tml-" + (j % 2 ? "left" : "right")];
+          }
+          if (tagIsPresent) {
+            const k = group.leqno ? 0 : row.children.length - 1;
+            row.children[k].classes = [];
+          }
+        }
+        if (row.children.length > 1 && group.envClasses.includes("cases")) {
+          row.children[1].style.paddingLeft = "1em";
+        }
+        if (group.envClasses.includes("cases") || group.envClasses.includes("subarray")) {
+          for (const cell2 of row.children) {
+            cell2.classes.push("tml-left");
+          }
+        }
+      }
+    }
+    let table = new MathNode("mtable", tbl);
+    if (group.envClasses.length > 0) {
+      if (group.envClasses.includes("jot")) {
+        table.classes.push("tml-jot");
+      } else if (group.envClasses.includes("small")) {
+        table.classes.push("tml-small");
+      }
+    }
+    if (group.scriptLevel === "display") {
+      table.setAttribute("displaystyle", "true");
+    }
+    if (group.autoTag || group.envClasses.includes("multline")) {
+      table.style.width = "100%";
+    }
+    if (group.cols && group.cols.length > 0) {
+      const cols = group.cols;
+      let prevTypeWasAlign = false;
+      let iStart = 0;
+      let iEnd = cols.length;
+      while (cols[iStart].type === "separator") {
+        iStart += 1;
+      }
+      while (cols[iEnd - 1].type === "separator") {
+        iEnd -= 1;
+      }
+      if (cols[0].type === "separator") {
+        const sep = cols[1].type === "separator" ? "0.15em double" : cols[0].separator === "|" ? "0.06em solid " : "0.06em dashed ";
+        for (const row of table.children) {
+          row.children[0].style.borderLeft = sep;
+        }
+      }
+      let iCol = tagIsPresent ? 0 : -1;
+      for (let i = iStart; i < iEnd; i++) {
+        if (cols[i].type === "align") {
+          const colAlign = alignMap[cols[i].align];
+          iCol += 1;
+          for (const row of table.children) {
+            if (colAlign.trim() !== "center" && iCol < row.children.length) {
+              row.children[iCol].classes = ["tml-" + colAlign.trim()];
+            }
+          }
+          prevTypeWasAlign = true;
+        } else if (cols[i].type === "separator") {
+          if (prevTypeWasAlign) {
+            const sep = cols[i + 1].type === "separator" ? "0.15em double" : cols[i].separator === "|" ? "0.06em solid" : "0.06em dashed";
+            for (const row of table.children) {
+              if (iCol < row.children.length) {
+                row.children[iCol].style.borderRight = sep;
+              }
+            }
+          }
+          prevTypeWasAlign = false;
+        }
+      }
+      if (cols[cols.length - 1].type === "separator") {
+        const sep = cols[cols.length - 2].type === "separator" ? "0.15em double" : cols[cols.length - 1].separator === "|" ? "0.06em solid" : "0.06em dashed";
+        for (const row of table.children) {
+          row.children[row.children.length - 1].style.borderRight = sep;
+          row.children[row.children.length - 1].style.paddingRight = "0.4em";
+        }
+      }
+    }
+    if (group.envClasses.includes("small")) {
+      table = new MathNode("mstyle", [table]);
+      table.setAttribute("scriptlevel", "1");
+    }
+    return table;
+  };
+  const alignedHandler = function(context2, args) {
+    if (context2.envName.indexOf("ed") === -1) {
+      validateAmsEnvironmentContext(context2);
+    }
+    const isSplit = context2.envName === "split";
+    const cols = [];
+    const res = parseArray(
+      context2.parser,
+      {
+        cols,
+        emptySingleRow: true,
+        autoTag: isSplit ? void 0 : getAutoTag(context2.envName),
+        envClasses: ["abut", "jot"],
+        // set row spacing & provisional column spacing
+        maxNumCols: context2.envName === "split" ? 2 : void 0,
+        leqno: context2.parser.settings.leqno
+      },
+      "display"
+    );
+    let numMaths;
+    let numCols = 0;
+    const isAlignedAt = context2.envName.indexOf("at") > -1;
+    if (args[0] && isAlignedAt) {
+      let arg0 = "";
+      for (let i = 0; i < args[0].body.length; i++) {
+        const textord2 = assertNodeType(args[0].body[i], "textord");
+        arg0 += textord2.text;
+      }
+      if (isNaN(arg0)) {
+        throw new ParseError("The alignat enviroment requires a numeric first argument.");
+      }
+      numMaths = Number(arg0);
+      numCols = numMaths * 2;
+    }
+    res.body.forEach(function(row) {
+      if (isAlignedAt) {
+        const curMaths = row.length / 2;
+        if (numMaths < curMaths) {
+          throw new ParseError(
+            `Too many math in a row: expected ${numMaths}, but got ${curMaths}`,
+            row[0]
+          );
+        }
+      } else if (numCols < row.length) {
+        numCols = row.length;
+      }
+    });
+    for (let i = 0; i < numCols; ++i) {
+      let align = "r";
+      if (i % 2 === 1) {
+        align = "l";
+      }
+      cols[i] = {
+        type: "align",
+        align
+      };
+    }
+    if (context2.envName === "split") ;
+    else if (isAlignedAt) {
+      res.envClasses.push("alignat");
+    } else {
+      res.envClasses[0] = "align";
+    }
+    return res;
+  };
+  defineEnvironment({
+    type: "array",
+    names: ["array", "darray"],
+    props: {
+      numArgs: 1
+    },
+    handler(context2, args) {
+      const symNode = checkSymbolNodeType(args[0]);
+      const colalign = symNode ? [args[0]] : assertNodeType(args[0], "ordgroup").body;
+      const cols = colalign.map(function(nde) {
+        const node = assertSymbolNodeType(nde);
+        const ca = node.text;
+        if ("lcr".indexOf(ca) !== -1) {
+          return {
+            type: "align",
+            align: ca
+          };
+        } else if (ca === "|") {
+          return {
+            type: "separator",
+            separator: "|"
+          };
+        } else if (ca === ":") {
+          return {
+            type: "separator",
+            separator: ":"
+          };
+        }
+        throw new ParseError("Unknown column alignment: " + ca, nde);
+      });
+      const [arraystretch, arraycolsep] = arrayGaps(context2.parser.gullet.macros);
+      const res = {
+        cols,
+        envClasses: ["array"],
+        maxNumCols: cols.length,
+        arraystretch,
+        arraycolsep
+      };
+      return parseArray(context2.parser, res, dCellStyle(context2.envName));
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: [
+      "matrix",
+      "pmatrix",
+      "bmatrix",
+      "Bmatrix",
+      "vmatrix",
+      "Vmatrix",
+      "matrix*",
+      "pmatrix*",
+      "bmatrix*",
+      "Bmatrix*",
+      "vmatrix*",
+      "Vmatrix*"
+    ],
+    props: {
+      numArgs: 0
+    },
+    handler(context2) {
+      const delimiters2 = {
+        matrix: null,
+        pmatrix: ["(", ")"],
+        bmatrix: ["[", "]"],
+        Bmatrix: ["\\{", "\\}"],
+        vmatrix: ["|", "|"],
+        Vmatrix: ["\\Vert", "\\Vert"]
+      }[context2.envName.replace("*", "")];
+      let colAlign = "c";
+      const payload = {
+        envClasses: [],
+        cols: []
+      };
+      if (context2.envName.charAt(context2.envName.length - 1) === "*") {
+        const parser = context2.parser;
+        parser.consumeSpaces();
+        if (parser.fetch().text === "[") {
+          parser.consume();
+          parser.consumeSpaces();
+          colAlign = parser.fetch().text;
+          if ("lcr".indexOf(colAlign) === -1) {
+            throw new ParseError("Expected l or c or r", parser.nextToken);
+          }
+          parser.consume();
+          parser.consumeSpaces();
+          parser.expect("]");
+          parser.consume();
+          payload.cols = [];
+        }
+      }
+      const res = parseArray(context2.parser, payload, "text");
+      res.cols = res.body.length > 0 ? new Array(res.body[0].length).fill({ type: "align", align: colAlign }) : [];
+      const [arraystretch, arraycolsep] = arrayGaps(context2.parser.gullet.macros);
+      res.arraystretch = arraystretch;
+      if (arraycolsep && !(arraycolsep === 6 && arraycolsep === "pt")) {
+        res.arraycolsep = arraycolsep;
+      }
+      return delimiters2 ? {
+        type: "leftright",
+        mode: context2.mode,
+        body: [res],
+        left: delimiters2[0],
+        right: delimiters2[1],
+        rightColor: void 0
+        // \right uninfluenced by \color in array
+      } : res;
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["bordermatrix"],
+    props: {
+      numArgs: 0
+    },
+    handler(context2) {
+      const payload = { cols: [], envClasses: ["bordermatrix"] };
+      const res = parseArray(context2.parser, payload, "text");
+      res.cols = res.body.length > 0 ? new Array(res.body[0].length).fill({ type: "align", align: "c" }) : [];
+      res.envClasses = [];
+      res.arraystretch = 1;
+      if (context2.envName === "matrix") {
+        return res;
+      }
+      return bordermatrixParseTree(res, context2.delimiters);
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["smallmatrix"],
+    props: {
+      numArgs: 0
+    },
+    handler(context2) {
+      const payload = { envClasses: ["small"] };
+      const res = parseArray(context2.parser, payload, "script");
+      return res;
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["subarray"],
+    props: {
+      numArgs: 1
+    },
+    handler(context2, args) {
+      const symNode = checkSymbolNodeType(args[0]);
+      const colalign = symNode ? [args[0]] : assertNodeType(args[0], "ordgroup").body;
+      const cols = colalign.map(function(nde) {
+        const node = assertSymbolNodeType(nde);
+        const ca = node.text;
+        if ("lc".indexOf(ca) !== -1) {
+          return {
+            type: "align",
+            align: ca
+          };
+        }
+        throw new ParseError("Unknown column alignment: " + ca, nde);
+      });
+      if (cols.length > 1) {
+        throw new ParseError("{subarray} can contain only one column");
+      }
+      let res = {
+        cols,
+        envClasses: ["small"]
+      };
+      res = parseArray(context2.parser, res, "script");
+      if (res.body.length > 0 && res.body[0].length > 1) {
+        throw new ParseError("{subarray} can contain only one column");
+      }
+      return res;
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["cases", "dcases", "rcases", "drcases"],
+    props: {
+      numArgs: 0
+    },
+    handler(context2) {
+      const payload = {
+        cols: [],
+        envClasses: ["cases"]
+      };
+      const res = parseArray(context2.parser, payload, dCellStyle(context2.envName));
+      return {
+        type: "leftright",
+        mode: context2.mode,
+        body: [res],
+        left: context2.envName.indexOf("r") > -1 ? "." : "\\{",
+        right: context2.envName.indexOf("r") > -1 ? "\\}" : ".",
+        rightColor: void 0
+      };
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["align", "align*", "aligned", "split"],
+    props: {
+      numArgs: 0
+    },
+    handler: alignedHandler,
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["alignat", "alignat*", "alignedat"],
+    props: {
+      numArgs: 1
+    },
+    handler: alignedHandler,
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["gathered", "gather", "gather*"],
+    props: {
+      numArgs: 0
+    },
+    handler(context2) {
+      if (context2.envName !== "gathered") {
+        validateAmsEnvironmentContext(context2);
+      }
+      const res = {
+        cols: [],
+        envClasses: ["abut", "jot"],
+        autoTag: getAutoTag(context2.envName),
+        emptySingleRow: true,
+        leqno: context2.parser.settings.leqno
+      };
+      return parseArray(context2.parser, res, "display");
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["equation", "equation*"],
+    props: {
+      numArgs: 0
+    },
+    handler(context2) {
+      validateAmsEnvironmentContext(context2);
+      const res = {
+        autoTag: getAutoTag(context2.envName),
+        emptySingleRow: true,
+        singleRow: true,
+        maxNumCols: 1,
+        envClasses: ["align"],
+        leqno: context2.parser.settings.leqno
+      };
+      return parseArray(context2.parser, res, "display");
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["multline", "multline*"],
+    props: {
+      numArgs: 0
+    },
+    handler(context2) {
+      validateAmsEnvironmentContext(context2);
+      const res = {
+        autoTag: context2.envName === "multline",
+        maxNumCols: 1,
+        envClasses: ["jot", "multline"],
+        leqno: context2.parser.settings.leqno
+      };
+      return parseArray(context2.parser, res, "display");
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineEnvironment({
+    type: "array",
+    names: ["CD"],
+    props: {
+      numArgs: 0
+    },
+    handler(context2) {
+      validateAmsEnvironmentContext(context2);
+      return parseCD(context2.parser);
+    },
+    mathmlBuilder: mathmlBuilder$9
+  });
+  defineFunction({
+    type: "text",
+    // Doesn't matter what this is.
+    names: ["\\hline", "\\hdashline"],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      allowedInMath: true
+    },
+    handler(context2, args) {
+      throw new ParseError(`${context2.funcName} valid only within array environment`);
+    }
+  });
+  const environments = _environments;
+  defineFunction({
+    type: "bordermatrix",
+    names: ["\\bordermatrix", "\\matrix"],
+    props: {
+      numArgs: 0,
+      numOptionalArgs: 1
+    },
+    handler: ({ parser, funcName }, args, optArgs) => {
+      let delimiters2 = ["(", ")"];
+      if (funcName === "\\bordermatrix" && optArgs[0] && optArgs[0].body) {
+        const body = optArgs[0].body;
+        if (body.length === 1 && body[0].type === "delimiter") {
+          delimiters2 = [body[0].left, body[0].right];
+        }
+      }
+      parser.consumeSpaces();
+      parser.consume();
+      const env = environments["bordermatrix"];
+      const context2 = {
+        mode: parser.mode,
+        envName: funcName.slice(1),
+        delimiters: delimiters2,
+        parser
+      };
+      const result = env.handler(context2);
+      parser.expect("}", true);
+      return result;
+    }
+  });
+  defineFunction({
+    type: "cancelto",
+    names: ["\\cancelto"],
+    props: {
+      numArgs: 2
+    },
+    handler({ parser }, args) {
+      const to = args[0];
+      const body = args[1];
+      return {
+        type: "cancelto",
+        mode: parser.mode,
+        body,
+        to,
+        isCharacterBox: isCharacterBox(body)
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const fromNode = new MathNode(
+        "mrow",
+        [buildGroup$1(group.body, style2)],
+        ["ff-narrow"]
+        // A zero-width mrow.
+      );
+      const phantom2 = new MathNode("mphantom", [buildGroup$1(group.body, style2)]);
+      const arrow = new MathNode("mrow", [phantom2], ["tml-cancelto"]);
+      arrow.style.color = style2.color;
+      if (group.isCharacterBox && smalls.indexOf(group.body.body[0].text) > -1) {
+        arrow.style.left = "0.1em";
+        arrow.style.width = "90%";
+      }
+      const node = new MathNode("mrow", [fromNode, arrow], ["menclose"]);
+      if (!group.isCharacterBox || /[f∫∑]/.test(group.body.body[0].text)) {
+        phantom2.style.paddingRight = "0.2em";
+      } else {
+        phantom2.style.padding = "0.5ex 0.1em 0 0";
+        const strut = new MathNode("mspace", []);
+        strut.setAttribute("height", "0.85em");
+        fromNode.children.push(strut);
+      }
+      let dummyNode;
+      if (group.isCharacterBox) {
+        dummyNode = new MathNode("mspace", []);
+        dummyNode.setAttribute("height", "1em");
+      } else {
+        const inner2 = buildGroup$1(group.body, style2);
+        const zeroWidthNode = new MathNode("mpadded", [inner2]);
+        zeroWidthNode.setAttribute("width", "0.1px");
+        dummyNode = new MathNode("mphantom", [zeroWidthNode]);
+      }
+      const toNode2 = buildGroup$1(group.to, style2);
+      toNode2.style.color = style2.color;
+      const zeroWidthToNode = new MathNode("mpadded", [toNode2]);
+      if (!group.isCharacterBox || /[f∫∑]/.test(group.body.body[0].text)) {
+        const w = new MathNode("mspace", []);
+        w.setAttribute("width", "0.2em");
+        zeroWidthToNode.children.unshift(w);
+      }
+      zeroWidthToNode.setAttribute("width", "0.1px");
+      const mover = new MathNode("mover", [dummyNode, zeroWidthToNode]);
+      const nudgeLeft = new MathNode("mrow", [], ["ff-nudge-left"]);
+      return newDocumentFragment([makeRow([node, mover]), nudgeLeft]);
+    }
+  });
+  defineFunction({
+    type: "textord",
+    names: ["\\@char"],
+    props: {
+      numArgs: 1,
+      allowedInText: true
+    },
+    handler({ parser, token }, args) {
+      const arg = assertNodeType(args[0], "ordgroup");
+      const group = arg.body;
+      let number = "";
+      for (let i = 0; i < group.length; i++) {
+        const node = assertNodeType(group[i], "textord");
+        number += node.text;
+      }
+      const code = parseInt(number);
+      if (isNaN(code)) {
+        throw new ParseError(`\\@char has non-numeric argument ${number}`, token);
+      }
+      return {
+        type: "textord",
+        mode: parser.mode,
+        text: String.fromCodePoint(code)
+      };
+    }
+  });
+  const htmlRegEx = /^(#[a-f0-9]{3}|#?[a-f0-9]{6})$/i;
+  const htmlOrNameRegEx = /^(#[a-f0-9]{3}|#?[a-f0-9]{6}|[a-z]+)$/i;
+  const RGBregEx = /^ *\d{1,3} *(?:, *\d{1,3} *){2}$/;
+  const rgbRegEx = /^ *[10](?:\.\d*)? *(?:, *[10](?:\.\d*)? *){2}$/;
+  const xcolorHtmlRegEx = /^[a-f0-9]{6}$/i;
+  const toHex = (num2) => {
+    let str = num2.toString(16);
+    if (str.length === 1) {
+      str = "0" + str;
+    }
+    return str;
+  };
+  const xcolors = JSON.parse(`{
+  "Apricot": "#ffb484",
+  "Aquamarine": "#08b4bc",
+  "Bittersweet": "#c84c14",
+  "blue": "#0000FF",
+  "Blue": "#303494",
+  "BlueGreen": "#08b4bc",
+  "BlueViolet": "#503c94",
+  "BrickRed": "#b8341c",
+  "brown": "#BF8040",
+  "Brown": "#802404",
+  "BurntOrange": "#f8941c",
+  "CadetBlue": "#78749c",
+  "CarnationPink": "#f884b4",
+  "Cerulean": "#08a4e4",
+  "CornflowerBlue": "#40ace4",
+  "cyan": "#00FFFF",
+  "Cyan": "#08acec",
+  "Dandelion": "#ffbc44",
+  "darkgray": "#404040",
+  "DarkOrchid": "#a8548c",
+  "Emerald": "#08ac9c",
+  "ForestGreen": "#089c54",
+  "Fuchsia": "#90348c",
+  "Goldenrod": "#ffdc44",
+  "gray": "#808080",
+  "Gray": "#98949c",
+  "green": "#00FF00",
+  "Green": "#08a44c",
+  "GreenYellow": "#e0e474",
+  "JungleGreen": "#08ac9c",
+  "Lavender": "#f89cc4",
+  "lightgray": "#c0c0c0",
+  "lime": "#BFFF00",
+  "LimeGreen": "#90c43c",
+  "magenta": "#FF00FF",
+  "Magenta": "#f0048c",
+  "Mahogany": "#b0341c",
+  "Maroon": "#b03434",
+  "Melon": "#f89c7c",
+  "MidnightBlue": "#086494",
+  "Mulberry": "#b03c94",
+  "NavyBlue": "#086cbc",
+  "olive": "#7F7F00",
+  "OliveGreen": "#407c34",
+  "orange": "#FF8000",
+  "Orange": "#f8843c",
+  "OrangeRed": "#f0145c",
+  "Orchid": "#b074ac",
+  "Peach": "#f8945c",
+  "Periwinkle": "#8074bc",
+  "PineGreen": "#088c74",
+  "pink": "#ff7f7f",
+  "Plum": "#98248c",
+  "ProcessBlue": "#08b4ec",
+  "purple": "#BF0040",
+  "Purple": "#a0449c",
+  "RawSienna": "#983c04",
+  "red": "#ff0000",
+  "Red": "#f01c24",
+  "RedOrange": "#f86434",
+  "RedViolet": "#a0246c",
+  "Rhodamine": "#f0549c",
+  "Royallue": "#0874bc",
+  "RoyalPurple": "#683c9c",
+  "RubineRed": "#f0047c",
+  "Salmon": "#f8948c",
+  "SeaGreen": "#30bc9c",
+  "Sepia": "#701404",
+  "SkyBlue": "#48c4dc",
+  "SpringGreen": "#c8dc64",
+  "Tan": "#e09c74",
+  "teal": "#007F7F",
+  "TealBlue": "#08acb4",
+  "Thistle": "#d884b4",
+  "Turquoise": "#08b4cc",
+  "violet": "#800080",
+  "Violet": "#60449c",
+  "VioletRed": "#f054a4",
+  "WildStrawberry": "#f0246c",
+  "yellow": "#FFFF00",
+  "Yellow": "#fff404",
+  "YellowGreen": "#98cc6c",
+  "YellowOrange": "#ffa41c"
+}`);
+  const colorFromSpec = (model, spec) => {
+    let color = "";
+    if (model === "HTML") {
+      if (!htmlRegEx.test(spec)) {
+        throw new ParseError("Invalid HTML input.");
+      }
+      color = spec;
+    } else if (model === "RGB") {
+      if (!RGBregEx.test(spec)) {
+        throw new ParseError("Invalid RGB input.");
+      }
+      spec.split(",").map((e) => {
+        color += toHex(Number(e.trim()));
+      });
+    } else {
+      if (!rgbRegEx.test(spec)) {
+        throw new ParseError("Invalid rbg input.");
+      }
+      spec.split(",").map((e) => {
+        const num2 = Number(e.trim());
+        if (num2 > 1) {
+          throw new ParseError("Color rgb input must be < 1.");
+        }
+        color += toHex(Number((num2 * 255).toFixed(0)));
+      });
+    }
+    if (color.charAt(0) !== "#") {
+      color = "#" + color;
+    }
+    return color;
+  };
+  const validateColor = (color, macros2, token) => {
+    const macroName = `\\\\color@${color}`;
+    const match = htmlOrNameRegEx.exec(color);
+    if (!match) {
+      throw new ParseError("Invalid color: '" + color + "'", token);
+    }
+    if (xcolorHtmlRegEx.test(color)) {
+      return "#" + color;
+    } else if (color.charAt(0) === "#") {
+      return color;
+    } else if (macros2.has(macroName)) {
+      color = macros2.get(macroName).tokens[0].text;
+    } else if (xcolors[color]) {
+      color = xcolors[color];
+    }
+    return color;
+  };
+  const mathmlBuilder$8 = (group, style2) => {
+    let expr = buildExpression(group.body, style2.withColor(group.color));
+    if (expr.length === 0) {
+      expr.push(new MathNode("mrow"));
+    }
+    expr = expr.map((e) => {
+      e.style.color = group.color;
+      return e;
+    });
+    return newDocumentFragment(expr);
+  };
+  defineFunction({
+    type: "color",
+    names: ["\\textcolor"],
+    props: {
+      numArgs: 2,
+      numOptionalArgs: 1,
+      allowedInText: true,
+      argTypes: ["raw", "raw", "original"]
+    },
+    handler({ parser, token }, args, optArgs) {
+      const model = optArgs[0] && assertNodeType(optArgs[0], "raw").string;
+      let color = "";
+      if (model) {
+        const spec = assertNodeType(args[0], "raw").string;
+        color = colorFromSpec(model, spec);
+      } else {
+        color = validateColor(assertNodeType(args[0], "raw").string, parser.gullet.macros, token);
+      }
+      const body = args[1];
+      return {
+        type: "color",
+        mode: parser.mode,
+        color,
+        isTextColor: true,
+        body: ordargument(body)
+      };
+    },
+    mathmlBuilder: mathmlBuilder$8
+  });
+  defineFunction({
+    type: "color",
+    names: ["\\color"],
+    props: {
+      numArgs: 1,
+      numOptionalArgs: 1,
+      allowedInText: true,
+      argTypes: ["raw", "raw"]
+    },
+    handler({ parser, breakOnTokenText, token }, args, optArgs) {
+      const model = optArgs[0] && assertNodeType(optArgs[0], "raw").string;
+      let color = "";
+      if (model) {
+        const spec = assertNodeType(args[0], "raw").string;
+        color = colorFromSpec(model, spec);
+      } else {
+        color = validateColor(assertNodeType(args[0], "raw").string, parser.gullet.macros, token);
+      }
+      const body = parser.parseExpression(true, breakOnTokenText, true);
+      return {
+        type: "color",
+        mode: parser.mode,
+        color,
+        isTextColor: false,
+        body
+      };
+    },
+    mathmlBuilder: mathmlBuilder$8
+  });
+  defineFunction({
+    type: "color",
+    names: ["\\definecolor"],
+    props: {
+      numArgs: 3,
+      allowedInText: true,
+      argTypes: ["raw", "raw", "raw"]
+    },
+    handler({ parser, funcName, token }, args) {
+      const name = assertNodeType(args[0], "raw").string;
+      if (!/^[A-Za-z]+$/.test(name)) {
+        throw new ParseError("Color name must be latin letters.", token);
+      }
+      const model = assertNodeType(args[1], "raw").string;
+      if (!["HTML", "RGB", "rgb"].includes(model)) {
+        throw new ParseError("Color model must be HTML, RGB, or rgb.", token);
+      }
+      const spec = assertNodeType(args[2], "raw").string;
+      const color = colorFromSpec(model, spec);
+      parser.gullet.macros.set(`\\\\color@${name}`, { tokens: [{ text: color }], numArgs: 0 });
+      return { type: "internal", mode: parser.mode };
+    }
+    // No mathmlBuilder. The point of \definecolor is to set a macro.
+  });
+  defineFunction({
+    type: "cr",
+    names: ["\\\\"],
+    props: {
+      numArgs: 0,
+      numOptionalArgs: 0,
+      allowedInText: true
+    },
+    handler({ parser }, args, optArgs) {
+      const size2 = parser.gullet.future().text === "[" ? parser.parseSizeGroup(true) : null;
+      const newLine = !parser.settings.displayMode;
+      return {
+        type: "cr",
+        mode: parser.mode,
+        newLine,
+        size: size2 && assertNodeType(size2, "size").value
+      };
+    },
+    // The following builder is called only at the top level,
+    // not within tabular/array environments.
+    mathmlBuilder(group, style2) {
+      const node = new MathNode("mo");
+      if (group.newLine) {
+        node.setAttribute("linebreak", "newline");
+        if (group.size) {
+          const size2 = calculateSize(group.size, style2);
+          node.setAttribute("height", size2.number + size2.unit);
+        }
+      }
+      return node;
+    }
+  });
+  const globalMap = {
+    "\\global": "\\global",
+    "\\long": "\\\\globallong",
+    "\\\\globallong": "\\\\globallong",
+    "\\def": "\\gdef",
+    "\\gdef": "\\gdef",
+    "\\edef": "\\xdef",
+    "\\xdef": "\\xdef",
+    "\\let": "\\\\globallet",
+    "\\futurelet": "\\\\globalfuture"
+  };
+  const checkControlSequence = (tok) => {
+    const name = tok.text;
+    if (/^(?:[\\{}$&#^_]|EOF)$/.test(name)) {
+      throw new ParseError("Expected a control sequence", tok);
+    }
+    return name;
+  };
+  const getRHS = (parser) => {
+    let tok = parser.gullet.popToken();
+    if (tok.text === "=") {
+      tok = parser.gullet.popToken();
+      if (tok.text === " ") {
+        tok = parser.gullet.popToken();
+      }
+    }
+    return tok;
+  };
+  const letCommand = (parser, name, tok, global2) => {
+    let macro = parser.gullet.macros.get(tok.text);
+    if (macro == null) {
+      tok.noexpand = true;
+      macro = {
+        tokens: [tok],
+        numArgs: 0,
+        // reproduce the same behavior in expansion
+        unexpandable: !parser.gullet.isExpandable(tok.text)
+      };
+    }
+    parser.gullet.macros.set(name, macro, global2);
+  };
+  defineFunction({
+    type: "internal",
+    names: [
+      "\\global",
+      "\\long",
+      "\\\\globallong"
+      // can’t be entered directly
+    ],
+    props: {
+      numArgs: 0,
+      allowedInText: true
+    },
+    handler({ parser, funcName }) {
+      parser.consumeSpaces();
+      const token = parser.fetch();
+      if (globalMap[token.text]) {
+        if (funcName === "\\global" || funcName === "\\\\globallong") {
+          token.text = globalMap[token.text];
+        }
+        return assertNodeType(parser.parseFunction(), "internal");
+      }
+      throw new ParseError(`Invalid token after macro prefix`, token);
+    }
+  });
+  defineFunction({
+    type: "internal",
+    names: ["\\def", "\\gdef", "\\edef", "\\xdef"],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      primitive: true
+    },
+    handler({ parser, funcName }) {
+      let tok = parser.gullet.popToken();
+      const name = tok.text;
+      if (/^(?:[\\{}$&#^_]|EOF)$/.test(name)) {
+        throw new ParseError("Expected a control sequence", tok);
+      }
+      let numArgs = 0;
+      let insert;
+      const delimiters2 = [[]];
+      while (parser.gullet.future().text !== "{") {
+        tok = parser.gullet.popToken();
+        if (tok.text === "#") {
+          if (parser.gullet.future().text === "{") {
+            insert = parser.gullet.future();
+            delimiters2[numArgs].push("{");
+            break;
+          }
+          tok = parser.gullet.popToken();
+          if (!/^[1-9]$/.test(tok.text)) {
+            throw new ParseError(`Invalid argument number "${tok.text}"`);
+          }
+          if (parseInt(tok.text) !== numArgs + 1) {
+            throw new ParseError(`Argument number "${tok.text}" out of order`);
+          }
+          numArgs++;
+          delimiters2.push([]);
+        } else if (tok.text === "EOF") {
+          throw new ParseError("Expected a macro definition");
+        } else {
+          delimiters2[numArgs].push(tok.text);
+        }
+      }
+      let { tokens } = parser.gullet.consumeArg();
+      if (insert) {
+        tokens.unshift(insert);
+      }
+      if (funcName === "\\edef" || funcName === "\\xdef") {
+        tokens = parser.gullet.expandTokens(tokens);
+        if (tokens.length > parser.gullet.settings.maxExpand) {
+          throw new ParseError("Too many expansions in an " + funcName);
+        }
+        tokens.reverse();
+      }
+      parser.gullet.macros.set(
+        name,
+        { tokens, numArgs, delimiters: delimiters2 },
+        funcName === globalMap[funcName]
+      );
+      return { type: "internal", mode: parser.mode };
+    }
+  });
+  defineFunction({
+    type: "internal",
+    names: [
+      "\\let",
+      "\\\\globallet"
+      // can’t be entered directly
+    ],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      primitive: true
+    },
+    handler({ parser, funcName }) {
+      const name = checkControlSequence(parser.gullet.popToken());
+      parser.gullet.consumeSpaces();
+      const tok = getRHS(parser);
+      letCommand(parser, name, tok, funcName === "\\\\globallet");
+      return { type: "internal", mode: parser.mode };
+    }
+  });
+  defineFunction({
+    type: "internal",
+    names: [
+      "\\futurelet",
+      "\\\\globalfuture"
+      // can’t be entered directly
+    ],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      primitive: true
+    },
+    handler({ parser, funcName }) {
+      const name = checkControlSequence(parser.gullet.popToken());
+      const middle = parser.gullet.popToken();
+      const tok = parser.gullet.popToken();
+      letCommand(parser, name, tok, funcName === "\\\\globalfuture");
+      parser.gullet.pushToken(tok);
+      parser.gullet.pushToken(middle);
+      return { type: "internal", mode: parser.mode };
+    }
+  });
+  defineFunction({
+    type: "internal",
+    names: ["\\newcommand", "\\renewcommand", "\\providecommand"],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      primitive: true
+    },
+    handler({ parser, funcName }) {
+      let name = "";
+      const tok = parser.gullet.popToken();
+      if (tok.text === "{") {
+        name = checkControlSequence(parser.gullet.popToken());
+        parser.gullet.popToken();
+      } else {
+        name = checkControlSequence(tok);
+      }
+      const exists = parser.gullet.isDefined(name);
+      if (exists && funcName === "\\newcommand") {
+        throw new ParseError(
+          `\\newcommand{${name}} attempting to redefine ${name}; use \\renewcommand`
+        );
+      }
+      if (!exists && funcName === "\\renewcommand") {
+        throw new ParseError(
+          `\\renewcommand{${name}} when command ${name} does not yet exist; use \\newcommand`
+        );
+      }
+      let numArgs = 0;
+      if (parser.gullet.future().text === "[") {
+        let tok2 = parser.gullet.popToken();
+        tok2 = parser.gullet.popToken();
+        if (!/^[0-9]$/.test(tok2.text)) {
+          throw new ParseError(`Invalid number of arguments: "${tok2.text}"`);
+        }
+        numArgs = parseInt(tok2.text);
+        tok2 = parser.gullet.popToken();
+        if (tok2.text !== "]") {
+          throw new ParseError(`Invalid argument "${tok2.text}"`);
+        }
+      }
+      const { tokens } = parser.gullet.consumeArg();
+      if (!(funcName === "\\providecommand" && parser.gullet.macros.has(name))) {
+        parser.gullet.macros.set(
+          name,
+          { tokens, numArgs }
+        );
+      }
+      return { type: "internal", mode: parser.mode };
+    }
+  });
+  const delimiterSizes = {
+    "\\bigl": { mclass: "mopen", size: 1 },
+    "\\Bigl": { mclass: "mopen", size: 2 },
+    "\\biggl": { mclass: "mopen", size: 3 },
+    "\\Biggl": { mclass: "mopen", size: 4 },
+    "\\bigr": { mclass: "mclose", size: 1 },
+    "\\Bigr": { mclass: "mclose", size: 2 },
+    "\\biggr": { mclass: "mclose", size: 3 },
+    "\\Biggr": { mclass: "mclose", size: 4 },
+    "\\bigm": { mclass: "mrel", size: 1 },
+    "\\Bigm": { mclass: "mrel", size: 2 },
+    "\\biggm": { mclass: "mrel", size: 3 },
+    "\\Biggm": { mclass: "mrel", size: 4 },
+    "\\big": { mclass: "mord", size: 1 },
+    "\\Big": { mclass: "mord", size: 2 },
+    "\\bigg": { mclass: "mord", size: 3 },
+    "\\Bigg": { mclass: "mord", size: 4 }
+  };
+  const leftToRight = {
+    "(": ")",
+    "\\lparen": "\\rparen",
+    "[": "]",
+    "\\lbrack": "\\rbrack",
+    "\\{": "\\}",
+    "\\lbrace": "\\rbrace",
+    "⦇": "⦈",
+    "\\llparenthesis": "\\rrparenthesis",
+    "\\lfloor": "\\rfloor",
+    "⌊": "⌋",
+    "\\lceil": "\\rceil",
+    "⌈": "⌉",
+    "\\langle": "\\rangle",
+    "⟨": "⟩",
+    "\\lAngle": "\\rAngle",
+    "⟪": "⟫",
+    "\\llangle": "\\rrangle",
+    "⦉": "⦊",
+    "\\lvert": "\\rvert",
+    "\\lVert": "\\rVert",
+    "\\lgroup": "\\rgroup",
+    "⟮": "⟯",
+    "\\lmoustache": "\\rmoustache",
+    "⎰": "⎱",
+    "\\llbracket": "\\rrbracket",
+    "⟦": "⟧",
+    "\\lBrace": "\\rBrace",
+    "⦃": "⦄"
+  };
+  const leftDelimiterNames = new Set(Object.keys(leftToRight));
+  const rightDelimiterNames = new Set(Object.values(leftToRight));
+  const delimiterEnd = (node) => {
+    if (!node) {
+      return null;
+    }
+    if (node.type === "atom" && (node.family === "open" || node.family === "close")) {
+      return {
+        text: node.text,
+        open: node.family === "open" && leftDelimiterNames.has(node.text),
+        close: node.family === "close"
+      };
+    }
+    if (node.type === "delimsizing" && node.mclass !== "mrel") {
+      return {
+        text: node.delim,
+        size: node.size,
+        open: node.mclass !== "mclose" && leftDelimiterNames.has(node.delim),
+        close: node.mclass !== "mopen" && rightDelimiterNames.has(node.delim)
+      };
+    }
+    return null;
+  };
+  function groupDelimiterPairs(body) {
+    if (body.length < 2) {
+      return body;
+    }
+    const grouped = [];
+    const openings = [];
+    for (const node of body) {
+      const symbol = node.type === "supsub" ? node.base : node;
+      const end = delimiterEnd(symbol);
+      const top = openings[openings.length - 1];
+      if (end && end.close && top && leftToRight[top.text] === end.text) {
+        openings.pop();
+        const delimiter = {
+          type: "delimiter",
+          mode: symbol.mode,
+          left: top.text,
+          leftSize: top.size,
+          body: grouped.splice(top.index + 1),
+          right: end.text,
+          rightSize: end.size
+        };
+        grouped[top.index] = node === symbol ? delimiter : Object.assign({}, node, { base: delimiter });
+        continue;
+      }
+      if (end && end.open && node === symbol) {
+        openings.push({ index: grouped.length, text: end.text, size: end.size });
+      }
+      grouped.push(node);
+    }
+    return grouped;
+  }
+  const delimiters = /* @__PURE__ */ new Set([
+    "(",
+    "\\lparen",
+    ")",
+    "\\rparen",
+    "[",
+    "\\lbrack",
+    "]",
+    "\\rbrack",
+    "\\{",
+    "\\lbrace",
+    "\\}",
+    "\\rbrace",
+    "⦇",
+    "\\llparenthesis",
+    "⦈",
+    "\\rrparenthesis",
+    "\\lfloor",
+    "\\rfloor",
+    "⌊",
+    "⌋",
+    "\\lceil",
+    "\\rceil",
+    "⌈",
+    "⌉",
+    "<",
+    ">",
+    "\\langle",
+    "⟨",
+    "\\rangle",
+    "⟩",
+    "\\lAngle",
+    "⟪",
+    "\\rAngle",
+    "⟫",
+    "\\llangle",
+    "⦉",
+    "\\rrangle",
+    "⦊",
+    "\\lt",
+    "\\gt",
+    "\\lvert",
+    "\\rvert",
+    "\\lVert",
+    "\\rVert",
+    "\\lgroup",
+    "\\rgroup",
+    "⟮",
+    "⟯",
+    "\\lmoustache",
+    "\\rmoustache",
+    "⎰",
+    "⎱",
+    "\\llbracket",
+    "\\rrbracket",
+    "⟦",
+    "⟧",
+    "\\lBrace",
+    "\\rBrace",
+    "⦃",
+    "⦄",
+    "/",
+    "\\backslash",
+    "|",
+    "\\vert",
+    "\\|",
+    "\\Vert",
+    "‖",
+    "\\uparrow",
+    "\\Uparrow",
+    "\\downarrow",
+    "\\Downarrow",
+    "\\updownarrow",
+    "\\Updownarrow",
+    "."
+  ]);
+  const dels = /* @__PURE__ */ new Set(["}", "\\left", "\\middle", "\\right"]);
+  const isDelimiter = (str) => str.length > 0 && (delimiters.has(str) || delimiterSizes[str] || dels.has(str));
+  const sizeToMaxHeight = [0, 1.2, 1.8, 2.4, 3];
+  function checkDelimiter(delim, context2) {
+    if (delim.type === "ordgroup" && delim.body.length === 1) {
+      delim = delim.body[0];
+    }
+    const symDelim = checkSymbolNodeType(delim);
+    if (symDelim && delimiters.has(symDelim.text)) {
+      if (symDelim.text === "<" || symDelim.text === "\\lt") {
+        symDelim.text = "⟨";
+      }
+      if (symDelim.text === ">" || symDelim.text === "\\gt") {
+        symDelim.text = "⟩";
+      }
+      return symDelim;
+    } else if (symDelim) {
+      throw new ParseError(`Invalid delimiter '${symDelim.text}' after '${context2.funcName}'`, delim);
+    } else {
+      throw new ParseError(`Invalid delimiter type '${delim.type}'`, delim);
+    }
+  }
+  const needExplicitStretch = /* @__PURE__ */ new Set(["/", "\\", "\\backslash", "∖", "\\vert", "|"]);
+  const makeFenceMo = (delim, mode, form, isStretchy, size2) => {
+    const text2 = delim === "." ? "" : delim;
+    const node = new MathNode("mo", [makeText(text2, mode)]);
+    node.setAttribute("fence", "true");
+    node.setAttribute("form", form);
+    if (size2) {
+      if (needExplicitStretch.has(delim)) {
+        node.setAttribute("stretchy", "true");
+      }
+      node.setAttribute("symmetric", "true");
+      node.setAttribute("minsize", sizeToMaxHeight[size2] + "em");
+      node.setAttribute("maxsize", sizeToMaxHeight[size2] + "em");
+    } else {
+      node.setAttribute("stretchy", isStretchy ? "true" : "false");
+    }
+    return node;
+  };
+  defineFunction({
+    type: "delimsizing",
+    names: [
+      "\\bigl",
+      "\\Bigl",
+      "\\biggl",
+      "\\Biggl",
+      "\\bigr",
+      "\\Bigr",
+      "\\biggr",
+      "\\Biggr",
+      "\\bigm",
+      "\\Bigm",
+      "\\biggm",
+      "\\Biggm",
+      "\\big",
+      "\\Big",
+      "\\bigg",
+      "\\Bigg"
+    ],
+    props: {
+      numArgs: 1,
+      argTypes: ["primitive"]
+    },
+    handler: (context2, args) => {
+      const delim = checkDelimiter(args[0], context2);
+      return {
+        type: "delimsizing",
+        mode: context2.parser.mode,
+        size: delimiterSizes[context2.funcName].size,
+        mclass: delimiterSizes[context2.funcName].mclass,
+        delim: delim.text
+      };
+    },
+    mathmlBuilder: (group) => {
+      const children = [];
+      const delim = group.delim === "." ? "" : group.delim;
+      children.push(makeText(delim, group.mode));
+      const node = new MathNode("mo", children);
+      if (group.mclass === "mopen" || group.mclass === "mclose") {
+        node.setAttribute("fence", "true");
+      } else {
+        node.setAttribute("fence", "false");
+      }
+      if (needExplicitStretch.has(delim) || delim.indexOf("arrow") > -1) {
+        node.setAttribute("stretchy", "true");
+      }
+      node.setAttribute("symmetric", "true");
+      node.setAttribute("minsize", sizeToMaxHeight[group.size] + "em");
+      node.setAttribute("maxsize", sizeToMaxHeight[group.size] + "em");
+      return node;
+    }
+  });
+  function assertParsed(group) {
+    if (!group.body) {
+      throw new Error("Bug: The delim ParseNode wasn't fully parsed.");
+    }
+  }
+  defineFunction({
+    type: "leftright-right",
+    names: ["\\right"],
+    props: {
+      numArgs: 1,
+      argTypes: ["primitive"]
+    },
+    handler: (context2, args) => {
+      return {
+        type: "leftright-right",
+        mode: context2.parser.mode,
+        delim: checkDelimiter(args[0], context2).text
+      };
+    }
+  });
+  defineFunction({
+    type: "leftright",
+    names: ["\\left"],
+    props: {
+      numArgs: 1,
+      argTypes: ["primitive"]
+    },
+    handler: (context2, args) => {
+      const delim = checkDelimiter(args[0], context2);
+      const parser = context2.parser;
+      ++parser.leftrightDepth;
+      let body = parser.parseExpression(false, "\\right", true);
+      let nextToken = parser.fetch();
+      while (nextToken.text === "\\middle") {
+        parser.consume();
+        const middle = parser.fetch().text;
+        if (!symbols.math[middle]) {
+          throw new ParseError(`Invalid delimiter '${middle}' after '\\middle'`);
+        }
+        checkDelimiter({ type: "atom", mode: "math", text: middle }, { funcName: "\\middle" });
+        body.push({ type: "middle", mode: "math", delim: middle });
+        parser.consume();
+        body = body.concat(parser.parseExpression(false, "\\right", true));
+        nextToken = parser.fetch();
+      }
+      --parser.leftrightDepth;
+      parser.expect("\\right", false);
+      const right = assertNodeType(parser.parseFunction(), "leftright-right");
+      return {
+        type: "leftright",
+        mode: parser.mode,
+        body,
+        left: delim.text,
+        right: right.delim,
+        isStretchy: true
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      assertParsed(group);
+      const inner2 = buildExpression(group.body, style2);
+      const leftNode = makeFenceMo(group.left, group.mode, "prefix", true);
+      inner2.unshift(leftNode);
+      const rightNode = makeFenceMo(group.right, group.mode, "postfix", true);
+      if (group.body.length > 0) {
+        const lastElement = group.body[group.body.length - 1];
+        if (lastElement.type === "color" && !lastElement.isTextColor) {
+          rightNode.setAttribute("mathcolor", lastElement.color);
+        }
+      }
+      inner2.push(rightNode);
+      return makeRow(inner2);
+    }
+  });
+  defineFunction({
+    type: "delimiter",
+    names: Array.from(leftDelimiterNames),
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      allowedInMath: true,
+      allowedInArgument: true
+    },
+    handler: ({ parser, funcName, token }) => {
+      if (parser.mode === "text") {
+        return {
+          type: "textord",
+          mode: "text",
+          text: funcName,
+          loc: token.loc
+        };
+      }
+      return {
+        type: "atom",
+        mode: "math",
+        family: "open",
+        loc: token.loc,
+        text: funcName
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      assertParsed(group);
+      const inner2 = buildExpression(group.body, style2);
+      const leftNode = makeFenceMo(group.left, group.mode, "prefix", false, group.leftSize);
+      inner2.unshift(leftNode);
+      const rightNode = makeFenceMo(group.right, group.mode, "postfix", false, group.rightSize);
+      if (group.body.length > 0) {
+        const lastElement = group.body[group.body.length - 1];
+        if (lastElement.type === "color" && !lastElement.isTextColor) {
+          rightNode.setAttribute("mathcolor", lastElement.color);
+        }
+      }
+      inner2.push(rightNode);
+      return makeRow(inner2);
+    }
+  });
+  defineFunction({
+    type: "middle",
+    names: ["\\middle"],
+    props: {
+      numArgs: 1,
+      argTypes: ["primitive"]
+    },
+    handler: (context2, args) => {
+      const delim = checkDelimiter(args[0], context2);
+      if (!context2.parser.leftrightDepth) {
+        throw new ParseError("\\middle without preceding \\left", delim);
+      }
+      return {
+        type: "middle",
+        mode: context2.parser.mode,
+        delim: delim.text
+      };
+    },
+    mathmlBuilder: (group) => {
+      const textNode = makeText(group.delim, group.mode);
+      const middleNode = new MathNode("mo", [textNode]);
+      middleNode.setAttribute("stretchy", "true");
+      middleNode.setAttribute("form", "infix");
+      if (textNode.text !== "/") {
+        middleNode.setAttribute("lspace", "0.05em");
+        middleNode.setAttribute("rspace", "0.05em");
+      }
+      return middleNode;
+    }
+  });
+  const boxTags = ["\\boxed", "\\fcolorbox", "\\colorbox"];
+  const buildLine = (group, style2) => {
+    const body = buildGroup$1(group.body, style2);
+    if (body.type === "mrow" && body.children.length === 0) {
+      return body;
+    }
+    const isOver = group.label === "\\overline";
+    const rule = new MathNode("mo", [new TextNode(isOver ? "‾" : "_")]);
+    rule.setAttribute("stretchy", "true");
+    const line = new MathNode(isOver ? "mover" : "munder", [body, rule]);
+    line.setAttribute(isOver ? "accent" : "accentunder", "true");
+    line.classes.push(isOver ? "tml-overline" : "tml-underline");
+    return new MathNode("mrow", [line]);
+  };
+  const mathmlBuilder$7 = (group, style2) => {
+    if (group.label === "\\overline" || group.label === "\\underline") {
+      return buildLine(group, style2);
+    }
+    const tag = boxTags.includes(group.label) ? "mrow" : "menclose";
+    const node = new MathNode(tag, [buildGroup$1(group.body, style2)]);
+    switch (group.label) {
+      case "\\cancel":
+        node.setAttribute("notation", "updiagonalstrike");
+        node.children.push(new MathNode("mrow", [], ["tml-cancel", "upstrike"]));
+        break;
+      case "\\bcancel":
+        node.setAttribute("notation", "downdiagonalstrike");
+        node.children.push(new MathNode("mrow", [], ["tml-cancel", "downstrike"]));
+        break;
+      case "\\sout":
+        node.setAttribute("notation", "horizontalstrike");
+        node.children.push(new MathNode("mrow", [], ["tml-cancel", "sout"]));
+        break;
+      case "\\xcancel":
+        node.setAttribute("notation", "updiagonalstrike downdiagonalstrike");
+        node.children.push(new MathNode("mrow", [], ["tml-cancel", "tml-xcancel"]));
+        break;
+      // cancelto is handled in cancelto.js
+      case "\\longdiv":
+        node.setAttribute("notation", "longdiv");
+        node.classes.push("longdiv-top");
+        node.children.push(new MathNode("mrow", [], ["longdiv-arc"]));
+        break;
+      case "\\phase":
+        node.setAttribute("notation", "phasorangle");
+        node.classes.push("phasor-bottom");
+        node.children.push(new MathNode("mrow", [], ["phasor-angle"]));
+        break;
+      case "\\textcircled":
+        node.setAttribute("notation", "circle");
+        node.classes.push("circle-pad");
+        node.children.push(new MathNode("mrow", [], ["textcircle"]));
+        break;
+      case "\\angl":
+        node.setAttribute("notation", "actuarial");
+        node.classes.push("actuarial");
+        break;
+      case "\\boxed":
+        node.style.padding = "3pt";
+        node.style.border = "1px solid";
+        node.setAttribute("scriptlevel", "0");
+        node.setAttribute("displaystyle", "true");
+        break;
+      case "\\fbox":
+        node.setAttribute("notation", "box");
+        node.classes.push("tml-fbox");
+        break;
+      case "\\fcolorbox":
+      case "\\colorbox": {
+        node.style.padding = "0.3em";
+        if (group.label === "\\fcolorbox") {
+          node.style.border = "0.0667em solid " + String(group.borderColor);
+        }
+        break;
+      }
+    }
+    if (group.backgroundColor) {
+      node.setAttribute("mathbackground", group.backgroundColor);
+    }
+    return node;
+  };
+  defineFunction({
+    type: "enclose",
+    names: ["\\colorbox"],
+    props: {
+      numArgs: 2,
+      numOptionalArgs: 1,
+      allowedInText: true,
+      argTypes: ["raw", "raw", "text"]
+    },
+    handler({ parser, funcName }, args, optArgs) {
+      const model = optArgs[0] && assertNodeType(optArgs[0], "raw").string;
+      let color = "";
+      if (model) {
+        const spec = assertNodeType(args[0], "raw").string;
+        color = colorFromSpec(model, spec);
+      } else {
+        color = validateColor(assertNodeType(args[0], "raw").string, parser.gullet.macros);
+      }
+      const body = args[1];
+      return {
+        type: "enclose",
+        mode: parser.mode,
+        label: funcName,
+        backgroundColor: color,
+        body
+      };
+    },
+    mathmlBuilder: mathmlBuilder$7
+  });
+  defineFunction({
+    type: "enclose",
+    names: ["\\fcolorbox"],
+    props: {
+      numArgs: 3,
+      numOptionalArgs: 1,
+      allowedInText: true,
+      argTypes: ["raw", "raw", "raw", "text"]
+    },
+    handler({ parser, funcName }, args, optArgs) {
+      const model = optArgs[0] && assertNodeType(optArgs[0], "raw").string;
+      let borderColor = "";
+      let backgroundColor;
+      if (model) {
+        const borderSpec = assertNodeType(args[0], "raw").string;
+        const backgroundSpec = assertNodeType(args[0], "raw").string;
+        borderColor = colorFromSpec(model, borderSpec);
+        backgroundColor = colorFromSpec(model, backgroundSpec);
+      } else {
+        borderColor = validateColor(assertNodeType(args[0], "raw").string, parser.gullet.macros);
+        backgroundColor = validateColor(assertNodeType(args[1], "raw").string, parser.gullet.macros);
+      }
+      const body = args[2];
+      return {
+        type: "enclose",
+        mode: parser.mode,
+        label: funcName,
+        backgroundColor,
+        borderColor,
+        body
+      };
+    },
+    mathmlBuilder: mathmlBuilder$7
+  });
+  defineFunction({
+    type: "enclose",
+    names: ["\\fbox"],
+    props: {
+      numArgs: 1,
+      argTypes: ["hbox"],
+      allowedInText: true
+    },
+    handler({ parser }, args) {
+      return {
+        type: "enclose",
+        mode: parser.mode,
+        label: "\\fbox",
+        body: args[0]
+      };
+    }
+  });
+  defineFunction({
+    type: "enclose",
+    names: [
+      "\\angl",
+      "\\cancel",
+      "\\bcancel",
+      "\\xcancel",
+      "\\overline",
+      "\\boxed",
+      "\\longdiv",
+      "\\phase"
+    ],
+    props: {
+      numArgs: 1
+    },
+    handler({ parser, funcName }, args) {
+      const body = args[0];
+      return {
+        type: "enclose",
+        mode: parser.mode,
+        label: funcName,
+        body
+      };
+    },
+    mathmlBuilder: mathmlBuilder$7
+  });
+  defineFunction({
+    type: "enclose",
+    names: ["\\sout"],
+    props: {
+      numArgs: 1,
+      allowedInText: true
+    },
+    handler({ parser, funcName }, args) {
+      const body = args[0];
+      return {
+        type: "enclose",
+        mode: parser.mode,
+        label: funcName,
+        body
+      };
+    },
+    mathmlBuilder: mathmlBuilder$7
+  });
+  defineFunction({
+    type: "enclose",
+    names: ["\\underline"],
+    props: {
+      numArgs: 1,
+      allowedInText: true
+    },
+    handler({ parser, funcName }, args) {
+      const body = args[0];
+      return {
+        type: "enclose",
+        mode: parser.mode,
+        label: funcName,
+        body
+      };
+    },
+    mathmlBuilder: mathmlBuilder$7
+  });
+  defineFunction({
+    type: "enclose",
+    names: ["\\textcircled"],
+    props: {
+      numArgs: 1,
+      argTypes: ["text"],
+      allowedInArgument: true,
+      allowedInText: true
+    },
+    handler({ parser, funcName }, args) {
+      const body = args[0];
+      return {
+        type: "enclose",
+        mode: parser.mode,
+        label: funcName,
+        body
+      };
+    },
+    mathmlBuilder: mathmlBuilder$7
+  });
+  defineFunction({
+    type: "environment",
+    names: ["\\begin", "\\end"],
+    props: {
+      numArgs: 1,
+      argTypes: ["text"]
+    },
+    handler({ parser, funcName }, args) {
+      const nameGroup = args[0];
+      if (nameGroup.type !== "ordgroup") {
+        throw new ParseError("Invalid environment name", nameGroup);
+      }
+      let envName = "";
+      for (let i = 0; i < nameGroup.body.length; ++i) {
+        envName += assertNodeType(nameGroup.body[i], "textord").text;
+      }
+      if (funcName === "\\begin") {
+        if (!Object.prototype.hasOwnProperty.call(environments, envName)) {
+          throw new ParseError("No such environment: " + envName, nameGroup);
+        }
+        const env = environments[envName];
+        const { args: args2, optArgs } = parser.parseArguments("\\begin{" + envName + "}", env);
+        const context2 = {
+          mode: parser.mode,
+          envName,
+          parser
+        };
+        const result = env.handler(context2, args2, optArgs);
+        parser.expect("\\end", false);
+        const endNameToken = parser.nextToken;
+        const end = assertNodeType(parser.parseFunction(), "environment");
+        if (end.name !== envName) {
+          throw new ParseError(
+            `Mismatch: \\begin{${envName}} matched by \\end{${end.name}}`,
+            endNameToken
+          );
+        }
+        return result;
+      }
+      return {
+        type: "environment",
+        mode: parser.mode,
+        name: envName,
+        nameGroup
+      };
+    }
+  });
+  defineFunction({
+    type: "envTag",
+    names: ["\\env@tag"],
+    props: {
+      numArgs: 1,
+      argTypes: ["math"]
+    },
+    handler({ parser }, args) {
+      return {
+        type: "envTag",
+        mode: parser.mode,
+        body: args[0]
+      };
+    },
+    mathmlBuilder(group, style2) {
+      return new MathNode("mrow");
+    }
+  });
+  defineFunction({
+    type: "noTag",
+    names: ["\\env@notag"],
+    props: {
+      numArgs: 0
+    },
+    handler({ parser }) {
+      return {
+        type: "noTag",
+        mode: parser.mode
+      };
+    },
+    mathmlBuilder(group, style2) {
+      return new MathNode("mrow");
+    }
+  });
+  const script$1 = Object.freeze({
+    B: 8426,
+    // Offset from ASCII B to Unicode script B
+    E: 8427,
+    F: 8427,
+    H: 8387,
+    I: 8391,
+    L: 8390,
+    M: 8422,
+    R: 8393,
+    e: 8394,
+    g: 8355,
+    o: 8389
+  });
+  const frak = Object.freeze({
+    C: 8426,
+    H: 8388,
+    I: 8392,
+    R: 8394,
+    Z: 8398
+  });
+  const bbb = Object.freeze({
+    C: 8383,
+    // blackboard bold
+    H: 8389,
+    N: 8391,
+    P: 8393,
+    Q: 8393,
+    R: 8395,
+    Z: 8394
+  });
+  const bold = Object.freeze({
+    "ϵ": 119527,
+    // lunate epsilon
+    "ϑ": 119564,
+    // vartheta
+    "ϰ": 119534,
+    // varkappa
+    "φ": 119577,
+    // varphi
+    "ϱ": 119535,
+    // varrho
+    "ϖ": 119563
+    // varpi
+  });
+  const boldItalic = Object.freeze({
+    "ϵ": 119643,
+    // lunate epsilon
+    "ϑ": 119680,
+    // vartheta
+    "ϰ": 119650,
+    // varkappa
+    "φ": 119693,
+    // varphi
+    "ϱ": 119651,
+    // varrho
+    "ϖ": 119679
+    // varpi
+  });
+  const boldsf = Object.freeze({
+    "ϵ": 119701,
+    // lunate epsilon
+    "ϑ": 119738,
+    // vartheta
+    "ϰ": 119708,
+    // varkappa
+    "φ": 119751,
+    // varphi
+    "ϱ": 119709,
+    // varrho
+    "ϖ": 119737
+    // varpi
+  });
+  const bisf = Object.freeze({
+    "ϵ": 119759,
+    // lunate epsilon
+    "ϑ": 119796,
+    // vartheta
+    "ϰ": 119766,
+    // varkappa
+    "φ": 119809,
+    // varphi
+    "ϱ": 119767,
+    // varrho
+    "ϖ": 119795
+    // varpi
+  });
+  const offset = Object.freeze({
+    upperCaseLatin: {
+      // A-Z
+      "normal": (ch) => {
+        return 0;
+      },
+      "bold": (ch) => {
+        return 119743;
+      },
+      "italic": (ch) => {
+        return 119795;
+      },
+      "bold-italic": (ch) => {
+        return 119847;
+      },
+      "script": (ch) => {
+        return script$1[ch] || 119899;
+      },
+      "script-bold": (ch) => {
+        return 119951;
+      },
+      "fraktur": (ch) => {
+        return frak[ch] || 120003;
+      },
+      "fraktur-bold": (ch) => {
+        return 120107;
+      },
+      "double-struck": (ch) => {
+        return bbb[ch] || 120055;
+      },
+      "sans-serif": (ch) => {
+        return 120159;
+      },
+      "sans-serif-bold": (ch) => {
+        return 120211;
+      },
+      "sans-serif-italic": (ch) => {
+        return 120263;
+      },
+      "sans-serif-bold-italic": (ch) => {
+        return 120380;
+      },
+      "monospace": (ch) => {
+        return 120367;
+      }
+    },
+    lowerCaseLatin: {
+      // a-z
+      "normal": (ch) => {
+        return 0;
+      },
+      "bold": (ch) => {
+        return 119737;
+      },
+      "italic": (ch) => {
+        return ch === "h" ? 8358 : 119789;
+      },
+      "bold-italic": (ch) => {
+        return 119841;
+      },
+      "script": (ch) => {
+        return script$1[ch] || 119893;
+      },
+      "script-bold": (ch) => {
+        return 119945;
+      },
+      "fraktur": (ch) => {
+        return 119997;
+      },
+      "fraktur-bold": (ch) => {
+        return 120101;
+      },
+      "double-struck": (ch) => {
+        return 120049;
+      },
+      "sans-serif": (ch) => {
+        return 120153;
+      },
+      "sans-serif-bold": (ch) => {
+        return 120205;
+      },
+      "sans-serif-italic": (ch) => {
+        return 120257;
+      },
+      "sans-serif-bold-italic": (ch) => {
+        return 120309;
+      },
+      "monospace": (ch) => {
+        return 120361;
+      }
+    },
+    upperCaseGreek: {
+      // A-Ω
+      "normal": (ch) => {
+        return 0;
+      },
+      "bold": (ch) => {
+        return 119575;
+      },
+      "italic": (ch) => {
+        return 119633;
+      },
+      // \boldsymbol actually returns upright bold for upperCaseGreek
+      "bold-italic": (ch) => {
+        return 119575;
+      },
+      "script": (ch) => {
+        return 0;
+      },
+      "script-bold": (ch) => {
+        return 0;
+      },
+      "fraktur": (ch) => {
+        return 0;
+      },
+      "fraktur-bold": (ch) => {
+        return 0;
+      },
+      "double-struck": (ch) => {
+        return 0;
+      },
+      // Unicode has no code points for regular-weight san-serif Greek. Use bold.
+      "sans-serif": (ch) => {
+        return 119749;
+      },
+      "sans-serif-bold": (ch) => {
+        return 119749;
+      },
+      "sans-serif-italic": (ch) => {
+        return 0;
+      },
+      "sans-serif-bold-italic": (ch) => {
+        return 119807;
+      },
+      "monospace": (ch) => {
+        return 0;
+      }
+    },
+    lowerCaseGreek: {
+      // α-ω
+      "normal": (ch) => {
+        return 0;
+      },
+      "bold": (ch) => {
+        return ch === "ϕ" ? 119562 : 119569;
+      },
+      "italic": (ch) => {
+        return ch === "ϕ" ? 119620 : 119627;
+      },
+      "bold-italic": (ch) => {
+        return ch === "ϕ" ? 119678 : 119685;
+      },
+      "script": (ch) => {
+        return 0;
+      },
+      "script-bold": (ch) => {
+        return 0;
+      },
+      "fraktur": (ch) => {
+        return 0;
+      },
+      "fraktur-bold": (ch) => {
+        return 0;
+      },
+      "double-struck": (ch) => {
+        return 0;
+      },
+      // Unicode has no code points for regular-weight san-serif Greek. Use bold.
+      "sans-serif": (ch) => {
+        return ch === "ϕ" ? 119736 : 119743;
+      },
+      "sans-serif-bold": (ch) => {
+        return ch === "ϕ" ? 119736 : 119743;
+      },
+      "sans-serif-italic": (ch) => {
+        return 0;
+      },
+      "sans-serif-bold-italic": (ch) => {
+        return ch === "ϕ" ? 119794 : 119801;
+      },
+      "monospace": (ch) => {
+        return 0;
+      }
+    },
+    varGreek: {
+      // \varGamma, etc
+      "normal": (ch) => {
+        return 0;
+      },
+      "bold": (ch) => {
+        return bold[ch] || -51;
+      },
+      "italic": (ch) => {
+        return 0;
+      },
+      "bold-italic": (ch) => {
+        return boldItalic[ch] || 58;
+      },
+      "script": (ch) => {
+        return 0;
+      },
+      "script-bold": (ch) => {
+        return 0;
+      },
+      "fraktur": (ch) => {
+        return 0;
+      },
+      "fraktur-bold": (ch) => {
+        return 0;
+      },
+      "double-struck": (ch) => {
+        return 0;
+      },
+      "sans-serif": (ch) => {
+        return boldsf[ch] || 116;
+      },
+      "sans-serif-bold": (ch) => {
+        return boldsf[ch] || 116;
+      },
+      "sans-serif-italic": (ch) => {
+        return 0;
+      },
+      "sans-serif-bold-italic": (ch) => {
+        return bisf[ch] || 174;
+      },
+      "monospace": (ch) => {
+        return 0;
+      }
+    },
+    numeral: {
+      // 0-9
+      "normal": (ch) => {
+        return 0;
+      },
+      "bold": (ch) => {
+        return 120734;
+      },
+      "italic": (ch) => {
+        return 0;
+      },
+      "bold-italic": (ch) => {
+        return 0;
+      },
+      "script": (ch) => {
+        return 0;
+      },
+      "script-bold": (ch) => {
+        return 0;
+      },
+      "fraktur": (ch) => {
+        return 0;
+      },
+      "fraktur-bold": (ch) => {
+        return 0;
+      },
+      "double-struck": (ch) => {
+        return 120744;
+      },
+      "sans-serif": (ch) => {
+        return 120754;
+      },
+      "sans-serif-bold": (ch) => {
+        return 120764;
+      },
+      "sans-serif-italic": (ch) => {
+        return 0;
+      },
+      "sans-serif-bold-italic": (ch) => {
+        return 0;
+      },
+      "monospace": (ch) => {
+        return 120774;
+      }
+    }
+  });
+  const variantChar = (ch, variant) => {
+    const codePoint = ch.codePointAt(0);
+    const block = 64 < codePoint && codePoint < 91 ? "upperCaseLatin" : 96 < codePoint && codePoint < 123 ? "lowerCaseLatin" : 912 < codePoint && codePoint < 938 ? "upperCaseGreek" : 944 < codePoint && codePoint < 970 || ch === "ϕ" ? "lowerCaseGreek" : 120545 < codePoint && codePoint < 120572 || bold[ch] ? "varGreek" : 47 < codePoint && codePoint < 58 ? "numeral" : "other";
+    return block === "other" ? ch : String.fromCodePoint(codePoint + offset[block][variant](ch));
+  };
+  const smallCaps = Object.freeze({
+    a: "ᴀ",
+    b: "ʙ",
+    c: "ᴄ",
+    d: "ᴅ",
+    e: "ᴇ",
+    f: "ꜰ",
+    g: "ɢ",
+    h: "ʜ",
+    i: "ɪ",
+    j: "ᴊ",
+    k: "ᴋ",
+    l: "ʟ",
+    m: "ᴍ",
+    n: "ɴ",
+    o: "ᴏ",
+    p: "ᴘ",
+    q: "ǫ",
+    r: "ʀ",
+    s: "s",
+    t: "ᴛ",
+    u: "ᴜ",
+    v: "ᴠ",
+    w: "ᴡ",
+    x: "x",
+    y: "ʏ",
+    z: "ᴢ"
+  });
+  const varNameFonts = ["mathrm", "mathit"];
+  const isLongVariableName = (group, font) => {
+    if (!varNameFonts.includes(font) || !group.body || group.body.type !== "ordgroup" || group.body.body.length === 1) {
+      return false;
+    }
+    if (group.body.body[0].type !== "mathord") {
+      return false;
+    }
+    for (let i = 1; i < group.body.body.length; i++) {
+      const parseNodeType = group.body.body[i].type;
+      if (!(parseNodeType === "mathord" || parseNodeType === "textord" && !isNaN(group.body.body[i].text))) {
+        return false;
+      }
+    }
+    return true;
+  };
+  const isUnicodeBold = (node) => {
+    if (!(node.type === "mi" || node.type === "mn")) {
+      return false;
+    }
+    const text2 = node.toText();
+    if (!text2) {
+      return false;
+    }
+    const codePoint = text2.codePointAt(0);
+    return 119808 <= codePoint && codePoint <= 120831;
+  };
+  const applyBoldsymbol = (mathGroup) => {
+    if (isUnicodeBold(mathGroup)) {
+      return;
+    }
+    if (mathGroup.type === "mrow" && mathGroup.children.every(isUnicodeBold)) {
+      return;
+    }
+    mathGroup.style.fontWeight = "bold";
+    for (const child of mathGroup.children) {
+      if (isUnicodeBold(child)) {
+        child.style.fontWeight = "normal";
+      }
+    }
+  };
+  const mathmlBuilder$6 = (group, style2) => {
+    const font = group.font;
+    const newStyle = style2.withFont(font);
+    const mathGroup = buildGroup$1(group.body, newStyle);
+    if (mathGroup.children.length === 0) {
+      return mathGroup;
+    }
+    if (font === "boldsymbol") {
+      if (mathGroup.type) {
+        applyBoldsymbol(mathGroup);
+      } else {
+        mathGroup.children.forEach(applyBoldsymbol);
+      }
+      return mathGroup;
+    }
+    if (isLongVariableName(group, font)) {
+      const mi = mathGroup.children[0].children[0].children ? mathGroup.children[0].children[0] : mathGroup.children[0];
+      delete mi.attributes.mathvariant;
+      for (let i = 1; i < mathGroup.children.length; i++) {
+        mi.children[0].text += mathGroup.children[i].children[0].children ? mathGroup.children[i].children[0].children[0].text : mathGroup.children[i].children[0].text;
+      }
+      if (font === "mathit") {
+        mi.children[0].text = mi.children[0].text.split("").map((c) => variantChar(c, "italic")).join("");
+        return mi;
+      }
+      const mpadded = new MathNode("mpadded", [mi]);
+      mpadded.setAttribute("lspace", "0");
+      return mpadded;
+    }
+    return mathGroup;
+  };
+  const fontAliases = {
+    "\\Bbb": "\\mathbb",
+    "\\bold": "\\mathbf",
+    "\\frak": "\\mathfrak",
+    "\\bm": "\\boldsymbol"
+  };
+  defineFunction({
+    type: "font",
+    names: [
+      // styles
+      "\\mathrm",
+      "\\mathit",
+      "\\mathbf",
+      "\\mathnormal",
+      "\\up@greek",
+      "\\boldsymbol",
+      // families
+      "\\mathbb",
+      "\\mathcal",
+      "\\mathfrak",
+      "\\mathscr",
+      "\\mathsf",
+      "\\mathsfit",
+      "\\mathtt",
+      // aliases
+      "\\Bbb",
+      "\\bm",
+      "\\bold",
+      "\\frak"
+    ],
+    props: {
+      numArgs: 1,
+      allowedInArgument: true
+    },
+    handler: ({ parser, funcName }, args) => {
+      const body = normalizeArgument(args[0]);
+      let func = funcName;
+      if (func in fontAliases) {
+        func = fontAliases[func];
+      }
+      return {
+        type: "font",
+        mode: parser.mode,
+        font: func.slice(1),
+        body
+      };
+    },
+    mathmlBuilder: mathmlBuilder$6
+  });
+  defineFunction({
+    type: "font",
+    names: ["\\rm", "\\sf", "\\tt", "\\bf", "\\it", "\\cal"],
+    props: {
+      numArgs: 0,
+      allowedInText: true
+    },
+    handler: ({ parser, funcName, breakOnTokenText }, args) => {
+      const { mode } = parser;
+      const body = parser.parseExpression(true, breakOnTokenText, true);
+      const fontStyle = `math${funcName.slice(1)}`;
+      return {
+        type: "font",
+        mode,
+        font: fontStyle,
+        body: {
+          type: "ordgroup",
+          mode: parser.mode,
+          body
+        }
+      };
+    },
+    mathmlBuilder: mathmlBuilder$6
+  });
+  const stylArray = ["display", "text", "script", "scriptscript"];
+  const scriptLevel = { auto: -1, display: 0, text: 0, script: 1, scriptscript: 2 };
+  const adjustStyle = (functionSize, originalStyle) => {
+    let style2 = originalStyle;
+    if (functionSize === "display") {
+      const newSize = style2.level >= StyleLevel.SCRIPT ? StyleLevel.TEXT : StyleLevel.DISPLAY;
+      style2 = style2.withLevel(newSize);
+    } else if (functionSize === "text" && style2.level === StyleLevel.DISPLAY) {
+      style2 = style2.withLevel(StyleLevel.TEXT);
+    } else if (functionSize === "auto") {
+      style2 = style2.incrementLevel();
+    } else if (functionSize === "script") {
+      style2 = style2.withLevel(StyleLevel.SCRIPT);
+    } else if (functionSize === "scriptscript") {
+      style2 = style2.withLevel(StyleLevel.SCRIPTSCRIPT);
+    }
+    return style2;
+  };
+  const mathmlBuilder$5 = (group, style2) => {
+    style2 = adjustStyle(group.scriptLevel, style2);
+    const numer = buildGroup$1(group.numer, style2);
+    const denom = buildGroup$1(group.denom, style2);
+    if (style2.level === 3) {
+      numer.style.mathDepth = "2";
+      numer.setAttribute("scriptlevel", "2");
+      denom.style.mathDepth = "2";
+      denom.setAttribute("scriptlevel", "2");
+    }
+    let node = new MathNode("mfrac", [numer, denom]);
+    if (!group.hasBarLine) {
+      node.setAttribute("linethickness", "0px");
+    } else if (group.barSize) {
+      const ruleWidth = calculateSize(group.barSize, style2);
+      node.setAttribute("linethickness", ruleWidth.number + ruleWidth.unit);
+    }
+    if (group.leftDelim != null || group.rightDelim != null) {
+      const withDelims = [];
+      if (group.leftDelim != null) {
+        const leftOp = new MathNode("mo", [
+          new TextNode(group.leftDelim.replace("\\", ""))
+        ]);
+        leftOp.setAttribute("fence", "true");
+        withDelims.push(leftOp);
+      }
+      withDelims.push(node);
+      if (group.rightDelim != null) {
+        const rightOp = new MathNode("mo", [
+          new TextNode(group.rightDelim.replace("\\", ""))
+        ]);
+        rightOp.setAttribute("fence", "true");
+        withDelims.push(rightOp);
+      }
+      node = makeRow(withDelims);
+    }
+    if (group.scriptLevel !== "auto") {
+      node = new MathNode("mstyle", [node]);
+      node.setAttribute("displaystyle", String(group.scriptLevel === "display"));
+      node.setAttribute("scriptlevel", scriptLevel[group.scriptLevel]);
+    }
+    return node;
+  };
+  defineFunction({
+    type: "genfrac",
+    names: [
+      "\\cfrac",
+      "\\dfrac",
+      "\\frac",
+      "\\tfrac",
+      "\\dbinom",
+      "\\binom",
+      "\\tbinom",
+      "\\\\atopfrac",
+      // can’t be entered directly
+      "\\\\bracefrac",
+      "\\\\brackfrac"
+      // ditto
+    ],
+    props: {
+      numArgs: 2,
+      allowedInArgument: true
+    },
+    handler: ({ parser, funcName }, args) => {
+      const numer = args[0];
+      const denom = args[1];
+      let hasBarLine = false;
+      let leftDelim = null;
+      let rightDelim = null;
+      let scriptLevel2 = "auto";
+      switch (funcName) {
+        case "\\cfrac":
+        case "\\dfrac":
+        case "\\frac":
+        case "\\tfrac":
+          hasBarLine = true;
+          break;
+        case "\\\\atopfrac":
+          hasBarLine = false;
+          break;
+        case "\\dbinom":
+        case "\\binom":
+        case "\\tbinom":
+          leftDelim = "(";
+          rightDelim = ")";
+          break;
+        case "\\\\bracefrac":
+          leftDelim = "\\{";
+          rightDelim = "\\}";
+          break;
+        case "\\\\brackfrac":
+          leftDelim = "[";
+          rightDelim = "]";
+          break;
+        default:
+          throw new Error("Unrecognized genfrac command");
+      }
+      if (funcName === "\\cfrac" || funcName.startsWith("\\d")) {
+        scriptLevel2 = "display";
+      } else if (funcName.startsWith("\\t")) {
+        scriptLevel2 = "text";
+      }
+      return {
+        type: "genfrac",
+        mode: parser.mode,
+        continued: false,
+        numer,
+        denom,
+        hasBarLine,
+        leftDelim,
+        rightDelim,
+        scriptLevel: scriptLevel2,
+        barSize: null
+      };
+    },
+    mathmlBuilder: mathmlBuilder$5
+  });
+  defineFunction({
+    type: "infix",
+    names: ["\\over", "\\choose", "\\atop", "\\brace", "\\brack"],
+    props: {
+      numArgs: 0,
+      infix: true
+    },
+    handler({ parser, funcName, token }) {
+      let replaceWith;
+      switch (funcName) {
+        case "\\over":
+          replaceWith = "\\frac";
+          break;
+        case "\\choose":
+          replaceWith = "\\binom";
+          break;
+        case "\\atop":
+          replaceWith = "\\\\atopfrac";
+          break;
+        case "\\brace":
+          replaceWith = "\\\\bracefrac";
+          break;
+        case "\\brack":
+          replaceWith = "\\\\brackfrac";
+          break;
+        default:
+          throw new Error("Unrecognized infix genfrac command");
+      }
+      return {
+        type: "infix",
+        mode: parser.mode,
+        replaceWith,
+        token
+      };
+    }
+  });
+  const delimFromValue = function(delimString) {
+    let delim = null;
+    if (delimString.length > 0) {
+      delim = delimString;
+      delim = delim === "." ? null : delim;
+    }
+    return delim;
+  };
+  defineFunction({
+    type: "genfrac",
+    names: ["\\genfrac"],
+    props: {
+      numArgs: 6,
+      allowedInArgument: true,
+      argTypes: ["math", "math", "size", "text", "math", "math"]
+    },
+    handler({ parser }, args) {
+      const numer = args[4];
+      const denom = args[5];
+      const leftNode = normalizeArgument(args[0]);
+      const leftDelim = leftNode.type === "atom" && leftNode.family === "open" ? delimFromValue(leftNode.text) : null;
+      const rightNode = normalizeArgument(args[1]);
+      const rightDelim = rightNode.type === "atom" && rightNode.family === "close" ? delimFromValue(rightNode.text) : null;
+      const barNode = assertNodeType(args[2], "size");
+      let hasBarLine;
+      let barSize = null;
+      if (barNode.isBlank) {
+        hasBarLine = true;
+      } else {
+        barSize = barNode.value;
+        hasBarLine = barSize.number > 0;
+      }
+      let scriptLevel2 = "auto";
+      let styl = args[3];
+      if (styl.type === "ordgroup") {
+        if (styl.body.length > 0) {
+          const textOrd = assertNodeType(styl.body[0], "textord");
+          scriptLevel2 = stylArray[Number(textOrd.text)];
+        }
+      } else {
+        styl = assertNodeType(styl, "textord");
+        scriptLevel2 = stylArray[Number(styl.text)];
+      }
+      return {
+        type: "genfrac",
+        mode: parser.mode,
+        numer,
+        denom,
+        continued: false,
+        hasBarLine,
+        barSize,
+        leftDelim,
+        rightDelim,
+        scriptLevel: scriptLevel2
+      };
+    },
+    mathmlBuilder: mathmlBuilder$5
+  });
+  defineFunction({
+    type: "infix",
+    names: ["\\above"],
+    props: {
+      numArgs: 1,
+      argTypes: ["size"],
+      infix: true
+    },
+    handler({ parser, funcName, token }, args) {
+      return {
+        type: "infix",
+        mode: parser.mode,
+        replaceWith: "\\\\abovefrac",
+        barSize: assertNodeType(args[0], "size").value,
+        token
+      };
+    }
+  });
+  defineFunction({
+    type: "genfrac",
+    names: ["\\\\abovefrac"],
+    props: {
+      numArgs: 3,
+      argTypes: ["math", "size", "math"]
+    },
+    handler: ({ parser, funcName }, args) => {
+      const numer = args[0];
+      const barSize = assert(assertNodeType(args[1], "infix").barSize);
+      const denom = args[2];
+      const hasBarLine = barSize.number > 0;
+      return {
+        type: "genfrac",
+        mode: parser.mode,
+        numer,
+        denom,
+        continued: false,
+        hasBarLine,
+        barSize,
+        leftDelim: null,
+        rightDelim: null,
+        scriptLevel: "auto"
+      };
+    },
+    mathmlBuilder: mathmlBuilder$5
+  });
+  defineFunction({
+    type: "hbox",
+    names: ["\\hbox"],
+    props: {
+      numArgs: 1,
+      argTypes: ["hbox"],
+      allowedInArgument: true,
+      allowedInText: false
+    },
+    handler({ parser }, args) {
+      return {
+        type: "hbox",
+        mode: parser.mode,
+        body: ordargument(args[0])
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const newStyle = style2.withLevel(StyleLevel.TEXT);
+      const mrow = buildExpressionRow(group.body, newStyle);
+      return consolidateText(mrow);
+    }
+  });
+  const mathmlBuilder$4 = (group, style2) => {
+    const accentNode2 = mathMLnode(group.label);
+    accentNode2.style["math-depth"] = 0;
+    return new MathNode(group.isOver ? "mover" : "munder", [
+      buildGroup$1(group.base, style2),
+      accentNode2
+    ]);
+  };
+  defineFunction({
+    type: "horizBracket",
+    names: ["\\overbrace", "\\underbrace", "\\overbracket", "\\underbracket"],
+    props: {
+      numArgs: 1
+    },
+    handler({ parser, funcName }, args) {
+      return {
+        type: "horizBracket",
+        mode: parser.mode,
+        label: funcName,
+        isOver: /^\\over/.test(funcName),
+        base: args[0]
+      };
+    },
+    mathmlBuilder: mathmlBuilder$4
+  });
+  defineFunction({
+    type: "html",
+    names: ["\\class", "\\id", "\\style", "\\data"],
+    props: {
+      numArgs: 2,
+      argTypes: ["raw", "original"],
+      allowedInText: true
+    },
+    handler: ({ parser, funcName, token }, args) => {
+      const value = assertNodeType(args[0], "raw").string;
+      const body = args[1];
+      if (parser.settings.strict) {
+        throw new ParseError(`Function "${funcName}" is disabled in strict mode`, token);
+      }
+      let trustContext;
+      const attributes = {};
+      switch (funcName) {
+        case "\\class":
+          attributes.class = value;
+          trustContext = {
+            command: "\\class",
+            class: value
+          };
+          break;
+        case "\\id":
+          attributes.id = value;
+          trustContext = {
+            command: "\\id",
+            id: value
+          };
+          break;
+        case "\\style":
+          attributes.style = value;
+          trustContext = {
+            command: "\\style",
+            style: value
+          };
+          break;
+        case "\\data": {
+          const data = value.split(",");
+          for (let i = 0; i < data.length; i++) {
+            const keyVal = data[i].split("=");
+            if (keyVal.length !== 2) {
+              throw new ParseError("Error parsing key-value for \\data");
+            }
+            attributes["data-" + keyVal[0].trim()] = keyVal[1].trim();
+          }
+          trustContext = {
+            command: "\\data",
+            attributes
+          };
+          break;
+        }
+        default:
+          throw new Error("Unrecognized html command");
+      }
+      if (!parser.settings.isTrusted(trustContext)) {
+        throw new ParseError(`Function "${funcName}" is not trusted`, token);
+      }
+      return {
+        type: "html",
+        mode: parser.mode,
+        attributes,
+        body: ordargument(body)
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const element = buildExpressionRow(group.body, style2);
+      const classes = [];
+      if (group.attributes.class) {
+        classes.push(...group.attributes.class.trim().split(/\s+/));
+      }
+      element.classes = classes;
+      for (const attr in group.attributes) {
+        if (attr !== "class" && Object.prototype.hasOwnProperty.call(group.attributes, attr)) {
+          element.setAttribute(attr, group.attributes[attr]);
+        }
+      }
+      return element;
+    }
+  });
+  const sizeData = function(str) {
+    if (/^[-+]? *(\d+(\.\d*)?|\.\d+)$/.test(str)) {
+      return { number: +str, unit: "bp" };
+    } else {
+      const match = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/.exec(str);
+      if (!match) {
+        throw new ParseError("Invalid size: '" + str + "' in \\includegraphics");
+      }
+      const data = {
+        number: +(match[1] + match[2]),
+        // sign + magnitude, cast to number
+        unit: match[3]
+      };
+      if (!validUnit(data)) {
+        throw new ParseError("Invalid unit: '" + data.unit + "' in \\includegraphics.");
+      }
+      return data;
+    }
+  };
+  defineFunction({
+    type: "includegraphics",
+    names: ["\\includegraphics"],
+    props: {
+      numArgs: 1,
+      numOptionalArgs: 1,
+      argTypes: ["raw", "url"],
+      allowedInText: false
+    },
+    handler: ({ parser, token }, args, optArgs) => {
+      let width = { number: 0, unit: "em" };
+      let height = { number: 0.9, unit: "em" };
+      let totalheight = { number: 0, unit: "em" };
+      let alt = "";
+      if (optArgs[0]) {
+        const attributeStr = assertNodeType(optArgs[0], "raw").string;
+        const attributes = attributeStr.split(",");
+        for (let i = 0; i < attributes.length; i++) {
+          const keyVal = attributes[i].split("=");
+          if (keyVal.length === 2) {
+            const str = keyVal[1].trim();
+            switch (keyVal[0].trim()) {
+              case "alt":
+                alt = str;
+                break;
+              case "width":
+                width = sizeData(str);
+                break;
+              case "height":
+                height = sizeData(str);
+                break;
+              case "totalheight":
+                totalheight = sizeData(str);
+                break;
+              default:
+                throw new ParseError("Invalid key: '" + keyVal[0] + "' in \\includegraphics.");
+            }
+          }
+        }
+      }
+      const src = assertNodeType(args[0], "url").url;
+      if (alt === "") {
+        alt = src;
+        alt = alt.replace(/^.*[\\/]/, "");
+        alt = alt.substring(0, alt.lastIndexOf("."));
+      }
+      if (!parser.settings.isTrusted({
+        command: "\\includegraphics",
+        url: src
+      })) {
+        throw new ParseError(`Function "\\includegraphics" is not trusted`, token);
+      }
+      return {
+        type: "includegraphics",
+        mode: parser.mode,
+        alt,
+        width,
+        height,
+        totalheight,
+        src
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const height = calculateSize(group.height, style2);
+      const depth = { number: 0, unit: "em" };
+      if (group.totalheight.number > 0) {
+        if (group.totalheight.unit === height.unit && group.totalheight.number > height.number) {
+          depth.number = group.totalheight.number - height.number;
+          depth.unit = height.unit;
+        }
+      }
+      let width = 0;
+      if (group.width.number > 0) {
+        width = calculateSize(group.width, style2);
+      }
+      const graphicStyle = { height: height.number + depth.number + "em" };
+      if (width.number > 0) {
+        graphicStyle.width = width.number + width.unit;
+      }
+      if (depth.number > 0) {
+        graphicStyle.verticalAlign = -depth.number + depth.unit;
+      }
+      const node = new Img(group.src, group.alt, graphicStyle);
+      node.height = height;
+      node.depth = depth;
+      return new MathNode("mtext", [node]);
+    }
+  });
+  defineFunction({
+    type: "kern",
+    names: ["\\kern", "\\mkern", "\\hskip", "\\mskip"],
+    props: {
+      numArgs: 1,
+      argTypes: ["size"],
+      primitive: true,
+      allowedInText: true
+    },
+    handler({ parser, funcName, token }, args) {
+      const size2 = assertNodeType(args[0], "size");
+      if (parser.settings.strict) {
+        const mathFunction = funcName[1] === "m";
+        const muUnit = size2.value.unit === "mu";
+        if (mathFunction) {
+          if (!muUnit) {
+            throw new ParseError(`LaTeX's ${funcName} supports only mu units, not ${size2.value.unit} units`, token);
+          }
+          if (parser.mode !== "math") {
+            throw new ParseError(`LaTeX's ${funcName} works only in math mode`, token);
+          }
+        } else {
+          if (muUnit) {
+            throw new ParseError(`LaTeX's ${funcName} doesn't support mu units`, token);
+          }
+        }
+      }
+      return {
+        type: "kern",
+        mode: parser.mode,
+        dimension: size2.value
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const dimension = calculateSize(group.dimension, style2);
+      const ch = dimension.number > 0 && dimension.unit === "em" ? spaceCharacter(dimension.number) : "";
+      if (group.mode === "text" && ch.length > 0) {
+        const character = new TextNode(ch);
+        return new MathNode("mtext", [character]);
+      } else {
+        if (dimension.number >= 0) {
+          const node = new MathNode("mspace");
+          node.setAttribute("width", dimension.number + dimension.unit);
+          return node;
+        } else {
+          const node = new MathNode("mrow");
+          node.style.marginLeft = dimension.number + dimension.unit;
+          return node;
+        }
+      }
+    }
+  });
+  const spaceCharacter = function(width) {
+    if (width >= 0.05555 && width <= 0.05556) {
+      return " ";
+    } else if (width >= 0.1666 && width <= 0.1667) {
+      return " ";
+    } else if (width >= 0.2222 && width <= 0.2223) {
+      return " ";
+    } else if (width >= 0.2777 && width <= 0.2778) {
+      return "  ";
+    } else {
+      return "";
+    }
+  };
+  const invalidIdRegEx = /[^A-Za-z_0-9-]/g;
+  defineFunction({
+    type: "label",
+    names: ["\\label"],
+    props: {
+      numArgs: 1,
+      argTypes: ["raw"]
+    },
+    handler({ parser }, args) {
+      return {
+        type: "label",
+        mode: parser.mode,
+        string: args[0].string.replace(invalidIdRegEx, "")
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const node = new MathNode("mrow", [], ["tml-label"]);
+      if (group.string.length > 0) {
+        node.setLabel(group.string);
+      }
+      return node;
+    }
+  });
+  const textModeLap = ["\\clap", "\\llap", "\\rlap"];
+  defineFunction({
+    type: "lap",
+    names: ["\\mathllap", "\\mathrlap", "\\mathclap", "\\clap", "\\llap", "\\rlap"],
+    props: {
+      numArgs: 1,
+      allowedInText: true
+    },
+    handler: ({ parser, funcName, token }, args) => {
+      if (textModeLap.includes(funcName)) {
+        if (parser.settings.strict && parser.mode !== "text") {
+          throw new ParseError(`{${funcName}} can be used only in text mode.
+ Try \\math${funcName.slice(1)}`, token);
+        }
+        funcName = funcName.slice(1);
+      } else {
+        funcName = funcName.slice(5);
+      }
+      const body = args[0];
+      return {
+        type: "lap",
+        mode: parser.mode,
+        alignment: funcName,
+        body
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      let strut;
+      if (group.alignment === "llap") {
+        const phantomInner = buildExpression(ordargument(group.body), style2);
+        const phantom2 = new MathNode("mphantom", phantomInner);
+        strut = new MathNode("mpadded", [phantom2]);
+        strut.setAttribute("width", "0.1px");
+      }
+      const inner2 = buildGroup$1(group.body, style2);
+      let node;
+      if (group.alignment === "llap") {
+        inner2.style.position = "absolute";
+        inner2.style.right = "0";
+        inner2.style.bottom = `0`;
+        node = new MathNode("mpadded", [strut, inner2]);
+      } else {
+        node = new MathNode("mpadded", [inner2]);
+      }
+      if (group.alignment === "rlap") {
+        if (group.body.body.length > 0 && group.body.body[0].type === "genfrac") {
+          node.setAttribute("lspace", "0.16667em");
+        }
+      } else {
+        const offset2 = group.alignment === "llap" ? "-1" : "-0.5";
+        node.setAttribute("lspace", offset2 + "width");
+        if (group.alignment === "llap") {
+          node.style.position = "relative";
+        } else {
+          node.style.display = "flex";
+          node.style.justifyContent = "center";
+        }
+      }
+      node.setAttribute("width", "0.1px");
+      return node;
+    }
+  });
+  defineFunction({
+    type: "ordgroup",
+    names: ["\\(", "$"],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      allowedInMath: false
+    },
+    handler({ funcName, parser }, args) {
+      const outerMode = parser.mode;
+      parser.switchMode("math");
+      const close2 = funcName === "\\(" ? "\\)" : "$";
+      const body = parser.parseExpression(false, close2);
+      parser.expect(close2);
+      parser.switchMode(outerMode);
+      return {
+        type: "ordgroup",
+        mode: parser.mode,
+        body
+      };
+    }
+  });
+  defineFunction({
+    type: "text",
+    // Doesn't matter what this is.
+    names: ["\\)", "\\]"],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      allowedInMath: false
+    },
+    handler(context2, token) {
+      throw new ParseError(`Mismatched ${context2.funcName}`, token);
+    }
+  });
+  const chooseStyle = (group, style2) => {
+    switch (style2.level) {
+      case StyleLevel.DISPLAY:
+        return group.display;
+      case StyleLevel.TEXT:
+        return group.text;
+      case StyleLevel.SCRIPT:
+        return group.script;
+      case StyleLevel.SCRIPTSCRIPT:
+        return group.scriptscript;
+      default:
+        return group.text;
+    }
+  };
+  defineFunction({
+    type: "mathchoice",
+    names: ["\\mathchoice"],
+    props: {
+      numArgs: 4,
+      primitive: true
+    },
+    handler: ({ parser }, args) => {
+      return {
+        type: "mathchoice",
+        mode: parser.mode,
+        display: ordargument(args[0]),
+        text: ordargument(args[1]),
+        script: ordargument(args[2]),
+        scriptscript: ordargument(args[3])
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const body = chooseStyle(group, style2);
+      return buildExpressionRow(body, style2);
+    }
+  });
+  const textAtomTypes = ["text", "textord", "mathord", "atom"];
+  function mathmlBuilder$3(group, style2) {
+    let node;
+    const inner2 = buildExpression(group.body, style2);
+    if (group.mclass === "minner") {
+      node = new MathNode("mpadded", inner2);
+    } else if (group.mclass === "mord") {
+      if (group.isCharacterBox || inner2[0].type === "mathord") {
+        node = inner2[0];
+        node.type = "mi";
+        if (node.children.length === 1 && node.children[0].text && node.children[0].text === "∇") {
+          node.setAttribute("mathvariant", "normal");
+        }
+      } else {
+        node = new MathNode("mi", inner2);
+      }
+    } else {
+      node = new MathNode("mrow", inner2);
+      if (group.mustPromote) {
+        node = inner2[0];
+        node.type = "mo";
+        if (group.isCharacterBox && group.body[0].text && /[A-Za-z]/.test(group.body[0].text)) {
+          node.setAttribute("mathvariant", "italic");
+        }
+      } else {
+        node = new MathNode("mrow", inner2);
+      }
+      const doSpacing = style2.level < 2;
+      if (node.type === "mrow") {
+        if (doSpacing) {
+          if (group.mclass === "mbin") {
+            node.children.unshift(padding(0.2222));
+            node.children.push(padding(0.2222));
+          } else if (group.mclass === "mrel") {
+            node.children.unshift(padding(0.2778));
+            node.children.push(padding(0.2778));
+          } else if (group.mclass === "mpunct") {
+            node.children.push(padding(0.1667));
+          } else if (group.mclass === "minner") {
+            node.children.unshift(padding(0.0556));
+            node.children.push(padding(0.0556));
+          }
+        }
+      } else {
+        if (group.mclass === "mbin") {
+          node.attributes.lspace = doSpacing ? "0.2222em" : "0";
+          node.attributes.rspace = doSpacing ? "0.2222em" : "0";
+        } else if (group.mclass === "mrel") {
+          node.attributes.lspace = doSpacing ? "0.2778em" : "0";
+          node.attributes.rspace = doSpacing ? "0.2778em" : "0";
+        } else if (group.mclass === "mpunct") {
+          node.attributes.lspace = "0em";
+          node.attributes.rspace = doSpacing ? "0.1667em" : "0";
+        } else if (group.mclass === "mopen" || group.mclass === "mclose") {
+          node.attributes.lspace = "0em";
+          node.attributes.rspace = "0em";
+        } else if (group.mclass === "minner" && doSpacing) {
+          node.attributes.lspace = "0.0556em";
+          node.attributes.width = "+0.1111em";
+        }
+      }
+      if (!(group.mclass === "mopen" || group.mclass === "mclose")) {
+        delete node.attributes.stretchy;
+        delete node.attributes.form;
+      }
+    }
+    return node;
+  }
+  defineFunction({
+    type: "mclass",
+    names: [
+      "\\mathord",
+      "\\mathbin",
+      "\\mathrel",
+      "\\mathopen",
+      "\\mathclose",
+      "\\mathpunct",
+      "\\mathinner"
+    ],
+    props: {
+      numArgs: 1,
+      primitive: true
+    },
+    handler({ parser, funcName }, args) {
+      const body = args[0];
+      const isCharacterBox$1 = isCharacterBox(body);
+      let mustPromote = true;
+      const mord = { type: "mathord", text: "", mode: parser.mode };
+      const arr = body.body ? body.body : [body];
+      for (const arg of arr) {
+        if (textAtomTypes.includes(arg.type)) {
+          if (symbols[parser.mode][arg.text]) {
+            mord.text += symbols[parser.mode][arg.text].replace;
+          } else if (arg.text) {
+            mord.text += arg.text;
+          } else if (arg.body) {
+            arg.body.map((e) => {
+              mord.text += e.text;
+            });
+          }
+        } else {
+          mustPromote = false;
+          break;
+        }
+      }
+      if (mustPromote && funcName === "\\mathord" && mord.type === "mathord" && mord.text.length > 1) {
+        return mord;
+      } else {
+        return {
+          type: "mclass",
+          mode: parser.mode,
+          mclass: "m" + funcName.slice(5),
+          body: ordargument(mustPromote ? mord : body),
+          isCharacterBox: isCharacterBox$1,
+          mustPromote
+        };
+      }
+    },
+    mathmlBuilder: mathmlBuilder$3
+  });
+  const binrelClass = (arg) => {
+    const atom = arg.type === "ordgroup" && arg.body.length && arg.body.length === 1 ? arg.body[0] : arg;
+    if (atom.type === "atom") {
+      const family = arg.body.length > 0 && arg.body[0].text && symbols.math[arg.body[0].text] ? symbols.math[arg.body[0].text].group : atom.family;
+      if (family === "bin" || family === "rel") {
+        return "m" + family;
+      } else {
+        return "mord";
+      }
+    } else {
+      return "mord";
+    }
+  };
+  defineFunction({
+    type: "mclass",
+    names: ["\\@binrel"],
+    props: {
+      numArgs: 2
+    },
+    handler({ parser }, args) {
+      return {
+        type: "mclass",
+        mode: parser.mode,
+        mclass: binrelClass(args[0]),
+        body: ordargument(args[1]),
+        isCharacterBox: isCharacterBox(args[1])
+      };
+    }
+  });
+  defineFunction({
+    type: "mclass",
+    names: ["\\stackrel", "\\overset", "\\underset"],
+    props: {
+      numArgs: 2
+    },
+    handler({ parser, funcName }, args) {
+      const baseArg = args[1];
+      const shiftedArg = args[0];
+      let mclass;
+      if (funcName !== "\\stackrel") {
+        mclass = binrelClass(baseArg);
+      } else {
+        mclass = "mrel";
+      }
+      const baseType = mclass === "mrel" || mclass === "mbin" ? "op" : "ordgroup";
+      const baseOp = {
+        type: baseType,
+        mode: baseArg.mode,
+        limits: true,
+        alwaysHandleSupSub: true,
+        parentIsSupSub: false,
+        symbol: false,
+        suppressBaseShift: funcName !== "\\stackrel",
+        body: ordargument(baseArg)
+      };
+      return {
+        type: "supsub",
+        mode: shiftedArg.mode,
+        stack: true,
+        base: baseOp,
+        sup: funcName === "\\underset" ? null : shiftedArg,
+        sub: funcName === "\\underset" ? shiftedArg : null
+      };
+    },
+    mathmlBuilder: mathmlBuilder$3
+  });
+  const buildGroup = (el, style2, noneNode) => {
+    if (!el) {
+      return noneNode;
+    }
+    const node = buildGroup$1(el, style2);
+    if (node.type === "mrow" && node.children.length === 0) {
+      return noneNode;
+    }
+    return node;
+  };
+  defineFunction({
+    type: "multiscript",
+    names: ["\\sideset", "\\pres@cript"],
+    // See macros.js for \prescript
+    props: {
+      numArgs: 3
+    },
+    handler({ parser, funcName, token }, args) {
+      if (args[2].body.length === 0) {
+        throw new ParseError(funcName + `cannot parse an empty base.`);
+      }
+      const base = args[2].body[0];
+      if (parser.settings.strict && funcName === "\\sideset" && !base.symbol) {
+        throw new ParseError(`The base of \\sideset must be a big operator. Try \\prescript.`);
+      }
+      if (args[0].body.length > 0 && args[0].body[0].type !== "supsub" || args[1].body.length > 0 && args[1].body[0].type !== "supsub") {
+        throw new ParseError("\\sideset can parse only subscripts and superscripts in its first two arguments", token);
+      }
+      const prescripts = args[0].body.length > 0 ? args[0].body[0] : null;
+      const postscripts = args[1].body.length > 0 ? args[1].body[0] : null;
+      if (!prescripts && !postscripts) {
+        return base;
+      } else if (!prescripts) {
+        return {
+          type: "styling",
+          mode: parser.mode,
+          scriptLevel: "text",
+          body: [{
+            type: "supsub",
+            mode: parser.mode,
+            base,
+            sup: postscripts.sup,
+            sub: postscripts.sub
+          }]
+        };
+      } else {
+        return {
+          type: "multiscript",
+          mode: parser.mode,
+          isSideset: funcName === "\\sideset",
+          prescripts,
+          postscripts,
+          base
+        };
+      }
+    },
+    mathmlBuilder(group, style2) {
+      const base = buildGroup$1(group.base, style2);
+      const prescriptsNode = new MathNode("mprescripts");
+      const noneNode = new MathNode("none");
+      let children = [];
+      const preSub = buildGroup(group.prescripts.sub, style2, noneNode);
+      const preSup = buildGroup(group.prescripts.sup, style2, noneNode);
+      if (group.isSideset) {
+        preSub.setAttribute("style", "text-align: left;");
+        preSup.setAttribute("style", "text-align: left;");
+      }
+      if (group.postscripts) {
+        const postSub = buildGroup(group.postscripts.sub, style2, noneNode);
+        const postSup = buildGroup(group.postscripts.sup, style2, noneNode);
+        children = [base, postSub, postSup, prescriptsNode, preSub, preSup];
+      } else {
+        children = [base, prescriptsNode, preSub, preSup];
+      }
+      return new MathNode("mmultiscripts", children);
+    }
+  });
+  defineFunction({
+    type: "not",
+    names: ["\\not"],
+    props: {
+      numArgs: 1,
+      primitive: true,
+      allowedInText: false
+    },
+    handler({ parser }, args) {
+      const isCharacterBox$1 = isCharacterBox(args[0]);
+      let body;
+      if (isCharacterBox$1) {
+        body = ordargument(args[0]);
+        if (body[0].text.charAt(0) === "\\") {
+          body[0].text = symbols.math[body[0].text].replace;
+        }
+        body[0].text = body[0].text.slice(0, 1) + "̸" + body[0].text.slice(1);
+      } else {
+        const notNode = { type: "textord", mode: "math", text: "̸" };
+        const kernNode = { type: "kern", mode: "math", dimension: { number: -0.6, unit: "em" } };
+        body = [notNode, kernNode, args[0]];
+      }
+      return {
+        type: "not",
+        mode: parser.mode,
+        body,
+        isCharacterBox: isCharacterBox$1
+      };
+    },
+    mathmlBuilder(group, style2) {
+      if (group.isCharacterBox) {
+        const inner2 = buildExpression(group.body, style2, true);
+        return inner2[0];
+      } else {
+        return buildExpressionRow(group.body, style2);
+      }
+    }
+  });
+  const ordAtomTypes = ["textord", "mathord", "atom"];
+  const noSuccessor = ["\\smallint"];
+  const ordTypes = [
+    "textord",
+    "mathord",
+    "ordgroup",
+    "close",
+    "leftright",
+    "font",
+    "delimiter",
+    "supsub",
+    "genfrac",
+    "sqrt",
+    "accent"
+  ];
+  const setSpacing = (node) => {
+    node.attributes.lspace = "0.1667em";
+    node.attributes.rspace = "0.1667em";
+  };
+  const mathmlBuilder$2 = (group, style2) => {
+    let node;
+    if (group.symbol) {
+      node = new MathNode("mo", [makeText(group.name, group.mode)]);
+      if (noSuccessor.includes(group.name)) {
+        node.setAttribute("largeop", "false");
+      } else {
+        node.setAttribute("movablelimits", "false");
+      }
+      if (group.fromMathOp) {
+        setSpacing(node);
+      }
+    } else if (group.body) {
+      node = new MathNode("mo", buildExpression(group.body, style2));
+      if (group.fromMathOp) {
+        setSpacing(node);
+      }
+    } else {
+      node = new MathNode("mi", [new TextNode(group.name.slice(1))]);
+      if (!group.parentIsSupSub) {
+        const operator = new MathNode("mo", [makeText("⁡", "text")]);
+        const row = [node, operator];
+        if (group.needsLeadingSpace) {
+          const lead = new MathNode("mspace");
+          lead.setAttribute("width", "0.1667em");
+          row.unshift(lead);
+        }
+        if (!group.isFollowedByDelimiter) {
+          const trail = new MathNode("mspace");
+          trail.setAttribute("width", "0.1667em");
+          row.push(trail);
+        }
+        node = new MathNode("mrow", row);
+      }
+    }
+    return node;
+  };
+  const singleCharBigOps = {
+    "∏": "\\prod",
+    "∐": "\\coprod",
+    "∑": "\\sum",
+    "⋀": "\\bigwedge",
+    "⋁": "\\bigvee",
+    "⋂": "\\bigcap",
+    "⋃": "\\bigcup",
+    "⨀": "\\bigodot",
+    "⨁": "\\bigoplus",
+    "⨂": "\\bigotimes",
+    "⨄": "\\biguplus",
+    "⨅": "\\bigsqcap",
+    "⨆": "\\bigsqcup",
+    "⨃": "\\bigcupdot",
+    "⨇": "\\bigdoublevee",
+    "⨈": "\\bigdoublewedge",
+    "⨉": "\\bigtimes"
+  };
+  defineFunction({
+    type: "op",
+    names: [
+      "\\coprod",
+      "\\bigvee",
+      "\\bigwedge",
+      "\\biguplus",
+      "\\bigcupplus",
+      "\\bigcupdot",
+      "\\bigcap",
+      "\\bigcup",
+      "\\bigdoublevee",
+      "\\bigdoublewedge",
+      "\\intop",
+      "\\prod",
+      "\\sum",
+      "\\bigotimes",
+      "\\bigoplus",
+      "\\bigodot",
+      "\\bigsqcap",
+      "\\bigsqcup",
+      "\\bigtimes",
+      "\\smallint",
+      "∏",
+      "∐",
+      "∑",
+      "⋀",
+      "⋁",
+      "⋂",
+      "⋃",
+      "⨀",
+      "⨁",
+      "⨂",
+      "⨃",
+      "⨄",
+      "⨅",
+      "⨆",
+      "⨇",
+      "⨈",
+      "⨉"
+    ],
+    props: {
+      numArgs: 0
+    },
+    handler: ({ parser, funcName }, args) => {
+      let fName = funcName;
+      if (fName.length === 1) {
+        fName = singleCharBigOps[fName];
+      }
+      return {
+        type: "op",
+        mode: parser.mode,
+        limits: true,
+        parentIsSupSub: false,
+        symbol: true,
+        stack: false,
+        // This is true for \stackrel{}, not here.
+        name: fName
+      };
+    },
+    mathmlBuilder: mathmlBuilder$2
+  });
+  defineFunction({
+    type: "op",
+    names: ["\\mathop"],
+    props: {
+      numArgs: 1,
+      primitive: true
+    },
+    handler: ({ parser }, args) => {
+      const body = args[0];
+      const arr = body.body ? body.body : [body];
+      const isSymbol = arr.length === 1 && ordAtomTypes.includes(arr[0].type);
+      return {
+        type: "op",
+        mode: parser.mode,
+        limits: true,
+        parentIsSupSub: false,
+        symbol: isSymbol,
+        fromMathOp: true,
+        stack: false,
+        name: isSymbol ? arr[0].text : null,
+        body: isSymbol ? null : ordargument(body)
+      };
+    },
+    mathmlBuilder: mathmlBuilder$2
+  });
+  const singleCharIntegrals = {
+    "∫": "\\int",
+    "∬": "\\iint",
+    "∭": "\\iiint",
+    "∮": "\\oint",
+    "∯": "\\oiint",
+    "∰": "\\oiiint",
+    "∱": "\\intclockwise",
+    "∲": "\\varointclockwise",
+    "⨌": "\\iiiint",
+    "⨍": "\\intbar",
+    "⨎": "\\intBar",
+    "⨏": "\\fint",
+    "⨒": "\\rppolint",
+    "⨓": "\\scpolint",
+    "⨕": "\\pointint",
+    "⨖": "\\sqint",
+    "⨗": "\\intlarhk",
+    "⨘": "\\intx",
+    "⨙": "\\intcap",
+    "⨚": "\\intcup"
+  };
+  defineFunction({
+    type: "op",
+    names: [
+      "\\arcsin",
+      "\\arccos",
+      "\\arctan",
+      "\\arctg",
+      "\\arcctg",
+      "\\arg",
+      "\\ch",
+      "\\cos",
+      "\\cosec",
+      "\\cosh",
+      "\\cot",
+      "\\cotg",
+      "\\coth",
+      "\\csc",
+      "\\ctg",
+      "\\cth",
+      "\\deg",
+      "\\dim",
+      "\\exp",
+      "\\hom",
+      "\\ker",
+      "\\lg",
+      "\\ln",
+      "\\log",
+      "\\sec",
+      "\\sin",
+      "\\sinh",
+      "\\sh",
+      "\\sgn",
+      "\\tan",
+      "\\tanh",
+      "\\tg",
+      "\\th"
+    ],
+    props: {
+      numArgs: 0
+    },
+    handler({ parser, funcName }) {
+      const prevAtomType = parser.prevAtomType;
+      const next = parser.gullet.future().text;
+      return {
+        type: "op",
+        mode: parser.mode,
+        limits: false,
+        parentIsSupSub: false,
+        symbol: false,
+        stack: false,
+        isFollowedByDelimiter: isDelimiter(next),
+        needsLeadingSpace: prevAtomType.length > 0 && ordTypes.includes(prevAtomType),
+        name: funcName
+      };
+    },
+    mathmlBuilder: mathmlBuilder$2
+  });
+  defineFunction({
+    type: "op",
+    names: ["\\det", "\\gcd", "\\inf", "\\lim", "\\max", "\\min", "\\Pr", "\\sup"],
+    props: {
+      numArgs: 0
+    },
+    handler({ parser, funcName }) {
+      const prevAtomType = parser.prevAtomType;
+      const next = parser.gullet.future().text;
+      return {
+        type: "op",
+        mode: parser.mode,
+        limits: true,
+        parentIsSupSub: false,
+        symbol: false,
+        stack: false,
+        isFollowedByDelimiter: isDelimiter(next),
+        needsLeadingSpace: prevAtomType.length > 0 && ordTypes.includes(prevAtomType),
+        name: funcName
+      };
+    },
+    mathmlBuilder: mathmlBuilder$2
+  });
+  defineFunction({
+    type: "op",
+    names: [
+      "\\int",
+      "\\iint",
+      "\\iiint",
+      "\\iiiint",
+      "\\oint",
+      "\\oiint",
+      "\\oiiint",
+      "\\intclockwise",
+      "\\varointclockwise",
+      "\\intbar",
+      "\\intBar",
+      "\\fint",
+      "\\rppolint",
+      "\\scpolint",
+      "\\pointint",
+      "\\sqint",
+      "\\intlarhk",
+      "\\intx",
+      "\\intcap",
+      "\\intcup",
+      "∫",
+      "∬",
+      "∭",
+      "∮",
+      "∯",
+      "∰",
+      "∱",
+      "∲",
+      "⨌",
+      "⨍",
+      "⨎",
+      "⨏",
+      "⨒",
+      "⨓",
+      "⨕",
+      "⨖",
+      "⨗",
+      "⨘",
+      "⨙",
+      "⨚"
+    ],
+    props: {
+      numArgs: 0,
+      allowedInArgument: true
+    },
+    handler({ parser, funcName }) {
+      let fName = funcName;
+      if (fName.length === 1) {
+        fName = singleCharIntegrals[fName];
+      }
+      return {
+        type: "op",
+        mode: parser.mode,
+        limits: false,
+        parentIsSupSub: false,
+        symbol: true,
+        stack: false,
+        name: fName
+      };
+    },
+    mathmlBuilder: mathmlBuilder$2
+  });
+  const mathmlBuilder$1 = (group, style2) => {
+    let expression = buildExpression(group.body, style2.withFont("mathrm"));
+    let isAllString = true;
+    for (let i = 0; i < expression.length; i++) {
+      let node = expression[i];
+      if (node instanceof MathNode) {
+        if ((node.type === "mrow" || node.type === "mpadded") && node.children.length === 1 && node.children[0] instanceof MathNode) {
+          node = node.children[0];
+        } else if (node.type === "mrow" && node.children.length === 2 && node.children[0] instanceof MathNode && node.children[1] instanceof MathNode && node.children[1].type === "mspace" && !node.children[1].attributes.width && node.children[1].children.length === 0) {
+          node = node.children[0];
+        }
+        switch (node.type) {
+          case "mi":
+          case "mn":
+          case "ms":
+          case "mtext":
+            break;
+          // Do nothing yet.
+          case "mspace":
+            {
+              if (node.attributes.width) {
+                const width = node.attributes.width.replace("em", "");
+                const ch = spaceCharacter(Number(width));
+                if (ch === "") {
+                  isAllString = false;
+                } else {
+                  expression[i] = new MathNode("mtext", [new TextNode(ch)]);
+                }
+              }
+            }
+            break;
+          case "mo": {
+            const child = node.children[0];
+            if (node.children.length === 1 && child instanceof TextNode) {
+              child.text = child.text.replace(/\u2212/, "-").replace(/\u2217/, "*");
+            } else {
+              isAllString = false;
+            }
+            break;
+          }
+          default:
+            isAllString = false;
+        }
+      } else {
+        isAllString = false;
+      }
+    }
+    if (isAllString) {
+      const word = expression.map((node) => node.toText()).join("");
+      expression = [new TextNode(word)];
+    } else if (expression.length === 1 && ["mover", "munder"].includes(expression[0].type) && (expression[0].children[0].type === "mi" || expression[0].children[0].type === "mtext")) {
+      expression[0].children[0].type = "mi";
+      if (group.parentIsSupSub) {
+        return new MathNode("mrow", expression);
+      } else {
+        const operator = new MathNode("mo", [makeText("⁡", "text")]);
+        return newDocumentFragment([expression[0], operator]);
+      }
+    }
+    let wrapper;
+    if (isAllString) {
+      wrapper = new MathNode("mi", expression);
+      if (expression[0].text.length === 1) {
+        wrapper.setAttribute("mathvariant", "normal");
+      }
+    } else {
+      wrapper = new MathNode("mrow", expression);
+    }
+    if (!group.parentIsSupSub) {
+      const operator = new MathNode("mo", [makeText("⁡", "text")]);
+      const fragment = [wrapper, operator];
+      if (group.needsLeadingSpace) {
+        const space = new MathNode("mspace");
+        space.setAttribute("width", "0.1667em");
+        fragment.unshift(space);
+      }
+      if (!group.isFollowedByDelimiter) {
+        const trail = new MathNode("mspace");
+        trail.setAttribute("width", "0.1667em");
+        fragment.push(trail);
+      }
+      return newDocumentFragment(fragment);
+    }
+    return wrapper;
+  };
+  defineFunction({
+    type: "operatorname",
+    names: ["\\operatorname@", "\\operatornamewithlimits"],
+    props: {
+      numArgs: 1,
+      allowedInArgument: true
+    },
+    handler: ({ parser, funcName }, args) => {
+      const body = args[0];
+      const prevAtomType = parser.prevAtomType;
+      const next = parser.gullet.future().text;
+      return {
+        type: "operatorname",
+        mode: parser.mode,
+        body: ordargument(body),
+        alwaysHandleSupSub: funcName === "\\operatornamewithlimits",
+        limits: false,
+        parentIsSupSub: false,
+        isFollowedByDelimiter: isDelimiter(next),
+        needsLeadingSpace: prevAtomType.length > 0 && ordTypes.includes(prevAtomType)
+      };
+    },
+    mathmlBuilder: mathmlBuilder$1
+  });
+  defineMacro(
+    "\\operatorname",
+    "\\@ifstar\\operatornamewithlimits\\operatorname@"
+  );
+  defineFunctionBuilders({
+    type: "ordgroup",
+    mathmlBuilder(group, style2) {
+      return buildExpressionRow(group.body, style2, group.semisimple);
+    }
+  });
+  defineFunction({
+    type: "phantom",
+    names: ["\\phantom"],
+    props: {
+      numArgs: 1,
+      allowedInText: true
+    },
+    handler: ({ parser }, args) => {
+      const body = args[0];
+      return {
+        type: "phantom",
+        mode: parser.mode,
+        body: ordargument(body)
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const inner2 = buildExpression(group.body, style2);
+      return new MathNode("mphantom", inner2);
+    }
+  });
+  defineFunction({
+    type: "hphantom",
+    names: ["\\hphantom"],
+    props: {
+      numArgs: 1,
+      allowedInText: true
+    },
+    handler: ({ parser }, args) => {
+      const body = args[0];
+      return {
+        type: "hphantom",
+        mode: parser.mode,
+        body
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const inner2 = buildExpression(ordargument(group.body), style2);
+      const phantom2 = new MathNode("mphantom", inner2);
+      const node = new MathNode("mpadded", [phantom2]);
+      node.setAttribute("height", "0px");
+      node.setAttribute("depth", "0px");
+      return node;
+    }
+  });
+  defineFunction({
+    type: "vphantom",
+    names: ["\\vphantom"],
+    props: {
+      numArgs: 1,
+      allowedInText: true
+    },
+    handler: ({ parser }, args) => {
+      const body = args[0];
+      return {
+        type: "vphantom",
+        mode: parser.mode,
+        body
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const inner2 = buildExpression(ordargument(group.body), style2);
+      const phantom2 = new MathNode("mphantom", inner2);
+      const node = new MathNode("mpadded", [phantom2]);
+      node.setAttribute("width", "0.1px");
+      return node;
+    }
+  });
+  defineFunction({
+    type: "pmb",
+    names: ["\\pmb"],
+    props: {
+      numArgs: 1,
+      allowedInText: true
+    },
+    handler({ parser }, args) {
+      return {
+        type: "pmb",
+        mode: parser.mode,
+        body: ordargument(args[0])
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const inner2 = buildExpression(group.body, style2);
+      const node = wrapWithMstyle(inner2);
+      node.setAttribute("style", "font-weight:bold");
+      return node;
+    }
+  });
+  const mathmlBuilder = (group, style2) => {
+    const newStyle = style2.withLevel(StyleLevel.TEXT);
+    const node = new MathNode("mpadded", [buildGroup$1(group.body, newStyle)]);
+    const dy = calculateSize(group.dy, style2);
+    node.setAttribute("voffset", dy.number + dy.unit);
+    if (dy.number > 0) {
+      node.style.padding = dy.number + dy.unit + " 0 0 0";
+    } else {
+      node.style.padding = "0 0 " + Math.abs(dy.number) + dy.unit + " 0";
+    }
+    return node;
+  };
+  defineFunction({
+    type: "raise",
+    names: ["\\raise", "\\lower"],
+    props: {
+      numArgs: 2,
+      argTypes: ["size", "primitive"],
+      primitive: true
+    },
+    handler({ parser, funcName }, args) {
+      const amount = assertNodeType(args[0], "size").value;
+      if (funcName === "\\lower") {
+        amount.number *= -1;
+      }
+      const body = args[1];
+      return {
+        type: "raise",
+        mode: parser.mode,
+        dy: amount,
+        body
+      };
+    },
+    mathmlBuilder
+  });
+  defineFunction({
+    type: "raise",
+    names: ["\\raisebox"],
+    props: {
+      numArgs: 2,
+      argTypes: ["size", "hbox"],
+      allowedInText: true
+    },
+    handler({ parser, funcName }, args) {
+      const amount = assertNodeType(args[0], "size").value;
+      const body = args[1];
+      return {
+        type: "raise",
+        mode: parser.mode,
+        dy: amount,
+        body
+      };
+    },
+    mathmlBuilder
+  });
+  defineFunction({
+    type: "ref",
+    names: ["\\ref", "\\eqref"],
+    props: {
+      numArgs: 1,
+      argTypes: ["raw"]
+    },
+    handler({ parser, funcName }, args) {
+      return {
+        type: "ref",
+        mode: parser.mode,
+        funcName,
+        string: args[0].string.replace(invalidIdRegEx, "")
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const classes = group.funcName === "\\ref" ? ["tml-ref"] : ["tml-ref", "tml-eqref"];
+      return new AnchorNode("#" + group.string, classes, null);
+    }
+  });
+  defineFunction({
+    type: "reflect",
+    names: ["\\reflectbox"],
+    props: {
+      numArgs: 1,
+      argTypes: ["hbox"],
+      allowedInText: true
+    },
+    handler({ parser }, args) {
+      return {
+        type: "reflect",
+        mode: parser.mode,
+        body: args[0]
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const node = buildGroup$1(group.body, style2);
+      node.style.transform = "scaleX(-1)";
+      return node;
+    }
+  });
+  defineFunction({
+    type: "internal",
+    names: ["\\relax"],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      allowedInArgument: true
+    },
+    handler({ parser }) {
+      return {
+        type: "internal",
+        mode: parser.mode
+      };
+    }
+  });
+  defineFunction({
+    type: "rule",
+    names: ["\\rule"],
+    props: {
+      numArgs: 2,
+      numOptionalArgs: 1,
+      allowedInText: true,
+      allowedInMath: true,
+      argTypes: ["size", "size", "size"]
+    },
+    handler({ parser }, args, optArgs) {
+      const shift = optArgs[0];
+      const width = assertNodeType(args[0], "size");
+      const height = assertNodeType(args[1], "size");
+      return {
+        type: "rule",
+        mode: parser.mode,
+        shift: shift && assertNodeType(shift, "size").value,
+        width: width.value,
+        height: height.value
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const width = calculateSize(group.width, style2);
+      const height = calculateSize(group.height, style2);
+      const shift = group.shift ? calculateSize(group.shift, style2) : { number: 0, unit: "em" };
+      const color = style2.color && style2.getColor() || "black";
+      const rule = new MathNode("mspace");
+      if (width.number > 0 && height.number > 0) {
+        rule.setAttribute("mathbackground", color);
+      }
+      rule.setAttribute("width", width.number + width.unit);
+      rule.setAttribute("height", height.number + height.unit);
+      if (shift.number === 0) {
+        return rule;
+      }
+      const wrapper = new MathNode("mpadded", [rule]);
+      if (shift.number >= 0) {
+        wrapper.setAttribute("height", "+" + shift.number + shift.unit);
+      } else {
+        wrapper.setAttribute("height", shift.number + shift.unit);
+        wrapper.setAttribute("depth", "+" + -shift.number + shift.unit);
+      }
+      wrapper.setAttribute("voffset", shift.number + shift.unit);
+      return wrapper;
+    }
+  });
+  const numRegEx = /^[0-9]$/;
+  const unicodeNumSubs = {
+    "0": "₀",
+    "1": "₁",
+    "2": "₂",
+    "3": "₃",
+    "4": "₄",
+    "5": "₅",
+    "6": "₆",
+    "7": "₇",
+    "8": "₈",
+    "9": "₉"
+  };
+  const unicodeNumSups = {
+    "0": "⁰",
+    "1": "¹",
+    "2": "²",
+    "3": "³",
+    "4": "⁴",
+    "5": "⁵",
+    "6": "⁶",
+    "7": "⁷",
+    "8": "⁸",
+    "9": "⁹"
+  };
+  defineFunction({
+    type: "sfrac",
+    names: ["\\sfrac"],
+    props: {
+      numArgs: 2,
+      allowedInText: true,
+      allowedInMath: true
+    },
+    handler({ parser }, args) {
+      let numerator = "";
+      for (const node of args[0].body) {
+        if (node.type !== "textord" || !numRegEx.test(node.text)) {
+          throw new ParseError("Numerator must be an integer.", node);
+        }
+        numerator += node.text;
+      }
+      let denominator = "";
+      for (const node of args[1].body) {
+        if (node.type !== "textord" || !numRegEx.test(node.text)) {
+          throw new ParseError("Denominator must be an integer.", node);
+        }
+        denominator += node.text;
+      }
+      return {
+        type: "sfrac",
+        mode: parser.mode,
+        numerator,
+        denominator
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const numerator = group.numerator.split("").map((c) => unicodeNumSups[c]).join("");
+      const denominator = group.denominator.split("").map((c) => unicodeNumSubs[c]).join("");
+      const text2 = new TextNode(numerator + "⁄" + denominator, group.mode, style2);
+      return new MathNode("mn", [text2], ["special-fraction"]);
+    }
+  });
+  const sizeMap = {
+    "\\tiny": 0.5,
+    "\\sixptsize": 0.6,
+    "\\Tiny": 0.6,
+    "\\scriptsize": 0.7,
+    "\\footnotesize": 0.8,
+    "\\small": 0.9,
+    "\\normalsize": 1,
+    "\\large": 1.2,
+    "\\Large": 1.44,
+    "\\LARGE": 1.728,
+    "\\huge": 2.074,
+    "\\Huge": 2.488
+  };
+  defineFunction({
+    type: "sizing",
+    names: [
+      "\\tiny",
+      "\\sixptsize",
+      "\\Tiny",
+      "\\scriptsize",
+      "\\footnotesize",
+      "\\small",
+      "\\normalsize",
+      "\\large",
+      "\\Large",
+      "\\LARGE",
+      "\\huge",
+      "\\Huge"
+    ],
+    props: {
+      numArgs: 0,
+      allowedInText: true
+    },
+    handler: ({ breakOnTokenText, funcName, parser }, args) => {
+      if (parser.settings.strict && parser.mode === "math") {
+        console.log(`Temml strict-mode warning: Command ${funcName} is invalid in math mode.`);
+      }
+      const body = parser.parseExpression(false, breakOnTokenText, true);
+      return {
+        type: "sizing",
+        mode: parser.mode,
+        funcName,
+        body
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const newStyle = style2.withFontSize(sizeMap[group.funcName]);
+      const inner2 = buildExpression(group.body, newStyle);
+      const node = wrapWithMstyle(inner2);
+      const factor = (sizeMap[group.funcName] / style2.fontSize).toFixed(4);
+      node.setAttribute("mathsize", factor + "em");
+      return node;
+    }
+  });
+  defineFunction({
+    type: "smash",
+    names: ["\\smash"],
+    props: {
+      numArgs: 1,
+      numOptionalArgs: 1,
+      allowedInText: true
+    },
+    handler: ({ parser }, args, optArgs) => {
+      let smashHeight = false;
+      let smashDepth = false;
+      const tbArg = optArgs[0] && assertNodeType(optArgs[0], "ordgroup");
+      if (tbArg) {
+        let letter = "";
+        for (let i = 0; i < tbArg.body.length; ++i) {
+          const node = tbArg.body[i];
+          letter = node.text;
+          if (letter === "t") {
+            smashHeight = true;
+          } else if (letter === "b") {
+            smashDepth = true;
+          } else {
+            smashHeight = false;
+            smashDepth = false;
+            break;
+          }
+        }
+      } else {
+        smashHeight = true;
+        smashDepth = true;
+      }
+      const body = args[0];
+      return {
+        type: "smash",
+        mode: parser.mode,
+        body,
+        smashHeight,
+        smashDepth
+      };
+    },
+    mathmlBuilder: (group, style2) => {
+      const node = new MathNode("mpadded", [buildGroup$1(group.body, style2)]);
+      if (group.smashHeight) {
+        node.setAttribute("height", "0px");
+      }
+      if (group.smashDepth) {
+        node.setAttribute("depth", "0px");
+      }
+      return node;
+    }
+  });
+  const xHeights = [
+    "a",
+    "c",
+    "e",
+    "ı",
+    "m",
+    "n",
+    "o",
+    "r",
+    "s",
+    "u",
+    "v",
+    "w",
+    "x",
+    "z",
+    "α",
+    "ε",
+    "ι",
+    "κ",
+    "ν",
+    "ο",
+    "π",
+    "σ",
+    "τ",
+    "υ",
+    "ω",
+    "\\alpha",
+    "\\epsilon",
+    "\\iota",
+    "\\kappa",
+    "\\nu",
+    "\\omega",
+    "\\pi",
+    "\\tau",
+    "\\omega"
+  ];
+  defineFunction({
+    type: "sqrt",
+    names: ["\\sqrt"],
+    props: {
+      numArgs: 1,
+      numOptionalArgs: 1
+    },
+    handler({ parser }, args, optArgs) {
+      const index = optArgs[0];
+      const body = args[0];
+      if (body.body && body.body.length === 1 && body.body[0].text && xHeights.includes(body.body[0].text)) {
+        body.body.push({
+          "type": "rule",
+          "mode": "math",
+          "shift": null,
+          "width": { "number": 0, "unit": "pt" },
+          "height": { "number": 0.5, "unit": "em" }
+        });
+      }
+      return {
+        type: "sqrt",
+        mode: parser.mode,
+        body,
+        index
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const { body, index } = group;
+      return index ? new MathNode("mroot", [
+        buildGroup$1(body, style2),
+        buildGroup$1(index, style2.incrementLevel())
+      ]) : new MathNode("msqrt", [buildGroup$1(body, style2)]);
+    }
+  });
+  const styleMap = {
+    display: 0,
+    text: 1,
+    script: 2,
+    scriptscript: 3
+  };
+  const styleAttributes = {
+    display: ["0", "true"],
+    text: ["0", "false"],
+    script: ["1", "false"],
+    scriptscript: ["2", "false"]
+  };
+  defineFunction({
+    type: "styling",
+    names: ["\\displaystyle", "\\textstyle", "\\scriptstyle", "\\scriptscriptstyle"],
+    props: {
+      numArgs: 0,
+      allowedInText: true,
+      primitive: true
+    },
+    handler({ breakOnTokenText, funcName, parser }, args) {
+      const body = parser.parseExpression(true, breakOnTokenText, true);
+      const scriptLevel2 = funcName.slice(1, funcName.length - 5);
+      return {
+        type: "styling",
+        mode: parser.mode,
+        // Figure out what scriptLevel to use by pulling out the scriptLevel from
+        // the function name
+        scriptLevel: scriptLevel2,
+        body
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const newStyle = style2.withLevel(styleMap[group.scriptLevel]);
+      const inner2 = buildExpression(group.body, newStyle);
+      const node = wrapWithMstyle(inner2);
+      const attr = styleAttributes[group.scriptLevel];
+      node.setAttribute("scriptlevel", attr[0]);
+      node.setAttribute("displaystyle", attr[1]);
+      return node;
+    }
+  });
+  const symbolRegEx = /^m(over|under|underover)$/;
+  const smallPad = "DHKLUcegorsuvxyzΠΥΨαδηιμνοτυχϵ";
+  const mediumPad = "BCEFGIMNOPQRSTXZlpqtwΓΘΞΣΦΩβεζθξρςφψϑϕϱ";
+  const largePad = "AJdfΔΛ";
+  defineFunctionBuilders({
+    type: "supsub",
+    mathmlBuilder(group, style2) {
+      let isBracket = false;
+      let isOver;
+      let isSup;
+      let appendApplyFunction = false;
+      let appendSpace = false;
+      let needsLeadingSpace = false;
+      if (group.base && group.base.type === "horizBracket") {
+        isSup = !!group.sup;
+        if (isSup === group.base.isOver) {
+          isBracket = true;
+          isOver = group.base.isOver;
+        }
+      }
+      if (group.base && !group.stack && (group.base.type === "op" || group.base.type === "operatorname")) {
+        group.base.parentIsSupSub = true;
+        appendApplyFunction = !group.base.symbol;
+        appendSpace = appendApplyFunction && !group.isFollowedByDelimiter;
+        needsLeadingSpace = group.base.needsLeadingSpace;
+      }
+      const children = group.stack && group.base.body.length === 1 ? [buildGroup$1(group.base.body[0], style2)] : [buildGroup$1(group.base, style2)];
+      if (group.base && group.base.type === "delimsizing") {
+        children[0] = new MathNode("mrow", [children[0], new MathNode("mrow")]);
+      }
+      const childStyle = style2.inSubOrSup();
+      if (group.sub) {
+        const sub = buildGroup$1(group.sub, childStyle);
+        if (style2.level === 3) {
+          sub.setAttribute("scriptlevel", "2");
+        }
+        children.push(sub);
+      }
+      if (group.sup) {
+        const sup = buildGroup$1(group.sup, childStyle);
+        if (style2.level === 3) {
+          sup.setAttribute("scriptlevel", "2");
+        }
+        if (group.base && group.base.text && group.base.text.length === 1) {
+          const text2 = group.base.text;
+          if (smallPad.indexOf(text2) > -1) {
+            sup.classes.push("tml-sml-pad");
+          } else if (mediumPad.indexOf(text2) > -1) {
+            sup.classes.push("tml-med-pad");
+          } else if (largePad.indexOf(text2) > -1) {
+            sup.classes.push("tml-lrg-pad");
+          }
+        }
+        children.push(sup);
+      }
+      let nodeType;
+      if (isBracket) {
+        nodeType = isOver ? "mover" : "munder";
+      } else if (!group.sub) {
+        const base = group.base;
+        if (base && base.type === "op" && base.limits && (style2.level === StyleLevel.DISPLAY || base.alwaysHandleSupSub)) {
+          nodeType = "mover";
+        } else if (base && base.type === "operatorname" && base.alwaysHandleSupSub && (base.limits || style2.level === StyleLevel.DISPLAY)) {
+          nodeType = "mover";
+        } else {
+          nodeType = "msup";
+        }
+      } else if (!group.sup) {
+        const base = group.base;
+        if (group.stack) {
+          nodeType = "munder";
+        } else if (base && base.type === "op" && base.limits && (style2.level === StyleLevel.DISPLAY || base.alwaysHandleSupSub)) {
+          nodeType = "munder";
+        } else if (base && base.type === "operatorname" && base.alwaysHandleSupSub && (base.limits || style2.level === StyleLevel.DISPLAY)) {
+          nodeType = "munder";
+        } else {
+          nodeType = "msub";
+        }
+      } else {
+        const base = group.base;
+        if (base && (base.type === "op" && base.limits || base.type === "multiscript") && (style2.level === StyleLevel.DISPLAY || base.alwaysHandleSupSub)) {
+          nodeType = "munderover";
+        } else if (base && base.type === "operatorname" && base.alwaysHandleSupSub && (style2.level === StyleLevel.DISPLAY || base.limits)) {
+          nodeType = "munderover";
+        } else {
+          nodeType = "msubsup";
+        }
+      }
+      let node = new MathNode(nodeType, children);
+      if (appendApplyFunction) {
+        const operator = new MathNode("mo", [makeText("⁡", "text")]);
+        if (needsLeadingSpace) {
+          const space = new MathNode("mspace");
+          space.setAttribute("width", "0.1667em");
+          node = newDocumentFragment([space, node, operator]);
+        } else {
+          node = newDocumentFragment([node, operator]);
+        }
+        if (appendSpace) {
+          const space = new MathNode("mspace");
+          space.setAttribute("width", "0.1667em");
+          node.children.push(space);
+        }
+      } else if (symbolRegEx.test(nodeType)) {
+        node = new MathNode("mrow", [node]);
+      }
+      return node;
+    }
+  });
+  const short = [
+    "\\shortmid",
+    "\\nshortmid",
+    "\\shortparallel",
+    "\\nshortparallel",
+    "\\smallsetminus"
+  ];
+  const arrows = ["\\Rsh", "\\Lsh", "\\restriction"];
+  const isArrow = (str) => {
+    if (str.length === 1) {
+      const codePoint = str.codePointAt(0);
+      return 8591 < codePoint && codePoint < 8704;
+    }
+    return str.indexOf("arrow") > -1 || str.indexOf("harpoon") > -1 || arrows.includes(str);
+  };
+  defineFunctionBuilders({
+    type: "atom",
+    mathmlBuilder(group, style2) {
+      if (group.family === "inner") {
+        const tag = group.mode === "text" ? "mtext" : "mi";
+        return new MathNode(tag, [makeText(group.text, group.mode)]);
+      }
+      const node = new MathNode("mo", [makeText(group.text, group.mode)]);
+      if (group.family === "punct") {
+        node.setAttribute("separator", "true");
+      } else if (group.family === "open" || group.family === "close") {
+        if (group.family === "open") {
+          node.setAttribute("form", "prefix");
+          node.setAttribute("stretchy", "false");
+        } else if (group.family === "close") {
+          node.setAttribute("form", "postfix");
+          node.setAttribute("stretchy", "false");
+        }
+      } else if (group.text === "\\mid") {
+        node.setAttribute("lspace", "0.22em");
+        node.setAttribute("rspace", "0.22em");
+        node.setAttribute("stretchy", "false");
+      } else if (group.family === "rel" && isArrow(group.text)) {
+        node.setAttribute("stretchy", "false");
+      } else if (short.includes(group.text)) {
+        node.setAttribute("mathsize", "70%");
+      } else if (group.text === ":") {
+        node.attributes.lspace = "0.2222em";
+        node.attributes.rspace = "0.2222em";
+      } else if (group.needsSpacing) {
+        if (group.family === "bin") {
+          return new MathNode("mrow", [padding(0.222), node, padding(0.222)]);
+        } else {
+          return new MathNode("mrow", [padding(0.2778), node, padding(0.2778)]);
+        }
+      }
+      return node;
+    }
+  });
+  const fontMap = {
+    // styles
+    mathbf: "bold",
+    mathrm: "normal",
+    textit: "italic",
+    mathit: "italic",
+    mathnormal: "italic",
+    // families
+    mathbb: "double-struck",
+    mathcal: "script",
+    mathfrak: "fraktur",
+    mathscr: "script",
+    mathsf: "sans-serif",
+    mathtt: "monospace"
+  };
+  const getVariant = function(group, style2) {
+    if (style2.fontFamily === "texttt") {
+      return "monospace";
+    } else if (style2.fontFamily === "textsc") {
+      return "normal";
+    } else if (style2.fontFamily === "textsf") {
+      if (style2.fontShape === "textit" && style2.fontWeight === "textbf") {
+        return "sans-serif-bold-italic";
+      } else if (style2.fontShape === "textit") {
+        return "sans-serif-italic";
+      } else if (style2.fontWeight === "textbf") {
+        return "sans-serif-bold";
+      } else {
+        return "sans-serif";
+      }
+    } else if (style2.fontShape === "textit" && style2.fontWeight === "textbf") {
+      return "bold-italic";
+    } else if (style2.fontShape === "textit") {
+      return "italic";
+    } else if (style2.fontWeight === "textbf") {
+      return "bold";
+    }
+    const font = style2.font;
+    if (!font || font === "mathnormal") {
+      return null;
+    }
+    const mode = group.mode;
+    switch (font) {
+      case "mathit":
+        return "italic";
+      case "mathrm": {
+        const codePoint = group.text.codePointAt(0);
+        return 939 < codePoint && codePoint < 975 ? "italic" : "normal";
+      }
+      case "greekItalic":
+        return "italic";
+      case "up@greek":
+        return "normal";
+      case "boldsymbol":
+      case "mathboldsymbol":
+        return "bold-italic";
+      case "mathbf":
+        return "bold";
+      case "mathbb":
+        return "double-struck";
+      case "mathfrak":
+        return "fraktur";
+      case "mathscr":
+      case "mathcal":
+        return "script";
+      case "mathsf":
+        return "sans-serif";
+      case "mathsfit":
+        return "sans-serif-italic";
+      case "mathtt":
+        return "monospace";
+    }
+    let text2 = group.text;
+    if (symbols[mode][text2] && symbols[mode][text2].replace) {
+      text2 = symbols[mode][text2].replace;
+    }
+    return Object.prototype.hasOwnProperty.call(fontMap, font) ? fontMap[font] : null;
+  };
+  const numberRegEx = /^\d(?:[\d,.]*\d)?$/;
+  const latinRegEx = /[A-Ba-z]/;
+  const primes = /* @__PURE__ */ new Set([
+    "\\prime",
+    "\\dprime",
+    "\\trprime",
+    "\\qprime",
+    "\\backprime",
+    "\\backdprime",
+    "\\backtrprime"
+  ]);
+  const italicNumber = (text2, variant, tag) => {
+    const mn = new MathNode(tag, [text2]);
+    const wrapper = new MathNode("mstyle", [mn]);
+    wrapper.style["font-style"] = "italic";
+    wrapper.style["font-family"] = "Cambria, 'Times New Roman', serif";
+    if (variant === "bold-italic") {
+      wrapper.style["font-weight"] = "bold";
+    }
+    return wrapper;
+  };
+  defineFunctionBuilders({
+    type: "mathord",
+    mathmlBuilder(group, style2) {
+      const text2 = makeText(group.text, group.mode, style2);
+      const codePoint = text2.text.codePointAt(0);
+      const defaultVariant = 912 < codePoint && codePoint < 938 ? "normal" : "italic";
+      const variant = getVariant(group, style2) || defaultVariant;
+      if (variant === "script") {
+        text2.text = variantChar(text2.text, variant);
+        return new MathNode("mi", [text2], [style2.font]);
+      } else if (variant !== "italic") {
+        text2.text = variantChar(text2.text, variant);
+      }
+      let node = new MathNode("mi", [text2]);
+      if (variant === "normal") {
+        node.setAttribute("mathvariant", "normal");
+        if (text2.text.length === 1) {
+          const mspace = new MathNode("mspace", []);
+          node = new MathNode("mrow", [node, mspace]);
+        }
+      }
+      return node;
+    }
+  });
+  defineFunctionBuilders({
+    type: "textord",
+    mathmlBuilder(group, style2) {
+      let ch = group.text;
+      const codePoint = ch.codePointAt(0);
+      if (style2.fontFamily === "textsc") {
+        if (96 < codePoint && codePoint < 123) {
+          ch = smallCaps[ch];
+        }
+      }
+      const text2 = makeText(ch, group.mode, style2);
+      let variant = getVariant(group, style2) || "normal";
+      let node;
+      if (numberRegEx.test(group.text)) {
+        const tag = group.mode === "text" ? "mtext" : "mn";
+        if (style2.font === "boldsymbol" && variant === "bold-italic") {
+          variant = "bold";
+        }
+        if (variant === "italic" || variant === "bold-italic") {
+          return italicNumber(text2, variant, tag);
+        } else {
+          if (variant !== "normal") {
+            text2.text = text2.text.split("").map((c) => variantChar(c, variant)).join("");
+          }
+          node = new MathNode(tag, [text2]);
+        }
+      } else if (group.mode === "text") {
+        if (variant !== "normal") {
+          text2.text = variantChar(text2.text, variant);
+        }
+        node = new MathNode("mtext", [text2]);
+      } else if (primes.has(group.text)) {
+        node = new MathNode("mo", [text2]);
+        node.classes.push("tml-prime");
+      } else {
+        const origText = text2.text;
+        if (variant !== "italic") {
+          text2.text = variantChar(text2.text, variant);
+        }
+        node = new MathNode("mi", [text2]);
+        if (text2.text === origText && latinRegEx.test(origText)) {
+          node.setAttribute("mathvariant", "italic");
+        }
+      }
+      return node;
+    }
+  });
+  const cssSpace = {
+    "\\nobreak": "nobreak",
+    "\\allowbreak": "allowbreak"
+  };
+  const regularSpace = {
+    " ": {},
+    "\\ ": {},
+    "~": {
+      className: "nobreak"
+    },
+    "\\space": {},
+    "\\nobreakspace": {
+      className: "nobreak"
+    }
+  };
+  defineFunctionBuilders({
+    type: "spacing",
+    mathmlBuilder(group, style2) {
+      let node;
+      if (Object.prototype.hasOwnProperty.call(regularSpace, group.text)) {
+        node = new MathNode("mtext", [new TextNode(" ")]);
+      } else if (Object.prototype.hasOwnProperty.call(cssSpace, group.text)) {
+        node = new MathNode("mo");
+        if (group.text === "\\nobreak") {
+          node.setAttribute("linebreak", "nobreak");
+        }
+      } else {
+        throw new ParseError(`Unknown type of space "${group.text}"`);
+      }
+      return node;
+    }
+  });
+  defineFunctionBuilders({
+    type: "tag"
+  });
+  const textFontFamilies = {
+    "\\text": void 0,
+    "\\textrm": "textrm",
+    "\\textsf": "textsf",
+    "\\texttt": "texttt",
+    "\\textnormal": "textrm",
+    "\\textsc": "textsc"
+    // small caps
+  };
+  const textFontWeights = {
+    "\\textbf": "textbf",
+    "\\textmd": "textmd"
+  };
+  const textFontShapes = {
+    "\\textit": "textit",
+    "\\textup": "textup"
+  };
+  const styleWithFont = (group, style2) => {
+    const font = group.font;
+    if (!font) {
+      return style2;
+    } else if (textFontFamilies[font]) {
+      return style2.withTextFontFamily(textFontFamilies[font]);
+    } else if (textFontWeights[font]) {
+      return style2.withTextFontWeight(textFontWeights[font]);
+    } else if (font === "\\emph") {
+      return style2.fontShape === "textit" ? style2.withTextFontShape("textup") : style2.withTextFontShape("textit");
+    }
+    return style2.withTextFontShape(textFontShapes[font]);
+  };
+  defineFunction({
+    type: "text",
+    names: [
+      // Font families
+      "\\text",
+      "\\textrm",
+      "\\textsf",
+      "\\texttt",
+      "\\textnormal",
+      "\\textsc",
+      // Font weights
+      "\\textbf",
+      "\\textmd",
+      // Font Shapes
+      "\\textit",
+      "\\textup",
+      "\\emph"
+    ],
+    props: {
+      numArgs: 1,
+      argTypes: ["text"],
+      allowedInArgument: true,
+      allowedInText: true
+    },
+    handler({ parser, funcName }, args) {
+      const body = args[0];
+      return {
+        type: "text",
+        mode: parser.mode,
+        body: ordargument(body),
+        font: funcName
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const newStyle = styleWithFont(group, style2);
+      const mrow = buildExpressionRow(group.body, newStyle);
+      return consolidateText(mrow);
+    }
+  });
+  defineFunction({
+    type: "vcenter",
+    names: ["\\vcenter"],
+    props: {
+      numArgs: 1,
+      argTypes: ["original"],
+      allowedInText: false
+    },
+    handler({ parser }, args) {
+      return {
+        type: "vcenter",
+        mode: parser.mode,
+        body: args[0]
+      };
+    },
+    mathmlBuilder(group, style2) {
+      const mtd = new MathNode("mtd", [buildGroup$1(group.body, style2)]);
+      mtd.style.padding = "0";
+      const mtr = new MathNode("mtr", [mtd]);
+      return new MathNode("mtable", [mtr]);
+    }
+  });
+  defineFunction({
+    type: "verb",
+    names: ["\\verb"],
+    props: {
+      numArgs: 0,
+      allowedInText: true
+    },
+    handler(context2, args, optArgs) {
+      throw new ParseError("\\verb ended by end of line instead of matching delimiter");
+    },
+    mathmlBuilder(group, style2) {
+      const text2 = new TextNode(makeVerb(group));
+      const node = new MathNode("mtext", [text2]);
+      node.setAttribute("mathvariant", "monospace");
+      return node;
+    }
+  });
+  const makeVerb = (group) => group.body.replace(/ /g, group.star ? "␣" : " ");
+  const functions = _functions;
+  const spaceRegexString = "[ \r\n	]";
+  const controlWordRegexString = "\\\\[a-zA-Z@]+";
+  const controlSymbolRegexString = "\\\\[^\uD800-\uDFFF]";
+  const controlWordWhitespaceRegexString = `(${controlWordRegexString})${spaceRegexString}*`;
+  const controlSpaceRegexString = "\\\\(\n|[ \r	]+\n?)[ \r	]*";
+  const combiningDiacriticalMarkString = "[̀-ͯ]";
+  const combiningDiacriticalMarksEndRegex = new RegExp(`${combiningDiacriticalMarkString}+$`);
+  const tokenRegexString = `(${spaceRegexString}+)|${controlSpaceRegexString}|([!-\\[\\]-‧‪-퟿豈-￿]${combiningDiacriticalMarkString}*|[\uD800-\uDBFF][\uDC00-\uDFFF]${combiningDiacriticalMarkString}*|\\\\verb\\*([^]).*?\\4|\\\\verb([^*a-zA-Z]).*?\\5|${controlWordWhitespaceRegexString}|${controlSymbolRegexString})`;
+  class Lexer {
+    constructor(input, settings) {
+      this.input = input;
+      this.settings = settings;
+      this.tokenRegex = new RegExp(tokenRegexString, "g");
+      this.catcodes = {
+        "%": 14,
+        // comment character
+        "~": 13
+        // active character
+      };
+    }
+    setCatcode(char, code) {
+      this.catcodes[char] = code;
+    }
+    /**
+     * This function lexes a single token.
+     */
+    lex() {
+      const input = this.input;
+      const pos = this.tokenRegex.lastIndex;
+      if (pos === input.length) {
+        return new Token("EOF", new SourceLocation(this, pos, pos));
+      }
+      const match = this.tokenRegex.exec(input);
+      if (match === null || match.index !== pos) {
+        throw new ParseError(
+          `Unexpected character: '${input[pos]}'`,
+          new Token(input[pos], new SourceLocation(this, pos, pos + 1))
+        );
+      }
+      const text2 = match[6] || match[3] || (match[2] ? "\\ " : " ");
+      if (this.catcodes[text2] === 14) {
+        const nlIndex = input.indexOf("\n", this.tokenRegex.lastIndex);
+        if (nlIndex === -1) {
+          this.tokenRegex.lastIndex = input.length;
+          if (this.settings.strict) {
+            throw new ParseError("% comment has no terminating newline; LaTeX would fail because of commenting the end of math mode");
+          }
+        } else {
+          this.tokenRegex.lastIndex = nlIndex + 1;
+        }
+        return this.lex();
+      }
+      return new Token(text2, new SourceLocation(this, pos, this.tokenRegex.lastIndex));
+    }
+  }
+  class Namespace {
+    /**
+     * Both arguments are optional.  The first argument is an object of
+     * built-in mappings which never change.  The second argument is an object
+     * of initial (global-level) mappings, which will constantly change
+     * according to any global/top-level `set`s done.
+     */
+    constructor(builtins = /* @__PURE__ */ Object.create(null), globalMacros = /* @__PURE__ */ Object.create(null)) {
+      this.current = globalMacros;
+      this.builtins = builtins;
+      this.undefStack = [];
+    }
+    /**
+     * Start a new nested group, affecting future local `set`s.
+     */
+    beginGroup() {
+      this.undefStack.push(/* @__PURE__ */ Object.create(null));
+    }
+    /**
+     * End current nested group, restoring values before the group began.
+     */
+    endGroup() {
+      if (this.undefStack.length === 0) {
+        throw new ParseError(
+          "Unbalanced namespace destruction: attempt to pop global namespace; please report this as a bug"
+        );
+      }
+      const undefs = this.undefStack.pop();
+      for (const undef in undefs) {
+        if (Object.prototype.hasOwnProperty.call(undefs, undef)) {
+          if (undefs[undef] === void 0) {
+            delete this.current[undef];
+          } else {
+            this.current[undef] = undefs[undef];
+          }
+        }
+      }
+    }
+    /**
+     * Detect whether `name` has a definition.  Equivalent to
+     * `get(name) != null`.
+     */
+    has(name) {
+      return Object.prototype.hasOwnProperty.call(this.current, name) || Object.prototype.hasOwnProperty.call(this.builtins, name);
+    }
+    /**
+     * Get the current value of a name, or `undefined` if there is no value.
+     *
+     * Note: Do not use `if (namespace.get(...))` to detect whether a macro
+     * is defined, as the definition may be the empty string which evaluates
+     * to `false` in JavaScript.  Use `if (namespace.get(...) != null)` or
+     * `if (namespace.has(...))`.
+     */
+    get(name) {
+      if (Object.prototype.hasOwnProperty.call(this.current, name)) {
+        return this.current[name];
+      } else {
+        return this.builtins[name];
+      }
+    }
+    /**
+     * Set the current value of a name, and optionally set it globally too.
+     * Local set() sets the current value and (when appropriate) adds an undo
+     * operation to the undo stack.  Global set() may change the undo
+     * operation at every level, so takes time linear in their number.
+     */
+    set(name, value, global2 = false) {
+      if (global2) {
+        for (let i = 0; i < this.undefStack.length; i++) {
+          delete this.undefStack[i][name];
+        }
+        if (this.undefStack.length > 0) {
+          this.undefStack[this.undefStack.length - 1][name] = value;
+        }
+      } else {
+        const top = this.undefStack[this.undefStack.length - 1];
+        if (top && !Object.prototype.hasOwnProperty.call(top, name)) {
+          top[name] = this.current[name];
+        }
+      }
+      this.current[name] = value;
+    }
+  }
+  const implicitCommands = {
+    "^": true,
+    // Parser.js
+    _: true,
+    // Parser.js
+    "\\limits": true,
+    // Parser.js
+    "\\nolimits": true
+    // Parser.js
+  };
+  const isOneGroup = (tokens) => {
+    let depth = 0;
+    for (let i = 0; i < tokens.length - 1; i++) {
+      if (tokens[i].text === "{") {
+        ++depth;
+      } else if (tokens[i].text === "}") {
+        --depth;
+        if (depth === 0) {
+          return false;
+        }
+      }
+    }
+    return true;
+  };
+  class MacroExpander {
+    constructor(input, settings, mode) {
+      this.settings = settings;
+      this.expansionCount = 0;
+      this.feed(input);
+      this.macros = new Namespace(macros, settings.macros);
+      this.mode = mode;
+      this.stack = [];
+    }
+    /**
+     * Feed a new input string to the same MacroExpander
+     * (with existing macros etc.).
+     */
+    feed(input) {
+      this.lexer = new Lexer(input, this.settings);
+    }
+    /**
+     * Switches between "text" and "math" modes.
+     */
+    switchMode(newMode) {
+      this.mode = newMode;
+    }
+    /**
+     * Start a new group nesting within all namespaces.
+     */
+    beginGroup() {
+      this.macros.beginGroup();
+    }
+    /**
+     * End current group nesting within all namespaces.
+     */
+    endGroup() {
+      this.macros.endGroup();
+    }
+    /**
+     * Returns the topmost token on the stack, without expanding it.
+     * Similar in behavior to TeX's `\futurelet`.
+     */
+    future() {
+      if (this.stack.length === 0) {
+        this.pushToken(this.lexer.lex());
+      }
+      return this.stack[this.stack.length - 1];
+    }
+    /**
+     * Remove and return the next unexpanded token.
+     */
+    popToken() {
+      this.future();
+      return this.stack.pop();
+    }
+    /**
+     * Add a given token to the token stack.  In particular, this get be used
+     * to put back a token returned from one of the other methods.
+     */
+    pushToken(token) {
+      this.stack.push(token);
+    }
+    /**
+     * Append an array of tokens to the token stack.
+     */
+    pushTokens(tokens) {
+      this.stack.push(...tokens);
+    }
+    /**
+     * Find an macro argument without expanding tokens and append the array of
+     * tokens to the token stack. Uses Token as a container for the result.
+     */
+    scanArgument(isOptional) {
+      let start;
+      let end;
+      let tokens;
+      if (isOptional) {
+        this.consumeSpaces();
+        if (this.future().text !== "[") {
+          return null;
+        }
+        start = this.popToken();
+        ({ tokens, end } = this.consumeArg(["]"]));
+      } else {
+        ({ tokens, start, end } = this.consumeArg());
+      }
+      this.pushToken(new Token("EOF", end.loc));
+      this.pushTokens(tokens);
+      return new Token("", SourceLocation.range(start, end));
+    }
+    /**
+     * Consume all following space tokens, without expansion.
+     */
+    consumeSpaces() {
+      for (; ; ) {
+        const token = this.future();
+        if (token.text === " ") {
+          this.stack.pop();
+        } else {
+          break;
+        }
+      }
+    }
+    /**
+     * Consume an argument from the token stream, and return the resulting array
+     * of tokens and start/end token.
+     */
+    consumeArg(delims) {
+      const tokens = [];
+      const isDelimited = delims && delims.length > 0;
+      if (!isDelimited) {
+        this.consumeSpaces();
+      }
+      const start = this.future();
+      let tok;
+      let depth = 0;
+      let match = 0;
+      do {
+        tok = this.popToken();
+        tokens.push(tok);
+        if (tok.text === "{") {
+          ++depth;
+        } else if (tok.text === "}") {
+          --depth;
+          if (depth === -1) {
+            throw new ParseError("Extra }", tok);
+          }
+        } else if (tok.text === "EOF") {
+          throw new ParseError(
+            "Unexpected end of input in a macro argument, expected '" + (delims && isDelimited ? delims[match] : "}") + "'",
+            tok
+          );
+        }
+        if (delims && isDelimited) {
+          if ((depth === 0 || depth === 1 && delims[match] === "{") && tok.text === delims[match]) {
+            ++match;
+            if (match === delims.length) {
+              tokens.splice(-match, match);
+              break;
+            }
+          } else {
+            match = 0;
+          }
+        }
+      } while (depth !== 0 || isDelimited);
+      if (start.text === "{" && tokens[tokens.length - 1].text === "}" && isOneGroup(tokens)) {
+        tokens.pop();
+        tokens.shift();
+      }
+      tokens.reverse();
+      return { tokens, start, end: tok };
+    }
+    /**
+     * Consume the specified number of (delimited) arguments from the token
+     * stream and return the resulting array of arguments.
+     */
+    consumeArgs(numArgs, delimiters2) {
+      if (delimiters2) {
+        if (delimiters2.length !== numArgs + 1) {
+          throw new ParseError("The length of delimiters doesn't match the number of args!");
+        }
+        const delims = delimiters2[0];
+        for (let i = 0; i < delims.length; i++) {
+          const tok = this.popToken();
+          if (delims[i] !== tok.text) {
+            throw new ParseError("Use of the macro doesn't match its definition", tok);
+          }
+        }
+      }
+      const args = [];
+      for (let i = 0; i < numArgs; i++) {
+        args.push(this.consumeArg(delimiters2 && delimiters2[i + 1]).tokens);
+      }
+      return args;
+    }
+    /**
+     * Expand the next token only once if possible.
+     *
+     * If the token is expanded, the resulting tokens will be pushed onto
+     * the stack in reverse order, and the number of such tokens will be
+     * returned.  This number might be zero or positive.
+     *
+     * If not, the return value is `false`, and the next token remains at the
+     * top of the stack.
+     *
+     * In either case, the next token will be on the top of the stack,
+     * or the stack will be empty (in case of empty expansion
+     * and no other tokens).
+     *
+     * Used to implement `expandAfterFuture` and `expandNextToken`.
+     *
+     * If expandableOnly, only expandable tokens are expanded and
+     * an undefined control sequence results in an error.
+     */
+    expandOnce(expandableOnly) {
+      const topToken = this.popToken();
+      const name = topToken.text;
+      const expansion = !topToken.noexpand ? this._getExpansion(name) : null;
+      if (expansion == null || expandableOnly && expansion.unexpandable) {
+        if (expandableOnly && expansion == null && name[0] === "\\" && !this.isDefined(name)) {
+          throw new ParseError("Undefined control sequence: " + name);
+        }
+        this.pushToken(topToken);
+        return false;
+      }
+      this.expansionCount++;
+      if (this.expansionCount > this.settings.maxExpand) {
+        throw new ParseError(
+          "Too many expansions: infinite loop or need to increase maxExpand setting"
+        );
+      }
+      let tokens = expansion.tokens;
+      const args = this.consumeArgs(expansion.numArgs, expansion.delimiters);
+      if (expansion.numArgs) {
+        tokens = tokens.slice();
+        for (let i = tokens.length - 1; i >= 0; --i) {
+          let tok = tokens[i];
+          if (tok.text === "#") {
+            if (i === 0) {
+              throw new ParseError("Incomplete placeholder at end of macro body", tok);
+            }
+            tok = tokens[--i];
+            if (tok.text === "#") {
+              tokens.splice(i + 1, 1);
+            } else if (/^[1-9]$/.test(tok.text)) {
+              tokens.splice(i, 2, ...args[+tok.text - 1]);
+            } else {
+              throw new ParseError("Not a valid argument number", tok);
+            }
+          }
+        }
+      }
+      this.pushTokens(tokens);
+      return tokens.length;
+    }
+    /**
+     * Expand the next token only once (if possible), and return the resulting
+     * top token on the stack (without removing anything from the stack).
+     * Similar in behavior to TeX's `\expandafter\futurelet`.
+     * Equivalent to expandOnce() followed by future().
+     */
+    expandAfterFuture() {
+      this.expandOnce();
+      return this.future();
+    }
+    /**
+     * Recursively expand first token, then return first non-expandable token.
+     */
+    expandNextToken() {
+      for (; ; ) {
+        if (this.expandOnce() === false) {
+          const token = this.stack.pop();
+          if (token.treatAsRelax) {
+            token.text = "\\relax";
+          }
+          return token;
+        }
+      }
+      throw new Error();
+    }
+    /**
+     * Fully expand the given macro name and return the resulting list of
+     * tokens, or return `undefined` if no such macro is defined.
+     */
+    expandMacro(name) {
+      return this.macros.has(name) ? this.expandTokens([new Token(name)]) : void 0;
+    }
+    /**
+     * Fully expand the given token stream and return the resulting list of
+     * tokens.  Note that the input tokens are in reverse order, but the
+     * output tokens are in forward order.
+     */
+    expandTokens(tokens) {
+      const output = [];
+      const oldStackLength = this.stack.length;
+      this.pushTokens(tokens);
+      while (this.stack.length > oldStackLength) {
+        if (this.expandOnce(true) === false) {
+          const token = this.stack.pop();
+          if (token.treatAsRelax) {
+            token.noexpand = false;
+            token.treatAsRelax = false;
+          }
+          output.push(token);
+        }
+      }
+      return output;
+    }
+    /**
+     * Fully expand the given macro name and return the result as a string,
+     * or return `undefined` if no such macro is defined.
+     */
+    expandMacroAsText(name) {
+      const tokens = this.expandMacro(name);
+      if (tokens) {
+        return tokens.map((token) => token.text).join("");
+      } else {
+        return tokens;
+      }
+    }
+    /**
+     * Returns the expanded macro as a reversed array of tokens and a macro
+     * argument count.  Or returns `null` if no such macro.
+     */
+    _getExpansion(name) {
+      const definition = this.macros.get(name);
+      if (definition == null) {
+        return definition;
+      }
+      if (name.length === 1) {
+        const catcode = this.lexer.catcodes[name];
+        if (catcode != null && catcode !== 13) {
+          return;
+        }
+      }
+      const expansion = typeof definition === "function" ? definition(this) : definition;
+      if (typeof expansion === "string") {
+        let numArgs = 0;
+        if (expansion.indexOf("#") !== -1) {
+          const stripped = expansion.replace(/##/g, "");
+          while (stripped.indexOf("#" + (numArgs + 1)) !== -1) {
+            ++numArgs;
+          }
+        }
+        const bodyLexer = new Lexer(expansion, this.settings);
+        const tokens = [];
+        let tok = bodyLexer.lex();
+        while (tok.text !== "EOF") {
+          tokens.push(tok);
+          tok = bodyLexer.lex();
+        }
+        tokens.reverse();
+        const expanded = { tokens, numArgs };
+        return expanded;
+      }
+      return expansion;
+    }
+    /**
+     * Determine whether a command is currently "defined" (has some
+     * functionality), meaning that it's a macro (in the current group),
+     * a function, a symbol, or one of the special commands listed in
+     * `implicitCommands`.
+     */
+    isDefined(name) {
+      return this.macros.has(name) || Object.prototype.hasOwnProperty.call(functions, name) || Object.prototype.hasOwnProperty.call(symbols.math, name) || Object.prototype.hasOwnProperty.call(symbols.text, name) || Object.prototype.hasOwnProperty.call(implicitCommands, name);
+    }
+    /**
+     * Determine whether a command is expandable.
+     */
+    isExpandable(name) {
+      const macro = this.macros.get(name);
+      return macro != null ? typeof macro === "string" || typeof macro === "function" || !macro.unexpandable : Object.prototype.hasOwnProperty.call(functions, name) && !functions[name].primitive;
+    }
+  }
+  const unicodeSubRegEx = /^[₊₋₌₍₎₀₁₂₃₄₅₆₇₈₉ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓᵦᵧᵨᵩᵪ]/;
+  const uSubsAndSups = Object.freeze({
+    "₊": "+",
+    "₋": "-",
+    "₌": "=",
+    "₍": "(",
+    "₎": ")",
+    "₀": "0",
+    "₁": "1",
+    "₂": "2",
+    "₃": "3",
+    "₄": "4",
+    "₅": "5",
+    "₆": "6",
+    "₇": "7",
+    "₈": "8",
+    "₉": "9",
+    "ₐ": "a",
+    "ₑ": "e",
+    "ₕ": "h",
+    "ᵢ": "i",
+    "ⱼ": "j",
+    "ₖ": "k",
+    "ₗ": "l",
+    "ₘ": "m",
+    "ₙ": "n",
+    "ₒ": "o",
+    "ₚ": "p",
+    "ᵣ": "r",
+    "ₛ": "s",
+    "ₜ": "t",
+    "ᵤ": "u",
+    "ᵥ": "v",
+    "ₓ": "x",
+    "ᵦ": "β",
+    "ᵧ": "γ",
+    "ᵨ": "ρ",
+    "ᵩ": "ϕ",
+    "ᵪ": "χ",
+    "⁺": "+",
+    "⁻": "-",
+    "⁼": "=",
+    "⁽": "(",
+    "⁾": ")",
+    "⁰": "0",
+    "¹": "1",
+    "²": "2",
+    "³": "3",
+    "⁴": "4",
+    "⁵": "5",
+    "⁶": "6",
+    "⁷": "7",
+    "⁸": "8",
+    "⁹": "9",
+    "ᴬ": "A",
+    "ᴮ": "B",
+    "ᴰ": "D",
+    "ᴱ": "E",
+    "ᴳ": "G",
+    "ᴴ": "H",
+    "ᴵ": "I",
+    "ᴶ": "J",
+    "ᴷ": "K",
+    "ᴸ": "L",
+    "ᴹ": "M",
+    "ᴺ": "N",
+    "ᴼ": "O",
+    "ᴾ": "P",
+    "ᴿ": "R",
+    "ᵀ": "T",
+    "ᵁ": "U",
+    "ⱽ": "V",
+    "ᵂ": "W",
+    "ᵃ": "a",
+    "ᵇ": "b",
+    "ᶜ": "c",
+    "ᵈ": "d",
+    "ᵉ": "e",
+    "ᶠ": "f",
+    "ᵍ": "g",
+    "ʰ": "h",
+    "ⁱ": "i",
+    "ʲ": "j",
+    "ᵏ": "k",
+    "ˡ": "l",
+    "ᵐ": "m",
+    "ⁿ": "n",
+    "ᵒ": "o",
+    "ᵖ": "p",
+    "ʳ": "r",
+    "ˢ": "s",
+    "ᵗ": "t",
+    "ᵘ": "u",
+    "ᵛ": "v",
+    "ʷ": "w",
+    "ˣ": "x",
+    "ʸ": "y",
+    "ᶻ": "z",
+    "ᵝ": "β",
+    "ᵞ": "γ",
+    "ᵟ": "δ",
+    "ᵠ": "ϕ",
+    "ᵡ": "χ",
+    "ᶿ": "θ"
+  });
+  const asciiFromScript = Object.freeze({
+    "𝒜": "A",
+    "ℬ": "B",
+    "𝒞": "C",
+    "𝒟": "D",
+    "ℰ": "E",
+    "ℱ": "F",
+    "𝒢": "G",
+    "ℋ": "H",
+    "ℐ": "I",
+    "𝒥": "J",
+    "𝒦": "K",
+    "ℒ": "L",
+    "ℳ": "M",
+    "𝒩": "N",
+    "𝒪": "O",
+    "𝒫": "P",
+    "𝒬": "Q",
+    "ℛ": "R",
+    "𝒮": "S",
+    "𝒯": "T",
+    "𝒰": "U",
+    "𝒱": "V",
+    "𝒲": "W",
+    "𝒳": "X",
+    "𝒴": "Y",
+    "𝒵": "Z"
+  });
+  var unicodeAccents = {
+    "́": { text: "\\'", math: "\\acute" },
+    "̀": { text: "\\`", math: "\\grave" },
+    "̈": { text: '\\"', math: "\\ddot" },
+    "̃": { text: "\\~", math: "\\tilde" },
+    "̄": { text: "\\=", math: "\\bar" },
+    "̆": { text: "\\u", math: "\\breve" },
+    "̌": { text: "\\v", math: "\\check" },
+    "̂": { text: "\\^", math: "\\hat" },
+    "̇": { text: "\\.", math: "\\dot" },
+    "̊": { text: "\\r", math: "\\mathring" },
+    "̋": { text: "\\H" },
+    "̧": { text: "\\c" }
+  };
+  var unicodeSymbols = {
+    "á": "á",
+    "à": "à",
+    "ä": "ä",
+    "ǟ": "ǟ",
+    "ã": "ã",
+    "ā": "ā",
+    "ă": "ă",
+    "ắ": "ắ",
+    "ằ": "ằ",
+    "ẵ": "ẵ",
+    "ǎ": "ǎ",
+    "â": "â",
+    "ấ": "ấ",
+    "ầ": "ầ",
+    "ẫ": "ẫ",
+    "ȧ": "ȧ",
+    "ǡ": "ǡ",
+    "å": "å",
+    "ǻ": "ǻ",
+    "ḃ": "ḃ",
+    "ć": "ć",
+    "č": "č",
+    "ĉ": "ĉ",
+    "ċ": "ċ",
+    "ď": "ď",
+    "ḋ": "ḋ",
+    "é": "é",
+    "è": "è",
+    "ë": "ë",
+    "ẽ": "ẽ",
+    "ē": "ē",
+    "ḗ": "ḗ",
+    "ḕ": "ḕ",
+    "ĕ": "ĕ",
+    "ě": "ě",
+    "ê": "ê",
+    "ế": "ế",
+    "ề": "ề",
+    "ễ": "ễ",
+    "ė": "ė",
+    "ḟ": "ḟ",
+    "ǵ": "ǵ",
+    "ḡ": "ḡ",
+    "ğ": "ğ",
+    "ǧ": "ǧ",
+    "ĝ": "ĝ",
+    "ġ": "ġ",
+    "ḧ": "ḧ",
+    "ȟ": "ȟ",
+    "ĥ": "ĥ",
+    "ḣ": "ḣ",
+    "í": "í",
+    "ì": "ì",
+    "ï": "ï",
+    "ḯ": "ḯ",
+    "ĩ": "ĩ",
+    "ī": "ī",
+    "ĭ": "ĭ",
+    "ǐ": "ǐ",
+    "î": "î",
+    "ǰ": "ǰ",
+    "ĵ": "ĵ",
+    "ḱ": "ḱ",
+    "ǩ": "ǩ",
+    "ĺ": "ĺ",
+    "ľ": "ľ",
+    "ḿ": "ḿ",
+    "ṁ": "ṁ",
+    "ń": "ń",
+    "ǹ": "ǹ",
+    "ñ": "ñ",
+    "ň": "ň",
+    "ṅ": "ṅ",
+    "ó": "ó",
+    "ò": "ò",
+    "ö": "ö",
+    "ȫ": "ȫ",
+    "õ": "õ",
+    "ṍ": "ṍ",
+    "ṏ": "ṏ",
+    "ȭ": "ȭ",
+    "ō": "ō",
+    "ṓ": "ṓ",
+    "ṑ": "ṑ",
+    "ŏ": "ŏ",
+    "ǒ": "ǒ",
+    "ô": "ô",
+    "ố": "ố",
+    "ồ": "ồ",
+    "ỗ": "ỗ",
+    "ȯ": "ȯ",
+    "ȱ": "ȱ",
+    "ő": "ő",
+    "ṕ": "ṕ",
+    "ṗ": "ṗ",
+    "ŕ": "ŕ",
+    "ř": "ř",
+    "ṙ": "ṙ",
+    "ś": "ś",
+    "ṥ": "ṥ",
+    "š": "š",
+    "ṧ": "ṧ",
+    "ŝ": "ŝ",
+    "ṡ": "ṡ",
+    "ẗ": "ẗ",
+    "ť": "ť",
+    "ṫ": "ṫ",
+    "ú": "ú",
+    "ù": "ù",
+    "ü": "ü",
+    "ǘ": "ǘ",
+    "ǜ": "ǜ",
+    "ǖ": "ǖ",
+    "ǚ": "ǚ",
+    "ũ": "ũ",
+    "ṹ": "ṹ",
+    "ū": "ū",
+    "ṻ": "ṻ",
+    "ŭ": "ŭ",
+    "ǔ": "ǔ",
+    "û": "û",
+    "ů": "ů",
+    "ű": "ű",
+    "ṽ": "ṽ",
+    "ẃ": "ẃ",
+    "ẁ": "ẁ",
+    "ẅ": "ẅ",
+    "ŵ": "ŵ",
+    "ẇ": "ẇ",
+    "ẘ": "ẘ",
+    "ẍ": "ẍ",
+    "ẋ": "ẋ",
+    "ý": "ý",
+    "ỳ": "ỳ",
+    "ÿ": "ÿ",
+    "ỹ": "ỹ",
+    "ȳ": "ȳ",
+    "ŷ": "ŷ",
+    "ẏ": "ẏ",
+    "ẙ": "ẙ",
+    "ź": "ź",
+    "ž": "ž",
+    "ẑ": "ẑ",
+    "ż": "ż",
+    "Á": "Á",
+    "À": "À",
+    "Ä": "Ä",
+    "Ǟ": "Ǟ",
+    "Ã": "Ã",
+    "Ā": "Ā",
+    "Ă": "Ă",
+    "Ắ": "Ắ",
+    "Ằ": "Ằ",
+    "Ẵ": "Ẵ",
+    "Ǎ": "Ǎ",
+    "Â": "Â",
+    "Ấ": "Ấ",
+    "Ầ": "Ầ",
+    "Ẫ": "Ẫ",
+    "Ȧ": "Ȧ",
+    "Ǡ": "Ǡ",
+    "Å": "Å",
+    "Ǻ": "Ǻ",
+    "Ḃ": "Ḃ",
+    "Ć": "Ć",
+    "Č": "Č",
+    "Ĉ": "Ĉ",
+    "Ċ": "Ċ",
+    "Ď": "Ď",
+    "Ḋ": "Ḋ",
+    "É": "É",
+    "È": "È",
+    "Ë": "Ë",
+    "Ẽ": "Ẽ",
+    "Ē": "Ē",
+    "Ḗ": "Ḗ",
+    "Ḕ": "Ḕ",
+    "Ĕ": "Ĕ",
+    "Ě": "Ě",
+    "Ê": "Ê",
+    "Ế": "Ế",
+    "Ề": "Ề",
+    "Ễ": "Ễ",
+    "Ė": "Ė",
+    "Ḟ": "Ḟ",
+    "Ǵ": "Ǵ",
+    "Ḡ": "Ḡ",
+    "Ğ": "Ğ",
+    "Ǧ": "Ǧ",
+    "Ĝ": "Ĝ",
+    "Ġ": "Ġ",
+    "Ḧ": "Ḧ",
+    "Ȟ": "Ȟ",
+    "Ĥ": "Ĥ",
+    "Ḣ": "Ḣ",
+    "Í": "Í",
+    "Ì": "Ì",
+    "Ï": "Ï",
+    "Ḯ": "Ḯ",
+    "Ĩ": "Ĩ",
+    "Ī": "Ī",
+    "Ĭ": "Ĭ",
+    "Ǐ": "Ǐ",
+    "Î": "Î",
+    "İ": "İ",
+    "Ĵ": "Ĵ",
+    "Ḱ": "Ḱ",
+    "Ǩ": "Ǩ",
+    "Ĺ": "Ĺ",
+    "Ľ": "Ľ",
+    "Ḿ": "Ḿ",
+    "Ṁ": "Ṁ",
+    "Ń": "Ń",
+    "Ǹ": "Ǹ",
+    "Ñ": "Ñ",
+    "Ň": "Ň",
+    "Ṅ": "Ṅ",
+    "Ó": "Ó",
+    "Ò": "Ò",
+    "Ö": "Ö",
+    "Ȫ": "Ȫ",
+    "Õ": "Õ",
+    "Ṍ": "Ṍ",
+    "Ṏ": "Ṏ",
+    "Ȭ": "Ȭ",
+    "Ō": "Ō",
+    "Ṓ": "Ṓ",
+    "Ṑ": "Ṑ",
+    "Ŏ": "Ŏ",
+    "Ǒ": "Ǒ",
+    "Ô": "Ô",
+    "Ố": "Ố",
+    "Ồ": "Ồ",
+    "Ỗ": "Ỗ",
+    "Ȯ": "Ȯ",
+    "Ȱ": "Ȱ",
+    "Ő": "Ő",
+    "Ṕ": "Ṕ",
+    "Ṗ": "Ṗ",
+    "Ŕ": "Ŕ",
+    "Ř": "Ř",
+    "Ṙ": "Ṙ",
+    "Ś": "Ś",
+    "Ṥ": "Ṥ",
+    "Š": "Š",
+    "Ṧ": "Ṧ",
+    "Ŝ": "Ŝ",
+    "Ṡ": "Ṡ",
+    "Ť": "Ť",
+    "Ṫ": "Ṫ",
+    "Ú": "Ú",
+    "Ù": "Ù",
+    "Ü": "Ü",
+    "Ǘ": "Ǘ",
+    "Ǜ": "Ǜ",
+    "Ǖ": "Ǖ",
+    "Ǚ": "Ǚ",
+    "Ũ": "Ũ",
+    "Ṹ": "Ṹ",
+    "Ū": "Ū",
+    "Ṻ": "Ṻ",
+    "Ŭ": "Ŭ",
+    "Ǔ": "Ǔ",
+    "Û": "Û",
+    "Ů": "Ů",
+    "Ű": "Ű",
+    "Ṽ": "Ṽ",
+    "Ẃ": "Ẃ",
+    "Ẁ": "Ẁ",
+    "Ẅ": "Ẅ",
+    "Ŵ": "Ŵ",
+    "Ẇ": "Ẇ",
+    "Ẍ": "Ẍ",
+    "Ẋ": "Ẋ",
+    "Ý": "Ý",
+    "Ỳ": "Ỳ",
+    "Ÿ": "Ÿ",
+    "Ỹ": "Ỹ",
+    "Ȳ": "Ȳ",
+    "Ŷ": "Ŷ",
+    "Ẏ": "Ẏ",
+    "Ź": "Ź",
+    "Ž": "Ž",
+    "Ẑ": "Ẑ",
+    "Ż": "Ż",
+    "ά": "ά",
+    "ὰ": "ὰ",
+    "ᾱ": "ᾱ",
+    "ᾰ": "ᾰ",
+    "έ": "έ",
+    "ὲ": "ὲ",
+    "ή": "ή",
+    "ὴ": "ὴ",
+    "ί": "ί",
+    "ὶ": "ὶ",
+    "ϊ": "ϊ",
+    "ΐ": "ΐ",
+    "ῒ": "ῒ",
+    "ῑ": "ῑ",
+    "ῐ": "ῐ",
+    "ό": "ό",
+    "ὸ": "ὸ",
+    "ύ": "ύ",
+    "ὺ": "ὺ",
+    "ϋ": "ϋ",
+    "ΰ": "ΰ",
+    "ῢ": "ῢ",
+    "ῡ": "ῡ",
+    "ῠ": "ῠ",
+    "ώ": "ώ",
+    "ὼ": "ὼ",
+    "Ύ": "Ύ",
+    "Ὺ": "Ὺ",
+    "Ϋ": "Ϋ",
+    "Ῡ": "Ῡ",
+    "Ῠ": "Ῠ",
+    "Ώ": "Ώ",
+    "Ὼ": "Ὼ"
+  };
+  const binLeftCancellers = ["bin", "op", "open", "punct", "rel"];
+  const sizeRegEx = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/;
+  const textRegEx = /^ *\\text/;
+  const precomposedPrimes = ["\\dprime", "\\trprime", "\\qprime"];
+  class Parser {
+    constructor(input, settings, isPreamble = false) {
+      this.mode = "math";
+      this.gullet = new MacroExpander(input, settings, this.mode);
+      this.settings = settings;
+      this.isPreamble = isPreamble;
+      this.leftrightDepth = 0;
+      this.prevAtomType = "";
+    }
+    /**
+     * Checks a result to make sure it has the right type, and throws an
+     * appropriate error otherwise.
+     */
+    expect(text2, consume = true) {
+      if (this.fetch().text !== text2) {
+        throw new ParseError(`Expected '${text2}', got '${this.fetch().text}'`, this.fetch());
+      }
+      if (consume) {
+        this.consume();
+      }
+    }
+    /**
+     * Discards the current lookahead token, considering it consumed.
+     */
+    consume() {
+      this.nextToken = null;
+    }
+    /**
+     * Return the current lookahead token, or if there isn't one (at the
+     * beginning, or if the previous lookahead token was consume()d),
+     * fetch the next token as the new lookahead token and return it.
+     */
+    fetch() {
+      if (this.nextToken == null) {
+        this.nextToken = this.gullet.expandNextToken();
+      }
+      return this.nextToken;
+    }
+    /**
+     * Switches between "text" and "math" modes.
+     */
+    switchMode(newMode) {
+      this.mode = newMode;
+      this.gullet.switchMode(newMode);
+    }
+    /**
+     * Main parsing function, which parses an entire input.
+     */
+    parse() {
+      this.gullet.beginGroup();
+      if (this.settings.colorIsTextColor) {
+        this.gullet.macros.set("\\color", "\\textcolor");
+      }
+      const parse = this.parseExpression(false);
+      this.expect("EOF");
+      if (this.isPreamble) {
+        const macros2 = /* @__PURE__ */ Object.create(null);
+        Object.entries(this.gullet.macros.current).forEach(([key, value]) => {
+          macros2[key] = value;
+        });
+        this.gullet.endGroup();
+        return macros2;
+      }
+      const tag = this.gullet.macros.get("\\df@tag");
+      this.gullet.endGroup();
+      if (tag) {
+        this.gullet.macros.current["\\df@tag"] = tag;
+      }
+      return parse;
+    }
+    static get endOfExpression() {
+      return ["}", "\\endgroup", "\\end", "\\right", "\\endtoggle", "&"];
+    }
+    /**
+     * Fully parse a separate sequence of tokens as a separate job.
+     * Tokens should be specified in reverse order, as in a MacroDefinition.
+     */
+    subparse(tokens) {
+      const oldToken = this.nextToken;
+      this.consume();
+      this.gullet.pushToken(new Token("}"));
+      this.gullet.pushTokens(tokens);
+      const parse = this.parseExpression(false);
+      this.expect("}");
+      this.nextToken = oldToken;
+      return parse;
+    }
+    /**
+       * Parses an "expression", which is a list of atoms.
+       *
+       * `breakOnInfix`: Should the parsing stop when we hit infix nodes? This
+       *                 happens when functions have higher precedence than infix
+       *                 nodes in implicit parses.
+       *
+       * `breakOnTokenText`: The text of the token that the expression should end
+       *                     with, or `null` if something else should end the
+       *                     expression.
+       *
+       * `breakOnMiddle`: \color, \over, and old styling functions work on an implicit group.
+       *                  These groups end just before the usual tokens, but they also
+       *                  end just before `\middle`.
+       */
+    parseExpression(breakOnInfix, breakOnTokenText, breakOnMiddle) {
+      const body = [];
+      this.prevAtomType = "";
+      while (true) {
+        if (this.mode === "math") {
+          this.consumeSpaces();
+        }
+        const lex = this.fetch();
+        if (Parser.endOfExpression.indexOf(lex.text) !== -1) {
+          break;
+        }
+        if (breakOnTokenText && lex.text === breakOnTokenText) {
+          break;
+        }
+        if (breakOnMiddle && lex.text === "\\middle") {
+          break;
+        }
+        if (breakOnInfix && functions[lex.text] && functions[lex.text].infix) {
+          break;
+        }
+        const atom = this.parseAtom(breakOnTokenText);
+        if (!atom) {
+          break;
+        } else if (atom.type === "internal") {
+          continue;
+        }
+        body.push(atom);
+        const node = atom.type === "supsub" && atom.base ? atom.base : atom;
+        this.prevAtomType = node.type === "atom" ? node.family : node.type;
+      }
+      if (this.mode === "text") {
+        this.formLigatures(body);
+      }
+      return this.handleInfixNodes(body);
+    }
+    /**
+     * Rewrites infix operators such as \over with corresponding commands such
+     * as \frac.
+     *
+     * There can only be one infix operator per group.  If there's more than one
+     * then the expression is ambiguous.  This can be resolved by adding {}.
+     */
+    handleInfixNodes(body) {
+      const groupPairs = this.mode === "math";
+      let overIndex = -1;
+      let funcName;
+      for (let i = 0; i < body.length; i++) {
+        if (body[i].type === "infix") {
+          if (overIndex !== -1) {
+            throw new ParseError("only one infix operator per group", body[i].token);
+          }
+          overIndex = i;
+          funcName = body[i].replaceWith;
+        }
+      }
+      if (overIndex !== -1 && funcName) {
+        let numerNode;
+        let denomNode;
+        let numerBody = body.slice(0, overIndex);
+        let denomBody = body.slice(overIndex + 1);
+        if (groupPairs) {
+          numerBody = groupDelimiterPairs(numerBody);
+          denomBody = groupDelimiterPairs(denomBody);
+        }
+        if (numerBody.length === 1 && numerBody[0].type === "ordgroup") {
+          numerNode = numerBody[0];
+        } else {
+          numerNode = { type: "ordgroup", mode: this.mode, body: numerBody };
+        }
+        if (denomBody.length === 1 && denomBody[0].type === "ordgroup") {
+          denomNode = denomBody[0];
+        } else {
+          denomNode = { type: "ordgroup", mode: this.mode, body: denomBody };
+        }
+        let node;
+        if (funcName === "\\\\abovefrac") {
+          node = this.callFunction(funcName, [numerNode, body[overIndex], denomNode], []);
+        } else {
+          node = this.callFunction(funcName, [numerNode, denomNode], []);
+        }
+        return [node];
+      } else {
+        return groupPairs ? groupDelimiterPairs(body) : body;
+      }
+    }
+    /**
+     * Handle a subscript or superscript with nice errors.
+     */
+    handleSupSubscript(name) {
+      const symbolToken = this.fetch();
+      const symbol = symbolToken.text;
+      this.consume();
+      this.consumeSpaces();
+      let group;
+      do {
+        group = this.parseGroup(name);
+      } while (group && group.type === "internal");
+      if (!group) {
+        throw new ParseError("Expected group after '" + symbol + "'", symbolToken);
+      }
+      return group;
+    }
+    /**
+     * Converts the textual input of an unsupported command into a text node
+     * contained within a color node whose color is determined by errorColor
+     */
+    formatUnsupportedCmd(text2) {
+      const textordArray = [];
+      for (let i = 0; i < text2.length; i++) {
+        textordArray.push({ type: "textord", mode: "text", text: text2[i] });
+      }
+      const textNode = {
+        type: "text",
+        mode: this.mode,
+        body: textordArray
+      };
+      const colorNode = {
+        type: "color",
+        mode: this.mode,
+        color: this.settings.errorColor,
+        body: [textNode]
+      };
+      return colorNode;
+    }
+    /**
+     * Parses a group with optional super/subscripts.
+     */
+    parseAtom(breakOnTokenText) {
+      const base = this.parseGroup("atom", breakOnTokenText);
+      if (base && base.type === "internal") {
+        return base;
+      }
+      if (this.mode === "text") {
+        return base;
+      }
+      let superscript;
+      let subscript;
+      while (true) {
+        this.consumeSpaces();
+        const lex = this.fetch();
+        if (lex.text === "\\limits" || lex.text === "\\nolimits") {
+          if (base && base.type === "op") {
+            const limits = lex.text === "\\limits";
+            base.limits = limits;
+            base.alwaysHandleSupSub = true;
+          } else if (base && base.type === "operatorname") {
+            if (base.alwaysHandleSupSub) {
+              base.limits = lex.text === "\\limits";
+            }
+          } else {
+            throw new ParseError("Limit controls must follow a math operator", lex);
+          }
+          this.consume();
+        } else if (lex.text === "^") {
+          if (superscript) {
+            throw new ParseError("Double superscript", lex);
+          }
+          superscript = this.handleSupSubscript("superscript");
+        } else if (lex.text === "_") {
+          if (subscript) {
+            throw new ParseError("Double subscript", lex);
+          }
+          subscript = this.handleSupSubscript("subscript");
+        } else if (lex.text === "'") {
+          if (superscript) {
+            throw new ParseError("Double superscript", lex);
+          }
+          const prime = { type: "textord", mode: this.mode, text: "\\prime" };
+          const primes2 = [prime];
+          this.consume();
+          while (this.fetch().text === "'") {
+            primes2.push(prime);
+            this.consume();
+          }
+          const precomposed = precomposedPrimes[primes2.length - 2];
+          if (precomposed) {
+            primes2.splice(0, primes2.length, Object.assign({}, prime, { text: precomposed }));
+          }
+          if (this.fetch().text === "^") {
+            primes2.push(this.handleSupSubscript("superscript"));
+          }
+          superscript = { type: "ordgroup", mode: this.mode, body: primes2 };
+        } else if (uSubsAndSups[lex.text]) {
+          const isSub = unicodeSubRegEx.test(lex.text);
+          const subsupTokens = [];
+          subsupTokens.push(new Token(uSubsAndSups[lex.text]));
+          this.consume();
+          while (true) {
+            const token = this.fetch().text;
+            if (!uSubsAndSups[token]) {
+              break;
+            }
+            if (unicodeSubRegEx.test(token) !== isSub) {
+              break;
+            }
+            subsupTokens.unshift(new Token(uSubsAndSups[token]));
+            this.consume();
+          }
+          const body = this.subparse(subsupTokens);
+          if (isSub) {
+            subscript = { type: "ordgroup", mode: "math", body };
+          } else {
+            superscript = { type: "ordgroup", mode: "math", body };
+          }
+        } else {
+          break;
+        }
+      }
+      if (superscript || subscript) {
+        if (base && base.type === "multiscript" && !base.postscripts) {
+          base.postscripts = { sup: superscript, sub: subscript };
+          return base;
+        } else {
+          const isFollowedByDelimiter = !base || base.type !== "op" && base.type !== "operatorname" ? void 0 : isDelimiter(this.nextToken.text);
+          return {
+            type: "supsub",
+            mode: this.mode,
+            base,
+            sup: superscript,
+            sub: subscript,
+            isFollowedByDelimiter
+          };
+        }
+      } else {
+        return base;
+      }
+    }
+    /**
+     * Parses an entire function, including its base and all of its arguments.
+     */
+    parseFunction(breakOnTokenText, name) {
+      const token = this.fetch();
+      const func = token.text;
+      const funcData = functions[func];
+      if (!funcData) {
+        return null;
+      }
+      this.consume();
+      if (name && name !== "atom" && !funcData.allowedInArgument) {
+        throw new ParseError(
+          "Got function '" + func + "' with no arguments" + (name ? " as " + name : ""),
+          token
+        );
+      } else if (this.mode === "text" && !funcData.allowedInText) {
+        throw new ParseError("Can't use function '" + func + "' in text mode", token);
+      } else if (this.mode === "math" && funcData.allowedInMath === false) {
+        throw new ParseError("Can't use function '" + func + "' in math mode", token);
+      }
+      const prevAtomType = this.prevAtomType;
+      const { args, optArgs } = this.parseArguments(func, funcData);
+      this.prevAtomType = prevAtomType;
+      return this.callFunction(func, args, optArgs, token, breakOnTokenText);
+    }
+    /**
+     * Call a function handler with a suitable context and arguments.
+     */
+    callFunction(name, args, optArgs, token, breakOnTokenText) {
+      const context2 = {
+        funcName: name,
+        parser: this,
+        token,
+        breakOnTokenText
+      };
+      const func = functions[name];
+      if (func && func.handler) {
+        return func.handler(context2, args, optArgs);
+      } else {
+        throw new ParseError(`No function handler for ${name}`);
+      }
+    }
+    /**
+     * Parses the arguments of a function or environment
+     */
+    parseArguments(func, funcData) {
+      const totalArgs = funcData.numArgs + funcData.numOptionalArgs;
+      if (totalArgs === 0) {
+        return { args: [], optArgs: [] };
+      }
+      const args = [];
+      const optArgs = [];
+      for (let i = 0; i < totalArgs; i++) {
+        let argType = funcData.argTypes && funcData.argTypes[i];
+        const isOptional = i < funcData.numOptionalArgs;
+        if (funcData.primitive && argType == null || // \sqrt expands into primitive if optional argument doesn't exist
+        funcData.type === "sqrt" && i === 1 && optArgs[0] == null) {
+          argType = "primitive";
+        }
+        const arg = this.parseGroupOfType(`argument to '${func}'`, argType, isOptional);
+        if (isOptional) {
+          optArgs.push(arg);
+        } else if (arg != null) {
+          args.push(arg);
+        } else {
+          throw new ParseError("Null argument, please report this as a bug");
+        }
+      }
+      return { args, optArgs };
+    }
+    /**
+     * Parses a group when the mode is changing.
+     */
+    parseGroupOfType(name, type, optional) {
+      switch (type) {
+        case "size":
+          return this.parseSizeGroup(optional);
+        case "url":
+          return this.parseUrlGroup(optional);
+        case "math":
+        case "text":
+          return this.parseArgumentGroup(optional, type);
+        case "hbox": {
+          const group = this.parseArgumentGroup(optional, "text");
+          return group != null ? {
+            type: "styling",
+            mode: group.mode,
+            body: [group],
+            scriptLevel: "text"
+            // simulate \textstyle
+          } : null;
+        }
+        case "raw": {
+          const token = this.parseStringGroup("raw", optional);
+          return token != null ? {
+            type: "raw",
+            mode: "text",
+            string: token.text
+          } : null;
+        }
+        case "primitive": {
+          if (optional) {
+            throw new ParseError("A primitive argument cannot be optional");
+          }
+          const group = this.parseGroup(name);
+          if (group == null) {
+            throw new ParseError("Expected group as " + name, this.fetch());
+          }
+          return group;
+        }
+        case "original":
+        case null:
+        case void 0:
+          return this.parseArgumentGroup(optional);
+        default:
+          throw new ParseError("Unknown group type as " + name, this.fetch());
+      }
+    }
+    /**
+     * Discard any space tokens, fetching the next non-space token.
+     */
+    consumeSpaces() {
+      while (true) {
+        const ch = this.fetch().text;
+        if (ch === " " || ch === " " || ch === "︎") {
+          this.consume();
+        } else {
+          break;
+        }
+      }
+    }
+    /**
+     * Parses a group, essentially returning the string formed by the
+     * brace-enclosed tokens plus some position information.
+     */
+    parseStringGroup(modeName, optional) {
+      const argToken = this.gullet.scanArgument(optional);
+      if (argToken == null) {
+        return null;
+      }
+      let str = "";
+      let nextToken;
+      while ((nextToken = this.fetch()).text !== "EOF") {
+        str += nextToken.text;
+        this.consume();
+      }
+      this.consume();
+      argToken.text = str;
+      return argToken;
+    }
+    /**
+     * Parses a regex-delimited group: the largest sequence of tokens
+     * whose concatenated strings match `regex`. Returns the string
+     * formed by the tokens plus some position information.
+     */
+    parseRegexGroup(regex, modeName) {
+      const firstToken = this.fetch();
+      let lastToken = firstToken;
+      let str = "";
+      let nextToken;
+      while ((nextToken = this.fetch()).text !== "EOF" && regex.test(str + nextToken.text)) {
+        lastToken = nextToken;
+        str += lastToken.text;
+        this.consume();
+      }
+      if (str === "") {
+        throw new ParseError("Invalid " + modeName + ": '" + firstToken.text + "'", firstToken);
+      }
+      return firstToken.range(lastToken, str);
+    }
+    /**
+     * Parses a size specification, consisting of magnitude and unit.
+     */
+    parseSizeGroup(optional) {
+      let res;
+      let isBlank = false;
+      this.gullet.consumeSpaces();
+      if (!optional && this.gullet.future().text !== "{") {
+        res = this.parseRegexGroup(/^[-+]? *(?:$|\d+|\d+\.\d*|\.\d*) *[a-z]{0,2} *$/, "size");
+      } else {
+        res = this.parseStringGroup("size", optional);
+      }
+      if (!res) {
+        return null;
+      }
+      if (!optional && res.text.length === 0) {
+        res.text = "0pt";
+        isBlank = true;
+      }
+      const match = sizeRegEx.exec(res.text);
+      if (!match) {
+        throw new ParseError("Invalid size: '" + res.text + "'", res);
+      }
+      const data = {
+        number: +(match[1] + match[2]),
+        // sign + magnitude, cast to number
+        unit: match[3]
+      };
+      if (!validUnit(data)) {
+        throw new ParseError("Invalid unit: '" + data.unit + "'", res);
+      }
+      return {
+        type: "size",
+        mode: this.mode,
+        value: data,
+        isBlank
+      };
+    }
+    /**
+     * Parses an URL, checking escaped letters and allowed protocols,
+     * and setting the catcode of % as an active character (as in \hyperref).
+     */
+    parseUrlGroup(optional) {
+      this.gullet.lexer.setCatcode("%", 13);
+      this.gullet.lexer.setCatcode("~", 12);
+      const res = this.parseStringGroup("url", optional);
+      this.gullet.lexer.setCatcode("%", 14);
+      this.gullet.lexer.setCatcode("~", 13);
+      if (res == null) {
+        return null;
+      }
+      let url = res.text.replace(/\\([#$%&~_^{}])/g, "$1");
+      url = res.text.replace(/{\u2044}/g, "/");
+      return {
+        type: "url",
+        mode: this.mode,
+        url
+      };
+    }
+    /**
+     * Parses an argument with the mode specified.
+     */
+    parseArgumentGroup(optional, mode) {
+      const argToken = this.gullet.scanArgument(optional);
+      if (argToken == null) {
+        return null;
+      }
+      const outerMode = this.mode;
+      if (mode) {
+        this.switchMode(mode);
+      }
+      this.gullet.beginGroup();
+      const expression = this.parseExpression(false, "EOF");
+      this.expect("EOF");
+      this.gullet.endGroup();
+      const result = {
+        type: "ordgroup",
+        mode: this.mode,
+        loc: argToken.loc,
+        body: expression
+      };
+      if (mode) {
+        this.switchMode(outerMode);
+      }
+      return result;
+    }
+    /**
+     * Parses an ordinary group, which is either a single nucleus (like "x")
+     * or an expression in braces (like "{x+y}") or an implicit group, a group
+     * that starts at the current position, and ends right before a higher explicit
+     * group ends, or at EOF.
+     */
+    parseGroup(name, breakOnTokenText) {
+      const firstToken = this.fetch();
+      const text2 = firstToken.text;
+      if (name === "argument to '\\left'") {
+        return this.parseSymbol();
+      }
+      let result;
+      if (text2 === "{" || text2 === "\\begingroup" || text2 === "\\toggle") {
+        this.consume();
+        const groupEnd = text2 === "{" ? "}" : text2 === "\\begingroup" ? "\\endgroup" : "\\endtoggle";
+        this.gullet.beginGroup();
+        const expression = this.parseExpression(false, groupEnd);
+        const lastToken = this.fetch();
+        this.expect(groupEnd);
+        this.gullet.endGroup();
+        result = {
+          type: lastToken.text === "\\endtoggle" ? "toggle" : "ordgroup",
+          mode: this.mode,
+          loc: SourceLocation.range(firstToken, lastToken),
+          body: expression,
+          // A group formed by \begingroup...\endgroup is a semi-simple group
+          // which doesn't affect spacing in math mode, i.e., is transparent.
+          // https://tex.stackexchange.com/questions/1930/
+          semisimple: text2 === "\\begingroup" || void 0
+        };
+      } else {
+        result = this.parseFunction(breakOnTokenText, name) || this.parseSymbol();
+        if (result == null && text2[0] === "\\" && !Object.prototype.hasOwnProperty.call(implicitCommands, text2)) {
+          if (this.settings.throwOnError) {
+            throw new ParseError("Unsupported function name: " + text2, firstToken);
+          }
+          result = this.formatUnsupportedCmd(text2);
+          this.consume();
+        }
+      }
+      return result;
+    }
+    /**
+     * Form ligature-like combinations of characters for text mode.
+     * This includes inputs like "--", "---", "``" and "''".
+     * The result will simply replace multiple textord nodes with a single
+     * character in each value by a single textord node having multiple
+     * characters in its value.  The representation is still ASCII source.
+     * The group will be modified in place.
+     */
+    formLigatures(group) {
+      let n = group.length - 1;
+      for (let i = 0; i < n; ++i) {
+        const a = group[i];
+        const v = a.text;
+        if (v === "-" && group[i + 1].text === "-") {
+          if (i + 1 < n && group[i + 2].text === "-") {
+            group.splice(i, 3, {
+              type: "textord",
+              mode: "text",
+              loc: SourceLocation.range(a, group[i + 2]),
+              text: "---"
+            });
+            n -= 2;
+          } else {
+            group.splice(i, 2, {
+              type: "textord",
+              mode: "text",
+              loc: SourceLocation.range(a, group[i + 1]),
+              text: "--"
+            });
+            n -= 1;
+          }
+        }
+        if ((v === "'" || v === "`") && group[i + 1].text === v) {
+          group.splice(i, 2, {
+            type: "textord",
+            mode: "text",
+            loc: SourceLocation.range(a, group[i + 1]),
+            text: v + v
+          });
+          n -= 1;
+        }
+      }
+    }
+    /**
+     * Parse a single symbol out of the string. Here, we handle single character
+     * symbols and special functions like \verb.
+     */
+    parseSymbol() {
+      const nucleus = this.fetch();
+      let text2 = nucleus.text;
+      if (/^\\verb[^a-zA-Z]/.test(text2)) {
+        this.consume();
+        let arg = text2.slice(5);
+        const star = arg.charAt(0) === "*";
+        if (star) {
+          arg = arg.slice(1);
+        }
+        if (arg.length < 2 || arg.charAt(0) !== arg.slice(-1)) {
+          throw new ParseError(`\\verb assertion failed --
+                    please report what input caused this bug`);
+        }
+        arg = arg.slice(1, -1);
+        return {
+          type: "verb",
+          mode: "text",
+          body: arg,
+          star
+        };
+      }
+      if (Object.prototype.hasOwnProperty.call(unicodeSymbols, text2[0]) && this.mode === "math" && !symbols[this.mode][text2[0]]) {
+        if (this.settings.strict && this.mode === "math") {
+          throw new ParseError(
+            `Accented Unicode text character "${text2[0]}" used in math mode`,
+            nucleus
+          );
+        }
+        text2 = unicodeSymbols[text2[0]] + text2.slice(1);
+      }
+      const match = this.mode === "math" ? combiningDiacriticalMarksEndRegex.exec(text2) : null;
+      if (match) {
+        text2 = text2.substring(0, match.index);
+        if (text2 === "i") {
+          text2 = "ı";
+        } else if (text2 === "j") {
+          text2 = "ȷ";
+        }
+      }
+      let symbol;
+      if (symbols[this.mode][text2]) {
+        let group = symbols[this.mode][text2].group;
+        if (group === "bin" && (binLeftCancellers.includes(this.prevAtomType) || this.prevAtomType === "")) {
+          group = "open";
+        }
+        const loc = SourceLocation.range(nucleus);
+        let s;
+        if (Object.prototype.hasOwnProperty.call(ATOMS, group)) {
+          const family = group;
+          s = {
+            type: "atom",
+            mode: this.mode,
+            family,
+            loc,
+            text: text2
+          };
+          if ((family === "rel" || family === "bin") && this.prevAtomType === "text") {
+            if (textRegEx.test(loc.lexer.input.slice(loc.end))) {
+              s.needsSpacing = true;
+            }
+          }
+        } else {
+          if (asciiFromScript[text2]) {
+            this.consume();
+            const nextCode = this.fetch().text.charCodeAt(0);
+            const font = nextCode === 65025 ? "mathscr" : "mathcal";
+            if (nextCode === 65024 || nextCode === 65025) {
+              this.consume();
+            }
+            return {
+              type: "font",
+              mode: "math",
+              font,
+              body: { type: "mathord", mode: "math", loc, text: asciiFromScript[text2] }
+            };
+          }
+          s = {
+            type: group,
+            mode: this.mode,
+            loc,
+            text: text2
+          };
+        }
+        symbol = s;
+      } else if (text2.charCodeAt(0) >= 128 || combiningDiacriticalMarksEndRegex.exec(text2)) {
+        if (this.settings.strict && this.mode === "math") {
+          throw new ParseError(`Unicode text character "${text2[0]}" used in math mode`, nucleus);
+        }
+        symbol = {
+          type: "textord",
+          mode: "text",
+          loc: SourceLocation.range(nucleus),
+          text: text2
+        };
+      } else {
+        return null;
+      }
+      this.consume();
+      if (match) {
+        for (let i = 0; i < match[0].length; i++) {
+          const accent2 = match[0][i];
+          if (!unicodeAccents[accent2]) {
+            throw new ParseError(`Unknown accent ' ${accent2}'`, nucleus);
+          }
+          const command = unicodeAccents[accent2][this.mode] || unicodeAccents[accent2].text;
+          if (!command) {
+            throw new ParseError(`Accent ${accent2} unsupported in ${this.mode} mode`, nucleus);
+          }
+          symbol = {
+            type: "accent",
+            mode: this.mode,
+            loc: SourceLocation.range(nucleus),
+            label: command,
+            isStretchy: false,
+            base: symbol
+          };
+        }
+      }
+      return symbol;
+    }
+  }
+  const parseTree = function(toParse, settings) {
+    if (!(typeof toParse === "string" || toParse instanceof String)) {
+      throw new TypeError("Temml can only parse string typed expression");
+    }
+    const parser = new Parser(toParse, settings);
+    delete parser.gullet.macros.current["\\df@tag"];
+    let tree = parser.parse();
+    if (!(tree.length > 0 && tree[0].type && tree[0].type === "array" && tree[0].addEqnNum)) {
+      if (parser.gullet.macros.get("\\df@tag")) {
+        if (!settings.displayMode) {
+          throw new ParseError("\\tag works only in display mode");
+        }
+        parser.gullet.feed("\\df@tag");
+        tree = [
+          {
+            type: "tag",
+            mode: "text",
+            body: tree,
+            tag: parser.parse()
+          }
+        ];
+      }
+    }
+    return tree;
+  };
+  const subOrSupLevel = [2, 2, 3, 3];
+  class Style {
+    constructor(data) {
+      this.level = data.level;
+      this.color = data.color;
+      this.font = data.font || "";
+      this.fontFamily = data.fontFamily || "";
+      this.fontSize = data.fontSize || 1;
+      this.fontWeight = data.fontWeight || "";
+      this.fontShape = data.fontShape || "";
+      this.maxSize = data.maxSize;
+      this.strict = data.strict || false;
+    }
+    /**
+     * Returns a new style object with the same properties as "this".  Properties
+     * from "extension" will be copied to the new style object.
+     */
+    extend(extension) {
+      const data = {
+        level: this.level,
+        color: this.color,
+        font: this.font,
+        fontFamily: this.fontFamily,
+        fontSize: this.fontSize,
+        fontWeight: this.fontWeight,
+        fontShape: this.fontShape,
+        maxSize: this.maxSize,
+        strict: this.strict
+      };
+      for (const key in extension) {
+        if (Object.prototype.hasOwnProperty.call(extension, key)) {
+          data[key] = extension[key];
+        }
+      }
+      return new Style(data);
+    }
+    withLevel(n) {
+      return this.extend({
+        level: n
+      });
+    }
+    incrementLevel() {
+      return this.extend({
+        level: Math.min(this.level + 1, 3)
+      });
+    }
+    inSubOrSup() {
+      return this.extend({
+        level: subOrSupLevel[this.level]
+      });
+    }
+    /**
+     * Create a new style object with the given color.
+     */
+    withColor(color) {
+      return this.extend({
+        color
+      });
+    }
+    /**
+     * Creates a new style object with the given math font or old text font.
+     * @type {[type]}
+     */
+    withFont(font) {
+      return this.extend({
+        font
+      });
+    }
+    /**
+     * Create a new style objects with the given fontFamily.
+     */
+    withTextFontFamily(fontFamily) {
+      return this.extend({
+        fontFamily,
+        font: ""
+      });
+    }
+    /**
+     * Creates a new style object with the given font size
+     */
+    withFontSize(num2) {
+      return this.extend({
+        fontSize: num2
+      });
+    }
+    /**
+     * Creates a new style object with the given font weight
+     */
+    withTextFontWeight(fontWeight) {
+      return this.extend({
+        fontWeight,
+        font: ""
+      });
+    }
+    /**
+     * Creates a new style object with the given font weight
+     */
+    withTextFontShape(fontShape) {
+      return this.extend({
+        fontShape,
+        font: ""
+      });
+    }
+    /**
+     * Gets the CSS color of the current style object
+     */
+    getColor() {
+      return this.color;
+    }
+  }
+  const version = "0.14.1";
+  function postProcess(block) {
+    const labelMap = {};
+    let i = 0;
+    const amsEqns = document.getElementsByClassName("tml-eqn");
+    for (let parent of amsEqns) {
+      i += 1;
+      parent.setAttribute("id", "tml-eqn-" + String(i));
+      while (true) {
+        if (parent.tagName === "mtable") {
+          break;
+        }
+        const labels = parent.getElementsByClassName("tml-label");
+        if (labels.length > 0) {
+          const id = parent.attributes.id.value;
+          labelMap[id] = String(i);
+          break;
+        } else {
+          parent = parent.parentElement;
+        }
+      }
+    }
+    const taggedEqns = document.getElementsByClassName("tml-tageqn");
+    for (const parent of taggedEqns) {
+      const labels = parent.getElementsByClassName("tml-label");
+      if (labels.length > 0) {
+        const tags = parent.getElementsByClassName("tml-tag");
+        if (tags.length > 0) {
+          const id = parent.attributes.id.value;
+          labelMap[id] = tags[0].textContent;
+        }
+      }
+    }
+    const refs = block.getElementsByClassName("tml-ref");
+    [...refs].forEach((ref) => {
+      const attr = ref.getAttribute("href");
+      let str = labelMap[attr.slice(1)];
+      if (ref.className.indexOf("tml-eqref") === -1) {
+        str = str.replace(/^\(/, "");
+        str = str.replace(/\)$/, "");
+      } else {
+        if (str.charAt(0) !== "(") {
+          str = "(" + str;
+        }
+        if (str.slice(-1) !== ")") {
+          str = str + ")";
+        }
+      }
+      const mtext = document.createElementNS("http://www.w3.org/1998/Math/MathML", "mtext");
+      mtext.appendChild(document.createTextNode(str));
+      const math2 = document.createElementNS("http://www.w3.org/1998/Math/MathML", "math");
+      math2.appendChild(mtext);
+      ref.textContent = "";
+      ref.appendChild(math2);
+    });
+  }
+  const findEndOfMath = function(delimiter, text2, startIndex) {
+    let index = startIndex;
+    let braceLevel = 0;
+    const delimLength = delimiter.length;
+    while (index < text2.length) {
+      const character = text2[index];
+      if (braceLevel <= 0 && text2.slice(index, index + delimLength) === delimiter) {
+        return index;
+      } else if (character === "\\") {
+        index++;
+      } else if (character === "{") {
+        braceLevel++;
+      } else if (character === "}") {
+        braceLevel--;
+      }
+      index++;
+    }
+    return -1;
+  };
+  const escapeRegex = function(string) {
+    return string.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
+  };
+  const amsRegex = /^\\(?:begin|(?:eq)?ref){/;
+  const splitAtDelimiters = function(text2, delimiters2) {
+    let index;
+    const data = [];
+    const regexLeft = new RegExp(
+      "(" + delimiters2.map((x) => escapeRegex(x.left)).join("|") + ")"
+    );
+    while (true) {
+      index = text2.search(regexLeft);
+      if (index === -1) {
+        break;
+      }
+      if (index > 0) {
+        data.push({
+          type: "text",
+          data: text2.slice(0, index)
+        });
+        text2 = text2.slice(index);
+      }
+      const i = delimiters2.findIndex((delim) => text2.startsWith(delim.left));
+      index = findEndOfMath(delimiters2[i].right, text2, delimiters2[i].left.length);
+      if (index === -1) {
+        break;
+      }
+      const rawData = text2.slice(0, index + delimiters2[i].right.length);
+      const math2 = amsRegex.test(rawData) ? rawData : text2.slice(delimiters2[i].left.length, index);
+      data.push({
+        type: "math",
+        data: math2,
+        rawData,
+        display: delimiters2[i].display
+      });
+      text2 = text2.slice(index + delimiters2[i].right.length);
+    }
+    if (text2 !== "") {
+      data.push({
+        type: "text",
+        data: text2
+      });
+    }
+    return data;
+  };
+  const defaultDelimiters = [
+    { left: "$$", right: "$$", display: true },
+    { left: "\\(", right: "\\)", display: false },
+    // LaTeX uses $…$, but it ruins the display of normal `$` in text:
+    // {left: "$", right: "$", display: false},
+    // $ must come after $$
+    // Render AMS environments even if outside $$…$$ delimiters.
+    { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+    { left: "\\begin{equation*}", right: "\\end{equation*}", display: true },
+    { left: "\\begin{align}", right: "\\end{align}", display: true },
+    { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+    { left: "\\begin{alignat}", right: "\\end{alignat}", display: true },
+    { left: "\\begin{alignat*}", right: "\\end{alignat*}", display: true },
+    { left: "\\begin{gather}", right: "\\end{gather}", display: true },
+    { left: "\\begin{gather*}", right: "\\end{gather*}", display: true },
+    { left: "\\begin{CD}", right: "\\end{CD}", display: true },
+    // Ditto \ref & \eqref
+    { left: "\\ref{", right: "}", display: false },
+    { left: "\\eqref{", right: "}", display: false },
+    { left: "\\[", right: "\\]", display: true }
+  ];
+  const firstDraftDelimiters = {
+    "$": [
+      { left: "$$", right: "$$", display: true },
+      { left: "$`", right: "`$", display: false },
+      { left: "$", right: "$", display: false }
+    ],
+    "(": [
+      { left: "\\[", right: "\\]", display: true },
+      { left: "\\(", right: "\\)", display: false }
+    ]
+  };
+  const amsDelimiters = [
+    { left: "\\begin{equation}", right: "\\end{equation}", display: true },
+    { left: "\\begin{equation*}", right: "\\end{equation*}", display: true },
+    { left: "\\begin{align}", right: "\\end{align}", display: true },
+    { left: "\\begin{align*}", right: "\\end{align*}", display: true },
+    { left: "\\begin{alignat}", right: "\\end{alignat}", display: true },
+    { left: "\\begin{alignat*}", right: "\\end{alignat*}", display: true },
+    { left: "\\begin{gather}", right: "\\end{gather}", display: true },
+    { left: "\\begin{gather*}", right: "\\end{gather*}", display: true },
+    { left: "\\begin{CD}", right: "\\end{CD}", display: true },
+    { left: "\\ref{", right: "}", display: false },
+    { left: "\\eqref{", right: "}", display: false }
+  ];
+  const delimitersFromKey = (key) => {
+    if (key === "$" || key === "(") {
+      return firstDraftDelimiters[key];
+    } else if (key === "$+" || key === "(+") {
+      const firstDraft = firstDraftDelimiters[key.slice(0, 1)];
+      return firstDraft.concat(amsDelimiters);
+    } else if (key === "ams") {
+      return amsDelimiters;
+    } else if (key === "all") {
+      return firstDraftDelimiters["("].concat(firstDraftDelimiters["$"]).concat(amsDelimiters);
+    } else {
+      return defaultDelimiters;
+    }
+  };
+  const renderMathInText = function(text2, optionsCopy) {
+    const data = splitAtDelimiters(text2, optionsCopy.delimiters);
+    if (data.length === 1 && data[0].type === "text") {
+      return null;
+    }
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < data.length; i++) {
+      if (data[i].type === "text") {
+        fragment.appendChild(document.createTextNode(data[i].data));
+      } else {
+        const span = document.createElement("span");
+        let math2 = data[i].data;
+        optionsCopy.displayMode = data[i].display;
+        try {
+          if (optionsCopy.preProcess) {
+            math2 = optionsCopy.preProcess(math2);
+          }
+          temml.render(math2, span, optionsCopy);
+        } catch (e) {
+          if (!(e instanceof ParseError)) {
+            throw e;
+          }
+          optionsCopy.errorCallback(
+            "Temml auto-render: Failed to parse `" + data[i].data + "` with ",
+            e
+          );
+          fragment.appendChild(document.createTextNode(data[i].rawData));
+          continue;
+        }
+        fragment.appendChild(span);
+      }
+    }
+    return fragment;
+  };
+  const renderElem = function(elem, optionsCopy) {
+    for (let i = 0; i < elem.childNodes.length; i++) {
+      const childNode = elem.childNodes[i];
+      if (childNode.nodeType === 3) {
+        const frag = renderMathInText(childNode.textContent, optionsCopy);
+        if (frag) {
+          i += frag.childNodes.length - 1;
+          elem.replaceChild(frag, childNode);
+        }
+      } else if (childNode.nodeType === 1) {
+        const className = " " + childNode.className + " ";
+        const shouldRender = optionsCopy.ignoredTags.indexOf(childNode.nodeName.toLowerCase()) === -1 && optionsCopy.ignoredClasses.every((x) => className.indexOf(" " + x + " ") === -1);
+        if (shouldRender) {
+          renderElem(childNode, optionsCopy);
+        }
+      }
+    }
+  };
+  const renderMathInElement = function(elem, options2) {
+    if (!elem) {
+      throw new Error("No element provided to render");
+    }
+    const optionsCopy = {};
+    for (const option in options2) {
+      if (Object.prototype.hasOwnProperty.call(options2, option)) {
+        optionsCopy[option] = options2[option];
+      }
+    }
+    if (optionsCopy.fences) {
+      optionsCopy.delimiters = delimitersFromKey(optionsCopy.fences);
+    } else {
+      optionsCopy.delimiters = optionsCopy.delimiters || defaultDelimiters;
+    }
+    optionsCopy.ignoredTags = optionsCopy.ignoredTags || [
+      "script",
+      "noscript",
+      "style",
+      "textarea",
+      "pre",
+      "code",
+      "option"
+    ];
+    optionsCopy.ignoredClasses = optionsCopy.ignoredClasses || [];
+    optionsCopy.errorCallback = optionsCopy.errorCallback || console.error;
+    optionsCopy.macros = optionsCopy.macros || /* @__PURE__ */ Object.create(null);
+    renderElem(elem, optionsCopy);
+    postProcess(elem);
+  };
+  let render = function(expression, baseNode, options2 = {}) {
+    baseNode.textContent = "";
+    const alreadyInMathElement = baseNode.tagName.toLowerCase() === "math";
+    if (alreadyInMathElement) {
+      options2.wrap = "none";
+    }
+    const math2 = renderToMathMLTree(expression, options2);
+    if (alreadyInMathElement) {
+      baseNode.textContent = "";
+      math2.children.forEach((e) => {
+        baseNode.appendChild(e.toNode());
+      });
+    } else if (math2.children.length > 1) {
+      baseNode.textContent = "";
+      math2.children.forEach((e) => {
+        baseNode.appendChild(e.toNode());
+      });
+    } else {
+      baseNode.appendChild(math2.toNode());
+    }
+  };
+  if (typeof document !== "undefined") {
+    if (document.compatMode !== "CSS1Compat") {
+      typeof console !== "undefined" && console.warn(
+        "Warning: Temml doesn't work in quirks mode. Make sure your website has a suitable doctype."
+      );
+      render = function() {
+        throw new ParseError("Temml doesn't work in quirks mode.");
+      };
+    }
+  }
+  const renderToString = function(expression, options2) {
+    const markup = renderToMathMLTree(expression, options2).toMarkup();
+    return markup;
+  };
+  const generateParseTree = function(expression, options2) {
+    const settings = new Settings(options2);
+    return parseTree(expression, settings);
+  };
+  const definePreamble = function(expression, options2) {
+    const settings = new Settings(options2);
+    settings.macros = /* @__PURE__ */ Object.create(null);
+    if (!(typeof expression === "string" || expression instanceof String)) {
+      throw new TypeError("Temml can only parse string typed expression");
+    }
+    const parser = new Parser(expression, settings, true);
+    delete parser.gullet.macros.current["\\df@tag"];
+    const macros2 = parser.parse();
+    return macros2;
+  };
+  const renderError = function(error, expression, options2) {
+    if (options2.throwOnError || !(error instanceof ParseError)) {
+      throw error;
+    }
+    const node = new Span(["temml-error"], [new TextNode$1(expression + "\n\n" + error.toString())]);
+    node.style.color = options2.errorColor;
+    node.style.whiteSpace = "pre-line";
+    return node;
+  };
+  const renderToMathMLTree = function(expression, options2) {
+    const settings = new Settings(options2);
+    try {
+      const tree = parseTree(expression, settings);
+      const style2 = new Style({
+        level: settings.displayMode ? StyleLevel.DISPLAY : StyleLevel.TEXT,
+        maxSize: settings.maxSize,
+        strict: settings.strict
+      });
+      return buildMathML(tree, expression, style2, settings);
+    } catch (error) {
+      return renderError(error, expression, settings);
+    }
+  };
+  var temml$1 = {
+    /**
+     * Current Temml version
+     */
+    version,
+    /**
+     * Renders the given LaTeX into MathML, and adds
+     * it as a child to the specified DOM node.
+     */
+    render,
+    /**
+     * Renders the given LaTeX into MathML string,
+     * for sending to the client.
+     */
+    renderToString,
+    /**
+     * Finds all the math delimiters in a given element of a running HTML document
+     * and converts the contents of each instance into a <math> element.
+     */
+    renderMathInElement,
+    /**
+     * Post-process an entire HTML block.
+     * Writes AMS auto-numbers and implements \ref{}.
+     * Typcally called once, after a loop has rendered many individual spans.
+     */
+    postProcess,
+    /**
+     * Temml error, usually during parsing.
+     */
+    ParseError,
+    /**
+     * Creates a set of macros with document-wide scope.
+     */
+    definePreamble,
+    /**
+     * Parses the given LaTeX into Temml's internal parse tree structure,
+     * without rendering to HTML or MathML.
+     *
+     * NOTE: This method is not currently recommended for public use.
+     * The internal tree representation is unstable and is very likely
+     * to change. Use at your own risk.
+     */
+    __parse: generateParseTree,
+    /**
+     * Renders the given LaTeX into a MathML internal DOM tree
+     * representation, without flattening that representation to a string.
+     *
+     * NOTE: This method is not currently recommended for public use.
+     * The internal tree representation is unstable and is very likely
+     * to change. Use at your own risk.
+     */
+    __renderToMathMLTree: renderToMathMLTree,
+    /**
+     * adds a new symbol to builtin symbols table
+     */
+    __defineSymbol: defineSymbol,
+    /**
+     * adds a new macro to builtin macro list
+     */
+    __defineMacro: defineMacro
+  };
   const SYMBOLS = {
     in: "∈",
     notin: "∉",
@@ -22546,12 +35346,12 @@ page and sees a preview of every question before anything is changed:
     x: "ₓ",
     t: "ₜ"
   };
-  function script(text, table, marker) {
-    const chars = [...text];
+  function script(text2, table, marker) {
+    const chars = [...text2];
     if (chars.length && chars.every((c) => c in table)) {
       return chars.map((c) => table[c]).join("");
     }
-    return chars.length === 1 ? `${marker}${text}` : `${marker}(${text})`;
+    return chars.length === 1 ? `${marker}${text2}` : `${marker}(${text2})`;
   }
   function latexToText(tex) {
     const OPEN = "";
@@ -22566,18 +35366,30 @@ page and sees a preview of every question before anything is changed:
     s = s.replace(/\\[,;:! ]|\\q?quad(?![a-zA-Z])/g, " ").replace(/\\([a-zA-Z]+)/g, (m, name) => SYMBOLS[name] ?? m).replace(/\^\{([^{}]*)\}|\^(\S)/g, (_, a, b) => script(a ?? b, SUPER, "^")).replace(/_\{([^{}]*)\}|_(\S)/g, (_, a, b) => script(a ?? b, SUB, "_")).replace(/\\([%$&#_])/g, "$1").replace(/[{}]/g, "").replace(new RegExp(OPEN, "g"), "{").replace(new RegExp(CLOSE, "g"), "}").replace(/'/g, "′");
     return s.replace(/\s+/g, " ").trim();
   }
-  function MathSpan({ tex, display }) {
-    return /* @__PURE__ */ React.createElement("span", { className: display ? "math display" : "math", title: `LaTeX: ${tex.trim()}` }, latexToText(tex));
+  function latexToMathml(tex, display = false) {
+    try {
+      return temml$1.renderToString(tex, { displayMode: display, throwOnError: true, trust: false });
+    } catch {
+      return null;
+    }
   }
-  function inlineText(text, key) {
+  function MathSpan({ tex, display }) {
+    const mathml = React.useMemo(() => latexToMathml(tex, display), [tex, display]);
+    const className = display ? "math display" : "math";
+    if (mathml === null) {
+      return /* @__PURE__ */ React.createElement("span", { className: `${className} unread`, title: `LaTeX (not read): ${tex.trim()}` }, latexToText(tex));
+    }
+    return /* @__PURE__ */ React.createElement("span", { className: `${className} typeset`, title: `LaTeX: ${tex.trim()}`, dangerouslySetInnerHTML: { __html: mathml } });
+  }
+  function inlineText(text2, key) {
     const out = [];
     const re = new RegExp("\\*\\*([^*]+)\\*\\*|(?<![\\w*])\\*(?!\\s)([^*]+?)\\*(?![\\w*])|`([^`]+)`", "g");
     let last = 0;
     let m;
     let n = 0;
-    while (m = re.exec(text)) {
+    while (m = re.exec(text2)) {
       if (m.index > last) {
-        out.push(text.slice(last, m.index));
+        out.push(text2.slice(last, m.index));
       }
       const k = `${key}-${n++}`;
       if (m[1] !== void 0) {
@@ -22589,14 +35401,14 @@ page and sees a preview of every question before anything is changed:
       }
       last = m.index + m[0].length;
     }
-    if (last < text.length) {
-      out.push(text.slice(last));
+    if (last < text2.length) {
+      out.push(text2.slice(last));
     }
     return out.map((x) => typeof x === "string" ? x.replace(/\\\$/g, "$") : x);
   }
-  function inline(text, key) {
+  function inline(text2, key) {
     const maths = [];
-    const protectedText = text.replace(new RegExp("(?<!\\\\)\\$\\$\\$([\\s\\S]+?)\\$\\$\\$|(?<!\\\\)\\$\\$([\\s\\S]+?)\\$\\$", "g"), (_, d, i) => {
+    const protectedText = text2.replace(new RegExp("(?<!\\\\)\\$\\$\\$([\\s\\S]+?)\\$\\$\\$|(?<!\\\\)\\$\\$([\\s\\S]+?)\\$\\$", "g"), (_, d, i) => {
       maths.push({ tex: d ?? i, display: d !== void 0 });
       return `${maths.length - 1}`;
     });
@@ -22615,8 +35427,8 @@ page and sees a preview of every question before anything is changed:
     });
     return restore(inlineText(protectedText, key), key);
   }
-  function GsMarkdown({ text }) {
-    const blocks = text.replace(/\r\n/g, "\n").trim().split(/\n\s*\n/);
+  function GsMarkdown({ text: text2 }) {
+    const blocks = text2.replace(/\r\n/g, "\n").trim().split(/\n\s*\n/);
     return /* @__PURE__ */ React.createElement(React.Fragment, null, blocks.map((block, b) => {
       const lines = block.split("\n");
       const out = [];
@@ -22656,8 +35468,8 @@ page and sees a preview of every question before anything is changed:
       return /* @__PURE__ */ React.createElement(React.Fragment, { key: b }, out);
     }));
   }
-  const isObject$2 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
-  function typeName(v) {
+  const isObject$3 = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+  function typeName$1(v) {
     return v === null ? "null" : Array.isArray(v) ? "an array" : `a ${typeof v}`;
   }
   const KEY_HINTS = {
@@ -22681,7 +35493,7 @@ page and sees a preview of every question before anything is changed:
     entries: 'use "rubric"',
     items: '"items" only belongs in an entry with "type": "group"'
   };
-  function validateRubricText(text, assignment) {
+  function validateRubricText(text2, assignment) {
     const errors = [];
     const warnings = [];
     const plans = [];
@@ -22693,9 +35505,9 @@ page and sees a preview of every question before anything is changed:
     });
     let data;
     try {
-      data = JSON.parse(text.replace(/^﻿/, ""));
+      data = JSON.parse(text2.replace(/^﻿/, ""));
     } catch (e) {
-      errors.push({ path: "(file)", message: `Not valid JSON: ${describeJsonError(e, text)}` });
+      errors.push({ path: "(file)", message: `Not valid JSON: ${describeJsonError(e, text2)}` });
       return result(null);
     }
     const error = (path, message2, question) => errors.push({ path, message: message2, question });
@@ -22728,13 +35540,13 @@ page and sees a preview of every question before anything is changed:
       }
       return ok;
     }
-    if (!isObject$2(data)) {
-      error("(file)", `The file must contain a JSON object, not ${typeName(data)}.`);
+    if (!isObject$3(data)) {
+      error("(file)", `The file must contain a JSON object, not ${typeName$1(data)}.`);
       return result(null);
     }
     checkKeys(data, "(file)", ["format", "version", "questions"], ["about", "assignment"]);
     if ("about" in data && typeof data.about !== "string") {
-      error("about", `Must be a string, not ${typeName(data.about)}.`);
+      error("about", `Must be a string, not ${typeName$1(data.about)}.`);
     }
     if ("format" in data && data.format !== RUBRIC_FORMAT) {
       error("format", `Must be "${RUBRIC_FORMAT}", not ${JSON.stringify(data.format)}.`);
@@ -22747,8 +35559,8 @@ page and sees a preview of every question before anything is changed:
     }
     const a = data.assignment;
     if ("assignment" in data) {
-      if (!isObject$2(a)) {
-        error("assignment", `Must be an object, not ${typeName(a)}.`);
+      if (!isObject$3(a)) {
+        error("assignment", `Must be an object, not ${typeName$1(a)}.`);
       } else {
         checkKeys(a, "assignment", ["course_id", "assignment_id"], ["title"]);
         for (const [key, expected] of [
@@ -22769,7 +35581,7 @@ page and sees a preview of every question before anything is changed:
         }
         if ("title" in a) {
           if (typeof a.title !== "string") {
-            error("assignment.title", `Must be a string, not ${typeName(a.title)}.`);
+            error("assignment.title", `Must be a string, not ${typeName$1(a.title)}.`);
           } else if (a.title.trim() !== assignment.title.trim()) {
             error(
               "assignment.title",
@@ -22783,7 +35595,7 @@ page and sees a preview of every question before anything is changed:
     const validQuestions = [];
     if ("questions" in data) {
       if (!Array.isArray(questions)) {
-        error("questions", `Must be an array, not ${typeName(questions)}.`);
+        error("questions", `Must be an array, not ${typeName$1(questions)}.`);
       } else if (questions.length === 0) {
         error("questions", "Must contain at least one question.");
       } else {
@@ -22797,13 +35609,13 @@ page and sees a preview of every question before anything is changed:
       }
     }
     function checkQuestion(q, path, seen, n) {
-      if (!isObject$2(q)) {
-        error(path, `Each question must be an object, not ${typeName(q)}.`);
+      if (!isObject$3(q)) {
+        error(path, `Each question must be an object, not ${typeName$1(q)}.`);
         return null;
       }
       const errorsBefore = errors.length;
-      const number2 = typeof q.number === "string" ? q.number : void 0;
-      const label = number2 ?? `#${n + 1}`;
+      const number = typeof q.number === "string" ? q.number : void 0;
+      const label = number ?? `#${n + 1}`;
       checkKeys(q, path, ["number", "weight", "scoring", "rubric"], ["title"], label);
       let gs;
       if ("number" in q) {
@@ -22838,7 +35650,7 @@ page and sees a preview of every question before anything is changed:
         }
       }
       if ("title" in q && typeof q.title !== "string") {
-        error(`${path}.title`, `Must be a string, not ${typeName(q.title)}.`, label);
+        error(`${path}.title`, `Must be a string, not ${typeName$1(q.title)}.`, label);
       }
       if ("weight" in q) {
         if (typeof q.weight !== "number" || !Number.isFinite(q.weight)) {
@@ -22869,7 +35681,7 @@ page and sees a preview of every question before anything is changed:
       const rubric = [];
       if ("rubric" in q) {
         if (!Array.isArray(q.rubric)) {
-          error(`${path}.rubric`, `Must be an array, not ${typeName(q.rubric)}.`, label);
+          error(`${path}.rubric`, `Must be an array, not ${typeName$1(q.rubric)}.`, label);
         } else if (q.rubric.length === 0) {
           contentError(`${path}.rubric`, "Must contain at least one rubric entry.", label);
         } else {
@@ -22895,8 +35707,8 @@ page and sees a preview of every question before anything is changed:
       return parsed;
     }
     function checkEntry(e, path, question, inGroup, gs) {
-      if (!isObject$2(e)) {
-        error(path, `Each rubric entry must be an object, not ${typeName(e)}.`, question);
+      if (!isObject$3(e)) {
+        error(path, `Each rubric entry must be an object, not ${typeName$1(e)}.`, question);
         return null;
       }
       const errorsBefore = errors.length;
@@ -22931,7 +35743,7 @@ page and sees a preview of every question before anything is changed:
         const items = [];
         if ("items" in e) {
           if (!Array.isArray(e.items)) {
-            error(`${path}.items`, `Must be an array, not ${typeName(e.items)}.`, question);
+            error(`${path}.items`, `Must be an array, not ${typeName$1(e.items)}.`, question);
           } else if (e.items.length === 0) {
             contentError(`${path}.items`, "A group must contain at least one item.", question);
           } else {
@@ -22986,7 +35798,7 @@ page and sees a preview of every question before anything is changed:
         return null;
       }
       if (typeof d !== "string") {
-        error(path, `Must be a string, not ${typeName(d)}.`, question);
+        error(path, `Must be a string, not ${typeName$1(d)}.`, question);
         return null;
       }
       if (d.trim() === "") {
@@ -23042,7 +35854,7 @@ page and sees a preview of every question before anything is changed:
     for (const next of validQuestions) {
       const question = assignment.question(next.number);
       const current = assignment.toRubricQuestion(question);
-      const status = sameRubric(current.rubric, next.rubric) ? "unchanged" : assignment.hasOnlyDefaultRubric(question.id) ? "create" : "conflict";
+      const status = sameRubric(current.rubric, next.rubric) ? "unchanged" : current.rubric.length > 0 && keptEntries(current.rubric, next.rubric) ? "extend" : assignment.hasOnlyDefaultRubric(question.id) ? "create" : "conflict";
       plans.push({ number: next.number, question, current, next, status });
     }
     const unchanged = new Set(plans.filter((p) => p.status === "unchanged").map((p) => p.number));
@@ -23053,6 +35865,20 @@ page and sees a preview of every question before anything is changed:
       }
     }
     return result(errors.length === 0 ? data : null);
+  }
+  function keptEntries(current, next) {
+    const at = [];
+    let k = 0;
+    for (const entry of current) {
+      while (k < next.length && !sameRubric([entry], [next[k]])) {
+        k++;
+      }
+      if (k === next.length) {
+        return null;
+      }
+      at.push(k++);
+    }
+    return at;
   }
   function maxPositivePoints(rubric) {
     let total = 0;
@@ -23068,11 +35894,11 @@ page and sees a preview of every question before anything is changed:
     }
     return Math.round(total * 100) / 100;
   }
-  function describeJsonError(e, text) {
+  function describeJsonError(e, text2) {
     let message2 = e instanceof Error ? e.message : String(e);
     const m = message2.match(/position (\d+)/);
     if (m && !/line \d+/.test(message2)) {
-      const before = text.slice(0, +m[1]);
+      const before = text2.slice(0, +m[1]);
       const line = before.split("\n").length;
       const column = before.length - before.lastIndexOf("\n");
       message2 += ` (line ${line}, column ${column})`;
@@ -23227,8 +36053,8 @@ page and sees a preview of every question before anything is changed:
   };
   function formatPoints(points) {
     const magnitude = Math.abs(points);
-    const text = Number.isInteger(magnitude) ? magnitude.toFixed(1) : String(magnitude);
-    return points > 0 ? `+${text}` : points < 0 ? `−${text}` : text;
+    const text2 = Number.isInteger(magnitude) ? magnitude.toFixed(1) : String(magnitude);
+    return points > 0 ? `+${text2}` : points < 0 ? `−${text2}` : text2;
   }
   function PointsBadge({ points }) {
     const kind = points > 0 ? "positive" : points < 0 ? "negative" : "zero";
@@ -23481,7 +36307,7 @@ page and sees a preview of every question before anything is changed:
       "Use this rubric"
     ), /* @__PURE__ */ React.createElement("button", { type: "button", title: "Close without changing anything", onClick: props.onClose }, "Cancel")));
   }
-  const message$2 = (e) => e instanceof Error ? e.message : String(e);
+  const message$4 = (e) => e instanceof Error ? e.message : String(e);
   const entryKey = (e) => e.kind === "group" ? `group:${e.group.id}` : `item:${e.item.id}`;
   async function deleteEntries(client2, questionId, entries, pause) {
     for (const e of entries) {
@@ -23508,7 +36334,7 @@ page and sees a preview of every question before anything is changed:
     }
     return null;
   }
-  async function uploadPlans(client2, plans, { log: log2 = () => {
+  async function uploadPlans$1(client2, plans, { log: log2 = () => {
   }, delayMs = 100 } = {}) {
     const pause = () => new Promise((r) => setTimeout(r, delayMs));
     const results = [];
@@ -23525,12 +36351,20 @@ page and sees a preview of every question before anything is changed:
         continue;
       }
       const { scoring } = plan.next;
-      const old = assignment.entries(q.id);
+      const all2 = assignment.entries(q.id);
+      const kept = plan.status === "extend" ? keptEntries(plan.current.rubric, plan.next.rubric) : null;
+      const keep = new Map((kept ?? []).map((at, k) => [at, all2[k]]));
+      const old = kept ? [] : all2;
       let step = "creating the new rubric";
       try {
         log2(`Q${plan.number}: ${step}`);
         const created = [];
-        for (const e of plan.next.rubric) {
+        for (const [at, e] of plan.next.rubric.entries()) {
+          const existing = keep.get(at);
+          if (existing) {
+            created.push(existing.kind === "group" ? { kind: "group", id: existing.group.id } : { kind: "item", id: existing.item.id });
+            continue;
+          }
           if (e.type === "item") {
             const id = await client2.createItem(q.id, e.description, pointsToWeight(e.points, scoring));
             created.push({ kind: "item", id });
@@ -23557,7 +36391,7 @@ page and sees a preview of every question before anything is changed:
         await pause();
         uploaded.push(plan);
       } catch (e) {
-        const failure = `Failed while ${step}: ${message$2(e)}.`;
+        const failure = `Failed while ${step}: ${message$4(e)}.`;
         if (step !== "creating the new rubric") {
           results.push({
             number: plan.number,
@@ -23568,7 +36402,7 @@ page and sees a preview of every question before anything is changed:
         }
         log2(`Q${plan.number}: removing the partly created rubric`);
         try {
-          const oldKeys = new Set(old.map(entryKey));
+          const oldKeys = new Set(all2.map(entryKey));
           const now = await client2.load();
           await deleteEntries(client2, q.id, now.entries(q.id).filter((e2) => !oldKeys.has(entryKey(e2))), pause);
           results.push({ number: plan.number, ok: false, message: `${failure} The question keeps its old rubric.` });
@@ -23576,7 +36410,7 @@ page and sees a preview of every question before anything is changed:
           results.push({
             number: plan.number,
             ok: false,
-            message: `${failure} Removing the partly created rubric also failed (${message$2(e2)}), so the question may have both old and new items; reload the page and check it.`
+            message: `${failure} Removing the partly created rubric also failed (${message$4(e2)}), so the question may have both old and new items; reload the page and check it.`
           });
         }
       }
@@ -23590,7 +36424,7 @@ page and sees a preview of every question before anything is changed:
           results.push({
             number: plan.number,
             ok: false,
-            message: `Uploaded, but it could not be verified (${message$2(e)}). Reload the page and check it.`
+            message: `Uploaded, but it could not be verified (${message$4(e)}). Reload the page and check it.`
           });
         }
         uploaded.length = 0;
@@ -23615,10 +36449,10 @@ page and sees a preview of every question before anything is changed:
   const LEGACY_REGIONS_FORMAT_VERSION = 1;
   const BOX_PAD = 2;
   const LINE = 14;
-  function parseRegions(text) {
+  function parseRegions(text2) {
     let data;
     try {
-      data = JSON.parse(text);
+      data = JSON.parse(text2);
     } catch (e) {
       return { file: null, errors: [{ message: `Not JSON: ${e instanceof Error ? e.message : String(e)}` }] };
     }
@@ -23644,12 +36478,12 @@ page and sees a preview of every question before anything is changed:
     };
   }
   const NO_QUESTIONS = { file: null, errors: [{ message: "The regions file has no questions." }] };
-  const isObject$1 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
-  const isPosition = (v) => isObject$1(v) && [v.page, v.x, v.y].every(Number.isFinite);
+  const isObject$2 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  const isPosition = (v) => isObject$2(v) && [v.page, v.x, v.y].every(Number.isFinite);
   const isNumberOr = (v, other) => v === other || Number.isFinite(v);
-  const isPage = (v) => isObject$1(v) && [v.page, v.width, v.height].every(Number.isFinite) && isObject$1(v.margin) && [v.margin.top, v.margin.bottom, v.margin.left, v.margin.right].every(Number.isFinite);
+  const isPage = (v) => isObject$2(v) && [v.page, v.width, v.height].every(Number.isFinite) && isObject$2(v.margin) && [v.margin.top, v.margin.bottom, v.margin.left, v.margin.right].every(Number.isFinite);
   const isTextOrNull$1 = (v) => v === null || typeof v === "string";
-  const isBox = (v) => isObject$1(v) && isPosition(v.top) && isPosition(v.bottom);
+  const isBox = (v) => isObject$2(v) && isPosition(v.top) && isPosition(v.bottom);
   function listProblem(list, name, check, optional = true) {
     if (list === void 0 && optional) {
       return null;
@@ -23658,7 +36492,7 @@ page and sees a preview of every question before anything is changed:
       return `"${name}" is not a list`;
     }
     for (const [k, item] of list.entries()) {
-      const problem = isObject$1(item) ? check(item) : "is not an object";
+      const problem = isObject$2(item) ? check(item) : "is not an object";
       if (problem) {
         return `"${name}" ${k + 1} ${problem}`;
       }
@@ -23699,13 +36533,13 @@ page and sees a preview of every question before anything is changed:
     if (!Array.isArray(qs) || qs.length === 0) {
       return NO_QUESTIONS;
     }
-    const number2 = (q) => q.address.map((a) => a + 1).join(".");
+    const number = (q) => q.address.map((a) => a + 1).join(".");
     const inside = (q, d) => q.address.length >= d.address.length && d.address.every((a, k) => q.address[k] === a);
     const divisions = qs.map((d) => {
       const all2 = qs.filter((q) => inside(q, d));
       const bonuses = all2.map((q) => q["bonus-points"]).filter((b) => b != null);
       return {
-        number: number2(d),
+        number: number(d),
         label: d["display-name"],
         level: d.level,
         points: sum(all2.map((q) => q.points ?? 0)),
@@ -23759,7 +36593,7 @@ page and sees a preview of every question before anything is changed:
     names: ["examy-regions.json", "gradescope-regions.json"],
     embed: "question-regions",
     pattern: /regions(-\d+)?\.json$/i,
-    is: (text) => parseRegions(text).file !== null
+    is: (text2) => parseRegions(text2).file !== null
   };
   const round1 = (v) => Math.round(v * 10) / 10;
   const clamp = (v) => Math.min(100, Math.max(0, v));
@@ -23900,21 +36734,21 @@ page and sees a preview of every question before anything is changed:
     const graded = (d) => childrenOf(d).length === 0 || d.boxes.length > 0 || own(d) > 1e-9;
     const questions = [];
     rows.filter((r) => r.level === 1).forEach((q, k) => {
-      const number2 = String(k + 1);
-      if (q.number !== number2) {
-        warnings.push({ message: `Examy question ${q.number} is question ${number2} on Gradescope (questions are numbered by position).`, number: number2 });
+      const number = String(k + 1);
+      if (q.number !== number) {
+        warnings.push({ message: `Examy question ${q.number} is question ${number} on Gradescope (questions are numbered by position).`, number });
       }
       const parts = subtree(q).slice(1);
       if (!parts.length) {
-        questions.push({ number: number2, covers: [q.number], label: q.label, title: "", weight: q.points, ...regionOf(q) });
+        questions.push({ number, covers: [q.number], label: q.label, title: "", weight: q.points, ...regionOf(q) });
         return;
       }
       const children = [q, ...parts].filter(graded).map((d, j) => {
         const title = d === q ? "" : d.label.startsWith(q.label + " ") ? d.label.slice(q.label.length).trim() : d.label;
-        return { number: `${number2}.${j + 1}`, covers: [d.number], label: d.label, title, weight: own(d), ...regionOf(d) };
+        return { number: `${number}.${j + 1}`, covers: [d.number], label: d.label, title, weight: own(d), ...regionOf(d) };
       });
       questions.push({
-        number: number2,
+        number,
         covers: subtree(q).map((d) => d.number),
         label: q.label,
         title: "",
@@ -24076,26 +36910,26 @@ page and sees a preview of every question before anything is changed:
       question_data: match.questions.map(data)
     };
   }
-  const isObject = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+  const isObject$1 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
   const isText = (v) => typeof v === "string";
   const isTextOrNull = (v) => v === null || typeof v === "string";
   function areEntries(es) {
     return Array.isArray(es) && es.every(
-      (e) => isObject(e) && (e.type === "item" ? (e.points === null || Number.isFinite(e.points)) && isText(e.description) : e.type === "group" ? isText(e.title) && isTextOrNull(e.note ?? null) && areEntries(e.items) : e.type === "note" && isText(e.text))
+      (e) => isObject$1(e) && (e.type === "item" ? (e.points === null || Number.isFinite(e.points)) && isText(e.description) : e.type === "group" ? isText(e.title) && isTextOrNull(e.note ?? null) && areEntries(e.items) : e.type === "note" && isText(e.text))
     );
   }
-  const isExamyRubric = (data) => isObject(data) && data.format === "examy-rubric" && Array.isArray(data.rubrics) && data.rubrics.every(
-    (r) => isObject(r) && Array.isArray(r.address) && r.address.length > 0 && r.address.every(Number.isInteger) && isText(r["display-name"]) && (r.points === null || Number.isFinite(r.points)) && areEntries(r.rubric)
+  const isExamyRubric = (data) => isObject$1(data) && data.format === "examy-rubric" && Array.isArray(data.rubrics) && data.rubrics.every(
+    (r) => isObject$1(r) && Array.isArray(r.address) && r.address.length > 0 && r.address.every(Number.isInteger) && isText(r["display-name"]) && (r.points === null || Number.isFinite(r.points)) && areEntries(r.rubric)
   );
   const isLegacyExamyRubrics = (data) => Array.isArray(data) && data.length > 0 && data.every(
-    (x) => isObject(x) && Array.isArray(x.questions) && x.questions.every(
-      (q) => isObject(q) && isTextOrNull(q.number) && isTextOrNull(q.title ?? null) && (q.points === null || Number.isFinite(q.points)) && areEntries(q.rubric)
+    (x) => isObject$1(x) && Array.isArray(x.questions) && x.questions.every(
+      (q) => isObject$1(q) && isTextOrNull(q.number) && isTextOrNull(q.title ?? null) && (q.points === null || Number.isFinite(q.points)) && areEntries(q.rubric)
     )
   );
-  function rubricsKind(text) {
+  function rubricsKind(text2) {
     let data;
     try {
-      data = JSON.parse(text);
+      data = JSON.parse(text2);
     } catch {
       return null;
     }
@@ -24108,11 +36942,11 @@ page and sees a preview of every question before anything is changed:
     what: "rubrics",
     names: ["examy-rubric.json"],
     pattern: /rubrics?(-\d+)?\.json$/i,
-    is: (text) => rubricsKind(text) !== null,
+    is: (text2) => rubricsKind(text2) !== null,
     embed: "rubric"
   };
-  function gradescopeMath(text) {
-    return text.replace(
+  function gradescopeMath(text2) {
+    return text2.replace(
       /\$\$([\s\S]+?)\$\$|\$([^$]+?)\$/g,
       (_, display, inline2) => display !== void 0 ? `$$$${display}$$$` : `$$${inline2}$$`
     );
@@ -24196,24 +37030,24 @@ page and sees a preview of every question before anything is changed:
         );
         continue;
       }
-      const number2 = gradescopeNumber.get(q.number) ?? q.number;
-      const at = byNumber.get(number2) ?? { examy: [], rubric: [] };
+      const number = gradescopeNumber.get(q.number) ?? q.number;
+      const at = byNumber.get(number) ?? { examy: [], rubric: [] };
       at.examy.push(q.number);
       at.rubric.push(...q.rubric.flatMap(entry));
-      byNumber.set(number2, at);
+      byNumber.set(number, at);
     }
     const header = assignment.toRubricFile();
-    const questions = [...byNumber.entries()].map(([number2, { examy, rubric }]) => {
+    const questions = [...byNumber.entries()].map(([number, { examy, rubric }]) => {
       var _a, _b;
-      const gs = assignment.question(number2);
+      const gs = assignment.question(number);
       if (!gs) {
-        warnings.add(`Examy question ${examy.join(", ")} is question ${number2}, which is not on Gradescope; set the outline first (Outline JSON).`);
+        warnings.add(`Examy question ${examy.join(", ")} is question ${number}, which is not on Gradescope; set the outline first (Outline JSON).`);
       }
       const points = exam.questions.filter((q) => q.number && examy.includes(q.number)).reduce((a, q) => a + (q.points ?? 0), 0);
       return {
-        number: number2,
+        number,
         title: (gs == null ? void 0 : gs.title) || ((_b = (_a = exam.questions.find((q) => q.number === examy[0])) == null ? void 0 : _a.title) == null ? void 0 : _b.replace(/\s+/g, " ")) || void 0,
-        weight: gs ? parseFloat(gs.weight) : plannedWeight.get(number2) ?? points,
+        weight: gs ? parseFloat(gs.weight) : plannedWeight.get(number) ?? points,
         scoring: (gs == null ? void 0 : gs.scoring_type) ?? "positive",
         rubric
       };
@@ -24341,15 +37175,15 @@ page and sees a preview of every question before anything is changed:
   async function pdfAttachments(data) {
     var _a, _b, _c;
     const bytes = data instanceof Uint8Array ? data : new Uint8Array(data);
-    const text = latin1(bytes);
+    const text2 = latin1(bytes);
     const objects = /* @__PURE__ */ new Map();
-    for (const m of text.matchAll(/(?:^|[\s>\]])(\d+)\s+\d+\s+obj\b/g)) {
+    for (const m of text2.matchAll(/(?:^|[\s>\]])(\d+)\s+\d+\s+obj\b/g)) {
       objects.set(Number(m[1]), m.index + m[0].length);
     }
     const packed = /* @__PURE__ */ new Map();
     const head = (start) => {
-      const endAt = text.indexOf("endobj", start);
-      const own = text.slice(start, endAt < 0 ? void 0 : endAt);
+      const endAt = text2.indexOf("endobj", start);
+      const own = text2.slice(start, endAt < 0 ? void 0 : endAt);
       const m = /(>>\s*)stream(\r\n|\n|\r)/.exec(own);
       return m ? { dict: own.slice(0, m.index + m[1].length), dataAt: start + m.index + m[0].length } : { dict: own, dataAt: -1 };
     };
@@ -24366,12 +37200,12 @@ page and sees a preview of every question before anything is changed:
       const ref = /\/Length\s+(\d+)\s+\d+\s+R/.exec(dict);
       const length = Number(ref ? (_a2 = /^\s*(\d+)/.exec(body(Number(ref[1])) ?? "")) == null ? void 0 : _a2[1] : (_b2 = /\/Length\s+(\d+)/.exec(dict)) == null ? void 0 : _b2[1]);
       let to = from + length;
-      if (!Number.isFinite(length) || !/^\s*endstream/.test(text.slice(to, to + 20))) {
-        to = text.indexOf("endstream", from);
+      if (!Number.isFinite(length) || !/^\s*endstream/.test(text2.slice(to, to + 20))) {
+        to = text2.indexOf("endstream", from);
         if (to < 0) {
           return null;
         }
-        to -= text[to - 2] === "\r" && text[to - 1] === "\n" ? 2 : /[\r\n]/.test(text[to - 1]) ? 1 : 0;
+        to -= text2[to - 2] === "\r" && text2[to - 1] === "\n" ? 2 : /[\r\n]/.test(text2[to - 1]) ? 1 : 0;
       }
       const raw = bytes.slice(from, to);
       if (FLATE.test(dict)) {
@@ -24397,10 +37231,10 @@ page and sees a preview of every question before anything is changed:
       const s = latin1(content2);
       const numbers = s.slice(0, first).trim().split(/\s+/).map(Number);
       for (let k = 0; k < n; k++) {
-        const [num2, offset] = [numbers[2 * k], numbers[2 * k + 1]];
+        const [num2, offset2] = [numbers[2 * k], numbers[2 * k + 1]];
         const next = k + 1 < n ? numbers[2 * k + 3] : s.length - first;
         if (!objects.has(num2)) {
-          packed.set(num2, s.slice(first + offset, first + next));
+          packed.set(num2, s.slice(first + offset2, first + next));
         }
       }
     }
@@ -24435,7 +37269,7 @@ page and sees a preview of every question before anything is changed:
   }
   function findAttachment(attachments, kind, pdfName2) {
     const base = (pdfName2 ?? "").replace(/\.pdf$/i, "").toLowerCase();
-    const ranked = [...attachments.entries()].map(([name, text], order) => ({ name, text, order })).filter(({ name }) => kind.pattern.test(name)).map((a) => ({
+    const ranked = [...attachments.entries()].map(([name, text2], order) => ({ name, text: text2, order })).filter(({ name }) => kind.pattern.test(name)).map((a) => ({
       ...a,
       rank: [
         kind.is(a.text) ? 0 : 1,
@@ -24462,17 +37296,17 @@ page and sees a preview of every question before anything is changed:
     return { text: attached.text, attachments, attached };
   }
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "assignment";
-  const plural$2 = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
-  function download(text, filename, type) {
-    FileSaver.saveAs(new Blob([text], { type: `${type};charset=utf-8` }), filename);
+  const plural$3 = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  function download(text2, filename, type) {
+    FileSaver.saveAs(new Blob([text2], { type: `${type};charset=utf-8` }), filename);
   }
   const reloadPage$1 = () => window.location.reload();
-  async function copyText(text, host) {
+  async function copyText(text2, host) {
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(text2);
     } catch {
       const area = document.createElement("textarea");
-      area.value = text;
+      area.value = text2;
       area.style.position = "fixed";
       area.style.opacity = "0";
       host.appendChild(area);
@@ -24491,11 +37325,11 @@ page and sees a preview of every question before anything is changed:
   ];
   const MIN_REFERENCE_HEIGHT = { one: 170, both: 336 };
   const MIN_UPLOAD_HEIGHT = 220;
-  function RubricTool({ client: client2 }) {
+  function RubricTool({ client: client2, embedded }) {
     const dialog = React.useRef(null);
     const mainRef = React.useRef(null);
     const referencesRef = React.useRef(null);
-    const [open2, setOpen] = React.useState(false);
+    const [open2, setOpen] = React.useState(!!embedded);
     const [busy, setBusy] = React.useState(null);
     const [error, setError] = React.useState(null);
     const [notice, setNotice] = React.useState(null);
@@ -24505,7 +37339,7 @@ page and sees a preview of every question before anything is changed:
     const [currentOpen, setCurrentOpen] = React.useState(false);
     const [referencesHeight, setReferencesHeight] = React.useState(null);
     const [uniformOpen, setUniformOpen] = React.useState(false);
-    const [text, setText] = React.useState("");
+    const [text2, setText] = React.useState("");
     const [checked, setChecked] = React.useState(null);
     const [unticked, setUnticked] = React.useState(/* @__PURE__ */ new Set());
     const [panel, setPanel] = React.useState("preview");
@@ -24538,6 +37372,19 @@ page and sees a preview of every question before anything is changed:
       },
       { keepError }
     );
+    React.useEffect(() => {
+      if (embedded) {
+        reload();
+        setText(embedded.text);
+      }
+    }, []);
+    const wasOpen = React.useRef(open2);
+    React.useEffect(() => {
+      if (embedded && wasOpen.current && !open2) {
+        embedded.onClose(uploaded);
+      }
+      wasOpen.current = open2;
+    }, [open2]);
     function openDialog() {
       setInstructionsOpen(false);
       setCurrentOpen(false);
@@ -24550,16 +37397,16 @@ page and sees a preview of every question before anything is changed:
       window.setTimeout(() => setNotice((n) => n === message2 ? null : n), 2500);
     }
     React.useEffect(() => {
-      if (!assignment || !text.trim()) {
+      if (!assignment || !text2.trim()) {
         setChecked(null);
         return;
       }
       const timer = window.setTimeout(
-        () => setChecked({ text, result: validateRubricText(text, assignment) }),
+        () => setChecked({ text: text2, result: validateRubricText(text2, assignment) }),
         250
       );
       return () => window.clearTimeout(timer);
-    }, [text, assignment]);
+    }, [text2, assignment]);
     const file = React.useMemo(() => (assignment == null ? void 0 : assignment.toRubricFile()) ?? null, [assignment]);
     const exports = React.useMemo(() => {
       if (!assignment || !file) {
@@ -24598,15 +37445,15 @@ page and sees a preview of every question before anything is changed:
         return;
       }
       const converted = await run(`Reading ${f.name}…`, async () => {
-        const { text: text2, attachments, attached } = await readFileOrAttachment(f, RUBRICS_ATTACHMENT);
+        const { text: text22, attachments, attached } = await readFileOrAttachment(f, RUBRICS_ATTACHMENT);
         if (!attachments || !attached) {
-          return { text: text2, from: null, warnings: null };
+          return { text: text22, from: null, warnings: null };
         }
         const from = `${attached.name} from ${f.name}`;
         const notes = attached.others.length ? [`${f.name} also has ${attached.others.join(", ")}; this is ${attached.name}.`] : [];
-        const kind = rubricsKind(text2);
+        const kind = rubricsKind(text22);
         if (kind === "rubric-file") {
-          return { text: JSON.stringify(JSON.parse(text2), null, 2) + "\n", from, warnings: notes };
+          return { text: JSON.stringify(JSON.parse(text22), null, 2) + "\n", from, warnings: notes };
         }
         if (kind !== "examy") {
           throw new Error(`The ${attached.name} attached to ${f.name} is neither examy's rubrics nor a rubric JSON file.`);
@@ -24614,7 +37461,7 @@ page and sees a preview of every question before anything is changed:
         const a = assignment ?? await client2.load();
         const regions = findAttachment(attachments, REGIONS_ATTACHMENT, f.name);
         const { file: file2, warnings } = rubricFromExamy(
-          JSON.parse(text2),
+          JSON.parse(text22),
           regions ? parseRegions(regions.text).file : null,
           a
         );
@@ -24661,15 +37508,15 @@ page and sees a preview of every question before anything is changed:
         setReferencesHeight(clampReferences(refs.getBoundingClientRect().height + step));
       }
     }
-    const result = (checked == null ? void 0 : checked.text) === text ? checked.result : null;
-    const pending = !!text.trim() && !result;
+    const result = (checked == null ? void 0 : checked.text) === text2 ? checked.result : null;
+    const pending = !!text2.trim() && !result;
     const plans = (result == null ? void 0 : result.plans) ?? [];
     const toUpload = selectedPlans(plans, unticked);
     const summary = selectionSummary(plans, unticked);
     const locked = !!(assignment == null ? void 0 : assignment.payload.rubrics_locked);
-    const blockedReason = !text.trim() ? "Paste or autogenerate rubric JSON to upload it." : pending ? "Checking…" : result.errors.length ? `Fix the ${plural$2(result.errors.length, "error")} first.` : locked ? "Rubrics are locked for this assignment." : summary.selectable === 0 ? "Nothing to upload: every question already matches." : summary.selected === 0 ? "No question is selected." : null;
+    const blockedReason = !text2.trim() ? "Paste or autogenerate rubric JSON to upload it." : pending ? "Checking…" : result.errors.length ? `Fix the ${plural$3(result.errors.length, "error")} first.` : locked ? "Rubrics are locked for this assignment." : summary.selectable === 0 ? "Nothing to upload: every question already matches." : summary.selected === 0 ? "No question is selected." : null;
     const replacing = summary.replacing === 0 ? "" : summary.replacing === summary.selected ? summary.selected === 1 ? "; it replaces an existing rubric" : "; all of them replace existing rubrics" : summary.replacing === 1 ? "; 1 of them replaces an existing rubric" : `; ${summary.replacing} of them replace existing rubrics`;
-    const uploadSummary = `${plural$2(summary.selected, "question")} will be uploaded${replacing}.`;
+    const uploadSummary = `${plural$3(summary.selected, "question")} will be uploaded${replacing}.`;
     async function upload() {
       setUploaded(true);
       setUploadResults(null);
@@ -24677,7 +37524,7 @@ page and sees a preview of every question before anything is changed:
       setPanel("results");
       const results = await run(
         "Uploading…",
-        () => uploadPlans(client2, toUpload, { log: (m) => setLog((l) => [...l, m]) })
+        () => uploadPlans$1(client2, toUpload, { log: (m) => setLog((l) => [...l, m]) })
       );
       if (results) {
         setUploadResults(results);
@@ -24702,7 +37549,7 @@ page and sees a preview of every question before anything is changed:
       () => current && download(current.text, current.filename, current.type),
       !current
     );
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { className: "launcher", type: "button", onClick: openDialog, title: "Download, preview, or upload this rubric as JSON" }, "Rubric JSON"), /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, !embedded && /* @__PURE__ */ React.createElement("button", { className: "launcher", type: "button", onClick: openDialog, title: "Download, preview, or upload this rubric as JSON" }, "Rubric JSON"), /* @__PURE__ */ React.createElement(
       "dialog",
       {
         ref: dialog,
@@ -24713,7 +37560,7 @@ page and sees a preview of every question before anything is changed:
         }
       },
       /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", { title: assignment ? `Assignment ${assignment.assignmentId}` : void 0 }, "Rubric JSON", assignment ? ` — ${assignment.title}` : ""), /* @__PURE__ */ React.createElement("button", { type: "button", className: "icon-button close", title: "Close", "aria-label": "Close", onClick: () => setOpen(false) }, "×")),
-      /* @__PURE__ */ React.createElement("main", { ref: mainRef }, busy && /* @__PURE__ */ React.createElement("p", { className: "status", title: "Working" }, busy), error && /* @__PURE__ */ React.createElement("p", { className: "banner error", title: "Error" }, error), notice && /* @__PURE__ */ React.createElement("p", { className: "banner ok" }, notice), imported && /* @__PURE__ */ React.createElement("div", { className: `banner ${imported.warnings.length ? "warning" : "ok"}`, title: "Converting the exam's rubrics" }, "Read ", imported.from, ".", imported.warnings.length > 0 && /* @__PURE__ */ React.createElement("ul", { className: "issues" }, imported.warnings.map((w, k) => /* @__PURE__ */ React.createElement("li", { key: k }, w)))), /* @__PURE__ */ React.createElement(
+      /* @__PURE__ */ React.createElement("main", { ref: mainRef }, (embedded == null ? void 0 : embedded.note) && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, embedded.note), busy && /* @__PURE__ */ React.createElement("p", { className: "status", title: "Working" }, busy), error && /* @__PURE__ */ React.createElement("p", { className: "banner error", title: "Error" }, error), notice && /* @__PURE__ */ React.createElement("p", { className: "banner ok" }, notice), imported && /* @__PURE__ */ React.createElement("div", { className: `banner ${imported.warnings.length ? "warning" : "ok"}`, title: "Converting the exam's rubrics" }, "Read ", imported.from, ".", imported.warnings.length > 0 && /* @__PURE__ */ React.createElement("ul", { className: "issues" }, imported.warnings.map((w, k) => /* @__PURE__ */ React.createElement("li", { key: k }, w)))), /* @__PURE__ */ React.createElement(
         "div",
         {
           ref: referencesRef,
@@ -24804,18 +37651,18 @@ page and sees a preview of every question before anything is changed:
       ), /* @__PURE__ */ React.createElement("label", { className: "icon-button file-button", title: "Load a rubric JSON file into the box below, or the rubrics attached to an examy exam's PDF (examy 1.1.0 or later, compiled with --input embed-metadata=true)" }, /* @__PURE__ */ React.createElement(FileIcon, null), /* @__PURE__ */ React.createElement("input", { ref: fileInput, type: "file", accept: ".json,application/json,.pdf,application/pdf", onChange: onFile })), iconButton(
         "Download the JSON in the box",
         /* @__PURE__ */ React.createElement(DownloadIcon, null),
-        () => download(text, `${(exports == null ? void 0 : exports.base) ?? "assignment"}-new-rubric.json`, "application/json"),
-        !text.trim()
-      ), text && /* @__PURE__ */ React.createElement("button", { type: "button", className: "link", title: "Empty the box", onClick: () => replaceText("") }, "Clear")), /* @__PURE__ */ React.createElement("div", { className: "upload-grid" }, /* @__PURE__ */ React.createElement("div", { className: "upload-input" }, /* @__PURE__ */ React.createElement("div", { className: "row step-row" }, /* @__PURE__ */ React.createElement("h3", { title: "Paste rubric JSON, open a file, or autogenerate one from the menu above" }, /* @__PURE__ */ React.createElement("span", { className: "step" }, "1"), " Paste rubric JSON")), /* @__PURE__ */ React.createElement(
+        () => download(text2, `${(exports == null ? void 0 : exports.base) ?? "assignment"}-new-rubric.json`, "application/json"),
+        !text2.trim()
+      ), text2 && /* @__PURE__ */ React.createElement("button", { type: "button", className: "link", title: "Empty the box", onClick: () => replaceText("") }, "Clear")), /* @__PURE__ */ React.createElement("div", { className: "upload-grid" }, /* @__PURE__ */ React.createElement("div", { className: "upload-input" }, /* @__PURE__ */ React.createElement("div", { className: "row step-row" }, /* @__PURE__ */ React.createElement("h3", { title: "Paste rubric JSON, open a file, or autogenerate one from the menu above" }, /* @__PURE__ */ React.createElement("span", { className: "step" }, "1"), " Paste rubric JSON")), /* @__PURE__ */ React.createElement(
         "textarea",
         {
-          value: text,
+          value: text2,
           placeholder: 'Paste rubric JSON here (e.g. one written by an AI agent from the AI instructions), or use Autogenerate above.\n\n{ "format": "gradescope-rubric", … }',
           onChange: (e) => setText(e.target.value),
           spellCheck: false,
           title: "Rubric JSON to upload. It is checked as you type; nothing is sent until you press Upload."
         }
-      ), /* @__PURE__ */ React.createElement("div", { className: "check-area" }, /* @__PURE__ */ React.createElement(CheckStatus, { text, pending, result, toUpload: summary.selected }))), /* @__PURE__ */ React.createElement("div", { className: "upload-output" }, /* @__PURE__ */ React.createElement("div", { className: "row step-row" }, /* @__PURE__ */ React.createElement("h3", { title: "What the upload will change on Gradescope" }, /* @__PURE__ */ React.createElement("span", { className: "step" }, "2"), " Review the changes")), /* @__PURE__ */ React.createElement("div", { className: "upload-preview" }, panel === "results" && hasResults ? /* @__PURE__ */ React.createElement(Results, { log: log2, results: uploadResults, back: () => setPanel("preview") }) : /* @__PURE__ */ React.createElement(
+      ), /* @__PURE__ */ React.createElement("div", { className: "check-area" }, /* @__PURE__ */ React.createElement(CheckStatus, { text: text2, pending, result, toUpload: summary.selected }))), /* @__PURE__ */ React.createElement("div", { className: "upload-output" }, /* @__PURE__ */ React.createElement("div", { className: "row step-row" }, /* @__PURE__ */ React.createElement("h3", { title: "What the upload will change on Gradescope" }, /* @__PURE__ */ React.createElement("span", { className: "step" }, "2"), " Review the changes")), /* @__PURE__ */ React.createElement("div", { className: "upload-preview" }, panel === "results" && hasResults ? /* @__PURE__ */ React.createElement(Results, { log: log2, results: uploadResults, back: () => setPanel("preview") }) : /* @__PURE__ */ React.createElement(
         Preview,
         {
           result,
@@ -24839,8 +37686,8 @@ page and sees a preview of every question before anything is changed:
           disabled: !!busy || !!blockedReason,
           title: blockedReason ?? `Upload to Gradescope: ${uploadSummary}`
         },
-        blockedReason ? "Upload" : `Upload ${plural$2(summary.selected, "question")}`
-      ), uploaded ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", title: "Close this dialog; Gradescope's editor keeps showing the old rubric", onClick: () => setOpen(false) }, "Close without reloading"), /* @__PURE__ */ React.createElement(
+        blockedReason ? "Upload" : `Upload ${plural$3(summary.selected, "question")}`
+      ), embedded ? /* @__PURE__ */ React.createElement("button", { type: "button", className: uploaded ? "primary" : "", title: "Close this dialog, back to the tool it was opened from", onClick: () => setOpen(false) }, uploaded ? "Done" : "Close") : uploaded ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", title: "Close this dialog; Gradescope's editor keeps showing the old rubric", onClick: () => setOpen(false) }, "Close without reloading"), /* @__PURE__ */ React.createElement(
         "button",
         {
           type: "button",
@@ -24918,7 +37765,7 @@ page and sees a preview of every question before anything is changed:
       return /* @__PURE__ */ React.createElement("p", { className: "check-status idle" }, "Checking…");
     }
     const unchanged = result.plans.filter((p) => p.status === "unchanged").length;
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, result.errors.length > 0 ? /* @__PURE__ */ React.createElement("p", { className: "check-status bad", title: "The JSON was checked locally; nothing was sent to Gradescope" }, "✗ ", plural$2(result.errors.length, "error"), ". Nothing can be uploaded until ", result.errors.length === 1 ? "it is" : "they are", " fixed.") : /* @__PURE__ */ React.createElement("p", { className: "check-status good", title: "The JSON was checked locally; nothing was sent to Gradescope" }, "✓ Valid. ", plural$2(result.plans.length, "question"), " in the file", unchanged ? `, ${unchanged} unchanged` : "", "; ", plural$2(props.toUpload, "question"), " will be uploaded."), result.errors.length > 0 && /* @__PURE__ */ React.createElement(IssueList, { issues: result.errors, kind: "error" }), result.warnings.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "banner warning" }, "⚠ ", plural$2(result.warnings.length, "warning"), " (likely mistakes; they don't block the upload):", /* @__PURE__ */ React.createElement(IssueList, { issues: result.warnings, kind: "warning" })));
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, result.errors.length > 0 ? /* @__PURE__ */ React.createElement("p", { className: "check-status bad", title: "The JSON was checked locally; nothing was sent to Gradescope" }, "✗ ", plural$3(result.errors.length, "error"), ". Nothing can be uploaded until ", result.errors.length === 1 ? "it is" : "they are", " fixed.") : /* @__PURE__ */ React.createElement("p", { className: "check-status good", title: "The JSON was checked locally; nothing was sent to Gradescope" }, "✓ Valid. ", plural$3(result.plans.length, "question"), " in the file", unchanged ? `, ${unchanged} unchanged` : "", "; ", plural$3(props.toUpload, "question"), " will be uploaded."), result.errors.length > 0 && /* @__PURE__ */ React.createElement(IssueList, { issues: result.errors, kind: "error" }), result.warnings.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "banner warning" }, "⚠ ", plural$3(result.warnings.length, "warning"), " (likely mistakes; they don't block the upload):", /* @__PURE__ */ React.createElement(IssueList, { issues: result.warnings, kind: "warning" })));
   }
   function SelectAll(props) {
     const box = React.useRef(null);
@@ -24928,7 +37775,7 @@ page and sees a preview of every question before anything is changed:
         box.current.indeterminate = props.selected > 0 && !all2;
       }
     });
-    return /* @__PURE__ */ React.createElement("label", { className: "select-all", title: all2 ? "Untick every question" : "Tick every question that would change" }, /* @__PURE__ */ React.createElement("input", { ref: box, type: "checkbox", checked: all2, onChange: (e) => props.setAll(e.target.checked) }), "Select all", /* @__PURE__ */ React.createElement("span", { className: "hint" }, "(", props.selected, " of ", plural$2(props.selectable, "question"), " selected)"));
+    return /* @__PURE__ */ React.createElement("label", { className: "select-all", title: all2 ? "Untick every question" : "Tick every question that would change" }, /* @__PURE__ */ React.createElement("input", { ref: box, type: "checkbox", checked: all2, onChange: (e) => props.setAll(e.target.checked) }), "Select all", /* @__PURE__ */ React.createElement("span", { className: "hint" }, "(", props.selected, " of ", plural$3(props.selectable, "question"), " selected)"));
   }
   function Preview(props) {
     const { result } = props;
@@ -24955,7 +37802,7 @@ page and sees a preview of every question before anything is changed:
     const { plan } = props;
     const { next } = plan;
     const changes = plan.status !== "unchanged";
-    const status = plan.status === "unchanged" ? /* @__PURE__ */ React.createElement("span", { className: "tag same", title: "The rubric on Gradescope already matches; nothing will be sent" }, "No change") : plan.status === "create" ? /* @__PURE__ */ React.createElement("span", { className: "tag new", title: "This question only has Gradescope's default item (or none), so the rubric is filled in" }, "New") : /* @__PURE__ */ React.createElement("span", { className: "tag conflict", title: "This question already has a different rubric. Uploading it deletes the old items and adds these." }, "Replaces existing rubric");
+    const status = plan.status === "unchanged" ? /* @__PURE__ */ React.createElement("span", { className: "tag same", title: "The rubric on Gradescope already matches; nothing will be sent" }, "No change") : plan.status === "create" ? /* @__PURE__ */ React.createElement("span", { className: "tag new", title: "This question only has Gradescope's default item (or none), so the rubric is filled in" }, "New") : plan.status === "extend" ? /* @__PURE__ */ React.createElement("span", { className: "tag new", title: "The rubric on Gradescope is kept as it is (its items keep their grading); only the new entries are added" }, "Adds entries") : /* @__PURE__ */ React.createElement("span", { className: "tag conflict", title: "This question already has a different rubric. Uploading it deletes the old items and adds these." }, "Replaces existing rubric");
     return /* @__PURE__ */ React.createElement("div", { className: `rb-question ${changes && !props.checked ? "skipped" : ""}` }, /* @__PURE__ */ React.createElement(
       QuestionHeader,
       {
@@ -24976,7 +37823,7 @@ page and sees a preview of every question before anything is changed:
         )
       },
       status,
-      props.errors.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "tag error", title: props.errors.map((e) => e.message).join("\n") }, plural$2(props.errors.length, "error"))
+      props.errors.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "tag error", title: props.errors.map((e) => e.message).join("\n") }, plural$3(props.errors.length, "error"))
     ), changes && /* @__PURE__ */ React.createElement(EntryList, { entries: diffEntries(plan.current.rubric, next.rubric) }));
   }
   const STYLED_MARKER = "--canvas-quiz-stats-styled";
@@ -24997,21 +37844,21 @@ page and sees a preview of every question before anything is changed:
     style2.textContent = css2;
     shadow.prepend(style2);
   }
-  const HOST_ID$2 = "canvas-quiz-stats-rubric-tool";
+  const HOST_ID$3 = "canvas-quiz-stats-rubric-tool";
   function rubricEditorRoute(pathname) {
     const m = pathname.match(/^\/courses\/(\d+)\/assignments\/(\d+)\/rubric\/edit\/?$/);
     return m ? { courseId: Number(m[1]), assignmentId: Number(m[2]) } : null;
   }
-  let mounted$2 = null;
+  let mounted$3 = null;
   function updateRubricTool(options2 = {}) {
     var _a;
     const route2 = rubricEditorRoute(window.location.pathname);
-    if (mounted$2 && mounted$2.path !== window.location.pathname) {
-      mounted$2.root.unmount();
-      mounted$2.host.remove();
-      mounted$2 = null;
+    if (mounted$3 && mounted$3.path !== window.location.pathname) {
+      mounted$3.root.unmount();
+      mounted$3.host.remove();
+      mounted$3 = null;
     }
-    if (!route2 || mounted$2 || !document.body) {
+    if (!route2 || mounted$3 || !document.body) {
       return;
     }
     const csrfToken = (_a = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : _a.content;
@@ -25019,7 +37866,7 @@ page and sees a preview of every question before anything is changed:
       return;
     }
     const host = document.createElement("div");
-    host.id = HOST_ID$2;
+    host.id = HOST_ID$3;
     document.body.appendChild(host);
     const shadow = host.attachShadow({ mode: "open" });
     styleShadowRoot(shadow, rubricCss);
@@ -25034,9 +37881,9 @@ page and sees a preview of every question before anything is changed:
     });
     const root = clientExports.createRoot(container);
     root.render(/* @__PURE__ */ React.createElement(RubricTool, { client: client2 }));
-    mounted$2 = { root, host, path: window.location.pathname };
+    mounted$3 = { root, host, path: window.location.pathname };
   }
-  const css$1 = "/* Styles for the Outline JSON tool, on top of the Rubric JSON tool's (see ../rubric/rubric-tool.css). */\n\n.outline-tool label.file-button {\n    gap: 0.35em;\n    padding: 0.3em 0.8em;\n}\n.outline-tool .step-row h3 {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.45em;\n}\n.regions-input textarea {\n    resize: vertical;\n    margin-top: 0.4em;\n}\nol.ways {\n    margin: 0 0 0.4em;\n    padding-left: 1.4em;\n    font-size: 12.5px;\n}\nol.ways li {\n    margin-bottom: 0.3em;\n}\n.snippet-row {\n    display: flex;\n    align-items: flex-start;\n    gap: 0.4em;\n}\npre.snippet {\n    margin: 0.15em 0 0;\n    padding: 0.2em 0.5em;\n    font-size: 11.5px;\n    background: #f3f4f6;\n    border-radius: 4px;\n    user-select: all;\n    white-space: pre-wrap;\n    word-break: break-all;\n}\n.legend {\n    font-size: 12px;\n    padding: 0 0.5em;\n}\n.legend.new-rect {\n    border: 2px solid var(--blue);\n    background: rgba(29, 78, 216, 0.08);\n}\n.legend.old-rect {\n    border: 2px dashed #4b5563;\n}\n\n/* The questions beside the template's pages; each side scrolls by itself. */\n.outline-grid {\n    flex: 1 1 0;\n    min-height: 0;\n    display: grid;\n    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);\n    grid-template-rows: minmax(0, 1fr);\n    gap: 1em;\n}\n@media (max-width: 900px) {\n    .outline-grid {\n        grid-template-columns: minmax(0, 1fr);\n        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);\n    }\n}\n.outline-list,\n.outline-pages {\n    min-height: 0;\n    overflow: auto;\n    border: 1px solid #e5e7eb;\n    border-radius: 6px;\n    background: #fafafa;\n    padding: 0.5em;\n}\n.outline-pages {\n    display: flex;\n    flex-direction: column;\n    gap: 0.75em;\n}\n\n.outline-table {\n    width: 100%;\n    border-collapse: collapse;\n    font-size: 12.5px;\n    background: #fff;\n}\n.outline-table th {\n    text-align: left;\n    font-weight: 600;\n    border-bottom: 1px solid var(--border);\n    padding: 0.25em 0.4em;\n}\n.outline-table td {\n    border-bottom: 1px solid #f3f4f6;\n    padding: 0.25em 0.4em;\n    vertical-align: top;\n}\n.outline-table td.num {\n    font-weight: 600;\n    white-space: nowrap;\n}\n.outline-table tr.child td.num {\n    padding-left: 1.4em;\n    font-weight: 400;\n}\n.outline-table td.pts,\n.outline-table td.pgs {\n    white-space: nowrap;\n}\n.outline-table td.pgs .tag {\n    margin-left: 0.35em;\n}\n.outline-table tr.hovered td {\n    background: #eff6ff;\n}\n.outline-table tr.deleted td {\n    color: #991b1b;\n    text-decoration: line-through;\n}\n.outline-table tr.deleted td:last-child {\n    text-decoration: none;\n}\n.outline-table .changes {\n    font-size: 11.5px;\n}\n.issues.errors {\n    color: #991b1b;\n}\n.issues.warnings {\n    color: #92400e;\n}\nlabel.check-line.confirm {\n    margin-top: 0.6em;\n    font-weight: 600;\n    color: #991b1b;\n}\n\nfigure.page {\n    position: relative;\n    margin: 0;\n    background: #fff;\n    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);\n}\nfigure.page img {\n    display: block;\n    width: 100%;\n    height: auto;\n}\nfigure.page figcaption {\n    position: absolute;\n    right: 0.4em;\n    bottom: 0.2em;\n    font-size: 11px;\n    color: var(--muted);\n}\n.rect {\n    position: absolute;\n    box-sizing: border-box;\n    pointer-events: none;\n}\n.rect.old {\n    border: 2px dashed #4b5563;\n}\n/* Gradescope's number, at the bottom right (the new region's is at the top left). */\n.rect.old .rect-label {\n    top: auto;\n    left: auto;\n    right: 0;\n    bottom: 0;\n    background: #4b5563;\n    font-weight: 400;\n}\n.rect.new {\n    border: 2px solid var(--blue);\n    background: rgba(29, 78, 216, 0.08);\n}\n.rect.new.fallback {\n    border-color: #d97706;\n    background: rgba(217, 119, 6, 0.08);\n}\n.rect.new.hovered {\n    background: rgba(29, 78, 216, 0.25);\n}\n.rect-label {\n    position: absolute;\n    top: 0;\n    left: 0;\n    font-size: 11px;\n    font-weight: 700;\n    color: #fff;\n    background: var(--blue);\n    padding: 0 0.3em;\n}\n.rect.fallback .rect-label {\n    background: #d97706;\n}\n\n.rect.new.id {\n    border-color: #059669;\n    background: rgba(5, 150, 105, 0.08);\n}\n.rect.new.id .rect-label {\n    background: #059669;\n}\n.outline-table tr.id-row td.num {\n    color: #047857;\n}\n";
+  const css$2 = "/* Styles for the Outline JSON tool, on top of the Rubric JSON tool's (see ../rubric/rubric-tool.css). */\n\n.outline-tool label.file-button {\n    gap: 0.35em;\n    padding: 0.3em 0.8em;\n}\n.outline-tool .step-row h3 {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.45em;\n}\n.regions-input textarea {\n    resize: vertical;\n    margin-top: 0.4em;\n}\nol.ways {\n    margin: 0 0 0.4em;\n    padding-left: 1.4em;\n    font-size: 12.5px;\n}\nol.ways li {\n    margin-bottom: 0.3em;\n}\n.snippet-row {\n    display: flex;\n    align-items: flex-start;\n    gap: 0.4em;\n}\npre.snippet {\n    margin: 0.15em 0 0;\n    padding: 0.2em 0.5em;\n    font-size: 11.5px;\n    background: #f3f4f6;\n    border-radius: 4px;\n    user-select: all;\n    white-space: pre-wrap;\n    word-break: break-all;\n}\n.legend {\n    font-size: 12px;\n    padding: 0 0.5em;\n}\n.legend.new-rect {\n    border: 2px solid var(--blue);\n    background: rgba(29, 78, 216, 0.08);\n}\n.legend.old-rect {\n    border: 2px dashed #4b5563;\n}\n\n/* The questions beside the template's pages; each side scrolls by itself. */\n.outline-grid {\n    flex: 1 1 0;\n    min-height: 0;\n    display: grid;\n    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);\n    grid-template-rows: minmax(0, 1fr);\n    gap: 1em;\n}\n@media (max-width: 900px) {\n    .outline-grid {\n        grid-template-columns: minmax(0, 1fr);\n        grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);\n    }\n}\n.outline-list,\n.outline-pages {\n    min-height: 0;\n    overflow: auto;\n    border: 1px solid #e5e7eb;\n    border-radius: 6px;\n    background: #fafafa;\n    padding: 0.5em;\n}\n.outline-pages {\n    display: flex;\n    flex-direction: column;\n    gap: 0.75em;\n}\n\n.outline-table {\n    width: 100%;\n    border-collapse: collapse;\n    font-size: 12.5px;\n    background: #fff;\n}\n.outline-table th {\n    text-align: left;\n    font-weight: 600;\n    border-bottom: 1px solid var(--border);\n    padding: 0.25em 0.4em;\n}\n.outline-table td {\n    border-bottom: 1px solid #f3f4f6;\n    padding: 0.25em 0.4em;\n    vertical-align: top;\n}\n.outline-table td.num {\n    font-weight: 600;\n    white-space: nowrap;\n}\n.outline-table tr.child td.num {\n    padding-left: 1.4em;\n    font-weight: 400;\n}\n.outline-table td.pts,\n.outline-table td.pgs {\n    white-space: nowrap;\n}\n.outline-table td.pgs .tag {\n    margin-left: 0.35em;\n}\n.outline-table tr.hovered td {\n    background: #eff6ff;\n}\n.outline-table tr.deleted td {\n    color: #991b1b;\n    text-decoration: line-through;\n}\n.outline-table tr.deleted td:last-child {\n    text-decoration: none;\n}\n.outline-table .changes {\n    font-size: 11.5px;\n}\n.issues.errors {\n    color: #991b1b;\n}\n.issues.warnings {\n    color: #92400e;\n}\nlabel.check-line.confirm {\n    margin-top: 0.6em;\n    font-weight: 600;\n    color: #991b1b;\n}\n\nfigure.page {\n    position: relative;\n    margin: 0;\n    background: #fff;\n    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);\n}\nfigure.page img {\n    display: block;\n    width: 100%;\n    height: auto;\n}\nfigure.page figcaption {\n    position: absolute;\n    right: 0.4em;\n    bottom: 0.2em;\n    font-size: 11px;\n    color: var(--muted);\n}\n.rect {\n    position: absolute;\n    box-sizing: border-box;\n    pointer-events: none;\n}\n.rect.old {\n    border: 2px dashed #4b5563;\n}\n/* Gradescope's number, at the bottom right (the new region's is at the top left). */\n.rect.old .rect-label {\n    top: auto;\n    left: auto;\n    right: 0;\n    bottom: 0;\n    background: #4b5563;\n    font-weight: 400;\n}\n.rect.new {\n    border: 2px solid var(--blue);\n    background: rgba(29, 78, 216, 0.08);\n}\n.rect.new.fallback {\n    border-color: #d97706;\n    background: rgba(217, 119, 6, 0.08);\n}\n.rect.new.hovered {\n    background: rgba(29, 78, 216, 0.25);\n}\n.rect-label {\n    position: absolute;\n    top: 0;\n    left: 0;\n    font-size: 11px;\n    font-weight: 700;\n    color: #fff;\n    background: var(--blue);\n    padding: 0 0.3em;\n}\n.rect.fallback .rect-label {\n    background: #d97706;\n}\n\n.rect.new.id {\n    border-color: #059669;\n    background: rgba(5, 150, 105, 0.08);\n}\n.rect.new.id .rect-label {\n    background: #059669;\n}\n.outline-table tr.id-row td.num {\n    color: #047857;\n}\n";
   function outlineProps(doc) {
     const el = doc.querySelector('[data-react-class="AssignmentOutline"]');
     const props = el == null ? void 0 : el.dataset.reactProps;
@@ -25085,8 +37932,8 @@ page and sees a preview of every question before anything is changed:
         return [];
       }
       const query = ids.map((id) => `question_ids%5B%5D=${id}`).join("&");
-      const text = await this.request("GET", `${this.base}/question_grading_data?${query}`);
-      const data = text ? JSON.parse(text) : {};
+      const text2 = await this.request("GET", `${this.base}/question_grading_data?${query}`);
+      const data = text2 ? JSON.parse(text2) : {};
       if (!data || typeof data !== "object" || Object.keys(data).length === 0) {
         return [];
       }
@@ -25248,7 +38095,7 @@ How the dialog turns it into the outline, to judge whether it is right:
 - A question or part with 0 points is worth 0 on Gradescope; mention any.
 `;
   }
-  const plural$1 = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const plural$2 = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   const ID_SHORT = { name: "Name", sid: "ID" };
   const reloadPage = () => window.location.reload();
   function summarize(match, ids) {
@@ -25257,9 +38104,9 @@ How the dialog turns it into the outline, to judge whether it is right:
     const changed = all2.filter((q) => q.status === "changed").length;
     const idChanged = ids.filter((i) => i.status === "new" || i.status === "changed");
     const parts = [
-      added && `${plural$1(added, "question")} added`,
-      changed && `${plural$1(changed, "question")} changed`,
-      match.deleted.length && `${plural$1(match.deleted.length, "question")} deleted`,
+      added && `${plural$2(added, "question")} added`,
+      changed && `${plural$2(changed, "question")} changed`,
+      match.deleted.length && `${plural$2(match.deleted.length, "question")} deleted`,
       idChanged.length && `${idChanged.map((i) => ID_REGION_LABELS[i.key].toLowerCase()).join(" and ")} region${idChanged.length > 1 ? "s" : ""} set`
     ].filter(Boolean);
     return { text: parts.join(", "), any: parts.length > 0 };
@@ -25272,7 +38119,7 @@ How the dialog turns it into the outline, to judge whether it is right:
     const [error, setError] = React.useState(null);
     const [notice, setNotice] = React.useState(null);
     const [props, setProps] = React.useState(null);
-    const [text, setText] = React.useState("");
+    const [text2, setText] = React.useState("");
     const [examIndex, setExamIndex] = React.useState(0);
     const [graded, setGraded] = React.useState(null);
     const [gradedAttempt, setGradedAttempt] = React.useState(0);
@@ -25314,7 +38161,7 @@ How the dialog turns it into the outline, to judge whether it is right:
       setNotice(message2);
       window.setTimeout(() => setNotice((n) => n === message2 ? null : n), 2500);
     }
-    const parsed = React.useMemo(() => text.trim() ? parseRegions(text) : null, [text]);
+    const parsed = React.useMemo(() => text2.trim() ? parseRegions(text2) : null, [text2]);
     const file = (parsed == null ? void 0 : parsed.file) ?? null;
     const exam = file && examIndex < file.exams.length ? examIndex : 0;
     const plan = React.useMemo(() => file && props ? planOutline(file, props.template, exam) : null, [file, props, exam]);
@@ -25344,7 +38191,7 @@ How the dialog turns it into the outline, to judge whether it is right:
     const gradedKnown = !deletedKey || !!gradedFor && !gradedFailed;
     const needsConfirm = !!(props == null ? void 0 : props.has_submissions_and_students) || gradedKnown && ((gradedFor == null ? void 0 : gradedFor.graded.length) ?? 0) > 0;
     const errors = [...(parsed == null ? void 0 : parsed.errors) ?? [], ...(plan == null ? void 0 : plan.errors) ?? []];
-    const blockedReason = !text.trim() ? "Paste or open the regions file made from the exam." : errors.length ? `Fix the ${plural$1(errors.length, "error")} first.` : !props || !match ? "Loading…" : !summary.any ? "Nothing to save: Gradescope's outline already matches." : gradedFailed ? `Could not check the questions to delete for grading (${gradedFailed}).` : !gradedKnown ? "Checking the questions to delete for grading…" : needsConfirm && !confirmed ? "Confirm below that the outline may change." : null;
+    const blockedReason = !text2.trim() ? "Paste or open the regions file made from the exam." : errors.length ? `Fix the ${plural$2(errors.length, "error")} first.` : !props || !match ? "Loading…" : !summary.any ? "Nothing to save: Gradescope's outline already matches." : gradedFailed ? `Could not check the questions to delete for grading (${gradedFailed}).` : !gradedKnown ? "Checking the questions to delete for grading…" : needsConfirm && !confirmed ? "Confirm below that the outline may change." : null;
     async function onFile(e) {
       var _a2;
       const f = (_a2 = e.target.files) == null ? void 0 : _a2[0];
@@ -25353,12 +38200,12 @@ How the dialog turns it into the outline, to judge whether it is right:
         return;
       }
       const read = await run("Reading " + f.name + "…", async () => {
-        const { text: text2, attached } = await readFileOrAttachment(f, REGIONS_ATTACHMENT);
+        const { text: text22, attached } = await readFileOrAttachment(f, REGIONS_ATTACHMENT);
         if (!attached) {
-          return { text: text2, attached };
+          return { text: text22, attached };
         }
         try {
-          return { text: JSON.stringify(JSON.parse(text2), null, 1), attached };
+          return { text: JSON.stringify(JSON.parse(text22), null, 1), attached };
         } catch (e2) {
           throw new Error(`The ${attached.name} attached to ${f.name} is not JSON: ${e2 instanceof Error ? e2.message : String(e2)}`);
         }
@@ -25378,9 +38225,9 @@ How the dialog turns it into the outline, to judge whether it is right:
       }
       setResults(null);
     }
-    async function copy(text2, label) {
+    async function copy(text22, label) {
       const copied = await run("Copying…", async () => {
-        await copyText(text2, dialog.current ?? document.body);
+        await copyText(text22, dialog.current ?? document.body);
         return true;
       });
       if (copied) {
@@ -25407,7 +38254,7 @@ How the dialog turns it into the outline, to judge whether it is right:
       const left = flatten(again.questions).filter((q) => q.status !== "same");
       const idsLeft = matchIdRegions(plan.idRegions, now).filter((i) => i.status === "new" || i.status === "changed");
       setResults(
-        left.length === 0 && again.deleted.length === 0 && idsLeft.length === 0 ? [{ ok: true, message: `Saved and verified: ${plural$1(flatten(again.questions).length, "question")}.` }] : [
+        left.length === 0 && again.deleted.length === 0 && idsLeft.length === 0 ? [{ ok: true, message: `Saved and verified: ${plural$2(flatten(again.questions).length, "question")}.` }] : [
           ...left.map((q) => ({ ok: false, message: `Question ${q.number}: ${q.status === "new" ? "not on Gradescope" : q.changes.join(", ")}` })),
           ...again.deleted.map((d) => ({ ok: false, message: `Question ${d.number} is still on Gradescope.` })),
           ...idsLeft.map((i) => ({ ok: false, message: `The ${ID_REGION_LABELS[i.key].toLowerCase()} region is not as saved.` }))
@@ -25431,7 +38278,7 @@ How the dialog turns it into the outline, to judge whether it is right:
     )), /* @__PURE__ */ React.createElement("section", { className: "regions-input" }, /* @__PURE__ */ React.createElement("div", { className: "row step-row" }, /* @__PURE__ */ React.createElement("h3", null, /* @__PURE__ */ React.createElement("span", { className: "step" }, "1"), " Regions from examy"), /* @__PURE__ */ React.createElement("span", { className: "hint" }, "The exam needs examy ", EXAMY_VERSION, " or later. In its folder, either:")), /* @__PURE__ */ React.createElement("ol", { className: "ways" }, /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("span", { className: "hint" }, "compile it to a PDF that carries its regions (laid out as without them):"), /* @__PURE__ */ React.createElement("div", { className: "snippet-row" }, /* @__PURE__ */ React.createElement("pre", { className: "snippet", title: "Attaches examy-regions.json to the PDF; the exam's file is not changed" }, embedCommand(props)), /* @__PURE__ */ React.createElement("button", { type: "button", className: "icon-button", title: "Copy the command", onClick: () => copy(embedCommand(props), "the command") }, /* @__PURE__ */ React.createElement(CopyIcon, null)))), /* @__PURE__ */ React.createElement("li", null, /* @__PURE__ */ React.createElement("span", { className: "hint" }, "or write the regions file:"), /* @__PURE__ */ React.createElement("div", { className: "snippet-row" }, /* @__PURE__ */ React.createElement("pre", { className: "snippet", title: "Writes examy's regions (query(<examy-regions>)); the exam's file is not changed" }, regionsCommand(props)), /* @__PURE__ */ React.createElement("button", { type: "button", className: "icon-button", title: "Copy the command", onClick: () => copy(regionsCommand(props), "the command") }, /* @__PURE__ */ React.createElement(CopyIcon, null))))), /* @__PURE__ */ React.createElement("div", { className: "row tight" }, /* @__PURE__ */ React.createElement("label", { className: "file-button", title: "Open the exam's PDF (compiled with --input embed-metadata=question-regions) or the regions file (also gradescope.typ's, for examy 1.0.0)" }, /* @__PURE__ */ React.createElement(FileIcon, null), " Open PDF or regions file", /* @__PURE__ */ React.createElement("input", { type: "file", accept: ".pdf,application/pdf,.json,application/json", onChange: onFile })), /* @__PURE__ */ React.createElement("span", { className: "hint" }, "or paste the regions file:"), exams > 1 && /* @__PURE__ */ React.createElement("select", { value: exam, onChange: (e) => setExamIndex(Number(e.target.value)), title: "The file holds several exams" }, Array.from({ length: exams }, (_, k) => /* @__PURE__ */ React.createElement("option", { key: k, value: k }, "Exam ", k + 1)))), /* @__PURE__ */ React.createElement(
       "textarea",
       {
-        value: text,
+        value: text2,
         onChange: (e) => changeText(e.target.value),
         placeholder: '{ "format": "examy-regions", … }',
         spellCheck: false,
@@ -25512,21 +38359,21 @@ How the dialog turns it into the outline, to judge whether it is right:
       (q) => onPage(q.question.crop_rect_list).map((r, k) => /* @__PURE__ */ React.createElement("div", { key: `old-${q.question.id}-${k}`, className: "rect old", style: box(r) }, /* @__PURE__ */ React.createElement("span", { className: "rect-label" }, q.number)))
     ), Object.entries(props.existingIds ?? {}).filter(([, r]) => r && r.page_number === props.number).map(([key, r]) => /* @__PURE__ */ React.createElement("div", { key: `old-id-${key}`, className: "rect old", style: box(r) }, /* @__PURE__ */ React.createElement("span", { className: "rect-label" }, ID_SHORT[key] ?? key))), /* @__PURE__ */ React.createElement("figcaption", null, "Page ", props.number));
   }
-  const HOST_ID$1 = "canvas-quiz-stats-outline-tool";
+  const HOST_ID$2 = "canvas-quiz-stats-outline-tool";
   function outlineEditorRoute(pathname) {
     const m = pathname.match(/^\/courses\/(\d+)\/assignments\/(\d+)\/outline\/edit\/?$/);
     return m ? { courseId: Number(m[1]), assignmentId: Number(m[2]) } : null;
   }
-  let mounted$1 = null;
+  let mounted$2 = null;
   function updateOutlineTool(options2 = {}) {
     var _a;
     const route2 = outlineEditorRoute(window.location.pathname);
-    if (mounted$1 && mounted$1.path !== window.location.pathname) {
-      mounted$1.root.unmount();
-      mounted$1.host.remove();
-      mounted$1 = null;
+    if (mounted$2 && mounted$2.path !== window.location.pathname) {
+      mounted$2.root.unmount();
+      mounted$2.host.remove();
+      mounted$2 = null;
     }
-    if (!route2 || mounted$1 || !document.body) {
+    if (!route2 || mounted$2 || !document.body) {
       return;
     }
     const csrfToken = (_a = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : _a.content;
@@ -25534,10 +38381,10 @@ How the dialog turns it into the outline, to judge whether it is right:
       return;
     }
     const host = document.createElement("div");
-    host.id = HOST_ID$1;
+    host.id = HOST_ID$2;
     document.body.appendChild(host);
     const shadow = host.attachShadow({ mode: "open" });
-    styleShadowRoot(shadow, rubricCss + css$1);
+    styleShadowRoot(shadow, rubricCss + css$2);
     const container = document.createElement("div");
     shadow.appendChild(container);
     const client2 = new OutlineClient({
@@ -25549,9 +38396,9 @@ How the dialog turns it into the outline, to judge whether it is right:
     });
     const root = clientExports.createRoot(container);
     root.render(/* @__PURE__ */ React.createElement(OutlineTool, { client: client2 }));
-    mounted$1 = { root, host, path: window.location.pathname };
+    mounted$2 = { root, host, path: window.location.pathname };
   }
-  const css = `/* The "Blinded PDF" dialog: its text and controls at the top, and the preview below, scrolling by
+  const css$1 = `/* The "Blinded PDF" dialog: its text and controls at the top, and the preview below, scrolling by
    itself. */
 
 dialog.blind-tool main {
@@ -26160,6 +39007,23 @@ ${xref}
       }
       return [...pages2].sort((a, b) => a.number - b.number);
     }
+    /**
+     * The grading of submission `id` on every question: its submission viewer's data
+     * (`…/submissions/:id.json?content=react`), of which only the grading is read (it also has the
+     * students' names). Gradescope may answer an error with status 200, as `errors`.
+     */
+    async viewer(id, signal) {
+      const url = `${this.options.origin}${this.options.submissionPath}/${id}.json?content=react`;
+      const res = await this.fetch(url, { credentials: "include", headers: { Accept: "application/json, text/javascript, */*; q=0.01", "X-Requested-With": "XMLHttpRequest" } }, signal);
+      if (!res.ok) {
+        throw new HttpError("GET", url, res.status, res.statusText);
+      }
+      const data = await abortable(res.json(), signal);
+      if (data == null ? void 0 : data.errors) {
+        throw new Error(`Gradescope answered: ${typeof data.errors === "string" ? data.errors : JSON.stringify(data.errors)}`);
+      }
+      return data;
+    }
     /** A page image's bytes. */
     async image(url, signal) {
       const res = await this.fetch(url, {}, signal);
@@ -26212,11 +39076,11 @@ ${xref}
   function newOrderSecret() {
     return [...crypto.getRandomValues(new Uint32Array(4))].map((n) => n.toString(16).padStart(8, "0")).join("");
   }
-  function hash53(text) {
+  function hash53(text2) {
     let h1 = 3735928559;
     let h2 = 1103547991;
-    for (let k = 0; k < text.length; k++) {
-      const c = text.charCodeAt(k);
+    for (let k = 0; k < text2.length; k++) {
+      const c = text2.charCodeAt(k);
       h1 = Math.imul(h1 ^ c, 2654435761);
       h2 = Math.imul(h2 ^ c, 1597334677);
     }
@@ -26224,12 +39088,36 @@ ${xref}
     h2 = Math.imul(h2 ^ h2 >>> 16, 2246822507) ^ Math.imul(h1 ^ h1 >>> 13, 3266489909);
     return 4294967296 * (2097151 & h2) + (h1 >>> 0);
   }
+  const orderKey = (assignmentId) => `canvas-quiz-stats.blind.order.${assignmentId}`;
+  function savedOrderSecret(assignmentId) {
+    try {
+      const saved = localStorage.getItem(orderKey(assignmentId));
+      return saved && /^[0-9a-f]{32}$/.test(saved) ? saved : null;
+    } catch {
+      return null;
+    }
+  }
+  const madeOrderKey = (assignmentId) => `canvas-quiz-stats.blind.made-order.${assignmentId}`;
+  function keepMadeOrder(assignmentId, order) {
+    try {
+      localStorage.setItem(madeOrderKey(assignmentId), JSON.stringify(order));
+    } catch {
+    }
+  }
+  function madeOrder(assignmentId) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(madeOrderKey(assignmentId)) ?? "null");
+      return Array.isArray(saved) && saved.length && saved.every((id) => Number.isInteger(id)) ? saved : null;
+    } catch {
+      return null;
+    }
+  }
   function blindOrder(ids, secret) {
     const keyed = ids.map((id) => ({ id, key: hash53(`${secret}:${id}`) }));
     return keyed.sort((a, b) => a.key - b.key || a.id - b.id).map((k) => k.id);
   }
-  function parseRange(text, n) {
-    const parts = text.replace(/\s*([-\u2013\u2014])\s*/g, "$1").split(/[,;\s]+/).filter(Boolean);
+  function parseRange(text2, n) {
+    const parts = text2.replace(/\s*([-\u2013\u2014])\s*/g, "$1").split(/[,;\s]+/).filter(Boolean);
     if (!parts.length) {
       return { numbers: Array.from({ length: n }, (_, k) => k + 1) };
     }
@@ -26403,7 +39291,7 @@ ${xref}
     return parts;
   }
   const PAGE_OVERHEAD = 400;
-  async function blindedPdf(client2, submissions, regions, { signal, onProgress, grow = GROW_INCHES, attach, store, retryDelays, limits = PART_LIMITS, concurrency = 10, recompose } = {}) {
+  async function blindedPdf(client2, submissions, regions, { signal, onProgress, grow = GROW_INCHES, attach, store: store2, retryDelays, limits = PART_LIMITS, concurrency = 10, recompose } = {}) {
     const regionsOf = typeof regions === "function" ? regions : () => regions;
     const lacking = [];
     let drawing = Promise.resolve();
@@ -26436,8 +39324,8 @@ ${xref}
           places.set(s.submission, placed);
         }
         const signature = blindingSignature(own, grow, gsPages, recompose == null ? void 0 : recompose.signature);
-        if (store && !storeProblem) {
-          pages2 = await store.get(s.submission, signature).catch((e) => (problem(e), null));
+        if (store2 && !storeProblem) {
+          pages2 = await store2.get(s.submission, signature).catch((e) => (problem(e), null));
         }
         if (pages2) {
           reused++;
@@ -26454,8 +39342,8 @@ ${xref}
             height: p.height
           }));
           pages2 = fresh;
-          if (store && !storeProblem) {
-            pages2 = await store.put(s.submission, signature, fresh).catch((e) => (problem(e), fresh));
+          if (store2 && !storeProblem) {
+            pages2 = await store2.put(s.submission, signature, fresh).catch((e) => (problem(e), fresh));
           }
         }
       } catch (e) {
@@ -26478,7 +39366,8 @@ ${xref}
     const skipped = submissions.filter((_, k) => !results[k]);
     const sizes = made.map((m) => m.pages.reduce((n, p) => n + p.jpeg.size + PAGE_OVERHEAD, 0));
     const groups = partition(sizes, limits);
-    const parts = groups.map((indexes, g) => {
+    const parts = [];
+    for (const [g, indexes] of groups.entries()) {
       const pdf = new PdfWriter();
       const contents = [];
       for (const { entry, pages: pages2 } of indexes.map((k) => made[k])) {
@@ -26492,11 +39381,12 @@ ${xref}
         const placed = places.get(entry.submission);
         contents.push({ blinded: entry.blinded, first_page: first + 1, pages: pdf.pageCount - first, ...placed && pdf.pageCount > first ? { places: placed } : {} });
       }
-      for (const file of (attach == null ? void 0 : attach(contents, { number: g + 1, of: groups.length })) ?? []) {
+      for (const file of await (attach == null ? void 0 : attach(contents, { number: g + 1, of: groups.length })) ?? []) {
         pdf.attach(file);
       }
-      return { pdf: pdf.finish(), key: indexes.map((k) => made[k].entry), pages: pdf.pageCount };
-    });
+      signal == null ? void 0 : signal.throwIfAborted();
+      parts.push({ pdf: pdf.finish(), key: indexes.map((k) => made[k].entry), pages: pdf.pageCount });
+    }
     lacking.sort((a, b) => a.entry.blinded - b.entry.blinded);
     return { parts, skipped, reused, storeProblem, lacking };
   }
@@ -26540,22 +39430,22 @@ ${xref}
     };
   }
   function portableRubric(file) {
-    const { assignment: _, about: __, format, version, ...rest } = file;
-    return { format, version, about: RUBRIC_ABOUT, ...rest };
+    const { assignment: _, about: __, format, version: version2, ...rest } = file;
+    return { format, version: version2, about: RUBRIC_ABOUT, ...rest };
   }
   function downloadName(title, assignmentId, suffix) {
     const safe = (title ?? "").replace(/[\\/]/g, "-").replace(/[:*?"<>|\u0000-\u001f]/g, " ").replace(/\s+/g, " ").replace(/^[\s.-]+|[\s.-]+$/g, "").slice(0, 150);
     return `${safe || `assignment-${assignmentId}`} - ${suffix}`;
   }
-  const message$1 = (e) => e instanceof Error ? e.message : String(e);
+  const message$3 = (e) => e instanceof Error ? e.message : String(e);
   async function readMetadata(options2) {
     const [outline, rubric] = await Promise.allSettled([new OutlineClient(options2).load(), new GradescopeClient(options2).load().then((a) => a.toRubricFile())]);
     return {
       outline: outline.status === "fulfilled" ? outline.value : null,
       rubric: rubric.status === "fulfilled" ? portableRubric(rubric.value) : null,
       problems: [
-        ...outline.status === "rejected" ? [`The outline could not be read, so it is not attached: ${message$1(outline.reason)}`] : [],
-        ...rubric.status === "rejected" ? [`The rubric could not be read, so it is not attached: ${message$1(rubric.reason)}`] : []
+        ...outline.status === "rejected" ? [`The outline could not be read, so it is not attached: ${message$3(outline.reason)}`] : [],
+        ...rubric.status === "rejected" ? [`The rubric could not be read, so it is not attached: ${message$3(rubric.reason)}`] : []
       ]
     };
   }
@@ -26595,7 +39485,7 @@ ${xref}
         if (source.width <= 0 || source.height <= 0) {
           continue;
         }
-        pieces.push({ question: q.number, page: page.number, source, y });
+        pieces.push({ question: q.number, page: page.number, source, region: regionBox(r, page.width, page.height, 0), y });
         y += LABEL_HEIGHT + source.height;
         width = Math.max(width, source.width);
       }
@@ -26684,203 +39574,202 @@ ${xref}
     };
   }
   function compositePlaces(c) {
-    const percent = (n, of) => Math.round(n / of * 1e4) / 100;
-    return c.pieces.map((p) => ({
-      question: p.question,
-      x1: 0,
-      x2: percent(p.source.width, c.width),
-      y1: percent(p.y + LABEL_HEIGHT, c.height),
-      y2: percent(p.y + LABEL_HEIGHT + p.source.height, c.height)
-    }));
+    const percent2 = (n, of) => Math.round(n / of * 1e4) / 100;
+    return c.pieces.map((p) => {
+      const left = p.region.x - p.source.x;
+      const top = p.y + LABEL_HEIGHT + p.region.y - p.source.y;
+      return {
+        question: p.question,
+        x1: percent2(left, c.width),
+        x2: percent2(left + p.region.width, c.width),
+        y1: percent2(top, c.height),
+        y2: percent2(top + p.region.height, c.height),
+        source: { page: p.page, ...p.region },
+        shown: p.source
+      };
+    });
   }
   const GRADING_ATTACHMENT_NAME = "gradescope-grading.json";
   const GRADING_FORMAT = "gradescope-grading";
-  const GRADING_FORMAT_VERSION = 1;
-  async function unzip(bytes) {
-    const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-    let end = bytes.length - 22;
-    while (end >= 0 && view.getUint32(end, true) !== 101010256) {
-      end--;
-    }
-    if (end < 0) {
-      throw new Error("Gradescope's export is not a zip file.");
-    }
-    const files = /* @__PURE__ */ new Map();
-    let p = view.getUint32(end + 16, true);
-    for (let n = view.getUint16(end + 10, true); n > 0; n--) {
-      if (view.getUint32(p, true) !== 33639248) {
-        throw new Error("Gradescope's export is not a zip file the tool can read.");
-      }
-      const method = view.getUint16(p + 10, true);
-      const size2 = view.getUint32(p + 20, true);
-      const nameLength = view.getUint16(p + 28, true);
-      const local = view.getUint32(p + 42, true);
-      const name = new TextDecoder().decode(bytes.subarray(p + 46, p + 46 + nameLength));
-      p += 46 + nameLength + view.getUint16(p + 30, true) + view.getUint16(p + 32, true);
-      if (name.endsWith("/")) {
-        continue;
-      }
-      const at = local + 30 + view.getUint16(local + 26, true) + view.getUint16(local + 28, true);
-      const data = bytes.subarray(at, at + size2);
-      if (method === 0) {
-        files.set(name, data);
-      } else if (method === 8) {
-        const stream = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-        files.set(name, new Uint8Array(await new Response(stream).arrayBuffer()));
-      } else {
-        throw new Error(`Gradescope's export has a file (${name}) the tool can't read (compression ${method}).`);
-      }
-    }
-    return files;
-  }
-  function parseCsv(text) {
-    const rows = [];
-    let row = [];
-    let field = "";
-    let quoted = false;
-    const s = text.replace(/^﻿/, "");
-    for (let i = 0; i < s.length; i++) {
-      const ch = s[i];
-      if (quoted) {
-        if (ch !== '"') {
-          field += ch;
-        } else if (s[i + 1] === '"') {
-          field += '"';
-          i++;
-        } else {
-          quoted = false;
-        }
-      } else if (ch === '"') {
-        quoted = true;
-      } else if (ch === ",") {
-        row.push(field);
-        field = "";
-      } else if (ch === "\n" || ch === "\r") {
-        if (ch === "\r" && s[i + 1] === "\n") {
-          i++;
-        }
-        row.push(field);
-        rows.push(row);
-        row = [];
-        field = "";
-      } else {
-        field += ch;
-      }
-    }
-    if (field || row.length) {
-      row.push(field);
-      rows.push(row);
-    }
-    return rows;
-  }
-  const number = (text) => text === void 0 || text.trim() === "" || isNaN(Number(text)) ? null : Number(text);
-  const same = (a, b) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
-  function buildGrading(assignment, csvs, answerGroups) {
-    const problems = [];
-    const grades = /* @__PURE__ */ new Map();
-    const questions = [];
-    const byNumber = /* @__PURE__ */ new Map();
-    for (const [name, text] of csvs) {
-      const file = name.split("/").pop() ?? name;
-      const m = /^(\d+(?:\.\d+)*)(?:_.*)?\.csv$/i.exec(file);
-      if (m) {
-        byNumber.set(m[1], text);
-      }
-    }
-    for (const q of assignment.leafQuestions) {
-      const numberOf = String(q.full_index);
-      const flat = assignment.entries(q.id).flatMap((e) => e.kind === "item" ? [e.item] : e.items);
-      const groups = answerGroups.get(q.id);
-      const memberOf = new Map(((groups == null ? void 0 : groups.submissions) ?? []).map((s) => [s.id, s.confirmed_group_id ?? null]));
-      questions.push({
-        number: numberOf,
+  const GRADING_FORMAT_VERSION = 2;
+  const numberOrNull = (text2) => text2 == null || text2.trim() === "" || isNaN(Number(text2)) ? null : Number(text2);
+  const tidy = (n) => Math.round(n * 1e6) / 1e6;
+  function gradingQuestions(assignment, answerGroups, only = null) {
+    return assignment.leafQuestions.filter((q) => !only || only.includes(String(q.full_index))).map((q) => {
+      var _a;
+      const entries = assignment.entries(q.id);
+      return {
+        number: String(q.full_index),
         id: q.id,
         title: q.title ?? "",
         weight: parseFloat(q.weight),
         scoring: q.scoring_type,
-        rubric_items: flat.map((i) => ({ id: i.id, description: i.description, points: weightToPoints(i.weight, q.scoring_type), group_id: i.group_id })),
-        rubric_item_groups: assignment.entries(q.id).flatMap((e) => e.kind === "group" ? [{ id: e.group.id, description: e.group.description, mutually_exclusive: e.group.mutually_exclusive }] : []),
-        answer_groups: ((groups == null ? void 0 : groups.groups) ?? []).filter((g) => !g.hidden).map((g) => ({ id: g.id, title: g.title ?? null, internal_title: g.internal_title ?? null }))
-      });
-      const text = byNumber.get(numberOf);
-      if (text === void 0) {
-        problems.push(`Question ${numberOf} is not in Gradescope's export, so its grading is left out.`);
-        continue;
-      }
-      const [header = [], ...rows] = parseCsv(text);
-      const col = (name) => header.findIndex((h) => same(h, name));
-      const [submissionCol, questionSubmissionCol, scoreCol, adjustmentCol, commentsCol, tagsCol] = ["Assignment Submission ID", "Question Submission ID", "Score", "Adjustment", "Comments", "Tags"].map(col);
-      if (submissionCol < 0 || questionSubmissionCol < 0 || adjustmentCol < 0) {
-        problems.push(`Question ${numberOf}'s file in Gradescope's export doesn't have the columns the tool reads, so its grading is left out.`);
-        continue;
-      }
-      const first = (col("Submission Time") >= 0 ? col("Submission Time") : scoreCol) + 1;
-      const used = /* @__PURE__ */ new Set();
-      const items = header.slice(first, adjustmentCol).map((h, k) => {
-        const matches = (i) => !used.has(i.id) && (same(h, i.description) || same(h.slice(-i.description.length), i.description));
-        const item = flat[k] && matches(flat[k]) ? flat[k] : flat.find(matches);
-        if (!item) {
-          problems.push(`Question ${numberOf}: the rubric item "${h}" in Gradescope's export matches none of its rubric items, so whether it was applied is left out.`);
-          return null;
-        }
-        used.add(item.id);
-        return item.id;
-      });
-      for (const row of rows) {
-        const submission = number(row[submissionCol]);
-        const questionSubmission = number(row[questionSubmissionCol]);
-        if (submission === null || questionSubmission === null) {
-          continue;
-        }
-        const grade = {
-          number: numberOf,
-          question_submission_id: questionSubmission,
-          score: number(row[scoreCol]),
-          applied_rubric_items: items.flatMap((id, k) => id !== null && /^true$/i.test(row[first + k] ?? "") ? [id] : []),
-          adjustment: number(row[adjustmentCol]),
-          comments: commentsCol >= 0 ? row[commentsCol] ?? "" : "",
-          tags: tagsCol >= 0 ? row[tagsCol] ?? "" : "",
-          answer_group: memberOf.get(questionSubmission) ?? null
-        };
-        grades.set(submission, [...grades.get(submission) ?? [], grade]);
+        floor: q.floor !== false,
+        ceiling: q.ceiling !== false,
+        rubric_items: entries.flatMap((e) => e.kind === "item" ? [e.item] : e.items).map((i) => ({ id: i.id, description: i.description, points: weightToPoints(i.weight, q.scoring_type), group_id: i.group_id })),
+        rubric_item_groups: entries.flatMap((e) => e.kind === "group" ? [{ id: e.group.id, description: e.group.description, mutually_exclusive: !!e.group.mutually_exclusive }] : []),
+        answer_groups: (((_a = answerGroups.get(q.id)) == null ? void 0 : _a.groups) ?? []).filter((g) => !g.hidden).map((g) => ({ id: g.id, title: g.title ?? null, internal_title: g.internal_title ?? null }))
+      };
+    });
+  }
+  function workedOutScore(q, applied, adjustment) {
+    const points = new Map(q.rubric_items.map((i) => [i.id, i.points]));
+    let total = (q.scoring === "negative" ? q.weight : 0) + applied.reduce((s, id) => s + (points.get(id) ?? 0), 0) + (adjustment ?? 0);
+    if (q.floor !== false) {
+      total = Math.max(0, total);
+    }
+    if (q.ceiling !== false) {
+      total = Math.min(q.weight, total);
+    }
+    return tidy(total);
+  }
+  function submissionGrades(viewer, questions, answerGroups) {
+    const applied = /* @__PURE__ */ new Map();
+    for (const i of viewer.rubric_items ?? []) {
+      if (i.present) {
+        applied.set(i.question_id, [...applied.get(i.question_id) ?? [], i.id]);
       }
     }
+    const answers = new Map((viewer.question_submissions ?? []).map((s) => [s.question_id, s]));
+    return questions.flatMap((q) => {
+      var _a, _b, _c;
+      const s = answers.get(q.id);
+      if (!s) {
+        return [];
+      }
+      const items = q.rubric_items.map((i) => i.id).filter((id) => {
+        var _a2;
+        return (_a2 = applied.get(q.id)) == null ? void 0 : _a2.includes(id);
+      });
+      const evaluation = (_a = s.evaluations) == null ? void 0 : _a[s.evaluations.length - 1];
+      const adjustment = numberOrNull(evaluation == null ? void 0 : evaluation.points);
+      const given = numberOrNull(s.score);
+      const member = (_c = (_b = answerGroups.get(q.id)) == null ? void 0 : _b.submissions) == null ? void 0 : _c.find((m) => m.id === s.id);
+      const graded = items.length > 0 || (member == null ? void 0 : member.graded) === true;
+      const confirmed = (member == null ? void 0 : member.confirmed_group_id) ?? null;
+      const group = confirmed !== null && confirmed > 0 ? confirmed : null;
+      const suggested = (member == null ? void 0 : member.unconfirmed_group_id) ?? null;
+      return [
+        {
+          number: q.number,
+          question_submission_id: s.id,
+          graded,
+          // Gradescope's own score whenever it gives one; else worked out, if graded.
+          score: given ?? (graded ? workedOutScore(q, items, adjustment) : null),
+          applied_rubric_items: items,
+          adjustment,
+          comments: (evaluation == null ? void 0 : evaluation.comments) ?? "",
+          answer_group: group,
+          suggested_answer_group: suggested !== null && suggested > 0 ? { id: suggested, confidence: (member == null ? void 0 : member.unconfirmed_group_confidence) == null ? null : Number(member.unconfirmed_group_confidence), confident: (member == null ? void 0 : member.unconfirmed_group_is_confident) ?? null } : null,
+          annotations: (s.annotations ?? []).map((a) => ({
+            id: a.id,
+            type: a.geometry_type,
+            content: a.content ?? null,
+            rubric_items: (a.links ?? []).filter((l) => l.linkable_type === "RubricItem").map((l) => l.linkable_id),
+            style: a.style ?? {},
+            page: a.page_number,
+            coordinates: a.coordinates
+          }))
+        }
+      ];
+    });
+  }
+  async function readGrading(client2, options2, entries, only, signal, retryDelays) {
+    const doFetch = options2.fetch ?? pageFetch();
+    const problems = [];
+    const message2 = (e) => e instanceof Error ? e.message : String(e);
+    const assignment = await new GradescopeClient(options2).load();
+    signal == null ? void 0 : signal.throwIfAborted();
+    const leaves = assignment.leafQuestions.filter((q) => !only || only.includes(String(q.full_index)));
+    const readGroups = mapLimit(leaves, 4, async (q) => {
+      signal == null ? void 0 : signal.throwIfAborted();
+      const url = `${options2.origin}/courses/${options2.courseId}/questions/${q.id}/answer_groups.json`;
+      try {
+        const res = await doFetch(url, { credentials: "include", headers: { Accept: "application/json" }, ...options2.fetch || !isContentFetch() ? { signal } : {} });
+        if (res.ok) {
+          return await res.json();
+        }
+        if (res.status !== 404) {
+          problems.push(`Question ${q.full_index}'s answer groups could not be read, so they are left out: ${res.status} ${res.statusText}`);
+        }
+        return null;
+      } catch (e) {
+        signal == null ? void 0 : signal.throwIfAborted();
+        problems.push(`Question ${q.full_index}'s answer groups could not be read, so they are left out: ${message2(e)}`);
+        return null;
+      }
+    });
+    const readSubmissions = mapLimit(entries, 6, async (entry) => {
+      try {
+        return await retrying(() => client2.viewer(entry.submission, signal), signal, retryDelays);
+      } catch (e) {
+        signal == null ? void 0 : signal.throwIfAborted();
+        problems.push(`Submission ${entry.blinded}'s grading could not be read, so it is left out: ${message2(e)}`);
+        return null;
+      }
+    });
+    const [groups, viewers] = await Promise.all([readGroups, readSubmissions]);
+    const answerGroups = new Map(leaves.map((q, k) => [q.id, groups[k]]));
+    const questions = gradingQuestions(assignment, answerGroups, only);
+    const grades = /* @__PURE__ */ new Map();
+    const pages2 = /* @__PURE__ */ new Map();
+    entries.forEach((entry, k) => {
+      var _a;
+      const viewer = viewers[k];
+      if (viewer) {
+        grades.set(entry.submission, submissionGrades(viewer, questions, answerGroups));
+        pages2.set(entry.submission, ((_a = viewer.pdf_attachment) == null ? void 0 : _a.pages) ?? []);
+        const answered = new Set((viewer.question_submissions ?? []).map((s) => s.question_id));
+        const missing = questions.filter((q) => !answered.has(q.id)).map((q) => q.number);
+        if (missing.length) {
+          problems.push(`Submission ${entry.blinded}'s grading has no answer to question${missing.length === 1 ? "" : "s"} ${missing.join(", ")}, so ${missing.length === 1 ? "it is" : "they are"} left out.`);
+        }
+      }
+    });
     return {
       assignment: { course_id: assignment.courseId, assignment_id: assignment.assignmentId, title: assignment.title },
       questions,
       grades,
-      problems
+      pages: pages2,
+      problems: problems.sort((a, b) => a.localeCompare(b, void 0, { numeric: true }))
     };
-  }
-  async function readGrading(options2, signal) {
-    const doFetch = options2.fetch ?? pageFetch();
-    const get = async (path, accept) => {
-      const url = `${options2.origin}${path}`;
-      const res = await doFetch(url, { credentials: "include", headers: { Accept: accept }, ...options2.fetch || !isContentFetch() ? { signal } : {} });
-      if (!res.ok) {
-        throw new HttpError("GET", url, res.status, res.statusText);
-      }
-      return res;
-    };
-    const assignment = await new GradescopeClient(options2).load();
-    signal == null ? void 0 : signal.throwIfAborted();
-    const zip = ownBytes(new Uint8Array(await (await get(`/courses/${options2.courseId}/assignments/${options2.assignmentId}/export_evaluations`, "application/zip, */*")).arrayBuffer()));
-    signal == null ? void 0 : signal.throwIfAborted();
-    const csvs = new Map([...await unzip(zip)].filter(([name]) => /\.csv$/i.test(name)).map(([name, bytes]) => [name, new TextDecoder().decode(bytes)]));
-    const questions = assignment.leafQuestions;
-    const groups = await mapLimit(questions, 4, async (q) => {
-      signal == null ? void 0 : signal.throwIfAborted();
-      return await get(`/courses/${options2.courseId}/questions/${q.id}/answer_groups.json`, "application/json").then((r) => r.json()).catch(() => null);
-    });
-    return buildGrading(assignment, csvs, new Map(questions.map((q, k) => [q.id, groups[k]])));
   }
   const GRADING_ABOUT = [
     "This file is attached to a blinded PDF of the submissions to a Gradescope assignment: scans with each student's name and ID blacked out. It is the grading done on Gradescope when the PDF was made.",
     "`submissions` lists the PDF's submissions: \"Submission N\" in its bookmarks (N is `blinded`), starting on PDF page `first_page` (from 1), `pages` pages long. `submission_id` is its Gradescope assignment submission id, and each question's `question_submission_id` its Gradescope question submission id: they tie the grading to Gradescope (to unblind, for whoever can see the course there, or to send grading changed offline back), and say nothing about the student by themselves.",
-    'For each question graded by itself (`number`, as Gradescope numbers it: "3" or "2.1"), a submission has its `score` (null if not graded), the rubric items applied (`applied_rubric_items`, by id), the point `adjustment`, the grader\'s `comments`, its `tags`, and the answer group it is in (`answer_group`, by id). `where` says where the answer is in this PDF: page `pdf_page`, the rectangle from x1 to x2 across and y1 to y2 down, in percent of the page from its top left.',
-    '`questions` gives each question\'s Gradescope `id`, `weight` (its points), `scoring` ("positive": it starts at 0 and items add points; "negative": it starts at its weight and items take points off), its rubric items (`points` is the change to the score) and groups of items (at most one item of a `mutually_exclusive` group applies), and its answer groups.',
+    "For each question graded by itself (`number`, as Gradescope numbers it: \"3\" or \"2.1\"), a submission has whether it is `graded` (a rubric item is applied, or Gradescope counts it graded), its `score` (Gradescope's, or worked out as Gradescope does; null if not graded and Gradescope gives none), the rubric items applied (`applied_rubric_items`, by id), the point `adjustment` (added to the score), the grader's `comments`, the answer group it is in (`answer_group`, by id), and the group Gradescope's automatic grouping suggests for it (`suggested_answer_group`: its `id`, how sure Gradescope is from 0 to 1, `confidence`, and whether Gradescope counts that as sure, `confident`; Gradescope boxes the unsure ones in red), if any. `where` says where the answer is in this PDF: page `pdf_page`, the rectangle from x1 to x2 across and y1 to y2 down, in percent of the page from its top left; this is the answer's region in Gradescope's outline (a page of questions shows a little around it), one rectangle per region, in the outline's order.",
+    '`annotations` are what the grader put on the answer\'s pages: `type` "text" (a comment: `content` is its text, or it is linked to `rubric_items` whose descriptions are its text), "box" (a rectangle), "line" (a pen stroke, its points in order), or "stamp" (`content` is the stamp, an emoji). `page` and `coordinates` are where it is on the submission\'s scan, as Gradescope has it (page from 1; points in pixels at 300 to the inch, x from the page\'s left and y from its bottom); `where` is where it is in this PDF (page `pdf_page`, its points in percent of the page from its top left, like the answers\' rectangles), or null if that part of the scan isn\'t in it. An annotation may lie outside the scan, in its margin.',
+    '`questions` gives each question\'s Gradescope `id`, `weight` (its points), `scoring` ("positive": it starts at 0 and items add points; "negative": it starts at its weight and items take points off; either way kept at or above 0 if `floor`, and at or below the weight if `ceiling`), its rubric items (`points` is the change to the score) and groups of items (at most one item of a `mutually_exclusive` group applies), and its answer groups.',
     "If the submissions were too many for one PDF, they are in several (part1, part2, ...): `part` says which this is (`number`) of how many (`of`), and `submissions` lists only this PDF's."
   ].join(" ");
+  const percent = (n, of) => Math.round(n / of * 1e4) / 100;
+  function annotationPlace(a, n, c, sizes) {
+    const size2 = sizes == null ? void 0 : sizes.find((p) => p.number === a.page);
+    if (!size2 || !a.coordinates.length) {
+      return null;
+    }
+    const points = a.coordinates.map(([x, y]) => [x, size2.height - y]);
+    const round2 = (v) => Math.round(v * 100) / 100;
+    if (c.places) {
+      const [x0, y0] = points[0];
+      const piece = c.places.find((p) => {
+        const shown = p.shown ?? p.source;
+        return p.question === n && p.source && shown && p.source.page === a.page && x0 >= shown.x && x0 <= shown.x + shown.width && y0 >= shown.y && y0 <= shown.y + shown.height;
+      });
+      if (!(piece == null ? void 0 : piece.source)) {
+        return null;
+      }
+      const s = piece.source;
+      return {
+        pdf_page: c.first_page,
+        points: points.map(([x, y]) => [round2(piece.x1 + (x - s.x) / s.width * (piece.x2 - piece.x1)), round2(piece.y1 + (y - s.y) / s.height * (piece.y2 - piece.y1))])
+      };
+    }
+    if (a.page > c.pages) {
+      return null;
+    }
+    return { pdf_page: c.first_page + a.page - 1, points: points.map(([x, y]) => [percent(x, size2.width), percent(y, size2.height)]) };
+  }
   function gradingFile(grading, contents, key, { part, only, regions } = {}) {
     const keep = (n) => !only || only.includes(n);
     const submissionOf = new Map(key.map((k) => [k.blinded, k.submission]));
@@ -26896,13 +39785,18 @@ ${xref}
           return [];
         }
         const where = (n) => c.places ? c.places.filter((p) => p.question === n).map(({ x1, x2, y1, y2 }) => ({ pdf_page: c.first_page, x1, x2, y1, y2 })) : ((regions == null ? void 0 : regions.get(n)) ?? []).filter((r) => r.page_number <= c.pages).map((r) => ({ pdf_page: c.first_page + r.page_number - 1, x1: r.x1, x2: r.x2, y1: r.y1, y2: r.y2 }));
+        const sizes = grading.pages.get(id);
         return [
           {
             blinded: c.blinded,
             submission_id: id,
             first_page: c.first_page,
             pages: c.pages,
-            questions: (grading.grades.get(id) ?? []).filter((g) => keep(g.number)).map((g) => ({ ...g, where: where(g.number) }))
+            questions: (grading.grades.get(id) ?? []).filter((g) => keep(g.number)).map((g) => ({
+              ...g,
+              where: where(g.number),
+              annotations: g.annotations.map((a) => ({ ...a, where: annotationPlace(a, g.number, c, sizes) }))
+            }))
           }
         ];
       }),
@@ -26914,7 +39808,7 @@ ${xref}
       name: GRADING_ATTACHMENT_NAME,
       data: JSON.stringify(file, null, 2) + "\n",
       type: "application/json",
-      description: "The grading done on Gradescope: each submission's scores, rubric items, adjustments, comments, and answer groups, with Gradescope's ids and where each answer is in the PDF"
+      description: "The grading done on Gradescope: each submission's scores, rubric items, adjustments, comments, annotations, and answer groups, with Gradescope's ids and where each answer and annotation is in the PDF"
     };
   }
   const DB_NAME = "canvas-quiz-stats-blind";
@@ -26995,17 +39889,16 @@ ${xref}
       await finished(tx);
     }
   }
-  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const plural$1 = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   const BIG_PDF = 1e9;
   const megabytes = (bytes) => `${(bytes / 1e6).toFixed(bytes < 1e7 ? 1 : 0)} MB`;
   const inches = (n) => `${n.toFixed(2)}in`;
-  const message = (e) => e instanceof Error ? e.message : String(e);
+  const message$2 = (e) => e instanceof Error ? e.message : String(e);
   const GROW_MIN = 0;
   const GROW_MAX = 1.5;
   const GROW_STEP = 0.05;
   const GROW_KEY = "canvas-quiz-stats.blind.grow";
   const QUESTION_GROW_KEY = "canvas-quiz-stats.blind.question-grow";
-  const orderKey = (assignmentId) => `canvas-quiz-stats.blind.order.${assignmentId}`;
   function savedGrow(key, otherwise) {
     try {
       const saved = localStorage.getItem(key);
@@ -27024,11 +39917,11 @@ ${xref}
     }
   }
   function orderSecret(assignmentId) {
+    const saved = savedOrderSecret(assignmentId);
+    if (saved) {
+      return { secret: saved, kept: true };
+    }
     try {
-      const saved = localStorage.getItem(orderKey(assignmentId));
-      if (saved && /^[0-9a-f]{32}$/.test(saved)) {
-        return { secret: saved, kept: true };
-      }
       const secret = newOrderSecret();
       localStorage.setItem(orderKey(assignmentId), secret);
       return { secret, kept: true };
@@ -27148,7 +40041,7 @@ ${xref}
           setPicked((p) => p.length || !first ? p : [first.number]);
         },
         (e) => live && setOutline({
-          error: `The outline could not be read, so there are no questions to choose from: ${message(e)}`
+          error: `The outline could not be read, so there are no questions to choose from: ${message$2(e)}`
         })
       );
       return () => {
@@ -27188,15 +40081,15 @@ ${xref}
       saveGrow(QUESTION_GROW_KEY, inches2);
       changed();
     }
-    function changeRange(text) {
-      setRangeText(text);
+    function changeRange(text2) {
+      setRangeText(text2);
       changed();
     }
     function cancel() {
       var _a;
       (_a = abort.current) == null ? void 0 : _a.abort();
     }
-    function close() {
+    function close2() {
       cancel();
       setOpen(false);
       made.current.clear();
@@ -27235,26 +40128,24 @@ ${xref}
       try {
         const fresh = await readMetadata(gradescopeAssignment);
         controller.signal.throwIfAborted();
-        let grading = null;
         const problems = [...fresh.problems];
-        if (embedGrading) {
-          setPhase({
-            kind: "building",
-            step: "Reading the grading…",
-            ...progress
-          });
-          grading = await readGrading(
-            gradescopeAssignment,
-            controller.signal
-          ).catch((e) => {
-            controller.signal.throwIfAborted();
+        const gradingRead = embedGrading ? readGrading(
+          client2,
+          gradescopeAssignment,
+          entries,
+          (questions == null ? void 0 : questions.map((q) => q.number)) ?? null,
+          controller.signal
+        ).catch((e) => {
+          if (!controller.signal.aborted) {
             problems.push(
-              `The grading could not be read, so it is not attached: ${message(e)}`
+              `The grading could not be read, so it is not attached: ${message$2(e)}`
             );
-            return null;
-          });
-          problems.push(...(grading == null ? void 0 : grading.problems) ?? []);
-        }
+          }
+          return null;
+        }) : Promise.resolve(null);
+        let gradingDone = false;
+        void gradingRead.then(() => gradingDone = true);
+        let latest = { kind: "building", step: null, ...progress };
         const questionRegions = new Map(
           fresh.outline ? gradedQuestions(fresh.outline.outline).map((q) => [
             q.number,
@@ -27268,23 +40159,30 @@ ${xref}
           store: pageStore,
           recompose: questions ? questionRecomposer(questions, questionGrow) : void 0,
           // Not the outline with questions: its pages aren't the PDF's.
-          attach: (contents, part) => [
-            ...metadataAttachments(
-              questions ? { ...fresh, outline: null } : fresh,
-              contents,
-              part
-            ),
-            ...grading ? [
-              gradingAttachment(
-                gradingFile(grading, contents, entries, {
-                  part,
-                  only: questions == null ? void 0 : questions.map((q) => q.number),
-                  regions: questionRegions
-                })
-              )
-            ] : []
-          ],
-          onProgress: (submissions, pages2, reused) => setPhase({
+          attach: async (contents, part) => {
+            if (!gradingDone) {
+              setPhase({ ...latest, step: "Reading the grading…" });
+            }
+            const grading2 = await gradingRead;
+            setPhase(latest);
+            return [
+              ...metadataAttachments(
+                questions ? { ...fresh, outline: null } : fresh,
+                contents,
+                part
+              ),
+              ...grading2 ? [
+                gradingAttachment(
+                  gradingFile(grading2, contents, entries, {
+                    part,
+                    only: questions == null ? void 0 : questions.map((q) => q.number),
+                    regions: questionRegions
+                  })
+                )
+              ] : []
+            ];
+          },
+          onProgress: (submissions, pages2, reused) => setPhase(latest = {
             kind: "building",
             step: null,
             total: entries.length,
@@ -27294,6 +40192,9 @@ ${xref}
           })
         });
         controller.signal.throwIfAborted();
+        const grading = await gradingRead;
+        problems.push(...(grading == null ? void 0 : grading.problems) ?? []);
+        const gradingIncomplete = embedGrading && (!grading || grading.problems.length > 0);
         const skipped = result.skipped.length;
         if (!result.parts.length) {
           setPhase({ kind: "start" });
@@ -27313,17 +40214,19 @@ ${xref}
           filenames: names,
           problems
         };
-        if (!skipped) {
+        if (!skipped && !gradingIncomplete) {
           made.current.set(madeFrom, done2);
         }
+        keepMadeOrder(page.assignmentId, key.map((k) => k.submission));
         setPhase(done2);
         save(done2);
       } catch (err) {
         setPhase({ kind: "start" });
         setError(
-          controller.signal.aborted ? "Cancelled: no PDF was saved. The submissions done so far are kept until this dialog is closed, so the next download goes on from there." : `${message(err)} The submissions done so far are kept until this dialog is closed, so downloading again goes on from there.`
+          controller.signal.aborted ? "Cancelled: no PDF was saved. The submissions done so far are kept until this dialog is closed, so the next download goes on from there." : `${message$2(err)} The submissions done so far are kept until this dialog is closed, so downloading again goes on from there.`
         );
       } finally {
+        controller.abort();
         finish();
       }
     }
@@ -27343,7 +40246,7 @@ ${xref}
       {
         ref: dialog,
         className: "tool blind-tool",
-        onClose: close,
+        onClose: close2,
         onCancel: (e) => busy && e.preventDefault()
       },
       /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "Blinded PDF"), /* @__PURE__ */ React.createElement(
@@ -27353,7 +40256,7 @@ ${xref}
           className: "icon-button close",
           title: "Close",
           "aria-label": "Close",
-          onClick: close,
+          onClick: close2,
           disabled: busy
         },
         "×"
@@ -27389,7 +40292,7 @@ ${xref}
             }
           }
         ), " ", "Download individual questions")
-      ), /* @__PURE__ */ React.createElement("p", null, "Download blinded versions of the assessment. Make sure the black box covers all identifying information. Pages with the black box are redrawn, so that information behind it cannot be recovered; the other pages are Gradescope's images, without their metadata.")), mode === "questions" && /* @__PURE__ */ React.createElement("fieldset", { className: "blind-questions" }, /* @__PURE__ */ React.createElement("legend", null, "Questions", " ", /* @__PURE__ */ React.createElement("span", { className: "hint" }, pickedQuestions.length ? `${plural(pickedQuestions.length, "question")}, each submission's on one page` : "Choose one or more")), outlineQuestions ? /* @__PURE__ */ React.createElement("div", { className: "blind-question-list" }, outlineQuestions.map((q) => /* @__PURE__ */ React.createElement(
+      ), /* @__PURE__ */ React.createElement("p", null, "Download blinded versions of the assessment. Make sure the black box covers all identifying information. Pages with the black box are redrawn, so that information behind it cannot be recovered; the other pages are Gradescope's images, without their metadata.")), mode === "questions" && /* @__PURE__ */ React.createElement("fieldset", { className: "blind-questions" }, /* @__PURE__ */ React.createElement("legend", null, "Questions", " ", /* @__PURE__ */ React.createElement("span", { className: "hint" }, pickedQuestions.length ? `${plural$1(pickedQuestions.length, "question")}, each submission's on one page` : "Choose one or more")), outlineQuestions ? /* @__PURE__ */ React.createElement("div", { className: "blind-question-list" }, outlineQuestions.map((q) => /* @__PURE__ */ React.createElement(
         "label",
         {
           key: q.number,
@@ -27425,7 +40328,7 @@ ${xref}
         "label",
         {
           className: "row tight blind-grading",
-          title: "Attach each submission's scores, rubric items, adjustments, comments, and answer groups from Gradescope, as gradescope-grading.json"
+          title: "Attach each submission's scores, rubric items, adjustments, comments, annotations, and answer groups from Gradescope, as gradescope-grading.json"
         },
         /* @__PURE__ */ React.createElement(
           "input",
@@ -27471,7 +40374,7 @@ ${xref}
           id: rangeHelp,
           className: "error" in range ? "blind-range-error" : "hint"
         },
-        "error" in range ? range.error : `${chosen.length === ids.length ? "All" : `${chosen.length} of`} ${plural(ids.length, "submission")}; e.g. 1-5, 8, 11-13`
+        "error" in range ? range.error : `${chosen.length === ids.length ? "All" : `${chosen.length} of`} ${plural$1(ids.length, "submission")}; e.g. 1-5, 8, 11-13`
       )), regions.length > 0 && /* @__PURE__ */ React.createElement(
         GrowSlider,
         {
@@ -27488,7 +40391,7 @@ ${xref}
           max: phase.total,
           "aria-label": "Submissions put in the PDF"
         }
-      ), /* @__PURE__ */ React.createElement("span", { className: "hint" }, phase.step ?? `${phase.submissions} of ${plural(phase.total, "submission")} (${plural(phase.pages, "page")})${phase.reused ? `; ${phase.reused} kept from before` : ""}`))), /* @__PURE__ */ React.createElement("div", { className: "blind-messages", "aria-live": "polite" }, regions.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "This assignment has no name or student ID region (as when students upload their own work), so nothing is blacked out: check the preview for names before sharing the PDF."), error && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, error), mode === "questions" && outline && "error" in outline && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, outline.error), phase.kind === "done" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "banner ok" }, /* @__PURE__ */ React.createElement("p", null, "Saved", " ", phase.result.parts.length > 1 && `in ${phase.result.parts.length} parts, as one PDF would be over ${megabytes(PART_LIMITS.hard)}`, phase.result.reused > 0 && `${phase.result.parts.length > 1 ? "; " : ""}${phase.result.reused} ${phase.result.reused === 1 ? "submission was" : "submissions were"} kept from an earlier download`, (phase.result.parts.length > 1 || phase.result.reused > 0) && ":"), /* @__PURE__ */ React.createElement("ul", { className: "blind-parts" }, phase.result.parts.map((part, k) => /* @__PURE__ */ React.createElement("li", { key: k }, phase.filenames[k], ": submissions", " ", formatRange(part.key.map((e) => e.blinded)), ", ", plural(part.pages, "page"), ",", " ", megabytes(part.pdf.size))))), phase.result.skipped.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "Gradescope hasn't finished processing", " ", phase.result.skipped.length === 1 ? "submission" : "submissions", " ", formatRange(phase.result.skipped.map((k) => k.blinded)), ", so", " ", phase.result.skipped.length === 1 ? "it isn't" : "they aren't", " ", "in the PDF: download", " ", phase.result.skipped.length === 1 ? "it" : "them", " later."), phase.result.lacking.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, phase.result.lacking.length === 1 ? "Submission" : "Submissions", " ", formatRange(phase.result.lacking.map((l) => l.entry.blinded)), " ", phase.result.lacking.length === 1 ? "has" : "have", " ", "no page for some of the questions (", [...new Set(phase.result.lacking.flatMap((l) => l.lacks))].join(", "), "), so ", phase.result.lacking.length === 1 ? "its page leaves" : "their pages leave", " ", "them out."), phase.result.storeProblem && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "The pages couldn't be kept in this browser, so they were held in memory instead:", " ", phase.result.storeProblem), phase.problems.map((p) => /* @__PURE__ */ React.createElement("p", { key: p, className: "banner warning" }, p))), !canKeep && estimate !== null && estimate > BIG_PDF && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "This browser can't keep the pages on disk as they are made, so a PDF this big may not fit in memory: download it in ranges (Submissions: 1-50, then 51-100, …)."), !ordering.kept && /* @__PURE__ */ React.createElement("p", { className: "hint" }, "This browser won't keep the order, so it will be different next time: download every range you want now.")), open2 && ids.length > 0 && ((questions == null ? void 0 : questions.length) === 0 ? /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Choose the questions to see them here.") : /* @__PURE__ */ React.createElement(
+      ), /* @__PURE__ */ React.createElement("span", { className: "hint" }, phase.step ?? `${phase.submissions} of ${plural$1(phase.total, "submission")} (${plural$1(phase.pages, "page")})${phase.reused ? `; ${phase.reused} kept from before` : ""}`))), /* @__PURE__ */ React.createElement("div", { className: "blind-messages", "aria-live": "polite" }, regions.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "This assignment has no name or student ID region (as when students upload their own work), so nothing is blacked out: check the preview for names before sharing the PDF."), error && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, error), mode === "questions" && outline && "error" in outline && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, outline.error), phase.kind === "done" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "banner ok" }, /* @__PURE__ */ React.createElement("p", null, "Saved", " ", phase.result.parts.length > 1 && `in ${phase.result.parts.length} parts, as one PDF would be over ${megabytes(PART_LIMITS.hard)}`, phase.result.reused > 0 && `${phase.result.parts.length > 1 ? "; " : ""}${phase.result.reused} ${phase.result.reused === 1 ? "submission was" : "submissions were"} kept from an earlier download`, (phase.result.parts.length > 1 || phase.result.reused > 0) && ":"), /* @__PURE__ */ React.createElement("ul", { className: "blind-parts" }, phase.result.parts.map((part, k) => /* @__PURE__ */ React.createElement("li", { key: k }, phase.filenames[k], ": submissions", " ", formatRange(part.key.map((e) => e.blinded)), ", ", plural$1(part.pages, "page"), ",", " ", megabytes(part.pdf.size))))), phase.result.skipped.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "Gradescope hasn't finished processing", " ", phase.result.skipped.length === 1 ? "submission" : "submissions", " ", formatRange(phase.result.skipped.map((k) => k.blinded)), ", so", " ", phase.result.skipped.length === 1 ? "it isn't" : "they aren't", " ", "in the PDF: download", " ", phase.result.skipped.length === 1 ? "it" : "them", " later."), phase.result.lacking.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, phase.result.lacking.length === 1 ? "Submission" : "Submissions", " ", formatRange(phase.result.lacking.map((l) => l.entry.blinded)), " ", phase.result.lacking.length === 1 ? "has" : "have", " ", "no page for some of the questions (", [...new Set(phase.result.lacking.flatMap((l) => l.lacks))].join(", "), "), so ", phase.result.lacking.length === 1 ? "its page leaves" : "their pages leave", " ", "them out."), phase.result.storeProblem && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "The pages couldn't be kept in this browser, so they were held in memory instead:", " ", phase.result.storeProblem), phase.problems.map((p) => /* @__PURE__ */ React.createElement("p", { key: p, className: "banner warning" }, p))), !canKeep && estimate !== null && estimate > BIG_PDF && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "This browser can't keep the pages on disk as they are made, so a PDF this big may not fit in memory: download it in ranges (Submissions: 1-50, then 51-100, …)."), !ordering.kept && /* @__PURE__ */ React.createElement("p", { className: "hint" }, "This browser won't keep the order, so it will be different next time: download every range you want now.")), open2 && ids.length > 0 && ((questions == null ? void 0 : questions.length) === 0 ? /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Choose the questions to see them here.") : /* @__PURE__ */ React.createElement(
         BlindPreview,
         {
           client: client2,
@@ -27500,7 +40403,7 @@ ${xref}
           onMeasure
         }
       ))),
-      /* @__PURE__ */ React.createElement("footer", null, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: close, disabled: busy }, "Close"))
+      /* @__PURE__ */ React.createElement("footer", null, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: close2, disabled: busy }, "Close"))
     ));
   }
   const questionName = (q) => q.title.trim() ? `(${q.number}) ${q.title.trim()}` : q.number;
@@ -27621,13 +40524,13 @@ ${xref}
   }) {
     const [size2, setSize] = React.useState(ZOOM);
     const [scroller, setScroller] = React.useState(null);
-    const [store] = React.useState(() => new PreviewImages(client2));
+    const [store2] = React.useState(() => new PreviewImages(client2));
     const reserve = React.useMemo(() => {
       if (!questions) {
         return Math.round(size2 * PAGE_ASPECT);
       }
-      const letter = (number2) => ({
-        number: number2,
+      const letter = (number) => ({
+        number,
         width: 8.5 * GRADESCOPE_DPI,
         height: 11 * GRADESCOPE_DPI,
         url: ""
@@ -27649,7 +40552,7 @@ ${xref}
       var _a;
       return (_a = scroller == null ? void 0 : scroller.querySelector(`[data-blinded="${k}"]`)) == null ? void 0 : _a.scrollIntoView({ block: "start" });
     };
-    return /* @__PURE__ */ React.createElement("section", { className: "blind-preview-panel" }, /* @__PURE__ */ React.createElement("div", { className: "row tight" }, /* @__PURE__ */ React.createElement("h3", null, "Preview"), /* @__PURE__ */ React.createElement("span", { className: "hint" }, plural(n, "submission"), ", in the PDF's order. Go to"), /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("section", { className: "blind-preview-panel" }, /* @__PURE__ */ React.createElement("div", { className: "row tight" }, /* @__PURE__ */ React.createElement("h3", null, "Preview"), /* @__PURE__ */ React.createElement("span", { className: "hint" }, plural$1(n, "submission"), ", in the PDF's order. Go to"), /* @__PURE__ */ React.createElement(
       "input",
       {
         type: "number",
@@ -27694,7 +40597,7 @@ ${xref}
         id,
         number: k + 1,
         root: scroller,
-        store,
+        store: store2,
         regionsFor,
         grow,
         settled,
@@ -27709,9 +40612,9 @@ ${xref}
   }
   const SubmissionPreview = React.memo(function SubmissionPreview2({
     id,
-    number: number2,
+    number,
     root,
-    store,
+    store: store2,
     regionsFor,
     grow,
     settled,
@@ -27747,7 +40650,7 @@ ${xref}
       const controller = new AbortController();
       let made = null;
       (async () => {
-        const images = await store.get(id, controller.signal);
+        const images = await store2.get(id, controller.signal);
         const pages2 = [];
         try {
           for (const [j, page] of images.pages.entries()) {
@@ -27777,7 +40680,7 @@ ${xref}
         setLoaded(made);
       })().catch((e) => {
         if (!controller.signal.aborted) {
-          setError(message(e));
+          setError(message$2(e));
         }
       });
       return () => {
@@ -27814,7 +40717,7 @@ ${xref}
               continue;
             }
             const original = loaded.images.images[j];
-            const p = await store.drawing(async () => {
+            const p = await store2.drawing(async () => {
               let bitmap = decoded.current.get(page.number);
               if (!bitmap) {
                 bitmap = decodeImage(original);
@@ -27842,7 +40745,7 @@ ${xref}
         setDrawn({ grow: settled, pages: pages2 });
       })().catch((e) => {
         if (!controller.signal.aborted) {
-          setError(message(e));
+          setError(message$2(e));
         }
       });
       return () => controller.abort();
@@ -27860,7 +40763,7 @@ ${xref}
     }, [loaded, drawn, questions]);
     const fresh = (drawn == null ? void 0 : drawn.grow) === grow ? drawn : null;
     const status = error ? null : near2 && !loaded ? "Loading…" : !questions && (loaded == null ? void 0 : loaded.pages.some((p) => p.box)) && !fresh ? "Drawing…" : null;
-    return /* @__PURE__ */ React.createElement("article", { className: "blind-submission", ref: here, "data-blinded": number2 }, /* @__PURE__ */ React.createElement("h4", null, "Submission ", number2, loaded && /* @__PURE__ */ React.createElement("span", { className: "hint" }, " ", "· ", plural(loaded.pages.length, "page")), /* @__PURE__ */ React.createElement("span", { className: "status blind-loading" }, status)), error && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, error), /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement("article", { className: "blind-submission", ref: here, "data-blinded": number }, /* @__PURE__ */ React.createElement("h4", null, "Submission ", number, loaded && /* @__PURE__ */ React.createElement("span", { className: "hint" }, " ", "· ", plural$1(loaded.pages.length, "page")), /* @__PURE__ */ React.createElement("span", { className: "status blind-loading" }, status)), error && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, error), /* @__PURE__ */ React.createElement(
       "div",
       {
         className: "blind-pages",
@@ -27872,9 +40775,9 @@ ${xref}
         CompositePreview,
         {
           id,
-          number: number2,
+          number,
           images: loaded.images,
-          store,
+          store: store2,
           regions,
           questions,
           grow,
@@ -27887,7 +40790,7 @@ ${xref}
       ),
       !questions && (loaded == null ? void 0 : loaded.pages.map((p) => {
         const d = p.box ? fresh == null ? void 0 : fresh.pages.get(p.page.number) : void 0;
-        const label = `Submission ${number2}, page ${p.page.number}${p.box ? ", with the name and student ID blacked out" : ""}`;
+        const label = `Submission ${number}, page ${p.page.number}${p.box ? ", with the name and student ID blacked out" : ""}`;
         return /* @__PURE__ */ React.createElement(
           "figure",
           {
@@ -27984,9 +40887,9 @@ ${xref}
   }
   function CompositePreview({
     id,
-    number: number2,
+    number,
     images,
-    store,
+    store: store2,
     regions,
     questions,
     grow,
@@ -28001,7 +40904,7 @@ ${xref}
       [images, questions, questionGrow]
     );
     const empty = layout.pieces.length === 0;
-    const [smalls, setSmalls] = React.useState(
+    const [smalls2, setSmalls] = React.useState(
       /* @__PURE__ */ new Map()
     );
     const wanted = React.useMemo(
@@ -28050,7 +40953,7 @@ ${xref}
         return;
       }
       const controller = new AbortController();
-      store.drawing(
+      store2.drawing(
         () => blindedComposite(images, c, regions, settled),
         controller.signal
       ).then(
@@ -28066,10 +40969,10 @@ ${xref}
             bytes: p.jpeg.length
           });
         },
-        (e) => !controller.signal.aborted && setError(message(e))
+        (e) => !controller.signal.aborted && setError(message$2(e))
       );
       return () => controller.abort();
-    }, [drawKey, images, regions, store]);
+    }, [drawKey, images, regions, store2]);
     React.useEffect(
       () => () => revoke(drawnRef.current ? [drawnRef.current] : []),
       []
@@ -28085,7 +40988,7 @@ ${xref}
       return /* @__PURE__ */ React.createElement("p", { className: "hint" }, "This submission has no page with", " ", questions.length === 1 ? "this question" : "these questions", ".");
     }
     const fresh = (drawn == null ? void 0 : drawn.key) === JSON.stringify([grow, questionGrow, numbers]) ? drawn : null;
-    const label = `Submission ${number2}, ${questions.length === 1 ? "question" : "questions"} ${numbers.join(", ")}, with the name and student ID blacked out`;
+    const label = `Submission ${number}, ${questions.length === 1 ? "question" : "questions"} ${numbers.join(", ")}, with the name and student ID blacked out`;
     const pageWidth = Math.max(...images.pages.map((p) => p.width));
     return /* @__PURE__ */ React.createElement(React.Fragment, null, error && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, error), /* @__PURE__ */ React.createElement(
       "figure",
@@ -28098,7 +41001,7 @@ ${xref}
         {
           layout,
           pages: images.pages,
-          smalls,
+          smalls: smalls2,
           regions,
           grow,
           label
@@ -28110,7 +41013,7 @@ ${xref}
   function CompositeCanvas({
     layout,
     pages: pages2,
-    smalls,
+    smalls: smalls2,
     regions,
     grow,
     label
@@ -28127,23 +41030,3171 @@ ${xref}
       c.height = Math.max(1, Math.round(layout.height * scale));
       drawFrame(ctx, layout, scale);
       for (const page of pages2) {
-        const small = smalls.get(page.number);
+        const small = smalls2.get(page.number);
         if (small) {
           drawPieces(ctx, layout, page, small, regions, grow, scale);
         }
       }
-    }, [layout, pages2, smalls, regions, grow]);
+    }, [layout, pages2, smalls2, regions, grow]);
     return /* @__PURE__ */ React.createElement("canvas", { ref: canvas, role: "img", "aria-label": label });
   }
-  const HOST_ID = "canvas-quiz-stats-blind-tool";
+  const HOST_ID$1 = "canvas-quiz-stats-blind-tool";
   function submissionsRoute(pathname) {
     const m = pathname.match(/^\/courses\/(\d+)\/assignments\/(\d+)\/submissions\/?$/);
     return m ? { courseId: Number(m[1]), assignmentId: Number(m[2]) } : null;
   }
-  let mounted = null;
+  let mounted$1 = null;
   function updateBlindTool(options2 = {}) {
     var _a;
     const route2 = submissionsRoute(window.location.pathname);
+    if (mounted$1 && mounted$1.path !== window.location.pathname) {
+      mounted$1.root.unmount();
+      mounted$1.host.remove();
+      mounted$1 = null;
+    }
+    if (!route2 || mounted$1 || !document.body) {
+      return;
+    }
+    const page = readSubmissionsPage(document);
+    if (!page) {
+      return;
+    }
+    const host = document.createElement("div");
+    host.id = HOST_ID$1;
+    document.body.appendChild(host);
+    const shadow = host.attachShadow({ mode: "open" });
+    styleShadowRoot(shadow, rubricCss + css$1);
+    const container = document.createElement("div");
+    shadow.appendChild(container);
+    const client2 = new BlindClient({ origin: window.location.origin, submissionPath: page.submissionPath, fetch: options2.fetch });
+    const csrfToken = ((_a = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : _a.content) ?? "";
+    const gradescope = { origin: window.location.origin, courseId: route2.courseId, csrfToken, fetch: options2.fetch };
+    const root = clientExports.createRoot(container);
+    root.render(/* @__PURE__ */ React.createElement(BlindTool, { client: client2, page, gradescope }));
+    mounted$1 = { root, host, path: window.location.pathname };
+  }
+  const css = `/* Styles for the Upload external grading tool, on top of the Rubric JSON tool's (see ../rubric/rubric-tool.css). */
+
+.external-tool label.file-button {
+    gap: 0.35em;
+    padding: 0.3em 0.8em;
+}
+.external-input textarea {
+    resize: vertical;
+    margin: 0.4em 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+.external-input input[type="number"] {
+    width: 4.5em;
+}
+.external-plans {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow: auto;
+}
+.external-plan {
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    padding: 0.4em 0.7em;
+    margin-bottom: 0.6em;
+}
+.external-plan.blocked {
+    opacity: 0.7;
+}
+.external-plan h4 {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em 1em;
+    align-items: baseline;
+    margin: 0.2em 0;
+}
+.external-plan .warning {
+    color: #92400e;
+}
+.external-group {
+    margin: 0.4em 0;
+}
+.external-group > summary {
+    cursor: pointer;
+}
+ul.members {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3em;
+    list-style: none;
+    margin: 0.25em 0 0;
+    padding: 0;
+}
+ul.members li {
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    padding: 2px;
+}
+/* An answer as Gradescope's Answer Groups page shows it: its region's image, with the grader's confidence. */
+.answer-image {
+    position: relative;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 11px;
+}
+.answer-image img {
+    display: block;
+    height: 64px;
+    max-width: 320px;
+    object-fit: contain;
+    background: #fff;
+    /* A thin border, so it is clear where the image ends and the text beside it begins. */
+    border: 1px solid #6b7280;
+}
+.answer-id {
+    padding: 0 0.4em;
+    font-size: 12px;
+}
+/* What the grader isn't sure enough of, as Gradescope boxes its unsure groupings: in red. */
+.doubtful,
+ul.members li.doubtful {
+    outline: 2px solid #dc2626;
+    outline-offset: 1px;
+}
+.confidence {
+    color: #6b7280;
+    font-size: 11px;
+}
+.annotation.achieved .label {
+    color: #15803d;
+}
+.annotation.missing .label {
+    color: #b45309;
+}
+.annotation.error .label {
+    color: #b91c1c;
+}
+.annotation.note .label {
+    color: #1d4ed8;
+}
+
+h5.external-section {
+    margin: 0.7em 0 0.2em;
+    font-size: 13px;
+}
+.label {
+    font-weight: 600;
+}
+/* An answer graded individually (its own grade, not its group's). */
+.tag.individual {
+    background: #ede9fe;
+    color: #5b21b6;
+    border: 1px solid #a78bfa;
+    font-weight: 600;
+}
+.answer-image .tag.individual {
+    margin-top: 2px;
+    font-size: 10.5px;
+}
+/* What belongs to what: each level is indented under its heading, with a line down its left. */
+.nest {
+    margin-left: 1.6em;
+}
+.external-group > summary,
+.collapsible > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35em;
+    list-style: none;
+}
+.external-group > summary::-webkit-details-marker,
+.collapsible > summary::-webkit-details-marker {
+    display: none;
+}
+/* The arrow that says the group opens (a flex summary has no marker of its own). */
+.external-group > summary::before,
+.collapsible > summary::before {
+    content: "▸";
+    flex: none;
+    width: 0.9em;
+    color: #4b5563;
+}
+.external-group[open] > summary::before,
+.collapsible[open] > summary::before {
+    content: "▾";
+}
+.external-group.skipped > summary,
+.external-group.skipped .nest {
+    opacity: 0.5;
+}
+/* The number of submissions: the same width for every group, so the titles after it line up. */
+.count {
+    display: inline-block;
+    flex: none;
+    width: 8.5em;
+    color: #4b5563;
+    font-variant-numeric: tabular-nums;
+}
+/* The checkbox first in its line: before a group's arrow, before an answer's image. */
+input.pick,
+.pick-space {
+    order: -1;
+    flex: none;
+    align-self: flex-start;
+    width: 1em;
+    height: 1em;
+    margin: 0.2em 0.2em 0 0;
+}
+.pick-space {
+    display: inline-block;
+}
+.row-line {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+    margin: 0.3em 0;
+    font-size: 12.5px;
+}
+/* An answer with its annotations drawn on it, and one checkbox for them all at its left. */
+.annotated {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+    margin: 0.4em 0 0.8em;
+    font-size: 12.5px;
+}
+
+/* As wide as its preview (at most 640px, as svg.region-view), so that its card is right beside it. */
+.annotated-body {
+    flex: 0 1 640px;
+    min-width: 0;
+}
+.doubtful-text {
+    color: #b91c1c;
+}
+.row-text {
+    flex: 1;
+    min-width: 0;
+}
+/* A tab per question, with its checkbox (upload it or not) in it. */
+.question-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2em;
+    border-bottom: 1px solid #d1d5db;
+    margin-top: 0.4em;
+}
+.question-tab {
+    display: flex;
+    align-items: center;
+    gap: 0.3em;
+    padding: 0 0.3em 0 0.5em;
+    border: 1px solid #d1d5db;
+    border-bottom: none;
+    border-radius: 6px 6px 0 0;
+    background: #f3f4f6;
+    margin-bottom: -1px;
+}
+.question-tab button {
+    border: none;
+    background: none;
+    padding: 0.3em 0.3em;
+}
+.question-tab.on {
+    background: #fff;
+}
+.question-tab.on button {
+    font-weight: 600;
+}
+.question-tab.off button {
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+.external-plan {
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+}
+/* Beside an answer's image (64px tall): centered on it, but at most 5em below its top. */
+.row-line.with-image > input.pick {
+    margin-top: min(calc(32px - 0.5em), 5em);
+}
+/*
+ * Beside a preview of any height, the same rule: the column stretches to the row's height but no
+ * more than 11em (the checkbox's 1em and 5em either side), and centers the checkbox in it.
+ */
+.pick-column {
+    flex: none;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 11em;
+}
+.pick-column > input.pick {
+    margin-top: 0;
+}
+/* An answer's region from its page, with the annotations drawn on it. */
+svg.region-view {
+    display: block;
+    /* Its border inside its 100%, or it is 2px wider than its box (a scrollbar in the hover preview). */
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 640px;
+    height: auto;
+    border: 1px solid #6b7280;
+    background: #fff;
+}
+.collapsible > summary {
+    cursor: pointer;
+    margin: 0.7em 0 0.2em;
+    font-size: 13px;
+}
+/* Controls in an answer image's top right corner: its annotations (✎), its own grade (👤). */
+.corners {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: flex;
+    gap: 2px;
+}
+.corner {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 1px 4px;
+    font-size: 18px;
+    line-height: 1;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #9ca3af;
+    border-radius: 4px;
+}
+.corner input {
+    margin: 0;
+    width: 15px;
+    height: 15px;
+}
+/* What a corner control stands for, shown while the pointer is on it. */
+.corner-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    position: fixed;
+    z-index: 10;
+    /* Only ever scrolls down: its width is fixed and its contents fit it. */
+    overflow: hidden auto;
+    box-sizing: border-box;
+    padding: 0.5em;
+    font-size: 12.5px;
+    line-height: 1.35;
+    background: #fff;
+    border: 1px solid #6b7280;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+}
+
+/* An answer's number (as in the blinded PDF), at its image's top left. */
+/* The answer's number in the blinded PDF: small and faint, to look up, not to read first. */
+.answer-number {
+    position: absolute;
+    top: 1px;
+    left: 2px;
+    padding: 0 2px;
+    font-size: 10px;
+    line-height: 1.3;
+    color: #6b7280;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 2px;
+}
+/* A rubric item a grade applies. */
+.item-chip {
+    display: inline-block;
+    margin: 0 0.2em 0.1em 0;
+    padding: 0 0.4em;
+    border: 1px solid #93c5fd;
+    border-radius: 3px;
+    background: #eff6ff;
+    color: #1e3a8a;
+    font-style: normal;
+}
+.item-chip.adjustment {
+    border-color: #fcd34d;
+    background: #fffbeb;
+    color: #78350f;
+}
+/* An answer's image or preview, with a ✕ (or, once taken out, an undo) at its top right. */
+.droppable {
+    position: relative;
+    display: inline-block;
+}
+/* As wide as the preview inside it (at most 640px, as svg.region-view), so that ✕ is at its corner. */
+.droppable.block {
+    display: block;
+    max-width: 640px;
+}
+/* Subtle, inside the corner: faint until the pointer is on the image. */
+.drop-button {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    z-index: 2;
+    padding: 0 3px;
+    border: none;
+    background: transparent;
+    color: #9ca3af;
+    font-size: 11px;
+    line-height: 1.2;
+    cursor: pointer;
+}
+.droppable:hover > .drop-button {
+    color: #374151;
+}
+.drop-button:hover {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 3px;
+}
+.dropped > .drop-button {
+    color: #374151;
+}
+.droppable .corners {
+    right: 34px;
+}
+/* Beside ✕ (to its left), as subtle: open the answer's grading on Gradescope. */
+.open-button {
+    position: absolute;
+    top: 2px;
+    right: 17px;
+    z-index: 2;
+    display: inline-flex;
+    padding: 1px;
+    border-radius: 3px;
+    color: #9ca3af;
+}
+.open-button svg {
+    width: 12px;
+    height: 12px;
+}
+.droppable:hover > .open-button {
+    color: #374151;
+}
+.open-button:hover {
+    background: rgba(255, 255, 255, 0.85);
+    color: #1d4ed8;
+}
+.dropped > :not(.drop-button):not(.dropped-message):not(.open-button) {
+    opacity: 0.3;
+}
+.dropped-message {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 0.5em;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #374151;
+    pointer-events: none;
+}
+/* A group, and its status area to the right (seen whether the group is open or not). */
+.group-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1em;
+    align-items: start;
+    padding: 0.5em 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+/* Each group's status in a card of its own. */
+.group-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15em;
+    font-size: 12.5px;
+}
+.group-status:not(:empty) {
+    padding: 0.45em 0.6em;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+}
+.group-status label {
+    display: flex;
+    align-items: center;
+    gap: 0.35em;
+}
+/* A grade as Gradescope's grader shows it: applied items in green (as Gradescope marks them), the others faint. */
+.gs-rubric {
+    margin-top: 0.4em;
+    padding-top: 0.4em;
+    border-top: 1px solid #e5e7eb;
+    font-size: 12px;
+}
+.gs-rubric.off {
+    opacity: 0.45;
+    filter: grayscale(1);
+}
+.gs-score {
+    margin-bottom: 0.3em;
+    font-size: 13px;
+}
+.gs-score b {
+    font-size: 15px;
+}
+.gs-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5em;
+    padding: 3px 2px;
+    margin-bottom: 2px;
+    color: #9ca3af;
+}
+/* The item's number in a square: dark green with a white number when applied, as Gradescope shows it. */
+.gs-key {
+    flex: none;
+    min-width: 1.6em;
+    height: 1.6em;
+    line-height: 1.6em;
+    text-align: center;
+    font-weight: 700;
+    border: 1px solid #c4c9cf;
+    border-radius: 2px;
+    color: #9ca3af;
+    background: #fff;
+}
+.gs-item.applied .gs-key {
+    background: #1d5a55;
+    border-color: #1d5a55;
+    color: #fff;
+}
+.gs-points {
+    font-weight: 700;
+}
+.gs-points-word {
+    font-size: 0.9em;
+}
+.gs-item.applied {
+    color: #1f2937;
+}
+.gs-item.applied .gs-points {
+    color: #15803d;
+}
+.gs-item.applied .gs-points.deduction {
+    color: #b91c1c;
+}
+.gs-item.applied .gs-points-word {
+    color: #1f2937;
+}
+.gs-adjustment {
+    margin-top: 0.25em;
+    padding: 2px 5px;
+    border-left: 3px solid #f59e0b;
+    background: #fffbeb;
+}
+.gs-comment {
+    margin-top: 0.35em;
+    padding: 0.3em 0.45em;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    background: #fff;
+    color: #1f2937;
+    white-space: pre-wrap;
+}
+.gs-comment-label {
+    display: block;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+.gs-comment.left-out {
+    text-decoration: line-through;
+    color: #9ca3af;
+}
+/* What will be uploaded has a light blue background; what is left out, none. (Green is kept for applied rubric items, as in Gradescope.) */
+.group-row,
+.annotated,
+.row-line {
+    padding-left: 0.5em;
+    padding-right: 0.5em;
+    border-radius: 4px;
+}
+.group-row.included,
+.annotated.included,
+.row-line.included {
+    background: #e6effc;
+}
+.group-row .group-status:not(:empty) {
+    background: #fff;
+}
+.annotated {
+    padding-top: 0.4em;
+    padding-bottom: 0.4em;
+}
+/* An answer graded individually: its image, and its grade's card where the groups' cards are. */
+.own-grade-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 1em;
+    align-items: start;
+    margin: 0.3em 0;
+    padding: 0.4em 0.5em;
+    border-radius: 4px;
+}
+.own-grade-row.included {
+    background: #e6effc;
+}
+.own-grade-row .group-status {
+    background: #fff;
+}
+/* A doubtful own grade: the red outline is round the whole row (the answer and its grade), not the card in it. */
+.own-grade-row.doubtful .group-status.doubtful {
+    outline: none;
+}
+/* Inside the row's edge, so that it doesn't run into the heading or the row above. */
+.own-grade-row.doubtful {
+    outline-offset: -2px;
+}
+.group-status.own-grade .tag.individual {
+    align-self: flex-start;
+}
+.group-status .doubtful-text {
+    margin: 0;
+}
+/* A comment box on the preview, compact as Gradescope's: no space round paragraphs. */
+.gs-annotation-box p,
+.gs-annotation-box ul {
+    margin: 0;
+}
+.gs-linked {
+    display: flex;
+    align-items: baseline;
+}
+/* + puts an answer the threshold left out in its group: a little more visible than ✕. */
+.drop-button.include {
+    color: #1d4ed8;
+    font-size: 14px;
+    font-weight: 700;
+}
+/* A closed group's preview: a fan of a few of its answers, faint, on its own line under the title. */
+.deck {
+    position: relative;
+    display: block;
+    flex-basis: 100%;
+    height: 54px;
+    margin: 0.3em 0 0.4em 1.2em;
+    opacity: 0.55;
+    cursor: pointer;
+}
+.deck:hover {
+    opacity: 0.75;
+}
+.deck img {
+    position: absolute;
+    top: 4px;
+    height: 44px;
+    max-width: 160px;
+    object-fit: cover;
+    object-position: left top;
+    background: #fff;
+    border: 1px solid #6b7280;
+    border-radius: 3px;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+    transform-origin: bottom center;
+}
+details[open] > summary .deck {
+    display: none;
+}
+/*
+ * A closed group fills its half of the row (as tall as its status card), its title line at the top,
+ * and its deck centered in the space left below it.
+ */
+.group-row > details.external-group:not([open]) {
+    align-self: stretch;
+}
+.group-row > details.external-group:not([open]) > summary {
+    display: grid;
+    grid-template-columns: auto auto auto 1fr;
+    grid-template-rows: auto 1fr;
+    align-items: baseline;
+    column-gap: 0.35em;
+    height: 100%;
+    box-sizing: border-box;
+}
+.group-row > details.external-group:not([open]) > summary .deck {
+    grid-column: 1 / -1;
+    align-self: center;
+    justify-self: center;
+    margin: 0.4em 0;
+}
+/* Narrow screens: images shrink to their column, and under 760px a status card goes under its group. */
+.external-plans {
+    container-type: inline-size;
+}
+ul.members li,
+.answer-image,
+.droppable {
+    max-width: 100%;
+}
+/* (Not min(320px, 100%): a percentage there leaves the frame sized from the image's natural width, wider than the image, and ✕ away from its corner.) */
+.row-line > .droppable,
+.own-grade-row > .droppable {
+    min-width: 0;
+}
+/* Not stretched to its grid cell: ✕ stays at the image's corner. */
+.own-grade-row > .droppable {
+    justify-self: start;
+}
+@container (max-width: 760px) {
+    .group-row,
+    .own-grade-row {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0.5em;
+    }
+    .group-row > details.external-group:not([open]) {
+        align-self: start;
+    }
+    .group-row > details.external-group:not([open]) > summary {
+        height: auto;
+    }
+}
+/* Beside an answer's annotations: its group and the grade it gets, as wide as the groups' cards. */
+.annotated > .answer-grading {
+    flex: 0 0 300px;
+    background: #fff;
+}
+.answer-grading p {
+    margin: 0.2em 0 0;
+}
+.answer-grading .gs-rubric {
+    margin-top: 0.3em;
+}
+@container (max-width: 760px) {
+    .annotated {
+        flex-wrap: wrap;
+    }
+    .annotated > .answer-grading {
+        flex: 1 1 100%;
+    }
+}
+
+/* Ungrouped: the whole width (it has no status card), its answers in a grid of as many columns as fit. */
+.group-row > .external-group.ungrouped {
+    grid-column: 1 / -1;
+}
+.external-group.ungrouped > .nest,
+.external-group.unnamed > .nest {
+    display: grid;
+    padding-top: 0.3em;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr));
+    gap: 0.4em 1em;
+    align-items: start;
+}
+.external-group.unnamed > .nest {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr));
+}
+.external-group.ungrouped > .nest > .external-group.unnamed {
+    grid-column: 1 / -1;
+}
+.external-group.ungrouped > .nest > .row-line,
+.external-group.ungrouped > .nest > .own-grade-row,
+.external-group.unnamed > .nest > .row-line {
+    margin: 0;
+}
+
+
+/* Why an answer's annotations wait (their grade isn't uploaded), or that they were added: a note above its preview. */
+/*
+ * An annotated answer: its checkbox, its preview, its grade's card; a note (why its annotations
+ * wait) on a line of its own above them, so that the checkbox is centered on the answer alone.
+ */
+.annotated {
+    display: grid;
+    grid-template-columns: auto minmax(0, 640px) 300px;
+    justify-content: start;
+    align-items: start;
+    column-gap: 0.5em;
+    row-gap: 0.4em;
+}
+@container (max-width: 760px) {
+    .annotated {
+        grid-template-columns: auto minmax(0, 1fr);
+    }
+    .annotated > .answer-grading {
+        grid-column: 2;
+    }
+}
+.annotated > .callout {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0.3em 0.6em;
+    border-left: 3px solid #dc2626;
+    border-radius: 0 4px 4px 0;
+    background: #fef2f2;
+    color: #991b1b;
+    font-size: 12px;
+    line-height: 1.4;
+}
+.annotated > .callout.done {
+    border-left-color: #15803d;
+    background: #f0fdf4;
+    color: #166534;
+}
+
+/* A note under a checkbox's label, lined up with its words. */
+.label-note {
+    margin-left: calc(13px + 0.35em);
+}
+
+/* An answer's grade that comes from its group: said plainly, the grade faded (it is the group's, shown above). */
+.inherited-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35em;
+    font-weight: 600;
+    color: #374151;
+}
+/* Annotations and Comments' tabs (All, Ungrouped, each group), on a panel of their own. */
+/*
+ * One row, never wrapped (a wrapped row would sit on the panel and look like the open tab): too many
+ * to fit scroll sideways, and long group names are cut short (in full in their tooltips).
+ */
+.annotation-tabs {
+    margin: 0.3em 0 0;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
+}
+.annotation-tabs .question-tab {
+    flex: none;
+    margin-bottom: 0;
+}
+/* Its line under the tabs painted inside it (a border would be clipped with the open tab's overlap), so that the open tab covers it. */
+.question-tabs.annotation-tabs {
+    border-bottom: none;
+    box-shadow: inset 0 -1px #d1d5db;
+}
+.annotation-tabs .question-tab button {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    max-width: 16em;
+}
+.tab-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.tab-count {
+    flex: none;
+    color: #6b7280;
+    font-weight: normal;
+}
+/* A group's name, as a pill (instead of in quotes). */
+.group-pill {
+    display: inline-block;
+    max-width: 16em;
+    padding: 0 0.55em;
+    border: 1px solid #c7d2fe;
+    border-radius: 999px;
+    background: #eef2ff;
+    color: #3730a3;
+    font-weight: 500;
+    line-height: 1.5;
+    /* Not baseline: cut off with "…" (overflow hidden), its baseline would be its bottom edge, which sits it high. */
+    vertical-align: middle;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.question-tab.on .group-pill {
+    border-color: #6366f1;
+}
+.annotation-panel {
+    /* Its min-height (kept from tab to tab) is its whole measured height, padding and border included. */
+    box-sizing: border-box;
+    /* Its rows at the top, not spread over the height kept from a longer tab. */
+    align-content: start;
+    padding: 0.6em;
+    border: 1px solid #d1d5db;
+    border-top: none;
+    border-radius: 0 0 6px 6px;
+    background: #fff;
+    row-gap: 0.6em;
+}
+.annotation-panel .annotated {
+    margin: 0;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+}
+.annotation-panel .annotated.included {
+    border-color: #c7d7f5;
+}
+
+/* An answer's grade card while its annotations aren't uploaded: faded with its row. */
+.answer-grading.off {
+    opacity: 0.45;
+    filter: grayscale(1);
+}
+
+/* In All, before each group's answers: its name, and a line across. */
+.annotation-divider {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    /* Room above (from the last section) and below (to its answers). */
+    margin: 1.2em 0 0.6em;
+    font-size: 12.5px;
+}
+.annotation-divider:first-child {
+    margin-top: 0.2em;
+}
+.annotation-divider::after {
+    content: "";
+    flex: 1;
+    border-top: 1px solid #d1d5db;
+}
+.answer-grading .tag.individual {
+    align-self: flex-start;
+}
+
+/*
+ * A section of Annotations and Comments (a group's, or Ungrouped): the group's grade once, then the
+ * answers with a card of their own (own grade) in a grid of wide cells, then those without, tiled.
+ */
+.annotation-section {
+    /* Holds its floated grade card (below). */
+    display: flow-root;
+    margin-bottom: 0.6em;
+}
+.annotation-section > .annotated-grid + .annotated-grid {
+    margin-top: 0.6em;
+}
+.annotation-section.in-section {
+    margin-left: 1.2em;
+}
+/* The group's grade, once: at the section's top right, the answers beside it; a little see-through, as it is the group's (shown in full above). */
+.annotation-section > .section-grade {
+    float: right;
+    width: 300px;
+    margin: 0 0 0.6em 1em;
+    background: #fff;
+    opacity: 0.8;
+    transition: opacity 0.15s;
+}
+.annotation-section > .section-grade:hover {
+    opacity: 1;
+}
+@container (max-width: 760px) {
+    .annotation-section > .section-grade {
+        float: none;
+        width: auto;
+        max-width: 420px;
+        margin: 0 0 0.6em;
+    }
+}
+.annotated-grid {
+    display: grid;
+    gap: 0.6em 1em;
+    align-items: start;
+}
+.annotated-grid.carded {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 1000px), 1fr));
+}
+.annotated-grid.tiled {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+}
+.annotated.no-card {
+    grid-template-columns: auto minmax(0, 640px);
+}
+
+/* The file's box, with the upload's options on a small panel at its left. */
+.file-and-options {
+    display: flex;
+    align-items: stretch;
+    gap: 0.75em;
+    margin: 0.4em 0;
+}
+.file-and-options > textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 8em;
+    margin: 0;
+}
+.upload-options {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4em;
+    width: 19em;
+    padding: 0.5em 0.75em;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #f9fafb;
+    font-size: 12.5px;
+}
+.upload-options .option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+}
+.option-name {
+    color: #374151;
+    font-weight: 600;
+    /* Each option and its box on one line. */
+    white-space: nowrap;
+}
+.upload-options input.range {
+    width: 7em;
+}
+.upload-options input[type="number"] {
+    width: 4.5em;
+}
+/* The parts in two columns, to keep the panel short. */
+.option-parts {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0.15em 0.8em;
+    margin: 0;
+    padding: 0.45em 0 0;
+    border: none;
+    border-top: 1px solid #e5e7eb;
+}
+.option-parts legend {
+    float: left;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin-bottom: 0.1em;
+    padding: 0;
+}
+.option-parts label {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    white-space: nowrap;
+}
+.option-parts input[type="checkbox"] {
+    margin: 0;
+}
+@container (max-width: 640px) {
+    .file-and-options {
+        flex-direction: column;
+    }
+    .upload-options {
+        width: auto;
+    }
+}
+/* The other tabs keep the line under them (their background would cover the strip's). */
+.annotation-tabs .question-tab:not(.on) {
+    box-shadow: inset 0 -1px #d1d5db;
+}
+
+/* Each question's result: click to see its log. */
+.results {
+    list-style: none;
+    padding-left: 0;
+}
+.results summary {
+    cursor: pointer;
+}
+/* Its steps, each marked done (a green tick) or failed (a red cross, with why). */
+.log-steps {
+    margin: 0.3em 0 0.5em 1.2em;
+    padding: 0.3em 0.5em;
+    max-height: 16em;
+    overflow: auto;
+    list-style: none;
+    border-radius: 4px;
+    background: #f9fafb;
+    color: #374151;
+    font-size: 11.5px;
+}
+.log-steps li {
+    display: flex;
+    gap: 0.4em;
+}
+.log-steps .mark {
+    flex: none;
+    width: 1em;
+    font-weight: 700;
+}
+.log-steps .done .mark {
+    color: #15803d;
+}
+.log-steps .failed .mark,
+.log-steps .why {
+    color: #b91c1c;
+}
+.log-steps .why {
+    display: block;
+}
+/* A tab's hover: the tab's background (its button's would cover the line under it). */
+.annotation-tabs .question-tab button:hover:not(:disabled) {
+    background: none;
+}
+.annotation-tabs .question-tab:not(.on):hover {
+    background: #e5e7eb;
+}
+.log-steps .pending .mark {
+    color: #6b7280;
+}
+.log-steps .pending {
+    color: #6b7280;
+}
+/* Annotations that look like ones on Gradescope already: an amber note (the answer's box adds them anyway). */
+.annotated > .callout.duplicate {
+    border-left-color: #d97706;
+    background: #fffbeb;
+    color: #92400e;
+}
+.existing-count {
+    margin: 0.2em 0 0;
+}
+`;
+  class ExternalClient {
+    constructor(options2) {
+      this.options = options2;
+    }
+    get course() {
+      return `${this.options.origin}/courses/${this.options.courseId}`;
+    }
+    /** A request as Gradescope's pages make them. Gradescope may answer an error with status 200, as `errors`. */
+    async request(method, url, body) {
+      const doFetch = this.options.fetch ?? pageFetch();
+      const res = await doFetch(url, {
+        method,
+        credentials: "include",
+        headers: {
+          Accept: "application/json, text/javascript, */*; q=0.01",
+          "Content-Type": "application/json",
+          "X-CSRF-Token": this.options.csrfToken,
+          "X-Requested-With": "XMLHttpRequest"
+        },
+        body: body === void 0 ? void 0 : JSON.stringify(body)
+      });
+      if (!res.ok) {
+        throw new HttpError(method, url, res.status, res.statusText);
+      }
+      const text2 = await res.text();
+      let data = null;
+      try {
+        data = text2 ? JSON.parse(text2) : null;
+      } catch {
+        throw new Error("Gradescope answered with a page instead of data: its session may have ended. Reload the page (signing in again if asked) and try again");
+      }
+      if (data && typeof data === "object" && "errors" in data && data.errors) {
+        const { errors } = data;
+        throw new Error(`Gradescope answered: ${typeof errors === "string" ? errors : JSON.stringify(errors)}`);
+      }
+      return data;
+    }
+    /** The questions and their rubrics. */
+    loadAssignment() {
+      return new GradescopeClient(this.options).load();
+    }
+    /** The outline (each question's regions on the pages). */
+    loadOutline() {
+      return new OutlineClient(this.options).load();
+    }
+    /** A question's answer groups and answers (the whole class's); null if it has none to read. */
+    async answerGroups(questionId) {
+      try {
+        return await this.request("GET", `${this.course}/questions/${questionId}/answer_groups.json`);
+      } catch (e) {
+        if (e instanceof HttpError && e.status === 404) {
+          return null;
+        }
+        throw e;
+      }
+    }
+    /** A submission as Gradescope's submission viewer has it: its answers (question submissions), their grading, its pages. */
+    submissionViewer(submission) {
+      return this.request("GET", `${this.course}/assignments/${this.options.assignmentId}/submissions/${submission}.json?content=react`);
+    }
+    /** A submission's pages (their ids and sizes). */
+    async submissionPages(submission) {
+      var _a;
+      const data = await this.request("GET", `${this.course}/assignments/${this.options.assignmentId}/submissions/${submission}.json`);
+      return (((_a = data == null ? void 0 : data.pdf_attachment) == null ? void 0 : _a.pages) ?? []).map(({ id, number, width, height, url }) => ({ id, number, width, height, url }));
+    }
+    /**
+     * Turn on answer groups for a question (grouped by hand: "complex"), as choosing to group its
+     * answers on its Answer Groups page does.
+     */
+    async enableGroups(questionId) {
+      await this.request("PATCH", `${this.course}/questions/${questionId}`, { question: { assisted_grading_type: "complex" }, custom_mathpix_settings: {} });
+    }
+    /** Make an answer group; its id. */
+    async createGroup(questionId, title) {
+      const group = await this.request("POST", `${this.course}/questions/${questionId}/answer_groups`, { title, internal_title: null });
+      if (!Number.isInteger(group == null ? void 0 : group.id)) {
+        throw new Error(`Making the group returned no id: ${JSON.stringify(group).slice(0, 200)}`);
+      }
+      return group.id;
+    }
+    /** Put answers (question submissions) in a group, from wherever they are. */
+    async addMembers(questionId, groupId, questionSubmissions) {
+      await this.request("POST", `${this.course}/questions/${questionId}/answer_group_memberships/many`, { answer_group_id: groupId, submission_ids: questionSubmissions });
+    }
+    /** Grade an answer by itself (`save_grade`), or its group (`save_many_grades`, on one of its answers). The answer's score, as Gradescope gives it. */
+    async saveGrade(questionId, questionSubmission, body, group) {
+      var _a, _b;
+      const res = await this.request(
+        "POST",
+        `${this.course}/questions/${questionId}/submissions/${questionSubmission}/${group ? "save_many_grades" : "save_grade"}`,
+        body
+      );
+      return { graded: !!((_a = res == null ? void 0 : res.submission) == null ? void 0 : _a.graded), score: ((_b = res == null ? void 0 : res.submission) == null ? void 0 : _b.score) ?? null };
+    }
+    /** Add an annotation; its id. */
+    async createAnnotation(questionId, questionSubmission, body) {
+      const a = await this.request("POST", `${this.course}/questions/${questionId}/submissions/${questionSubmission}/annotations`, body);
+      if (!Number.isInteger(a == null ? void 0 : a.id)) {
+        throw new Error(`Adding the annotation returned no id: ${JSON.stringify(a).slice(0, 200)}`);
+      }
+      return a.id;
+    }
+    /** Link an annotation to a rubric item. */
+    async linkAnnotation(questionId, questionSubmission, annotationId, rubricItem) {
+      await this.request("POST", `${this.course}/questions/${questionId}/submissions/${questionSubmission}/annotations/${annotationId}/links`, {
+        annotation_link: { linkable_id: rubricItem, linkable_type: "RubricItem" }
+      });
+    }
+  }
+  function answersFromViewers(questionId, viewers) {
+    return {
+      question: { assisted_grading_type: null },
+      groups: [],
+      ungroupable: true,
+      submissions: viewers.flatMap(
+        ([submission, v]) => (v.question_submissions ?? []).filter((qs) => qs.question_id === questionId).map((qs) => ({
+          id: qs.id,
+          assignment_submission_id: submission,
+          // Graded: a rubric item is applied.
+          graded: (v.rubric_items ?? []).some((i) => i.question_id === questionId && i.present),
+          graded_individually: null,
+          confirmed_group_id: null
+        }))
+      )
+    };
+  }
+  const OFFLINE_FORMAT = "offline-grading";
+  const OFFLINE_FORMAT_VERSION = 1;
+  const SCAN_GROUP_TITLE = "Possible Incorrect Scanning";
+  const ANNOTATION_KINDS = ["achieved", "missing", "error", "note"];
+  const isObject = (v) => typeof v === "object" && v !== null && !Array.isArray(v);
+  const typeName = (v) => v === null ? "null" : Array.isArray(v) ? "an array" : `a ${typeof v}`;
+  const same = (a, b) => a.replace(/\s+/g, " ").trim() === b.replace(/\s+/g, " ").trim();
+  function checkOfflineText(text2, assignment) {
+    const errors = [];
+    const warnings = [];
+    const questions = [];
+    const missingItems = /* @__PURE__ */ new Map();
+    const error = (path, message2) => errors.push({ path, message: message2 });
+    const warn = (path, message2) => warnings.push({ path, message: message2 });
+    const result = (file) => ({ file, questions, errors, warnings, missingItems });
+    let data;
+    try {
+      data = JSON.parse(text2.replace(/^﻿/, ""));
+    } catch (e) {
+      error("(file)", `Not valid JSON: ${e instanceof Error ? e.message : String(e)}`);
+      return result(null);
+    }
+    function keys(obj, path, required, optional = []) {
+      let ok = true;
+      for (const k of required) {
+        if (!(k in obj)) {
+          error(path, `Missing required key "${k}".`);
+          ok = false;
+        }
+      }
+      for (const k of Object.keys(obj)) {
+        if (!required.includes(k) && !optional.includes(k)) {
+          error(`${path}.${k}`, `Unknown key "${k}" (allowed: ${[...required, ...optional].map((x) => `"${x}"`).join(", ")}).`);
+        }
+      }
+      return ok;
+    }
+    const isFraction = (v) => typeof v === "number" && Number.isFinite(v) && v >= 0 && v <= 1;
+    const isNumber = (v) => typeof v === "number" && Number.isFinite(v);
+    const isSubmission = (v) => Number.isInteger(v) && v > 0;
+    if (!isObject(data)) {
+      error("(file)", `The file must be a JSON object, not ${typeName(data)}.`);
+      return result(null);
+    }
+    if (!keys(data, "(file)", ["format", "version", "questions"], ["about", "grader", "assignment"])) {
+      return result(null);
+    }
+    if (data.format !== OFFLINE_FORMAT) {
+      error("format", `"format" must be "${OFFLINE_FORMAT}".`);
+    }
+    if (data.version !== OFFLINE_FORMAT_VERSION) {
+      error("version", `"version" must be ${OFFLINE_FORMAT_VERSION}.`);
+    }
+    for (const k of ["about", "grader"]) {
+      if (k in data && typeof data[k] !== "string") {
+        error(k, `"${k}" must be a string.`);
+      }
+    }
+    if ("assignment" in data) {
+      const a = data.assignment;
+      if (!isObject(a)) {
+        error("assignment", `"assignment" must be an object.`);
+      } else if (keys(a, "assignment", [], ["course_id", "assignment_id", "title"])) {
+        if ("course_id" in a && a.course_id !== assignment.courseId) {
+          error("assignment.course_id", `The file is for course ${a.course_id}, but this is course ${assignment.courseId}.`);
+        }
+        if ("assignment_id" in a && a.assignment_id !== assignment.assignmentId) {
+          error("assignment.assignment_id", `The file is for assignment ${a.assignment_id}, but this is assignment ${assignment.assignmentId}.`);
+        }
+      }
+    }
+    if (!Array.isArray(data.questions)) {
+      error("questions", `"questions" must be an array.`);
+      return result(data);
+    }
+    const seenQuestions = /* @__PURE__ */ new Set();
+    data.questions.forEach((qData, qi) => {
+      const qPath = `questions[${qi}]`;
+      if (!isObject(qData)) {
+        error(qPath, `Each question must be an object, not ${typeName(qData)}.`);
+        return;
+      }
+      if (!keys(qData, qPath, ["number"], ["groups", "answers"])) {
+        return;
+      }
+      const number = String(qData.number);
+      if (typeof qData.number !== "string") {
+        error(`${qPath}.number`, `"number" must be a string, as Gradescope numbers questions ("3", "2.1").`);
+        return;
+      }
+      const q = assignment.question(number);
+      if (!q) {
+        error(`${qPath}.number`, `Question ${number} is not on this assignment.`);
+        return;
+      }
+      if (assignment.isParent(q)) {
+        error(`${qPath}.number`, `Question ${number} has parts; grade its parts (${number}.1, …) instead.`);
+        return;
+      }
+      if (seenQuestions.has(number)) {
+        error(`${qPath}.number`, `Question ${number} is in the file twice.`);
+        return;
+      }
+      seenQuestions.add(number);
+      const items = assignment.entries(q.id).flatMap((e) => e.kind === "item" ? [e.item] : e.items);
+      const order = new Map(items.map((i, k) => [i.id, k]));
+      function item(ref, path) {
+        if (typeof ref === "number") {
+          if (!order.has(ref)) {
+            error(path, `Question ${number} has no rubric item ${ref}.`);
+            return null;
+          }
+          return ref;
+        }
+        if (typeof ref === "string") {
+          const matches = items.filter((i) => same(i.description, ref));
+          if (matches.length === 1) {
+            return matches[0].id;
+          }
+          if (!matches.length) {
+            const missing = missingItems.get(number) ?? [];
+            if (!missing.some((m) => same(m, ref))) {
+              missingItems.set(number, [...missing, ref.trim()]);
+            }
+          }
+          error(path, matches.length ? `Several of question ${number}'s rubric items are described "${ref}"; name it by id.` : `Question ${number} has no rubric item described "${ref}".`);
+          return null;
+        }
+        error(path, `A rubric item is its id (a number) or its description (a string), not ${typeName(ref)}.`);
+        return null;
+      }
+      function grade(g, path) {
+        if (!isObject(g)) {
+          error(path, `"grade" must be an object.`);
+          return null;
+        }
+        if (!keys(g, path, ["rubric_items"], ["adjustment", "comment", "confidence"])) {
+          return null;
+        }
+        if (!Array.isArray(g.rubric_items)) {
+          error(`${path}.rubric_items`, `"rubric_items" must be an array.`);
+          return null;
+        }
+        const ids = g.rubric_items.map((r, k) => item(r, `${path}.rubric_items[${k}]`)).filter((id) => id !== null);
+        if (new Set(ids).size !== ids.length) {
+          error(`${path}.rubric_items`, `A rubric item is listed twice.`);
+        }
+        if ("adjustment" in g && !isNumber(g.adjustment)) {
+          error(`${path}.adjustment`, `"adjustment" must be a number (the points added; negative to take points off).`);
+        }
+        if ("comment" in g && typeof g.comment !== "string") {
+          error(`${path}.comment`, `"comment" must be a string.`);
+        } else if (typeof g.comment === "string") {
+          descriptionErrors(g.comment).forEach((m) => error(`${path}.comment`, m));
+        }
+        if ("confidence" in g && !isFraction(g.confidence)) {
+          error(`${path}.confidence`, `"confidence" must be a number from 0 to 1.`);
+        }
+        if (!g.rubric_items.length) {
+          warn(path, `No rubric item is applied: Gradescope counts the answer as not graded${"adjustment" in g ? ", whatever the adjustment" : ""}.`);
+        }
+        return {
+          items: [...new Set(ids)].sort((a, b) => order.get(a) - order.get(b)),
+          adjustment: isNumber(g.adjustment) ? g.adjustment : null,
+          comment: typeof g.comment === "string" && g.comment.trim() ? g.comment : null,
+          confidence: isFraction(g.confidence) ? g.confidence : null
+        };
+      }
+      const question = { number, question: q, groups: [], answers: [] };
+      const groupOf = /* @__PURE__ */ new Map();
+      if ("groups" in qData) {
+        if (!Array.isArray(qData.groups)) {
+          error(`${qPath}.groups`, `"groups" must be an array.`);
+        } else {
+          const titles = /* @__PURE__ */ new Set();
+          qData.groups.forEach((gData, gi) => {
+            const gPath = `${qPath}.groups[${gi}]`;
+            if (!isObject(gData) || !keys(gData, gPath, ["title", "answers"], ["grade"])) {
+              if (!isObject(gData)) error(gPath, `Each group must be an object.`);
+              return;
+            }
+            if (typeof gData.title !== "string" || !gData.title.trim()) {
+              error(`${gPath}.title`, `"title" must be a string that isn't empty.`);
+              return;
+            }
+            if (titles.has(gData.title.trim())) {
+              error(`${gPath}.title`, `Question ${number} has two groups titled "${gData.title}".`);
+            }
+            titles.add(gData.title.trim());
+            if (!Array.isArray(gData.answers)) {
+              error(`${gPath}.answers`, `"answers" must be an array.`);
+              return;
+            }
+            const answers = [];
+            gData.answers.forEach((m, mi) => {
+              const mPath = `${gPath}.answers[${mi}]`;
+              if (!isObject(m) || !keys(m, mPath, ["submission"], ["confidence"])) {
+                if (!isObject(m)) error(mPath, `Each of a group's answers must be an object: {"submission": …, "confidence": …}.`);
+                return;
+              }
+              if (!isSubmission(m.submission)) {
+                error(`${mPath}.submission`, `"submission" must be a Gradescope submission id (a positive whole number: \`submission_id\` in gradescope-grading.json).`);
+                return;
+              }
+              if ("confidence" in m && !isFraction(m.confidence)) {
+                error(`${mPath}.confidence`, `"confidence" must be a number from 0 to 1.`);
+              }
+              const s = m.submission;
+              if (groupOf.has(s)) {
+                error(`${mPath}.submission`, `Submission ${s} is in two of question ${number}'s groups.`);
+                return;
+              }
+              groupOf.set(s, question.groups.length);
+              answers.push({ submission: s, confidence: isFraction(m.confidence) ? m.confidence : null });
+            });
+            if (same(gData.title, SCAN_GROUP_TITLE) && "grade" in gData) {
+              warn(`${gPath}.grade`, `The "${SCAN_GROUP_TITLE}" group is for answers to check by hand: it shouldn't be graded.`);
+            }
+            question.groups.push({ title: gData.title.trim(), grade: "grade" in gData ? grade(gData.grade, `${gPath}.grade`) : null, answers });
+          });
+        }
+      }
+      if ("answers" in qData) {
+        if (!Array.isArray(qData.answers)) {
+          error(`${qPath}.answers`, `"answers" must be an array.`);
+        } else {
+          const seen = /* @__PURE__ */ new Set();
+          qData.answers.forEach((aData, ai) => {
+            const aPath = `${qPath}.answers[${ai}]`;
+            if (!isObject(aData) || !keys(aData, aPath, ["submission"], ["grade", "annotations"])) {
+              if (!isObject(aData)) error(aPath, `Each answer must be an object.`);
+              return;
+            }
+            if (!isSubmission(aData.submission)) {
+              error(`${aPath}.submission`, `"submission" must be a Gradescope submission id (a positive whole number: \`submission_id\` in gradescope-grading.json).`);
+              return;
+            }
+            const s = aData.submission;
+            if (seen.has(s)) {
+              error(`${aPath}.submission`, `Submission ${s} is in question ${number}'s answers twice.`);
+              return;
+            }
+            seen.add(s);
+            const own = "grade" in aData ? grade(aData.grade, `${aPath}.grade`) : null;
+            const group = groupOf.has(s) ? question.groups[groupOf.get(s)] : void 0;
+            const effective = own ?? (group == null ? void 0 : group.grade) ?? null;
+            const annotations = [];
+            if ("annotations" in aData) {
+              if (!Array.isArray(aData.annotations)) {
+                error(`${aPath}.annotations`, `"annotations" must be an array.`);
+              } else {
+                aData.annotations.forEach((n, ni) => {
+                  const a = annotation(n, `${aPath}.annotations[${ni}]`, effective);
+                  if (a) {
+                    annotations.push(a);
+                  }
+                });
+              }
+            }
+            if (!own && !annotations.length) {
+              warn(aPath, `Submission ${s} has neither a grade nor annotations: nothing to upload for it.`);
+            }
+            question.answers.push({ submission: s, grade: own, annotations });
+          });
+        }
+      }
+      function annotation(n, path, grade2) {
+        if (!isObject(n)) {
+          error(path, `Each annotation must be an object.`);
+          return null;
+        }
+        if (!keys(n, path, ["kind"], ["rubric_item", "text", "at", "box", "region"])) {
+          return null;
+        }
+        if (!ANNOTATION_KINDS.includes(n.kind)) {
+          error(`${path}.kind`, `"kind" must be one of ${ANNOTATION_KINDS.map((k) => `"${k}"`).join(", ")}.`);
+          return null;
+        }
+        const kind = n.kind;
+        const id = "rubric_item" in n ? item(n.rubric_item, `${path}.rubric_item`) : null;
+        if ("text" in n && (typeof n.text !== "string" || !n.text.trim())) {
+          error(`${path}.text`, `"text" must be a string that isn't empty.`);
+        }
+        const text22 = typeof n.text === "string" && n.text.trim() ? n.text : null;
+        if (text22 !== null) {
+          descriptionErrors(text22).forEach((m) => error(`${path}.text`, m));
+        }
+        if ((kind === "achieved" || kind === "missing") && !("rubric_item" in n)) {
+          error(path, `An "${kind}" annotation needs the "rubric_item" it is about.`);
+        }
+        if ((kind === "error" || kind === "note") && text22 === null) {
+          error(path, `An "${kind}" annotation needs a "text".`);
+        }
+        if (id !== null && kind === "achieved" && grade2 && !grade2.items.includes(id)) {
+          error(`${path}.rubric_item`, `Rubric item ${id} is marked achieved, but the answer's grade doesn't apply it.`);
+        }
+        if (id !== null && kind === "missing" && (grade2 == null ? void 0 : grade2.items.includes(id))) {
+          error(`${path}.rubric_item`, `Rubric item ${id} is marked missing, but the answer's grade applies it.`);
+        }
+        if (id !== null && kind === "achieved" && !grade2) {
+          warn(`${path}.rubric_item`, `Rubric item ${id} is marked achieved, but the answer has no grade here: it is linked to the item, which should be applied on Gradescope.`);
+        }
+        const coordinates = (v, length) => Array.isArray(v) && v.length === length && v.every((x) => isNumber(x) && x >= -1 && x <= 2);
+        if ("at" in n === "box" in n) {
+          error(path, `An annotation needs either "at" (a point) or "box" (a rectangle).`);
+        }
+        if ("at" in n && !coordinates(n.at, 2)) {
+          error(`${path}.at`, `"at" must be [across, down]: fractions of the answer's region from its top left (0 to 1; a little outside is its margin).`);
+        }
+        if ("box" in n && !coordinates(n.box, 4)) {
+          error(`${path}.box`, `"box" must be [left, top, right, bottom]: fractions of the answer's region from its top left.`);
+        } else if ("box" in n) {
+          const [l, t, r, b] = n.box;
+          if (r <= l || b <= t) {
+            error(`${path}.box`, `A box's right must be past its left, and its bottom below its top.`);
+          }
+        }
+        if ("region" in n && !(Number.isInteger(n.region) && n.region >= 0)) {
+          error(`${path}.region`, `"region" must be 0, 1, … (which of the answer's regions, in the outline's order).`);
+        }
+        return {
+          kind,
+          item: id,
+          text: text22,
+          at: coordinates(n.at, 2) ? n.at : null,
+          box: coordinates(n.box, 4) ? n.box : null,
+          region: Number.isInteger(n.region) ? n.region : 0
+        };
+      }
+      questions.push(question);
+    });
+    return result(data);
+  }
+  function fileSubmissions(checked) {
+    const out = /* @__PURE__ */ new Set();
+    for (const q of checked.questions) {
+      q.groups.forEach((g) => g.answers.forEach((a) => out.add(a.submission)));
+      q.answers.forEach((a) => out.add(a.submission));
+    }
+    return [...out];
+  }
+  function onlySubmissions(checked, keep) {
+    return {
+      ...checked,
+      questions: checked.questions.map((q) => ({
+        ...q,
+        groups: q.groups.map((g) => ({ ...g, answers: g.answers.filter((a) => keep.has(a.submission)) })),
+        answers: q.answers.filter((a) => keep.has(a.submission))
+      }))
+    };
+  }
+  const cell = (s) => s.replace(/\|/g, "\\|").replace(/\n/g, " ");
+  function offlineAiInstructions(assignment) {
+    const questions = assignment.leafQuestions.map((q) => {
+      const items = assignment.entries(q.id).flatMap(
+        (e) => e.kind === "item" ? [{ item: e.item, group: null }] : e.items.map((item) => ({ item, group: e.group.description }))
+      );
+      const rows = items.map(({ item, group }) => {
+        const points = weightToPoints(item.weight, q.scoring_type);
+        return `| ${item.id} | ${points > 0 ? "+" : ""}${points} | ${cell(item.description)}${group ? ` *(group: ${cell(group)})*` : ""} |`;
+      });
+      return [
+        `### Question \`${q.full_index}\`${q.title ? `: ${q.title}` : ""}`,
+        "",
+        `${parseFloat(q.weight)} points, **${q.scoring_type}** scoring (${q.scoring_type === "negative" ? "starts at full marks; items take points off" : "starts at 0; items add points"}${q.ceiling === false ? "; the score may go above its points (extra credit)" : ""}${q.floor === false ? "; the score may go below 0" : ""}).`,
+        "",
+        ...rows.length ? ["| id | points | description |", "| --- | --- | --- |", ...rows] : ["No rubric items yet."]
+      ].join("\n");
+    });
+    const example = {
+      format: OFFLINE_FORMAT,
+      version: OFFLINE_FORMAT_VERSION,
+      grader: "the name of your program",
+      assignment: { course_id: assignment.courseId, assignment_id: assignment.assignmentId },
+      questions: [
+        {
+          number: "3",
+          groups: [
+            {
+              title: "Correct graph",
+              grade: { rubric_items: [1001], confidence: 0.95 },
+              answers: [
+                { submission: 5817153, confidence: 0.98 },
+                { submission: 5817163, confidence: 0.6 }
+              ]
+            }
+          ],
+          answers: [
+            {
+              submission: 5817154,
+              grade: { rubric_items: [1002], adjustment: -0.5, comment: "The left half bends the wrong way.", confidence: 0.8 },
+              annotations: [
+                { kind: "achieved", rubric_item: 1002, at: [0.62, 0.55] },
+                { kind: "missing", rubric_item: 1001, at: [0.3, 0.7] },
+                { kind: "error", text: "For $$x < 0$$, $$x^3 < 0$$: the curve is below the axis here.", box: [0.25, 0.6, 0.45, 0.85] }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+    return `# Grading Gradescope answers offline
+
+You are grading answers to **${assignment.title}** (Gradescope course ${assignment.courseId}, assignment ${assignment.assignmentId}), and writing your grading as a JSON file in the *${OFFLINE_FORMAT}* format below. Someone uploads it to Gradescope with the *Upload external grading* tool, which checks it first and shows them what it will do.
+
+## What you are given
+
+A *blinded PDF* of the answers (made by the *Blinded PDF* tool), with names and student IDs blacked out. Attached to it (\`pdfdetach -saveall answers.pdf\`):
+
+- \`gradescope-grading.json\`: for each submission in the PDF ("Submission N" in its bookmarks), its Gradescope id (\`submission_id\`: **this is how you name a submission**), where it is in the PDF, and for each question where the answer is (\`where\`: on page \`pdf_page\`, the rectangle x1–x2 across, y1–y2 down, in percent of the page) and any grading already on Gradescope.
+- \`gradescope-rubric.json\`: the rubric.
+
+## The file
+
+\`\`\`json
+${JSON.stringify(example, null, 2)}
+\`\`\`
+
+- \`format\` and \`version\` must be as shown. \`grader\` (who or what graded) and \`about\` are optional and not uploaded. \`assignment\` is optional; if given, it must be this assignment.
+- \`questions\`: one entry per question you grade, by its \`number\` as a string, as Gradescope numbers it (\`"3"\`, \`"5.1"\`). Only questions without parts can be graded.
+- A submission is named by its Gradescope id, \`submission\` (a number: \`submission_id\` in gradescope-grading.json, **not** the blinded "Submission N").
+- A rubric item is named by its id (a number, from the tables below) or by its exact description (a string). Use ids.
+
+### Groups
+
+\`groups\`: answers that are the same, graded together. Each has a \`title\` (what the answers have in common), the \`answers\` in it (\`submission\` and your \`confidence\` that it belongs, from 0 to 1), and optionally its \`grade\`, which every answer in the group gets. Groups are made on Gradescope by title (a group with the same title is used if there is one); the uploader puts in only the answers you are sure enough of (it chooses the least confidence), so give low confidence where you doubt. An answer is in at most one group of a question.
+
+### Scans that look wrong
+
+A common problem is a bad scan: a page upside down or cut off, or the wrong page matched to the question, so that what is in the answer's region has nothing to do with the question (another question's work, a blank page, a cover sheet). **Don't grade these.** Put each in a group titled exactly \`"${SCAN_GROUP_TITLE}"\`, with no \`grade\`, so a person can check the scan; you may add a \`note\` annotation saying what looks wrong ("upside down", "this is question 4's work"). An answer that is simply blank or wrong is not a bad scan: grade it.
+
+### Answers
+
+\`answers\`: answers with a grade of their own or annotations. \`grade\` here is the answer's own grade (it is then graded by itself, not with its group). An answer in a group needs no grade here; give it one only if it differs from its group's.
+
+### Grades
+
+- \`rubric_items\`: the items that apply (by id). Under positive scoring an item adds its points; under negative scoring the points are taken off full marks. The score stays between 0 and the question's points, unless its question says otherwise. **An answer with no item applied counts as not graded** on Gradescope (apply the item for "incorrect", if there is one).
+- \`adjustment\`: points added to the score (negative to take points off), for what no item covers.
+- \`comment\`: a comment the student sees. Each grade replaces the whole grade on Gradescope, comment included.
+- \`confidence\`: how sure you are of the grade, from 0 to 1. The uploader leaves out grades you aren't sure enough of, for a person to grade, and the annotations of an answer whose grade is left out (they explain a grade it doesn't get).
+
+### Annotations
+
+What you mark on an answer, as a comment on it (and a box, if you give one). Each has a \`kind\`:
+
+- \`"achieved"\`: where the answer earns a rubric item it is given (\`rubric_item\` must be applied in its grade or its group's). The comment is linked to the item on Gradescope; \`text\` may add to it.
+- \`"missing"\`: where a rubric item that isn't applied should have been earned (\`rubric_item\`); \`text\` says what is missing (else "Missing: " and the item's description).
+- \`"error"\`: a mistake in the answer; \`text\` (required) says what is wrong and why. \`rubric_item\` (optional): the item that takes points off for it, if the grade applies one.
+- \`"note"\`: anything else, in \`text\`.
+
+Where: \`at\` (a point) or \`box\` (a rectangle), in **fractions of the answer's region** (the rectangle \`where\` in gradescope-grading.json), from its top left: \`at\` is \`[across, down]\`, \`box\` is \`[left, top, right, bottom]\`. \`[0, 0]\` is the region's top left corner, \`[1, 1]\` its bottom right; a little below 0 or above 1 is the margin around it. If the answer has several regions (on several pages), \`region\` says which (0, 1, … in the order of \`where\`; 0 if left out). Put the point at the start of what you comment on; for a comment, Gradescope shows a marker there with your text beside it.
+
+**Place annotations so that they cover neither the student's writing nor each other.** Gradescope draws a comment as a small dot at its point with its text in a box to the right of it: the box starts just right of the dot and a little above it, is up to about 35% of the page's width wide (it wraps there), and each line of text is about 2.5% of the page's height (the text is about the size of the printed questions') tall. (A box annotation's comment starts at the box's top right corner.) So:
+
+- put a comment's point in empty space just right of, or below, the writing it is about — not on it;
+- leave room to its right for the text (the region's right part is often empty; mind work a student wrote there);
+- stack several comments on the same answer one under another, each far enough below the last for its lines;
+- draw a \`box\` around just the writing it is about, not the printed question.
+
+Convert with the region's size: the region is \`x2 − x1\` percent of the page wide and \`y2 − y1\` percent tall (its \`where\`), so a line of text is about 2.5 / (y2 − y1) of the region's height, and a box up to 35 / (x2 − x1) of its width.
+
+**Comment the same mistake the same way.** Answers with a common mistake — the answers of a group, or the same error made in answers in different groups — get the same annotations: the same \`kind\`, the same \`rubric_item\`, and the same \`text\`, in the same way (a point or a box); only where each one is placed differs, to suit each scan. Don't mark one answer with a box linked to an item and another with the same mistake with an unlinked note, or comment only some of them: students compare their papers. The same goes for what is earned (\`achieved\`): mark it on all the answers of a group or on none.
+
+Text is Gradescope's Markdown. **Write math as LaTeX in Gradescope's delimiters — \`$$\\log_4(16) = 2$$\` in a line, \`$$$x^2$$$\` displayed — not with Unicode** (not "log₄(16)", "4²", "xⁿ"): in comments and annotation texts alike. Gradescope typesets it; in JSON, write each backslash twice (\`"$$\\\\frac{1}{4}$$"\`). Not \`\\(…\\)\` or \`$…$\`, which Gradescope doesn't render.
+
+## What isn't done
+
+Nothing is deleted: annotations already on Gradescope stay. An annotation that looks like one the answer has already (the same text, or linked item, at about the same place) isn't added again, unless the person uploading asks for it. Groups are only added to. Answers you don't name are left as they are.
+
+## This assignment's questions
+
+${questions.join("\n\n")}
+`;
+  }
+  function exampleFile(assignment, number, groups) {
+    const q = assignment.question(number);
+    const submissions = [...new Set(((groups == null ? void 0 : groups.submissions) ?? []).map((s) => s.assignment_submission_id).filter((s) => !!s))].sort((a2, b2) => a2 - b2);
+    if (!q || submissions.length < 3) {
+      return null;
+    }
+    const items = assignment.entries(q.id).flatMap((e) => e.kind === "item" ? [e.item] : e.items);
+    if (!items.length) {
+      return null;
+    }
+    const [first, second = first] = items;
+    const [a, b, c] = submissions;
+    return {
+      format: OFFLINE_FORMAT,
+      version: OFFLINE_FORMAT_VERSION,
+      grader: "canvas-quiz-stats example",
+      about: `An example for question ${number}, to try the upload: a group of two answers (one doubtful) and an answer graded by itself, with one annotation of each kind.`,
+      assignment: { course_id: assignment.courseId, assignment_id: assignment.assignmentId },
+      questions: [
+        {
+          number,
+          groups: [
+            {
+              title: "Example group",
+              grade: { rubric_items: [first.id], comment: "Graded with the example group.", confidence: 0.9 },
+              answers: [
+                { submission: a, confidence: 0.95 },
+                { submission: b, confidence: 0.5 }
+              ]
+            }
+          ],
+          answers: [
+            {
+              submission: c,
+              grade: { rubric_items: [second.id], adjustment: -0.5, comment: "Graded by itself in the example.", confidence: 0.85 },
+              annotations: [
+                { kind: "achieved", rubric_item: second.id, text: "Earned here.", at: [0.5, 0.3] },
+                ...first.id !== second.id ? [{ kind: "missing", rubric_item: first.id, at: [0.2, 0.5] }] : [],
+                { kind: "error", text: "An example error, boxed.", box: [0.6, 0.55, 0.85, 0.8] },
+                { kind: "note", text: "A note at the region's top left corner.", at: [0, 0] }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+  }
+  const groupKey = (group) => `group:${group}`;
+  const groupGradeKey = (group) => `group-grade:${group}`;
+  const groupCommentKey = (group) => `group-comment:${group}`;
+  const gradeKey = (submission) => `grade:${submission}`;
+  const annotationKey = (submission, index) => `annotation:${submission}:${index}`;
+  const annotationPartKey = (key, part) => `${key}#${part}`;
+  const gradeSourceKey = (g) => "grade" in g ? `grade:${g.grade}` : `group:${g.group}`;
+  const ALL_PARTS = { groups: true, groupGrades: true, grades: true, annotations: true };
+  function chosenSteps(plan, excluded, parts) {
+    const off = (s) => (s.kind === "enableGroups" || s.kind === "createGroup" || s.kind === "addMembers") && !parts.groups || s.kind === "gradeGroup" && !(parts.groups && parts.groupGrades) || s.kind === "grade" && !parts.grades || s.kind === "annotate" && !parts.annotations;
+    return plan.steps.filter((s) => !off(s) && (!s.key || !excluded.has(s.key))).filter((s) => s.kind !== "annotate" || !s.key || !excluded.has(annotationPartKey(s.key, s.part))).filter((s) => s.kind !== "gradeGroup" || !excluded.has(groupKey(s.group))).map(
+      (s) => s.kind === "gradeGroup" && excluded.has(groupCommentKey(s.group)) ? { ...s, body: { ...s.body, question_submission_evaluation: { ...s.body.question_submission_evaluation, comments: null } } } : s
+    );
+  }
+  const uploadedGrades = (steps) => new Set(steps.flatMap((s) => s.kind === "grade" ? [gradeSourceKey({ grade: s.submission })] : s.kind === "gradeGroup" ? [gradeSourceKey({ group: s.group })] : []));
+  function annotationHolds(plan, excluded, parts = ALL_PARTS) {
+    var _a;
+    const holds = new Map(plan.answers.flatMap((a) => a.heldBack ? [[a.submission, a.heldBack]] : []));
+    const graded = uploadedGrades(chosenSteps(plan, excluded, parts));
+    for (const s of plan.steps) {
+      if (s.kind === "annotate" && s.gradedBy && !s.forced && !graded.has(gradeSourceKey(s.gradedBy)) && !holds.has(s.submission)) {
+        holds.set(s.submission, "grade" in s.gradedBy ? "Its grade is left out of the upload." : `The grade of its group “${(_a = plan.groups[s.gradedBy.group]) == null ? void 0 : _a.title}” is left out of the upload.`);
+      }
+    }
+    return holds;
+  }
+  function includedSteps(plan, excluded, parts = ALL_PARTS) {
+    const chosen = chosenSteps(plan, excluded, parts);
+    const graded = uploadedGrades(chosen);
+    const linked = chosen.filter((s) => s.kind !== "annotate" || !s.gradedBy || s.forced || graded.has(gradeSourceKey(s.gradedBy))).map((s) => s.kind === "annotate" && s.link !== null && (!s.linkFrom || !graded.has(gradeSourceKey(s.linkFrom))) ? { ...s, link: null } : s);
+    return linked.some((s) => s.kind === "createGroup" || s.kind === "addMembers") ? linked : linked.filter((s) => s.kind !== "enableGroups");
+  }
+  function stepCounts(steps) {
+    const n = (kind) => steps.filter((s) => s.kind === kind).length;
+    return { enableGroups: n("enableGroups"), groups: n("createGroup"), members: steps.reduce((s, x) => s + (x.kind === "addMembers" ? x.questionSubmissions.length : 0), 0), groupGrades: n("gradeGroup"), grades: n("grade"), annotations: n("annotate") };
+  }
+  function gradeScore(q, assignment, g) {
+    const scoring = q.question.scoring_type;
+    const items = assignment.entries(q.question.id).flatMap((e) => e.kind === "item" ? [e.item] : e.items);
+    return workedOutScore({ weight: parseFloat(q.question.weight), scoring, floor: q.question.floor, ceiling: q.question.ceiling, rubric_items: items.map((i) => ({ id: i.id, description: i.description, points: weightToPoints(i.weight, scoring), group_id: i.group_id })) }, g.items, g.adjustment);
+  }
+  function gradeBody(q, assignment, g) {
+    const items = assignment.entries(q.question.id).flatMap((e) => e.kind === "item" ? [e.item] : e.items);
+    return {
+      rubric_items: Object.fromEntries(items.map((i) => [String(i.id), { score: g.items.includes(i.id) ? "true" : "false" }])),
+      question_submission_evaluation: { points: g.adjustment === null ? null : String(g.adjustment), comments: g.comment }
+    };
+  }
+  const TEXT_ANCHOR = 65.625;
+  function regionPoint(r, page, [fx, fy]) {
+    const x = (r.x1 + fx * (r.x2 - r.x1)) / 100 * page.width;
+    const fromTop = (r.y1 + fy * (r.y2 - r.y1)) / 100 * page.height;
+    const round2 = (v) => Math.round(v * 100) / 100;
+    return [round2(x), round2(page.height - fromTop)];
+  }
+  function annotationText(a, describe) {
+    if (a.kind === "missing") {
+      return a.text ?? `Missing: ${describe(a.item)}`;
+    }
+    return a.text;
+  }
+  function annotationBodies(a, r, page, describe) {
+    const base = { annotatable_type: "Page", annotatable_id: page.id, page_number: page.number };
+    const text2 = annotationText(a, describe);
+    const bodies = [];
+    let anchor;
+    if (a.box) {
+      const [l, t, rr, b] = a.box;
+      const [x1, top] = regionPoint(r, page, [l, t]);
+      const [x2, bottom] = regionPoint(r, page, [rr, b]);
+      bodies.push({ annotation: { ...base, geometry_type: "box", coordinates: [[x1, top], [x1, bottom], [x2, bottom], [x2, top], [x1, top]] } });
+      anchor = [x2, top];
+    } else {
+      anchor = regionPoint(r, page, a.at);
+    }
+    if (!a.box || text2 !== null || a.kind === "achieved") {
+      bodies.push({ annotation: { ...base, geometry_type: "text", coordinates: [anchor, [anchor[0] + TEXT_ANCHOR, anchor[1]]], ...text2 !== null ? { content: text2 } : {} } });
+    }
+    return bodies;
+  }
+  const SAME_PLACE = 120;
+  const sameText = (a, b) => (a ?? "").replace(/\s+/g, " ").trim().toLowerCase() === (b ?? "").replace(/\s+/g, " ").trim().toLowerCase();
+  function isDuplicate(bodies, item, existing, page) {
+    const near2 = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= SAME_PLACE;
+    const onPage = existing.filter((e) => e.page_number === page.number);
+    return bodies.length > 0 && bodies.every(
+      ({ annotation: b }) => onPage.some((e) => {
+        var _a;
+        if (e.geometry_type !== b.geometry_type || !((_a = e.coordinates) == null ? void 0 : _a.length)) {
+          return false;
+        }
+        if (b.geometry_type === "box") {
+          const corners = (c) => [Math.min(...c.map((p) => p[0])), Math.min(...c.map((p) => p[1])), Math.max(...c.map((p) => p[0])), Math.max(...c.map((p) => p[1]))];
+          const [l1, b1, r1, t1] = corners(b.coordinates);
+          const [l2, b2, r2, t2] = corners(e.coordinates);
+          return near2([l1, b1], [l2, b2]) && near2([r1, t1], [r2, t2]);
+        }
+        const words = b.content ? sameText(b.content, e.content) : !e.content && item !== null && (e.links ?? []).some((l) => l.linkable_id === item);
+        return words && near2(b.coordinates[0], e.coordinates[0]);
+      })
+    );
+  }
+  const memberKey = (group, submission) => `member:${group}:${submission}`;
+  const forcedGradeKey = (submission) => `force-grade:${submission}`;
+  const forcedGroupGradeKey = (group) => `force-group-grade:${group}`;
+  const forcedAnnotationsKey = (submission) => `force-annotations:${submission}`;
+  const forcedDuplicatesKey = (submission) => `force-duplicates:${submission}`;
+  const NO_CHOICES = { forced: /* @__PURE__ */ new Set(), dropped: /* @__PURE__ */ new Set() };
+  function planUpload(checked, state, threshold, choices = () => NO_CHOICES, considered = []) {
+    const { assignment } = state;
+    return checked.questions.map((q) => {
+      var _a, _b, _c, _d, _e;
+      const { forced, dropped } = choices(q.number);
+      const groupsJson = state.answerGroups.get(q.question.id) ?? null;
+      const warnings = [];
+      const steps = [];
+      const plan = { number: q.number, questionId: q.question.id, title: q.question.title ?? "", groups: [], answers: [], steps, blocked: null, warnings, unnamed: [], questionSubmissions: /* @__PURE__ */ new Map() };
+      if (!groupsJson) {
+        plan.blocked = `Question ${q.number}'s answers couldn't be read from Gradescope.`;
+        return plan;
+      }
+      const answers = new Map((groupsJson.submissions ?? []).filter((s) => s.assignment_submission_id).map((s) => [s.assignment_submission_id, s]));
+      answers.forEach((s, submission) => plan.questionSubmissions.set(submission, s.id));
+      const individually = new Map((groupsJson.submissions ?? []).map((s) => [s.id, s.graded_individually === true]));
+      const graded = new Map((groupsJson.submissions ?? []).map((s) => [s.id, s.graded === true]));
+      const sure = (c, key) => c === null || c >= threshold || key !== void 0 && forced.has(key);
+      const items = assignment.entries(q.question.id).flatMap((e) => e.kind === "item" ? [e.item] : e.items);
+      const describe = (id) => {
+        var _a2;
+        return ((_a2 = items.find((i) => i.id === id)) == null ? void 0 : _a2.description) ?? String(id);
+      };
+      const ungroupable = !!groupsJson.ungroupable;
+      if (ungroupable && q.groups.some((g) => g.answers.length)) {
+        warnings.push(`Question ${q.number} has no answer groups on Gradescope, so its groups can't be made, nor graded: give their answers grades of their own (in "answers") to grade them.`);
+      }
+      if (!ungroupable && q.groups.length && !((_a = groupsJson.question) == null ? void 0 : _a.assisted_grading_type) && !(groupsJson.groups ?? []).length) {
+        steps.push({ kind: "enableGroups" });
+        warnings.push(`Question ${q.number} will be turned into a "Group by hand" question upon upload.`);
+      }
+      const existing = new Map((groupsJson.groups ?? []).filter((g) => !g.hidden && g.title).map((g) => [g.title.trim(), g.id]));
+      const hidden = new Set((groupsJson.groups ?? []).filter((g) => g.hidden && g.title).map((g) => g.title.trim()));
+      q.groups.forEach((g, gi) => {
+        const members = [...g.answers].sort((a, b) => (a.confidence ?? 1) - (b.confidence ?? 1)).map((m) => {
+          var _a2, _b2;
+          const answer = answers.get(m.submission);
+          const reason = !answer ? "Not a submission to this question" : ungroupable ? "The question has no answer groups" : dropped.has(m.submission) ? "Taken out by hand" : !sure(m.confidence, memberKey(gi, m.submission)) ? "Not sure enough that it belongs" : null;
+          const own = (_a2 = q.answers.find((x) => x.submission === m.submission)) == null ? void 0 : _a2.grade;
+          return {
+            submission: m.submission,
+            confidence: m.confidence,
+            included: reason === null,
+            reason,
+            graded: answer ? graded.get(answer.id) === true : false,
+            crop: ((_b2 = answer == null ? void 0 : answer.masked_crop) == null ? void 0 : _b2.url) ?? null,
+            individually: own && sure(own.confidence, forcedGradeKey(m.submission)) ? "file" : answer && individually.get(answer.id) ? "gradescope" : null
+          };
+        });
+        const id = existing.get(g.title) ?? null;
+        const putIn = new Set(members.filter((m) => m.included).map((m) => m.submission));
+        const others = id === null ? 0 : (groupsJson.submissions ?? []).filter((s) => s.confirmed_group_id === id && !s.graded_individually && !putIn.has(s.assignment_submission_id ?? -1)).length;
+        const preview = {
+          title: g.title,
+          existing: id,
+          grade: g.grade,
+          score: g.grade ? gradeScore(q, assignment, g.grade) : null,
+          gradeIncluded: !!g.grade && sure(g.grade.confidence, forcedGroupGradeKey(gi)) && (others === 0 || forced.has(forcedGroupGradeKey(gi))),
+          others,
+          members
+        };
+        plan.groups.push(preview);
+        if (preview.existing === null && hidden.has(g.title)) {
+          warnings.push(`Group "${g.title}": Gradescope has a hidden group of that title; the upload makes another one, which isn't hidden.`);
+        }
+        const included = members.filter((m) => m.included).map((m) => answers.get(m.submission));
+        if (preview.existing === null && included.length) {
+          steps.push({ kind: "createGroup", group: gi, title: g.title, key: groupKey(gi) });
+        }
+        if (included.length) {
+          steps.push({ kind: "addMembers", group: gi, questionSubmissions: included.map((a) => a.id), submissions: members.filter((m) => m.included).map((m) => m.submission), key: groupKey(gi) });
+        }
+        if (g.grade && included.length) {
+          if (!sure(g.grade.confidence, forcedGroupGradeKey(gi))) {
+            warnings.push(`Group "${g.title}": not sure enough of its grade, so it isn't uploaded.`);
+          } else if (!preview.gradeIncluded) {
+            warnings.push(`Group "${g.title}": Gradescope has ${others} other answer${others === 1 ? "" : "s"} in it that this upload doesn't include, which grading the group would grade too, so its grade isn't uploaded (tick "Include group grading" to grade them all).`);
+          } else {
+            if (others) {
+              warnings.push(`Group "${g.title}": its grade also grades the ${others} other answer${others === 1 ? "" : "s"} Gradescope has in it.`);
+            }
+            const on = included.find((a) => !individually.get(a.id)) ?? included[0];
+            steps.push({ kind: "gradeGroup", group: gi, questionSubmission: on.id, body: gradeBody(q, assignment, g.grade), key: groupGradeKey(gi) });
+            const alone = included.filter((a) => individually.get(a.id)).length;
+            if (alone) {
+              warnings.push(`Group "${g.title}": ${alone} of its answers ${alone === 1 ? "is" : "are"} graded by ${alone === 1 ? "itself" : "themselves"} on Gradescope, so the group's grade doesn't reach ${alone === 1 ? "it" : "them"}.`);
+            }
+          }
+        }
+      });
+      const named = /* @__PURE__ */ new Set([...q.groups.flatMap((g) => g.answers.map((a) => a.submission)), ...q.answers.map((a) => a.submission)]);
+      const titles = new Map((groupsJson.groups ?? []).map((g) => [g.id, g.title ?? null]));
+      for (const s of new Set(considered)) {
+        const answer = answers.get(s);
+        if (answer && !named.has(s)) {
+          const group = answer.confirmed_group_id && answer.confirmed_group_id > 0 ? titles.get(answer.confirmed_group_id) ?? "untitled" : null;
+          plan.unnamed.push({ submission: s, crop: ((_b = answer.masked_crop) == null ? void 0 : _b.url) ?? null, graded: answer.graded === true, group });
+        }
+      }
+      const regions = state.regions.get(q.question.id) ?? [];
+      for (const a of q.answers) {
+        const answer = answers.get(a.submission);
+        const preview = {
+          submission: a.submission,
+          questionSubmission: (answer == null ? void 0 : answer.id) ?? null,
+          crop: ((_c = answer == null ? void 0 : answer.masked_crop) == null ? void 0 : _c.url) ?? null,
+          grade: a.grade,
+          score: a.grade ? gradeScore(q, assignment, a.grade) : null,
+          gradeIncluded: !!a.grade && sure(a.grade.confidence, forcedGradeKey(a.submission)),
+          graded: answer ? graded.get(answer.id) === true : false,
+          annotations: [],
+          existing: answer ? ((_d = state.existing) == null ? void 0 : _d.get(answer.id)) ?? [] : [],
+          heldBack: null,
+          views: [],
+          problem: answer ? null : "Not a submission to this question"
+        };
+        plan.answers.push(preview);
+        if (!answer) {
+          continue;
+        }
+        if (a.grade && preview.gradeIncluded) {
+          steps.push({ kind: "grade", submission: a.submission, questionSubmission: answer.id, body: gradeBody(q, assignment, a.grade), key: gradeKey(a.submission) });
+        }
+        const gi = ungroupable ? -1 : q.groups.findIndex((g) => g.answers.some((m) => m.submission === a.submission && !dropped.has(m.submission) && sure(m.confidence, memberKey(q.groups.indexOf(g), m.submission))));
+        const group = gi < 0 ? void 0 : q.groups[gi];
+        const fromOwn = preview.gradeIncluded;
+        const fromGroup = !fromOwn && !!(group == null ? void 0 : group.grade) && plan.groups[gi].gradeIncluded;
+        const has = new Set((fromOwn ? (_e = a.grade) == null ? void 0 : _e.items : fromGroup ? group.grade.items : null) ?? []);
+        const linkFrom = fromOwn ? { grade: a.submission } : fromGroup ? { group: gi } : null;
+        if (!fromOwn && !fromGroup && !dropped.has(a.submission) && !forced.has(forcedAnnotationsKey(a.submission))) {
+          const ai = q.groups.findIndex((g) => g.answers.some((m) => m.submission === a.submission));
+          const member = ai < 0 ? void 0 : q.groups[ai].answers.find((m) => m.submission === a.submission);
+          preview.heldBack = a.grade ? `Graded with confidence ${a.grade.confidence} below the ${threshold} threshold.` : ai < 0 || !q.groups[ai].grade ? null : ungroupable ? `Its group “${q.groups[ai].title}” can't be made on this question, so it isn't graded.` : gi < 0 ? `Grouped with confidence ${member == null ? void 0 : member.confidence} below the ${threshold} threshold, so it isn't put in “${q.groups[ai].title}” or graded.` : plan.groups[ai].others && sure(q.groups[ai].grade.confidence, forcedGroupGradeKey(ai)) ? `Its group “${q.groups[ai].title}” has other answers on Gradescope that its grade would reach, so its grade isn't uploaded.` : `Its group “${q.groups[ai].title}” was graded with confidence ${q.groups[ai].grade.confidence} below the ${threshold} threshold.`;
+        }
+        const pages2 = state.pages.get(a.submission);
+        for (const [index, n] of a.annotations.entries()) {
+          const r = regions[n.region];
+          const page = r && (pages2 == null ? void 0 : pages2.find((p) => p.number === r.page_number));
+          const reason = !r ? `Question ${q.number} has no region ${n.region} in the outline` : !pages2 ? "Its pages couldn't be read" : !page ? `It has no page ${r.page_number}` : null;
+          const bodies = r && page ? annotationBodies(n, r, page, describe) : [];
+          const link = n.item !== null && (n.kind === "achieved" || n.kind === "error") && has.has(n.item) ? n.item : null;
+          const duplicate = !reason && isDuplicate(bodies, n.item, preview.existing, page);
+          preview.annotations.push({ annotation: n, ok: reason === null, reason, duplicate });
+          if (reason || !page) {
+            continue;
+          }
+          if (!preview.views.some((v) => v.region === n.region)) {
+            preview.views.push({ region: n.region, rect: r, page });
+          }
+          if (dropped.has(a.submission) || preview.heldBack) {
+            continue;
+          }
+          if (duplicate && !forced.has(forcedDuplicatesKey(a.submission))) {
+            continue;
+          }
+          bodies.forEach((body, k) => {
+            const last = k === bodies.length - 1;
+            const linkHere = last && body.annotation.geometry_type === "text" ? link : null;
+            steps.push({ kind: "annotate", submission: a.submission, questionSubmission: answer.id, body, link: linkHere, linkFrom: linkHere === null ? null : linkFrom, gradedBy: linkFrom, forced: forced.has(forcedAnnotationsKey(a.submission)), part: k, label: n.kind, key: annotationKey(a.submission, index) });
+          });
+        }
+      }
+      plan.answers.sort((a, b) => (a.grade ? a.grade.confidence ?? 1 : 2) - (b.grade ? b.grade.confidence ?? 1 : 2));
+      const order = ["enableGroups", "createGroup", "addMembers", "gradeGroup", "grade", "annotate"];
+      steps.sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+      return plan;
+    });
+  }
+  const message$1 = (e) => e instanceof Error ? e.message : String(e);
+  async function readState(client2, assignment, checked) {
+    const problems = [];
+    const questions = checked.questions.map((q) => q.question.id);
+    const outline = client2.loadOutline().catch((e) => {
+      problems.push(`The outline couldn't be read, so annotations can't be placed: ${message$1(e)}`);
+      return null;
+    });
+    const numberOf = (id) => {
+      var _a;
+      return (_a = checked.questions.find((q) => q.question.id === id)) == null ? void 0 : _a.number;
+    };
+    const groups = mapLimit(
+      questions,
+      4,
+      (id) => client2.answerGroups(id).catch((e) => {
+        problems.push(`Question ${numberOf(id)}'s answers couldn't be read: ${message$1(e)}`);
+        return void 0;
+      })
+    );
+    const annotated = [...new Set(checked.questions.flatMap((q) => q.answers.filter((a) => a.annotations.length).map((a) => a.submission)))];
+    const existing = /* @__PURE__ */ new Map();
+    const pages2 = mapLimit(annotated, 6, async (s) => {
+      var _a;
+      let viewer = null;
+      try {
+        viewer = await client2.submissionViewer(s);
+        for (const qs of viewer.question_submissions ?? []) {
+          existing.set(qs.id, qs.annotations ?? []);
+        }
+      } catch (e) {
+        problems.push(`Submission ${s}'s annotations on Gradescope couldn't be read, so they aren't shown, nor checked for duplicates: ${message$1(e)}`);
+      }
+      const fromViewer = (((_a = viewer == null ? void 0 : viewer.pdf_attachment) == null ? void 0 : _a.pages) ?? []).filter((p2) => Number.isInteger(p2.id) && !!p2.url);
+      if (fromViewer.length) {
+        return fromViewer.map(({ id, number, width, height, url }) => ({ id, number, width, height, url }));
+      }
+      return client2.submissionPages(s).catch((e) => {
+        problems.push(`Submission ${s}'s pages couldn't be read, so its annotations are left out: ${message$1(e)}`);
+        return null;
+      });
+    });
+    const [o, read, p] = await Promise.all([outline, groups, pages2]);
+    const g = await mapLimit(questions, 1, async (id, k) => {
+      if (read[k] !== null) {
+        return read[k] ?? null;
+      }
+      const q = checked.questions.find((x) => x.question.id === id);
+      const named = [.../* @__PURE__ */ new Set([...q.groups.flatMap((x) => x.answers.map((a) => a.submission)), ...q.answers.map((a) => a.submission)])];
+      const viewers = await mapLimit(
+        named,
+        6,
+        (s) => client2.submissionViewer(s).then(
+          (v) => [s, v],
+          (e) => {
+            problems.push(`Submission ${s}'s answer to question ${q.number} couldn't be read: ${message$1(e)}`);
+            return null;
+          }
+        )
+      );
+      return answersFromViewers(id, viewers.filter((v) => v !== null));
+    });
+    const regions = new Map(o ? flatten(existingTree(o.outline)).map((q) => [q.question.id, q.question.crop_rect_list ?? []]) : []);
+    return {
+      state: {
+        assignment,
+        answerGroups: new Map(questions.map((id, k) => [id, g[k]])),
+        regions,
+        pages: new Map(annotated.flatMap((s, k) => p[k] ? [[s, p[k]]] : [])),
+        existing
+      },
+      problems
+    };
+  }
+  const ANNOTATION_WORDS = {
+    achieved: "an earned rubric item",
+    missing: "a missed rubric item",
+    error: "a mistake in the answer",
+    note: "a note"
+  };
+  function describeStep(step, plan) {
+    const group = (i) => {
+      var _a;
+      return `"${(_a = plan.groups[i]) == null ? void 0 : _a.title}"`;
+    };
+    switch (step.kind) {
+      case "enableGroups":
+        return "turn on answer groups";
+      case "createGroup":
+        return `make group ${group(step.group)}`;
+      case "addMembers":
+        return `put ${step.questionSubmissions.length} answer${step.questionSubmissions.length === 1 ? "" : "s"} in group ${group(step.group)}`;
+      case "gradeGroup":
+        return `grade group ${group(step.group)}`;
+      case "grade":
+        return `grade submission ${step.submission}`;
+      case "annotate": {
+        const what = ANNOTATION_WORDS[step.label] ?? "an annotation";
+        return step.body.annotation.geometry_type === "box" ? `draw the box of ${what} on submission ${step.submission}` : `add the comment of ${what} on submission ${step.submission}`;
+      }
+    }
+  }
+  async function uploadPlans(client2, plans, { log: log2 = () => {
+  }, delayMs = 100, signal } = {}) {
+    const pause = () => new Promise((r) => setTimeout(r, delayMs));
+    const results = [];
+    for (const plan of plans) {
+      const groupIds = new Map(plan.groups.map((g, k) => [k, g.existing]));
+      const unfilled = /* @__PURE__ */ new Set();
+      const failed = [];
+      const planned = uploadedGrades(plan.steps);
+      const saved = /* @__PURE__ */ new Set();
+      const sent = /* @__PURE__ */ new Set();
+      let done2 = 0;
+      for (const step of plan.steps) {
+        signal == null ? void 0 : signal.throwIfAborted();
+        const what = describeStep(step, plan);
+        log2(`Q${plan.number}: ${what}`);
+        try {
+          if (step.kind === "enableGroups") {
+            await client2.enableGroups(plan.questionId);
+          } else if (step.kind === "createGroup") {
+            groupIds.set(step.group, await client2.createGroup(plan.questionId, step.title));
+          } else if (step.kind === "addMembers" || step.kind === "gradeGroup") {
+            const id = groupIds.get(step.group);
+            if (id === null || id === void 0) {
+              throw new Error("the group wasn't made");
+            }
+            if (step.kind === "addMembers") {
+              unfilled.add(step.group);
+              await client2.addMembers(plan.questionId, id, step.questionSubmissions);
+              unfilled.delete(step.group);
+            } else {
+              if (unfilled.has(step.group)) {
+                throw new Error("its answers couldn't be put in it, so grading through one of them could grade another group");
+              }
+              await client2.saveGrade(plan.questionId, step.questionSubmission, step.body, true);
+              saved.add(gradeSourceKey({ group: step.group }));
+            }
+          } else if (step.kind === "grade") {
+            await client2.saveGrade(plan.questionId, step.questionSubmission, step.body, false);
+            saved.add(gradeSourceKey({ grade: step.submission }));
+          } else {
+            if (step.gradedBy && !step.forced && planned.has(gradeSourceKey(step.gradedBy)) && !saved.has(gradeSourceKey(step.gradedBy))) {
+              throw new Error("the grade it goes with wasn't saved, so it wasn't added (upload again to add it)");
+            }
+            const annotation = await client2.createAnnotation(plan.questionId, step.questionSubmission, step.body);
+            if (step.key) {
+              sent.add(annotationPartKey(step.key, step.part));
+            }
+            if (step.link !== null && step.linkFrom && saved.has(gradeSourceKey(step.linkFrom))) {
+              try {
+                await client2.linkAnnotation(plan.questionId, step.questionSubmission, annotation, step.link);
+              } catch (e) {
+                throw new Error(`it was added, but couldn't be linked to its rubric item (link it on Gradescope): ${message$1(e)}`);
+              }
+            }
+          }
+          done2++;
+          log2("  done");
+        } catch (e) {
+          signal == null ? void 0 : signal.throwIfAborted();
+          failed.push(`Couldn't ${what}: ${message$1(e).replace(/\.$/, "")}.`);
+          log2(`  failed: ${message$1(e)}`);
+        }
+        await pause();
+      }
+      results.push(
+        failed.length ? { number: plan.number, ok: false, message: `${done2} of ${plan.steps.length} steps done. ${failed.join(" ")}`, sent: [...sent] } : { number: plan.number, ok: true, message: `All ${plan.steps.length} steps done.`, sent: [...sent] }
+      );
+    }
+    return results;
+  }
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const message = (e) => e instanceof Error ? e.message : String(e);
+  const THRESHOLD_KEY = "canvas-quiz-stats-external-threshold";
+  const DEFAULT_THRESHOLD = 0.8;
+  function stored(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  }
+  function store(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {
+    }
+  }
+  function storedThreshold() {
+    const n = Number(stored(THRESHOLD_KEY) ?? NaN);
+    return Number.isFinite(n) && n >= 0 && n <= 1 ? n : DEFAULT_THRESHOLD;
+  }
+  const PARTS_KEY = "canvas-quiz-stats-external-parts";
+  const PART_LABELS = [
+    { key: "groups", label: "Groups", title: "Make the groups and put their answers in them, moving them out of any other group (and turn on answer groups for the question if needed)" },
+    { key: "groupGrades", label: "Group grades", title: "Grade each group (needs the groups)" },
+    { key: "grades", label: "Individual grades", title: "Grade the answers with grades of their own (graded individually)" },
+    { key: "annotations", label: "Annotations", title: "Add the annotations and comments on the answers' pages" }
+  ];
+  function SlowMark() {
+    const [slow, setSlow] = React.useState(false);
+    React.useEffect(() => {
+      const timer = window.setTimeout(() => setSlow(true), 1e3);
+      return () => window.clearTimeout(timer);
+    }, []);
+    return slow ? /* @__PURE__ */ React.createElement(React.Fragment, null, "…") : null;
+  }
+  function LogSteps({ steps, follow = false }) {
+    var _a;
+    const list = React.useRef(null);
+    React.useEffect(() => {
+      if (follow && list.current) {
+        list.current.scrollTop = list.current.scrollHeight;
+      }
+    }, [follow, steps.length, (_a = steps[steps.length - 1]) == null ? void 0 : _a.status]);
+    return /* @__PURE__ */ React.createElement("ul", { ref: list, className: "log-steps" }, steps.length === 0 && /* @__PURE__ */ React.createElement("li", { className: "hint" }, "Nothing was logged."), steps.map((e, k) => /* @__PURE__ */ React.createElement("li", { key: k, className: e.status }, /* @__PURE__ */ React.createElement("span", { className: "mark", "aria-label": e.status === "done" ? "Done" : e.status === "failed" ? "Failed" : "In progress" }, e.status === "done" ? "✓" : e.status === "failed" ? "✗" : /* @__PURE__ */ React.createElement(SlowMark, null)), /* @__PURE__ */ React.createElement("span", null, e.what, e.why && /* @__PURE__ */ React.createElement("span", { className: "why" }, e.why)))));
+  }
+  function ExternalTool({ client: client2 }) {
+    const dialog = React.useRef(null);
+    const [open2, setOpen] = React.useState(false);
+    const [busy, setBusy] = React.useState(null);
+    const [error, setError] = React.useState(null);
+    const [notice, setNotice] = React.useState(null);
+    const [assignment, setAssignment] = React.useState(null);
+    const [text2, setText] = React.useState("");
+    const [checked, setChecked] = React.useState(null);
+    const [read, setRead] = React.useState(null);
+    const [threshold, setThreshold] = React.useState(storedThreshold);
+    const [unticked, setUnticked] = React.useState(/* @__PURE__ */ new Set());
+    const [parts, setParts] = React.useState(() => {
+      try {
+        const saved = JSON.parse(stored(PARTS_KEY) ?? "{}");
+        return Object.fromEntries(Object.entries(ALL_PARTS).map(([k, v]) => [k, typeof (saved == null ? void 0 : saved[k]) === "boolean" ? saved[k] : v]));
+      } catch {
+        return ALL_PARTS;
+      }
+    });
+    function changePart(key, on) {
+      const next = { ...parts, [key]: on };
+      setParts(next);
+      store(PARTS_KEY, JSON.stringify(next));
+    }
+    const [choices, setChoices] = React.useState(/* @__PURE__ */ new Map());
+    const choicesOf = (q) => choices.get(q) ?? { forced: /* @__PURE__ */ new Set(), dropped: /* @__PURE__ */ new Set() };
+    function changeChoices(q, change) {
+      setChoices((all2) => {
+        const c = all2.get(q);
+        const next = { forced: new Set(c == null ? void 0 : c.forced), dropped: new Set(c == null ? void 0 : c.dropped) };
+        change(next);
+        return new Map(all2).set(q, next);
+      });
+    }
+    const [range, setRange] = React.useState("");
+    const [tab, setTab] = React.useState(null);
+    const [excluded, setExcluded] = React.useState(/* @__PURE__ */ new Map());
+    const [instructionsOpen, setInstructionsOpen] = React.useState(false);
+    const [exampleQuestion, setExampleQuestion] = React.useState("");
+    const [log2, setLog] = React.useState([]);
+    const logSteps = React.useMemo(() => {
+      const steps = [];
+      for (const line of log2) {
+        const m = /^Q(.+?): (.*)$/.exec(line);
+        const last = steps[steps.length - 1];
+        if (m) {
+          steps.push({ question: m[1], what: line, status: "pending", why: null });
+        } else if (last && line.trim() === "done") {
+          last.status = "done";
+        } else if (last) {
+          last.status = "failed";
+          last.why = line.trim().replace(/^failed: /, "");
+        }
+      }
+      return steps;
+    }, [log2]);
+    const [results, setResults] = React.useState(null);
+    const [sent, setSent] = React.useState(/* @__PURE__ */ new Map());
+    const leftOut = (q) => /* @__PURE__ */ new Set([...excluded.get(q) ?? [], ...sent.get(q) ?? []]);
+    const [uploaded, setUploaded] = React.useState(false);
+    const [rubricText2, setRubricText] = React.useState(null);
+    useModal(dialog, open2);
+    async function run(label, f) {
+      setBusy(label);
+      setError(null);
+      try {
+        return await f();
+      } catch (e) {
+        setError(message(e));
+      } finally {
+        setBusy(null);
+      }
+    }
+    function flash(text22) {
+      setNotice(text22);
+      window.setTimeout(() => setNotice((n) => n === text22 ? null : n), 2500);
+    }
+    async function openDialog() {
+      setOpen(true);
+      setResults(null);
+      const a = await run("Loading the assignment from Gradescope…", () => client2.loadAssignment());
+      if (a) {
+        setAssignment(a);
+        setExampleQuestion((q) => {
+          var _a;
+          return q || String(((_a = a.leafQuestions[0]) == null ? void 0 : _a.full_index) ?? "");
+        });
+      }
+    }
+    React.useEffect(() => {
+      if (!assignment || !text2.trim()) {
+        setChecked(null);
+        return;
+      }
+      const t = window.setTimeout(() => setChecked(checkOfflineText(text2, assignment)), 250);
+      return () => window.clearTimeout(t);
+    }, [text2, assignment]);
+    React.useEffect(() => {
+      if (!assignment || !checked || checked.errors.length || !checked.questions.length || (read == null ? void 0 : read.text) === text2) {
+        return;
+      }
+      let stale = false;
+      run("Reading the questions' answers from Gradescope…", () => readState(client2, assignment, checked)).then((r) => {
+        if (r && !stale) {
+          setRead({ text: text2, ...r });
+        }
+      });
+      return () => {
+        stale = true;
+      };
+    }, [checked, read]);
+    const numbering = React.useMemo(() => {
+      if (!checked || !assignment) {
+        return null;
+      }
+      const pdf = madeOrder(assignment.assignmentId);
+      const inFile = fileSubmissions(checked);
+      const order = pdf ? [...pdf, ...inFile.filter((s) => !pdf.includes(s))] : inFile;
+      return { blinded: !!pdf, numbers: new Map(order.map((s, k) => [s, k + 1])), order };
+    }, [checked, read, assignment]);
+    const rangeResult = numbering ? parseRange(range, numbering.order.length) : null;
+    const rangeError = rangeResult && "error" in rangeResult ? rangeResult.error : null;
+    const plans = React.useMemo(() => {
+      if (!checked || checked.errors.length || (read == null ? void 0 : read.text) !== text2 || !numbering) {
+        return null;
+      }
+      if (!rangeResult || "error" in rangeResult) {
+        return null;
+      }
+      const order = rangeResult.numbers.map((n) => numbering.order[n - 1]);
+      return planUpload(onlySubmissions(checked, new Set(order)), read.state, threshold, choicesOf, order);
+    }, [checked, read, threshold, text2, numbering, range, choices]);
+    const shown = (plans == null ? void 0 : plans.find((p) => p.number === tab)) ?? (plans == null ? void 0 : plans[0]) ?? null;
+    const selected = (plans ?? []).filter((p) => !p.blocked && !unticked.has(p.number)).map((p) => ({ ...p, steps: includedSteps(p, leftOut(p.number), parts) })).filter((p) => p.steps.length);
+    const counts = stepCounts(selected.flatMap((p) => p.steps));
+    function changeText(next) {
+      setText(next);
+      setExcluded(/* @__PURE__ */ new Map());
+      setChoices(/* @__PURE__ */ new Map());
+      setSent(/* @__PURE__ */ new Map());
+      setResults(null);
+      setLog([]);
+    }
+    async function onFile(e) {
+      var _a;
+      const f = (_a = e.target.files) == null ? void 0 : _a[0];
+      e.target.value = "";
+      if (!f) {
+        return;
+      }
+      const read2 = await run("Reading the file…", () => f.text());
+      if (read2 !== void 0) {
+        changeText(read2);
+      }
+    }
+    async function insertExample() {
+      if (!assignment) {
+        return;
+      }
+      const q = assignment.question(exampleQuestion);
+      let why = `Question ${exampleQuestion} needs a rubric item and at least 3 submissions for an example.`;
+      const file = await run("Reading the question's answers…", async () => {
+        if (!q) {
+          return null;
+        }
+        let answers = await client2.answerGroups(q.id);
+        if (answers === null) {
+          const pdf = madeOrder(assignment.assignmentId);
+          if (!pdf) {
+            why = `Gradescope has no answer groups page for question ${exampleQuestion}, so its answers can't be listed for an example. Make a blinded PDF of the assignment first: the example then uses its submissions.`;
+            return null;
+          }
+          const viewers = await mapLimit(pdf.slice(0, 6), 3, async (s) => [s, await client2.submissionViewer(s)]);
+          answers = answersFromViewers(q.id, viewers);
+        }
+        return exampleFile(assignment, exampleQuestion, answers);
+      });
+      if (file) {
+        changeText(JSON.stringify(file, null, 2));
+        flash(`Example for question ${exampleQuestion} in the box: check it, then Upload.`);
+      } else if (file === null) {
+        setError(why);
+      }
+    }
+    async function upload() {
+      setUploaded(true);
+      setLog([]);
+      setResults(null);
+      const r = await run("Uploading…", () => uploadPlans(client2, selected, { log: (line) => setLog((l) => [...l, line]) }));
+      if (r) {
+        setResults(r);
+        setSent((all2) => {
+          const next = new Map(all2);
+          r.forEach((q) => next.set(q.number, /* @__PURE__ */ new Set([...next.get(q.number) ?? [], ...q.sent])));
+          return next;
+        });
+      }
+      setRead(null);
+    }
+    function editRubric() {
+      if (!assignment || !checked) {
+        return;
+      }
+      const file = {
+        format: RUBRIC_FORMAT,
+        version: RUBRIC_FORMAT_VERSION,
+        assignment: { course_id: assignment.courseId, assignment_id: assignment.assignmentId },
+        questions: [...checked.missingItems].map(([number, descriptions]) => {
+          const q = assignment.toRubricQuestion(assignment.question(number));
+          return { ...q, rubric: [...q.rubric, ...descriptions.map((description) => ({ type: "item", points: 0, description }))] };
+        })
+      };
+      setRubricText(JSON.stringify(file, null, 2) + "\n");
+    }
+    async function rubricClosed(changed) {
+      setRubricText(null);
+      if (changed) {
+        setRead(null);
+        const a = await run("Loading the new rubric from Gradescope…", () => client2.loadAssignment());
+        if (a) {
+          setAssignment(a);
+        }
+      }
+    }
+    const [thresholdText, setThresholdText] = React.useState(null);
+    function typeThreshold(text22) {
+      setThresholdText(text22);
+      const v = Number(text22);
+      if (text22.trim() !== "" && Number.isFinite(v) && v >= 0 && v <= 1) {
+        setThreshold(v);
+        store(THRESHOLD_KEY, String(v));
+      }
+    }
+    const instructions = React.useMemo(() => assignment ? offlineAiInstructions(assignment) : "", [assignment]);
+    const instructionsFile = "offline-grading-ai-instructions.md";
+    const instructionsTools = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { type: "button", className: "icon-button", title: "Copy the AI instructions to the clipboard", onClick: () => copyText(instructions, dialog.current ?? document.body).then(() => flash("Copied the AI instructions.")) }, /* @__PURE__ */ React.createElement(CopyIcon, null)), /* @__PURE__ */ React.createElement("button", { type: "button", className: "icon-button", title: `Download the AI instructions (${instructionsFile})`, onClick: () => download(instructions, instructionsFile, "text/markdown") }, /* @__PURE__ */ React.createElement(DownloadIcon, null)));
+    const blockedReason = busy ? "Wait until the dialog has finished talking to Gradescope" : !checked ? "Open or paste a grading file" : checked.errors.length ? "Fix the errors first" : rangeError ? "Fix the submission range" : !plans ? "Reading the questions' answers…" : !selected.length ? "Nothing to upload" : null;
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("button", { className: "launcher", type: "button", onClick: openDialog, title: "Upload grading done offline (groups, grades, annotations) — for experiments" }, "Upload external grading"), /* @__PURE__ */ React.createElement("dialog", { ref: dialog, className: "tool external-tool", onClose: () => setOpen(false) }, /* @__PURE__ */ React.createElement("header", null, /* @__PURE__ */ React.createElement("h2", null, "Upload external grading", assignment ? ` — ${assignment.title}` : ""), /* @__PURE__ */ React.createElement("button", { type: "button", className: "icon-button close", title: "Close", "aria-label": "Close", onClick: () => setOpen(false) }, "×")), /* @__PURE__ */ React.createElement("main", null, busy && /* @__PURE__ */ React.createElement("p", { className: "status" }, busy), error && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, error), notice && /* @__PURE__ */ React.createElement("p", { className: "banner ok" }, notice), /* @__PURE__ */ React.createElement("div", { className: `references ${instructionsOpen ? "" : "closed"}` }, /* @__PURE__ */ React.createElement(
+      ReferenceSection,
+      {
+        name: "instructions",
+        label: "AI instructions",
+        title: "The offline grading format, with this assignment's questions and rubric items, for an AI agent (or another program) grading the blinded PDF.",
+        open: instructionsOpen,
+        setOpen: setInstructionsOpen,
+        tools: /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("span", { className: "hint" }, "Give these to the grading agent, with the blinded PDF."), instructionsTools),
+        collapsedTools: instructionsTools
+      },
+      /* @__PURE__ */ React.createElement("pre", { className: "viewer-text", title: "The AI instructions (Markdown)" }, instructions)
+    )), /* @__PURE__ */ React.createElement("section", { className: "external-input" }, /* @__PURE__ */ React.createElement("div", { className: "row tight" }, /* @__PURE__ */ React.createElement("label", { className: "file-button", title: "Open an offline grading file (.json)" }, /* @__PURE__ */ React.createElement(FileIcon, null), " Open grading file", /* @__PURE__ */ React.createElement("input", { type: "file", accept: ".json,application/json", onChange: onFile })), /* @__PURE__ */ React.createElement("span", { className: "hint" }, "or paste it below. To try it out:"), /* @__PURE__ */ React.createElement("select", { value: exampleQuestion, onChange: (e) => setExampleQuestion(e.target.value), title: "The question to make an example for" }, ((assignment == null ? void 0 : assignment.leafQuestions) ?? []).map((q) => /* @__PURE__ */ React.createElement("option", { key: q.id, value: String(q.full_index) }, "Question ", q.full_index))), /* @__PURE__ */ React.createElement("button", { type: "button", className: "small", disabled: !assignment || !!busy, onClick: insertExample, title: "Put an example file for this question in the box, with real submissions: a group of two (one doubtful) and an answer graded by itself, with one annotation of each kind" }, "Example")), /* @__PURE__ */ React.createElement("div", { className: "file-and-options" }, /* @__PURE__ */ React.createElement("aside", { className: "upload-options" }, /* @__PURE__ */ React.createElement(
+      "label",
+      {
+        className: "option",
+        title: `Only these submissions are previewed and uploaded, as a print dialog's pages: 1-5, 8, 11-13 (5- to the end); empty is all. Numbered ${(numbering == null ? void 0 : numbering.blinded) ? "as in the last blinded PDF made in this browser" : "in the order the file names them"}.`
+      },
+      /* @__PURE__ */ React.createElement("span", { className: "option-name" }, "Submission range"),
+      /* @__PURE__ */ React.createElement("input", { type: "text", className: "range", value: range, placeholder: "all", onChange: (e) => setRange(e.target.value) })
+    ), rangeError && /* @__PURE__ */ React.createElement("span", { className: "hint doubtful-text" }, rangeError), /* @__PURE__ */ React.createElement("label", { className: "option", title: "Answers the grader is less sure of are left out of their groups, and such grades aren't uploaded, for a person to grade" }, /* @__PURE__ */ React.createElement("span", { className: "option-name" }, "Minimum confidence"), /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "number",
+        min: 0,
+        max: 1,
+        step: 0.05,
+        value: thresholdText ?? threshold,
+        onChange: (e) => typeThreshold(e.target.value),
+        onBlur: () => setThresholdText(null)
+      }
+    )), /* @__PURE__ */ React.createElement("fieldset", { className: "option-parts" }, /* @__PURE__ */ React.createElement("legend", { className: "option-name" }, "Upload"), PART_LABELS.map((p) => /* @__PURE__ */ React.createElement("label", { key: p.key, title: p.title }, /* @__PURE__ */ React.createElement(
+      "input",
+      {
+        type: "checkbox",
+        checked: parts[p.key] && (p.key !== "groupGrades" || parts.groups),
+        disabled: p.key === "groupGrades" && !parts.groups,
+        onChange: (e) => changePart(p.key, e.target.checked)
+      }
+    ), p.label)))), /* @__PURE__ */ React.createElement(
+      "textarea",
+      {
+        value: text2,
+        onChange: (e) => changeText(e.target.value),
+        placeholder: `{ "format": "${OFFLINE_FORMAT}", "version": 1, "questions": [ … ] }`,
+        spellCheck: false,
+        rows: 4,
+        title: "The grading file. Nothing is sent to Gradescope until you press Upload."
+      }
+    ))), checked && checked.missingItems.size > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "The file names rubric items the rubric doesn't have:", " ", [...checked.missingItems].map(([n, items]) => `question ${n}: ${items.map((i) => `“${i}”`).join(", ")}`).join("; "), ".", " ", /* @__PURE__ */ React.createElement("button", { type: "button", className: "small", disabled: !!busy, onClick: editRubric, title: "Open the Rubric JSON dialog with these items added to the rubric (at 0 points: set their points), to upload them" }, "Add them to the rubric…")), (checked == null ? void 0 : checked.errors.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues errors" }, checked.errors.map((e, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "✗ ", /* @__PURE__ */ React.createElement("code", null, e.path), ": ", e.message))) : null, (checked == null ? void 0 : checked.warnings.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues warnings" }, checked.warnings.map((w, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "⚠ ", /* @__PURE__ */ React.createElement("code", null, w.path), ": ", w.message))) : null, (read == null ? void 0 : read.problems.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues warnings" }, read.problems.map((p, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "⚠ ", p))) : null, results && /* @__PURE__ */ React.createElement("ul", { className: "results" }, results.map((r) => /* @__PURE__ */ React.createElement("li", { key: r.number, className: r.ok ? "ok" : "bad" }, /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", { title: "Show the log of this question's requests" }, /* @__PURE__ */ React.createElement("b", null, "Q", r.number), ": ", r.message), /* @__PURE__ */ React.createElement(LogSteps, { steps: logSteps.filter((e) => e.question === r.number) }))))), log2.length > 0 && !results && /* @__PURE__ */ React.createElement(LogSteps, { steps: logSteps, follow: true }), plans && plans.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "question-tabs", role: "tablist" }, plans.map((p) => {
+      const on = !unticked.has(p.number) && !p.blocked;
+      const selectable = !p.blocked && p.steps.length > 0;
+      return /* @__PURE__ */ React.createElement("div", { key: p.number, role: "tab", "aria-selected": p.number === (shown == null ? void 0 : shown.number), className: `question-tab ${p.number === (shown == null ? void 0 : shown.number) ? "on" : ""} ${on ? "" : "off"}` }, selectable && /* @__PURE__ */ React.createElement(
+        "input",
+        {
+          type: "checkbox",
+          checked: !unticked.has(p.number),
+          onChange: (e) => setUnticked((u) => {
+            const next = new Set(u);
+            e.target.checked ? next.delete(p.number) : next.add(p.number);
+            return next;
+          }),
+          title: on ? `Question ${p.number} will be uploaded; untick to leave it as it is` : `Question ${p.number} will be left as it is; tick to upload it`
+        }
+      ), /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setTab(p.number), title: p.blocked ?? `Show question ${p.number}` }, "Question ", p.number));
+    })), /* @__PURE__ */ React.createElement(NumberContext.Provider, { value: (numbering == null ? void 0 : numbering.numbers) ?? /* @__PURE__ */ new Map() }, /* @__PURE__ */ React.createElement("div", { className: "external-plans" }, [shown].filter((p) => !!p).map((p) => /* @__PURE__ */ React.createElement(
+      PlanView,
+      {
+        key: p.number,
+        plan: p,
+        assignment,
+        ticked: !unticked.has(p.number),
+        setTicked: (on) => setUnticked((u) => {
+          const next = new Set(u);
+          on ? next.delete(p.number) : next.add(p.number);
+          return next;
+        }),
+        excluded: leftOut(p.number),
+        sent: sent.get(p.number) ?? /* @__PURE__ */ new Set(),
+        origin: client2.options.origin,
+        courseId: client2.options.courseId,
+        parts,
+        threshold,
+        choices: choicesOf(p.number),
+        setForced: (key, on) => changeChoices(p.number, (c) => on ? c.forced.add(key) : c.forced.delete(key)),
+        setDropped: (s, on) => changeChoices(p.number, (c) => on ? c.dropped.add(s) : c.dropped.delete(s)),
+        setIncluded: (keys, on) => setExcluded((all2) => {
+          const next = new Set(all2.get(p.number) ?? []);
+          keys.forEach((k) => on ? next.delete(k) : next.add(k));
+          return new Map(all2).set(p.number, next);
+        })
+      }
+    ))))), /* @__PURE__ */ React.createElement("footer", null, /* @__PURE__ */ React.createElement("span", { className: "hint" }, blockedReason ?? `Upload: ${[
+      counts.enableGroups && `answer groups turned on for ${plural(counts.enableGroups, "question")}`,
+      counts.groups && plural(counts.groups, "group") + " made",
+      counts.members && plural(counts.members, "answer") + " put in groups",
+      counts.groupGrades && plural(counts.groupGrades, "group") + " graded",
+      counts.grades && plural(counts.grades, "answer") + " graded by itself",
+      counts.annotations && plural(counts.annotations, "annotation request")
+    ].filter(Boolean).join(", ")}.`), /* @__PURE__ */ React.createElement("button", { type: "button", className: "primary", disabled: !!blockedReason, onClick: upload, title: blockedReason ?? "Do it on Gradescope" }, "Upload"), uploaded ? /* @__PURE__ */ React.createElement("button", { type: "button", className: "primary", title: "Close this dialog and reload Gradescope's page", onClick: () => window.location.reload() }, "Close and reload") : /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => setOpen(false) }, "Close"))), rubricText2 !== null && /* @__PURE__ */ React.createElement(
+      RubricTool,
+      {
+        client: new GradescopeClient(client2.options),
+        embedded: {
+          text: rubricText2,
+          note: "The new items are at the end of their question's rubric, at 0 points: set their points (negative to take points off) before uploading. The rubric's other items are kept as they are, with their grading.",
+          onClose: rubricClosed
+        }
+      }
+    ));
+  }
+  const DropContext = React.createContext(null);
+  function Droppable({ submission, children, className = "", standing }) {
+    const drop = React.useContext(DropContext);
+    const gradeLink = React.useContext(GradeLinkContext)(submission);
+    const out = !!(drop == null ? void 0 : drop.dropped.has(submission));
+    const leftOut = !out ? standing == null ? void 0 : standing.leftOut : void 0;
+    const button = out ? { label: "↶", title: "Undo: put this submission back", onClick: () => drop.setDropped(submission, false) } : leftOut ? leftOut.include && { label: "+", title: "Put it in the group anyway", onClick: leftOut.include } : (standing == null ? void 0 : standing.addedByHand) ? { label: "✕", title: "Put in by hand: leave it out of the group again", onClick: standing.addedByHand.remove } : drop && { label: "✕", title: "Take this submission out: it will not be annotated and not be grouped (a group Gradescope has it in already keeps it)", onClick: () => drop.setDropped(submission, true) };
+    return /* @__PURE__ */ React.createElement("span", { className: `droppable ${out || leftOut ? "dropped" : ""} ${className}` }, children, gradeLink && /* @__PURE__ */ React.createElement("a", { className: "open-button", href: gradeLink, target: "_blank", rel: "noopener noreferrer", title: "Open this answer's grading on Gradescope (in a new tab)", "aria-label": "Open this answer's grading on Gradescope" }, /* @__PURE__ */ React.createElement(ExternalLinkIcon, null)), out && /* @__PURE__ */ React.createElement("span", { className: "dropped-message" }, "This submission will not be annotated and not be grouped"), leftOut && /* @__PURE__ */ React.createElement("span", { className: "dropped-message" }, leftOut.message), button && /* @__PURE__ */ React.createElement(
+      "button",
+      {
+        type: "button",
+        className: `drop-button ${button.label === "+" ? "include" : ""}`,
+        onClick: (e) => {
+          e.preventDefault();
+          button.onClick();
+        },
+        title: button.title,
+        "aria-label": button.title
+      },
+      button.label
+    ));
+  }
+  const GradeLinkContext = React.createContext(() => null);
+  const NumberContext = React.createContext(/* @__PURE__ */ new Map());
+  const PREVIEW_WIDTH = 520;
+  const PREVIEW_MARGIN = 8;
+  function CornerControl({ corner: c }) {
+    const ref = React.useRef(null);
+    const [at, setAt] = React.useState(null);
+    function show() {
+      var _a;
+      const r = (_a = ref.current) == null ? void 0 : _a.getBoundingClientRect();
+      if (!r || !c.preview) {
+        return;
+      }
+      const width = Math.min(PREVIEW_WIDTH, window.innerWidth - 2 * PREVIEW_MARGIN);
+      const left = Math.max(PREVIEW_MARGIN, Math.min(r.right - width, window.innerWidth - width - PREVIEW_MARGIN));
+      const below = window.innerHeight - r.bottom;
+      setAt(
+        below >= r.top ? { left, width, top: r.bottom + 4, maxHeight: below - 4 - PREVIEW_MARGIN } : { left, width, bottom: window.innerHeight - r.top + 4, maxHeight: r.top - 4 - PREVIEW_MARGIN }
+      );
+    }
+    return (
+      // An empty title keeps the image's tooltip from covering the preview.
+      /* @__PURE__ */ React.createElement("label", { ref, className: "corner", title: c.preview ? "" : c.title, onMouseEnter: show, onMouseLeave: () => setAt(null) }, /* @__PURE__ */ React.createElement("span", { role: "img", "aria-label": c.title }, c.icon), /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: c.checked, disabled: c.disabled, onChange: (e) => c.onChange(e.target.checked), "aria-label": c.title }), c.preview && at && /* @__PURE__ */ React.createElement("span", { className: "corner-preview", role: "tooltip", style: at }, /* @__PURE__ */ React.createElement("span", { className: "hint" }, c.title), c.preview))
+    );
+  }
+  function AnswerImage({
+    crop,
+    submission,
+    confidence,
+    title,
+    badge,
+    corners = [],
+    standing
+  }) {
+    const number = React.useContext(NumberContext).get(submission);
+    return /* @__PURE__ */ React.createElement(Droppable, { submission, standing }, /* @__PURE__ */ React.createElement("span", { className: "answer-image", title: `Submission ${number ?? "?"} (Gradescope id ${submission})${title ? `: ${title}` : ""}` }, number !== void 0 && /* @__PURE__ */ React.createElement("span", { className: "answer-number" }, "#", number), corners.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "corners" }, corners.map((c, k) => /* @__PURE__ */ React.createElement(CornerControl, { key: k, corner: c }))), crop ? /* @__PURE__ */ React.createElement("img", { src: crop, alt: `Submission ${submission}'s answer`, loading: "lazy" }) : /* @__PURE__ */ React.createElement("span", { className: "answer-id" }, submission), confidence !== null && confidence !== void 0 && /* @__PURE__ */ React.createElement("span", { className: "confidence" }, "Confidence: ", confidence), badge));
+  }
+  function GradeRubric(props) {
+    const { assignment, questionId, grade } = props;
+    const q = assignment.questions.find((x) => x.id === questionId);
+    const scoring = (q == null ? void 0 : q.scoring_type) ?? "positive";
+    let number = 0;
+    const row = (item) => {
+      number++;
+      const applied = grade.items.includes(item.id);
+      if (props.appliedOnly && !applied) {
+        return null;
+      }
+      return (
+        // As Gradescope's grader shows an item: its number in a square (filled when applied), its
+        // points ("-0.0 Points" under negative scoring, "+1.0 Points" under positive), its description.
+        /* @__PURE__ */ React.createElement("div", { key: item.id, className: `gs-item ${applied ? "applied" : ""}`, title: applied ? "Applied" : "Not applied" }, /* @__PURE__ */ React.createElement("span", { className: "gs-key", "aria-label": applied ? `Item ${number}, applied` : `Item ${number}, not applied` }, number), /* @__PURE__ */ React.createElement("div", { className: "gs-item-body" }, /* @__PURE__ */ React.createElement("div", { className: `gs-points ${weightToPoints(item.weight, scoring) < 0 ? "deduction" : ""}` }, scoring === "negative" ? "-" : "+", Math.abs(parseFloat(item.weight)).toFixed(1), " ", /* @__PURE__ */ React.createElement("span", { className: "gs-points-word" }, "Points")), /* @__PURE__ */ React.createElement("div", { className: "rb-desc" }, /* @__PURE__ */ React.createElement(GsMarkdown, { text: item.description }))))
+      );
+    };
+    return /* @__PURE__ */ React.createElement("div", { className: `gs-rubric ${props.off ? "off" : ""}`, title: props.off ? "Not uploaded" : void 0 }, /* @__PURE__ */ React.createElement("div", { className: "gs-score" }, props.score !== null && /* @__PURE__ */ React.createElement(React.Fragment, null, "Score ", /* @__PURE__ */ React.createElement("b", null, props.score), " / ", parseFloat((q == null ? void 0 : q.weight) ?? "0")), grade.confidence !== null && /* @__PURE__ */ React.createElement("span", { className: "confidence" }, " · Confidence: ", grade.confidence)), assignment.entries(questionId).map(
+      (e) => e.kind === "item" ? row(e.item) : props.appliedOnly && !e.items.some((i) => grade.items.includes(i.id)) ? (number += e.items.length, null) : /* @__PURE__ */ React.createElement("div", { key: `g${e.group.id}`, className: "rb-group" }, /* @__PURE__ */ React.createElement("div", { className: "rb-group-head" }, /* @__PURE__ */ React.createElement("div", { className: "rb-desc" }, /* @__PURE__ */ React.createElement(GsMarkdown, { text: e.group.description }))), /* @__PURE__ */ React.createElement("div", { className: "rb-group-items" }, e.items.map(row)))
+    ), props.appliedOnly && !grade.items.length && /* @__PURE__ */ React.createElement("div", { className: "hint" }, "No rubric item applied"), grade.adjustment !== null && /* @__PURE__ */ React.createElement("div", { className: "gs-adjustment" }, "Point adjustment ", /* @__PURE__ */ React.createElement("b", null, grade.adjustment > 0 ? "+" : "", grade.adjustment)), grade.comment && /* @__PURE__ */ React.createElement("div", { className: `gs-comment ${props.commentOff ? "left-out" : ""}`, title: props.commentOff ? "Left out" : "The comment, which the students see" }, /* @__PURE__ */ React.createElement("span", { className: "gs-comment-label" }, props.group ? "Group's Comment" : "Comment"), /* @__PURE__ */ React.createElement(GsMarkdown, { text: grade.comment })));
+  }
+  const IndividualTag = ({ title }) => /* @__PURE__ */ React.createElement("span", { className: "tag individual", title }, "Graded individually");
+  function CommentMark({ x, y, fs, linked, text: text2, existing = false }) {
+    const dot = fs * 0.3;
+    const halo = dot * 1.8;
+    const gap = fs * 0.45;
+    const colors = existing ? { dot: "#9ca3af", halo: "rgba(156, 163, 175, 0.35)", line: "#9ca3af", fill: "#f3f4f6", edge: "#9ca3af", text: "#6b7280", key: "#6b7280", borderStyle: "dashed", shadow: "none" } : { dot: "#e7a530", halo: "rgba(231, 165, 48, 0.3)", line: "#c9a640", fill: "#f6e7a9", edge: "#c9a640", text: "#1f2937", key: "#1f4e5f", borderStyle: "solid", shadow: `0 ${fs * 0.04}px ${fs * 0.12}px rgba(0, 0, 0, 0.18)` };
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("circle", { cx: x, cy: y, r: halo, fill: colors.halo }), /* @__PURE__ */ React.createElement("circle", { cx: x, cy: y, r: dot, fill: colors.dot }), /* @__PURE__ */ React.createElement("line", { x1: x + halo, y1: y, x2: x + halo + gap, y2: y, stroke: colors.line, strokeWidth: fs * 0.06, strokeDasharray: existing ? `${fs * 0.15} ${fs * 0.1}` : void 0 }), (linked.length > 0 || text2) && /* @__PURE__ */ React.createElement("foreignObject", { x: x + halo + gap, y: y - fs * 1.05, width: fs * 18, height: fs * 14, style: { overflow: "visible" } }, /* @__PURE__ */ React.createElement(
+      "div",
+      {
+        className: "gs-annotation-box",
+        style: {
+          display: "inline-block",
+          // It wraps at about 35% of the page's width.
+          maxWidth: `${fs * 16.5}px`,
+          background: colors.fill,
+          border: `${fs * 0.04}px ${colors.borderStyle} ${colors.edge}`,
+          borderRadius: `${fs * 0.12}px`,
+          boxShadow: colors.shadow,
+          padding: `${fs * 0.3}px ${fs * 0.5}px`,
+          font: `${fs}px/1.5 sans-serif`,
+          color: colors.text
+        }
+      },
+      linked.map((item) => /* @__PURE__ */ React.createElement("span", { key: item.number, className: "gs-linked" }, /* @__PURE__ */ React.createElement(
+        "span",
+        {
+          style: {
+            flex: "none",
+            background: colors.key,
+            color: "#fff",
+            fontWeight: 700,
+            lineHeight: 1.3,
+            padding: `0 ${fs * 0.3}px`,
+            borderRadius: `${fs * 0.08}px`,
+            marginRight: `${fs * 0.35}px`
+          }
+        },
+        item.number
+      ), /* @__PURE__ */ React.createElement(GsMarkdown, { text: item.description }))),
+      text2 && /* @__PURE__ */ React.createElement("div", { style: { marginTop: linked.length ? `${fs * 0.6}px` : 0 } }, /* @__PURE__ */ React.createElement(GsMarkdown, { text: text2 }))
+    )));
+  }
+  function RegionView(props) {
+    const { rect, page } = props.view;
+    const px = (fx) => (rect.x1 + fx * (rect.x2 - rect.x1)) / 100 * page.width;
+    const py = (fy) => (rect.y1 + fy * (rect.y2 - rect.y1)) / 100 * page.height;
+    const left = px(0);
+    const top = py(0);
+    const width = px(1) - left;
+    const height = py(1) - top;
+    const m = Math.max(width, height) * 0.05;
+    const fs = page.width / 47;
+    return /* @__PURE__ */ React.createElement("svg", { className: "region-view", viewBox: `${left - m} ${top - m} ${width + 2 * m} ${height + 2 * m}`, role: "img", "aria-label": props.label }, /* @__PURE__ */ React.createElement("title", null, props.label), page.url && /* @__PURE__ */ React.createElement("image", { href: page.url, x: 0, y: 0, width: page.width, height: page.height }), /* @__PURE__ */ React.createElement("rect", { x: left, y: top, width, height, fill: "none", stroke: "#6b7280", strokeWidth: fs * 0.05, strokeDasharray: `${fs * 0.25} ${fs * 0.25}` }), /* @__PURE__ */ React.createElement("g", { opacity: 0.75 }, (props.existing ?? []).filter((e) => {
+      var _a;
+      return e.page_number === page.number && ((_a = e.coordinates) == null ? void 0 : _a.length);
+    }).map((e) => {
+      const pts = e.coordinates.map(([x2, y2]) => [x2, page.height - y2]);
+      const [x, y] = pts[0];
+      const linked = (e.links ?? []).flatMap((l) => l.linkable_type === "RubricItem" ? [props.item(l.linkable_id)] : []).filter((i) => i !== null);
+      const words = [...linked.map((i) => `${i.number}. ${i.description}`), ...e.content && e.geometry_type === "text" ? [e.content] : []].join(" — ");
+      const grey = "#6b7280";
+      return /* @__PURE__ */ React.createElement("g", { key: e.id, className: "existing-annotation" }, /* @__PURE__ */ React.createElement("title", null, `Already on Gradescope: ${e.geometry_type === "text" ? `a comment${words ? `: ${words}` : ""}` : e.geometry_type === "box" ? "a box" : e.geometry_type === "line" ? "a pen stroke" : `a stamp ${e.content ?? ""}`}`), e.geometry_type === "box" && /* @__PURE__ */ React.createElement(
+        "rect",
+        {
+          x: Math.min(...pts.map((p) => p[0])),
+          y: Math.min(...pts.map((p) => p[1])),
+          width: Math.max(...pts.map((p) => p[0])) - Math.min(...pts.map((p) => p[0])),
+          height: Math.max(...pts.map((p) => p[1])) - Math.min(...pts.map((p) => p[1])),
+          fill: "rgba(156, 163, 175, 0.15)",
+          stroke: grey,
+          strokeWidth: fs * 0.08,
+          strokeDasharray: `${fs * 0.3} ${fs * 0.2}`
+        }
+      ), e.geometry_type === "line" && /* @__PURE__ */ React.createElement("polyline", { points: pts.map((p) => p.join(",")).join(" "), fill: "none", stroke: grey, strokeWidth: fs * 0.12, strokeDasharray: `${fs * 0.3} ${fs * 0.2}` }), e.geometry_type === "stamp" && /* @__PURE__ */ React.createElement("text", { x, y, fontSize: fs * 2, textAnchor: "middle", dominantBaseline: "middle", opacity: 0.6 }, e.content), e.geometry_type === "text" && /* @__PURE__ */ React.createElement(CommentMark, { x, y, fs, linked, text: e.geometry_type === "text" ? e.content ?? null : null, existing: true }));
+    })), /* @__PURE__ */ React.createElement("g", { opacity: props.faded ? 0.3 : 1 }, props.annotations.map((a, k) => {
+      var _a;
+      const linked = a.item !== null && (a.kind === "achieved" || a.kind === "error") ? props.item(a.item) : null;
+      const text2 = a.kind === "missing" ? a.text ?? `Missing: ${((_a = props.item(a.item)) == null ? void 0 : _a.description) ?? ""}` : a.text;
+      const [x, y] = a.box ? [px(a.box[2]), py(a.box[1])] : [px(a.at[0]), py(a.at[1])];
+      const comment = linked || text2;
+      return /* @__PURE__ */ React.createElement("g", { key: k }, /* @__PURE__ */ React.createElement("title", null, `${ANNOTATION_LABELS[a.kind]} ${linked ? `${linked.number}. ${linked.description}` : ""}${linked && text2 ? " — " : ""}${text2 ?? ""}${a.box ? " (boxed)" : ""}`), a.box && /* @__PURE__ */ React.createElement(
+        "rect",
+        {
+          x: px(a.box[0]),
+          y: py(a.box[1]),
+          width: px(a.box[2]) - px(a.box[0]),
+          height: py(a.box[3]) - py(a.box[1]),
+          fill: "rgba(120, 144, 160, 0.35)",
+          stroke: "#6b8090",
+          strokeWidth: fs * 0.08
+        }
+      ), comment && /* @__PURE__ */ React.createElement(CommentMark, { x, y, fs, linked: linked ? [linked] : [], text: text2 ?? null }));
+    })));
+  }
+  const ANNOTATION_LABELS = {
+    achieved: "Shows where this rubric item is earned:",
+    missing: "Shows where this rubric item is missed:",
+    error: "Points out an error:",
+    note: "Note:"
+  };
+  function annotationWords(a, describe) {
+    const item = a.item !== null ? describe(a.item) : null;
+    if (a.kind === "achieved" || a.kind === "missing") {
+      return `${item ?? ""}${a.text ? ` — “${a.text}”` : ""}`;
+    }
+    return `“${a.text ?? ""}”${item ? ` (${item})` : ""}`;
+  }
+  function Details({ initiallyOpen, className, children }) {
+    const [open2, setOpen] = React.useState(initiallyOpen);
+    return /* @__PURE__ */ React.createElement("details", { className, open: open2, onToggle: (e) => setOpen(e.currentTarget.open) }, children);
+  }
+  const DECK_SIZE = 5;
+  function Deck({ crops }) {
+    const shown = crops.filter((c) => !!c).slice(0, DECK_SIZE);
+    if (!shown.length) {
+      return null;
+    }
+    return /* @__PURE__ */ React.createElement("span", { className: "deck", title: "A few of the group's answers: click to open the group", "aria-hidden": "true", style: { width: `${160 + (shown.length - 1) * 26}px` } }, shown.map((crop, k) => /* @__PURE__ */ React.createElement("img", { key: k, src: crop, alt: "", loading: "lazy", style: { left: `${k * 26}px`, transform: `rotate(${(k - (shown.length - 1) / 2) * 3}deg)`, zIndex: k } })));
+  }
+  function Check({ checked, some, onChange, title, disabled }) {
+    const box = React.useRef(null);
+    React.useEffect(() => {
+      if (box.current) {
+        box.current.indeterminate = !checked && !!some;
+      }
+    });
+    return /* @__PURE__ */ React.createElement("input", { ref: box, type: "checkbox", className: "pick", checked, disabled, onChange: (e) => onChange(e.target.checked), title });
+  }
+  const Count = ({ n }) => /* @__PURE__ */ React.createElement("span", { className: "count" }, plural(n, "submission"));
+  function PlanView(props) {
+    const { plan, assignment, excluded, sent, setIncluded, parts, threshold, choices, setForced, setDropped } = props;
+    const doubtful = (c2) => c2 !== null && c2 !== void 0 && c2 < threshold;
+    const steps = includedSteps(plan, excluded, parts);
+    const c = stepCounts(steps);
+    const gradeLinkOf = (s) => {
+      const qs = plan.questionSubmissions.get(s);
+      return qs === void 0 ? null : gradescopeLink(`${props.origin}/courses/${props.courseId}/questions/${plan.questionId}/submissions/${qs}/grade`);
+    };
+    const holds = annotationHolds(plan, excluded, parts);
+    const [annotationTab, setAnnotationTab] = React.useState("all");
+    const annotationPanel = React.useRef(null);
+    const [panelMinHeight, setPanelMinHeight] = React.useState(0);
+    function openAnnotationTab(id) {
+      var _a;
+      const height = ((_a = annotationPanel.current) == null ? void 0 : _a.offsetHeight) ?? 0;
+      setPanelMinHeight((h) => Math.max(h, height));
+      setAnnotationTab(id);
+    }
+    const items = assignment.entries(plan.questionId).flatMap((e) => e.kind === "item" ? [e.item] : e.items);
+    const describe = (id) => {
+      var _a;
+      return ((_a = items.find((i) => i.id === id)) == null ? void 0 : _a.description) ?? String(id);
+    };
+    const itemOf = (id) => {
+      const k = items.findIndex((i) => i.id === id);
+      return k < 0 ? null : { number: k + 1, description: items[k].description };
+    };
+    const keyDone = (key) => {
+      const parts2 = plan.steps.filter((x) => x.kind === "annotate" && x.key === key);
+      return parts2.length > 0 && parts2.every((x) => x.kind === "annotate" && sent.has(annotationPartKey(key, x.part)));
+    };
+    const duplicatesOn = (s) => choices.forced.has(forcedDuplicatesKey(s));
+    const adding = (s) => (n) => n.ok && (!n.duplicate || duplicatesOn(s));
+    const annotationKeysOf = (s) => {
+      var _a;
+      return ((_a = plan.answers.find((a) => a.submission === s)) == null ? void 0 : _a.annotations.flatMap((n, k) => n.ok ? [annotationKey(s, k)] : [])) ?? [];
+    };
+    const duplicateKeysOf = (s) => {
+      var _a;
+      return ((_a = plan.answers.find((a) => a.submission === s)) == null ? void 0 : _a.annotations.flatMap((n, k) => n.ok && n.duplicate ? [annotationKey(s, k)] : [])) ?? [];
+    };
+    const annotationState = (s) => {
+      const keys = annotationKeysOf(s);
+      const held = holds.get(s) ?? null;
+      const forced = choices.forced.has(forcedAnnotationsKey(s));
+      const dropped = choices.dropped.has(s);
+      const done2 = keys.length > 0 && keys.every(keyDone);
+      const duplicates = new Set(duplicateKeysOf(s));
+      const on = held || dropped || done2 ? 0 : keys.filter((k) => !excluded.has(k) && !keyDone(k) && (!duplicates.has(k) || duplicatesOn(s))).length;
+      const set = (v) => {
+        setIncluded(keys, v);
+        if (held) {
+          setForced(forcedAnnotationsKey(s), v);
+        } else if (!v && forced) {
+          setForced(forcedAnnotationsKey(s), false);
+        }
+        if (duplicates.size) {
+          setForced(forcedDuplicatesKey(s), v);
+        }
+      };
+      return { keys, on, held, dropped, done: done2, set };
+    };
+    const groupGradingOn = (k) => {
+      const g = plan.groups[k];
+      return !!g.grade && !excluded.has(groupKey(k)) && parts.groups && parts.groupGrades && g.gradeIncluded && !excluded.has(groupGradeKey(k));
+    };
+    const sectionRubric = (grade, score, group, commentOff) => /* @__PURE__ */ React.createElement(GradeRubric, { assignment, questionId: plan.questionId, grade, score, off: false, commentOff, group, appliedOnly: true });
+    const answerCard = (s, inGroupSection) => {
+      const m = memberOf(s);
+      const own = ownGrade.get(s);
+      const ownOn = !!own && ownGradeState(s).on;
+      const inGroup = !!m && m.included && !choices.dropped.has(s) && parts.groups && !excluded.has(groupKey(m.index));
+      const on = annotationState(s).on > 0;
+      let grading;
+      if (ownOn) {
+        grading = /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement(IndividualTag, { title: "Its own grade, not its group's" }), own.graded && /* @__PURE__ */ React.createElement("div", null, /* @__PURE__ */ React.createElement("span", { className: "tag conflict" }, "replaces its grade on Gradescope")), sectionRubric(own.grade, own.score, false, false));
+      } else if (inGroup && m.individually === "gradescope") {
+        grading = /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Keeps its grade on Gradescope: it is graded individually there, so the group's grade doesn't reach it.");
+      } else if (!inGroupSection) {
+        grading = /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Grade will be unaffected by this comment.");
+      } else {
+        return null;
+      }
+      return /* @__PURE__ */ React.createElement("aside", { className: `group-status answer-grading ${on ? "" : "off"}`, title: on ? void 0 : "Its annotations aren't uploaded. (Whether its grade is: see Groups and Ungrouped, above.)" }, grading);
+    };
+    const SectionGrade = ({ k }) => {
+      const g = plan.groups[k];
+      return /* @__PURE__ */ React.createElement("div", { className: "group-status section-grade" }, groupGradingOn(k) ? /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "inherited-label" }, "Grade comes from group"), /* @__PURE__ */ React.createElement("span", { className: "hint" }, "For each answer below, but those graded individually."), sectionRubric(g.grade, g.score, true, excluded.has(groupCommentKey(k)))) : /* @__PURE__ */ React.createElement("span", { className: "hint" }, g.grade ? "The group's grade isn't uploaded" : "The file gives the group no grade", ": the grades of its answers below (but those graded individually) are unaffected by these comments."));
+    };
+    const standingOf = (m, group) => {
+      var _a;
+      const key = memberKey(group, m.submission);
+      if (!m.included && m.reason !== "Taken out by hand") {
+        const unsure = doubtful(m.confidence);
+        return {
+          leftOut: {
+            message: unsure ? `Left out: the grader is only ${m.confidence} sure it belongs` : `Left out: ${(_a = m.reason) == null ? void 0 : _a.toLowerCase()}`,
+            include: unsure ? () => setForced(key, true) : void 0
+          }
+        };
+      }
+      return choices.forced.has(key) ? { addedByHand: { remove: () => setForced(key, false) } } : void 0;
+    };
+    const cornersOf = (s, group) => {
+      const corners = [];
+      const own = plan.answers.find((a) => a.submission === s && a.grade && a.gradeIncluded);
+      if (own) {
+        const key = gradeKey(s);
+        corners.push({
+          icon: "👤",
+          title: `Graded individually: its own grade in the file replaces the group's. ${!parts.grades ? "(Individual grades are turned off.)" : excluded.has(key) ? "Not uploaded; tick to upload it." : "Uploaded; untick to leave it out."}`,
+          checked: parts.grades && !excluded.has(key),
+          disabled: !parts.grades,
+          onChange: (on2) => setIncluded([key], on2),
+          preview: /* @__PURE__ */ React.createElement(OwnGradeCard, { submission: s })
+        });
+      }
+      const { keys, on, held, dropped, done: done2, set } = annotationState(s);
+      const annotated2 = plan.answers.find((a) => a.submission === s);
+      if (keys.length && annotated2) {
+        const title = `Has ${plural(keys.length, "annotation")} (also under Annotations and Comments). ${!parts.annotations ? "(Annotations are turned off.)" : done2 ? "Already uploaded: uploading again skips them, so they aren't added twice." : dropped ? "Not uploaded: the submission is taken out (↶ puts it back)." : held ? `${held} However, you may include just the annotations by checking this item.` : on ? "Uploaded; untick to leave them out." : "Not uploaded; tick to upload them."}`;
+        corners.push({
+          icon: "✎",
+          title,
+          checked: parts.annotations && on === keys.length,
+          disabled: !parts.annotations || dropped || done2,
+          onChange: set,
+          preview: annotated2.views.map((v) => /* @__PURE__ */ React.createElement(
+            RegionView,
+            {
+              key: v.region,
+              view: v,
+              annotations: annotated2.annotations.filter((n) => adding(s)(n) && n.annotation.region === v.region).map((n) => n.annotation),
+              existing: annotated2.existing,
+              item: itemOf,
+              faded: on === 0 || !parts.annotations,
+              label: `Submission ${s}'s answer, with its annotations as Gradescope will show them`
+            }
+          ))
+        });
+      }
+      return corners;
+    };
+    const grouped = new Set(plan.groups.flatMap((g, k) => excluded.has(groupKey(k)) ? [] : g.members.filter((m) => m.included).map((m) => m.submission)));
+    const ownGrade = new Map(plan.answers.filter((a) => a.grade).map((a) => [a.submission, a]));
+    const ungrouped = [
+      .../* @__PURE__ */ new Set([...plan.groups.flatMap((g, k) => g.members.filter((m) => !m.included || excluded.has(groupKey(k))).map((m) => m.submission)), ...plan.answers.map((a) => a.submission)])
+    ].filter((s) => !grouped.has(s));
+    const memberOf = (s) => plan.groups.flatMap((g, k) => g.members.filter((m) => m.submission === s).map((m) => ({ ...m, group: g, index: k })))[0];
+    const cropOf = (s) => {
+      var _a, _b;
+      return ((_a = memberOf(s)) == null ? void 0 : _a.crop) ?? ((_b = plan.answers.find((a) => a.submission === s)) == null ? void 0 : _b.crop) ?? null;
+    };
+    const annotationKeys = plan.answers.flatMap(
+      (a) => holds.has(a.submission) || choices.dropped.has(a.submission) ? [] : a.annotations.flatMap((n, k) => adding(a.submission)(n) && !keyDone(annotationKey(a.submission, k)) ? [annotationKey(a.submission, k)] : [])
+    );
+    const annotationsOn = annotationKeys.filter((k) => !excluded.has(k)).length;
+    const annotated = plan.answers.filter((a) => a.annotations.length);
+    const tabOf = (s) => {
+      const m = memberOf(s);
+      return m && m.included && !choices.dropped.has(s) && parts.groups && !excluded.has(groupKey(m.index)) ? `group:${m.index}` : "ungrouped";
+    };
+    const annotationTabs = [
+      { id: "all", label: "All", group: false, count: annotated.length },
+      { id: "ungrouped", label: "Ungrouped", group: false, count: annotated.filter((a) => tabOf(a.submission) === "ungrouped").length },
+      ...plan.groups.map((g, k) => ({ id: `group:${k}`, label: g.title, group: true, count: annotated.filter((a) => tabOf(a.submission) === `group:${k}`).length }))
+    ].filter((t) => t.id === "all" || t.count > 0);
+    const sureness = (s) => {
+      var _a, _b, _c;
+      const own = (_b = (_a = ownGrade.get(s)) == null ? void 0 : _a.grade) == null ? void 0 : _b.confidence;
+      const member = (_c = memberOf(s)) == null ? void 0 : _c.confidence;
+      return Math.min(own ?? 1, member ?? 1);
+    };
+    const byDoubt = (a, b) => Number(holds.has(b.submission)) - Number(holds.has(a.submission)) || sureness(a.submission) - sureness(b.submission);
+    const annotationSections = annotationTabs.filter((t) => t.id !== "all").map((t) => ({ ...t, answers: annotated.filter((a) => tabOf(a.submission) === t.id).sort(byDoubt) }));
+    const shownTab = annotationTabs.some((t) => t.id === annotationTab) ? annotationTab : "all";
+    const ownGradeState = (submission) => {
+      const a = ownGrade.get(submission);
+      const key = gradeKey(submission);
+      const forced = choices.forced.has(forcedGradeKey(submission));
+      const on = a.gradeIncluded && a.questionSubmission !== null && parts.grades && !excluded.has(key);
+      const set = (v) => {
+        if (v) {
+          setIncluded([key], true);
+          if (doubtful(a.grade.confidence)) {
+            setForced(forcedGradeKey(submission), true);
+          }
+        } else if (forced) {
+          setForced(forcedGradeKey(submission), false);
+        } else {
+          setIncluded([key], false);
+        }
+      };
+      return { a, on, set };
+    };
+    const OwnGrade = ({ submission }) => {
+      var _a, _b;
+      const { a, on } = ownGradeState(submission);
+      return /* @__PURE__ */ React.createElement("div", { className: `own-grade-row ${on ? "included" : ""} ${doubtful((_a = a.grade) == null ? void 0 : _a.confidence) ? "doubtful" : ""}` }, /* @__PURE__ */ React.createElement(AnswerImage, { crop: a.crop, submission, confidence: (_b = a.grade) == null ? void 0 : _b.confidence, title: a.problem ?? void 0 }), /* @__PURE__ */ React.createElement(OwnGradeCard, { submission }));
+    };
+    const OwnGradeCard = ({ submission }) => {
+      const { a, on, set } = ownGradeState(submission);
+      return /* @__PURE__ */ React.createElement("div", { className: `group-status own-grade ${doubtful(a.grade.confidence) ? "doubtful" : ""}` }, /* @__PURE__ */ React.createElement(IndividualTag, { title: "Its own grade, not its group's" }), /* @__PURE__ */ React.createElement(
+        "label",
+        {
+          title: a.questionSubmission === null ? "Not a submission to this question" : !parts.grades ? "Individual grades are turned off (Upload, above)" : "Grade this answer by itself (its group's grade then doesn't reach it)"
+        },
+        /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: on, disabled: a.questionSubmission === null || !parts.grades, onChange: (e) => set(e.target.checked) }),
+        " Include this grade"
+      ), on && a.graded && /* @__PURE__ */ React.createElement("div", { className: "label-note" }, /* @__PURE__ */ React.createElement("span", { className: "tag conflict" }, "replaces its grade on Gradescope")), a.problem ? /* @__PURE__ */ React.createElement("p", { className: "hint doubtful-text" }, "Not uploaded: ", a.problem.toLowerCase(), ".") : doubtful(a.grade.confidence) && !on && /* @__PURE__ */ React.createElement("p", { className: "hint doubtful-text" }, "The grader is only ", a.grade.confidence, " sure of this grade (under ", threshold, ")."), /* @__PURE__ */ React.createElement(GradeRubric, { assignment, questionId: plan.questionId, grade: a.grade, score: a.score, off: !on, commentOff: false }));
+    };
+    return /* @__PURE__ */ React.createElement(GradeLinkContext.Provider, { value: gradeLinkOf }, /* @__PURE__ */ React.createElement(DropContext.Provider, { value: { dropped: choices.dropped, setDropped } }, /* @__PURE__ */ React.createElement("section", { className: `external-plan ${plan.blocked ? "blocked" : ""}` }, /* @__PURE__ */ React.createElement("h4", null, /* @__PURE__ */ React.createElement("span", null, "Question ", plan.number, plan.title ? `: ${plan.title}` : "", !props.ticked && !plan.blocked && /* @__PURE__ */ React.createElement("span", { className: "hint" }, " (left out)")), /* @__PURE__ */ React.createElement("span", { className: "hint" }, plan.blocked ?? `${plural(steps.length, "request")}: ${c.groups} groups made, ${c.members} answers grouped, ${c.groupGrades + c.grades} grades, ${c.annotations} annotation requests`)), /* @__PURE__ */ React.createElement("div", null, plan.warnings.map((w, k) => /* @__PURE__ */ React.createElement("p", { key: k, className: "hint warning" }, "⚠ ", w)), /* @__PURE__ */ React.createElement("h5", { className: "external-section" }, "Groups"), /* @__PURE__ */ React.createElement("div", { className: "nest" }, plan.groups.map((g, k) => {
+      var _a;
+      if (!g.members.length) {
+        return null;
+      }
+      const key = groupKey(k);
+      const on = !excluded.has(key);
+      const open2 = g.members.some((m) => !m.included || m.individually) || !!g.grade && !g.gradeIncluded;
+      const own = g.members.filter((m) => m.included && ownGrade.has(m.submission));
+      const forcedGrade = choices.forced.has(forcedGroupGradeKey(k));
+      const gradingOn = groupGradingOn(k);
+      const commentOn = gradingOn && !excluded.has(groupCommentKey(k));
+      function setGrading(v) {
+        if (v) {
+          setIncluded([groupGradeKey(k)], true);
+          if (g.grade && (doubtful(g.grade.confidence) || g.others > 0)) {
+            setForced(forcedGroupGradeKey(k), true);
+          }
+        } else if (forcedGrade) {
+          setForced(forcedGroupGradeKey(k), false);
+        } else {
+          setIncluded([groupGradeKey(k)], false);
+        }
+      }
+      return /* @__PURE__ */ React.createElement("div", { key: k, className: `group-row ${on && parts.groups ? "included" : ""}` }, /* @__PURE__ */ React.createElement(Details, { className: `external-group ${on ? "" : "skipped"}`, initiallyOpen: open2 }, /* @__PURE__ */ React.createElement("summary", null, /* @__PURE__ */ React.createElement(Count, { n: g.members.length }), /* @__PURE__ */ React.createElement("span", { className: `tag ${g.existing === null ? "new" : "same"}`, title: g.existing === null ? "No group has this title on Gradescope: the upload makes it" : "Gradescope has a group with this title: the answers are put in it (moved out of any other group they are in)" }, g.existing === null ? "Group" : "Existing group"), " ", /* @__PURE__ */ React.createElement("b", null, "“", g.title, "”"), /* @__PURE__ */ React.createElement(Deck, { crops: g.members.filter((m) => m.included).concat(g.members.filter((m) => !m.included)).map((m) => m.crop) })), /* @__PURE__ */ React.createElement("div", { className: "nest" }, /* @__PURE__ */ React.createElement("ul", { className: "members" }, g.members.map((m) => /* @__PURE__ */ React.createElement("li", { key: m.submission, className: doubtful(m.confidence) && !choices.dropped.has(m.submission) ? "doubtful" : "" }, /* @__PURE__ */ React.createElement(
+        AnswerImage,
+        {
+          crop: m.crop,
+          submission: m.submission,
+          confidence: m.confidence,
+          title: m.reason ?? (m.graded ? "graded on Gradescope now" : "not graded on Gradescope yet"),
+          corners: cornersOf(m.submission),
+          standing: standingOf(m, k),
+          badge: m.individually === "gradescope" && /* @__PURE__ */ React.createElement(IndividualTag, { title: "Gradescope has this answer graded individually: the group's grade doesn't reach it" })
+        }
+      )))), own.map((m) => /* @__PURE__ */ React.createElement(OwnGrade, { key: m.submission, submission: m.submission })))), /* @__PURE__ */ React.createElement("aside", { className: "group-status" }, /* @__PURE__ */ React.createElement("label", { title: !parts.groups ? "Groups are turned off (Upload, above)" : "Make the group (if new) and put its answers in it, moving them out of any other group they are in on Gradescope" }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: parts.groups && on, disabled: !parts.groups, onChange: (e) => setIncluded([key], e.target.checked) }), " Include this group"), g.grade && /* @__PURE__ */ React.createElement(
+        "label",
+        {
+          title: !on || !parts.groups ? "Needs the group" : !parts.groupGrades ? "Group grades are turned off (Upload, above)" : doubtful(g.grade.confidence) && !forcedGrade ? `The grader is only ${g.grade.confidence} sure of this grade (under ${threshold}): tick to upload it anyway` : g.others > 0 ? `Gradescope has ${plural(g.others, "other answer")} in this group, outside this upload: grading the group grades ${g.others === 1 ? "it" : "them"} too` : "Grade every answer of the group (but those graded individually)"
+        },
+        /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: gradingOn, disabled: !on || !parts.groups || !parts.groupGrades, onChange: (e) => setGrading(e.target.checked) }),
+        " Include group grading"
+      ), g.grade && g.others > 0 && /* @__PURE__ */ React.createElement("p", { className: "hint doubtful-text" }, "Gradescope has ", plural(g.others, "other answer"), " in this group that this upload doesn't include: grading the group grades ", g.others === 1 ? "it" : "them", " too."), ((_a = g.grade) == null ? void 0 : _a.comment) && /* @__PURE__ */ React.createElement("label", { title: "Send the grade with its comment. Unticked, it is sent without one, which clears any comment the answers have on Gradescope" }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: commentOn, disabled: !gradingOn, onChange: (e) => setIncluded([groupCommentKey(k)], e.target.checked) }), " Include comments"), g.grade && /* @__PURE__ */ React.createElement("div", { className: doubtful(g.grade.confidence) ? "doubtful" : "" }, /* @__PURE__ */ React.createElement(GradeRubric, { assignment, questionId: plan.questionId, grade: g.grade, score: g.score, off: !gradingOn, commentOff: !commentOn, group: true }))));
+    }), /* @__PURE__ */ React.createElement("div", { className: "group-row" }, /* @__PURE__ */ React.createElement(Details, { className: "external-group ungrouped", initiallyOpen: ungrouped.length > 0 || plan.unnamed.length > 0 && plan.unnamed.length <= 12 }, /* @__PURE__ */ React.createElement("summary", null, /* @__PURE__ */ React.createElement(Count, { n: ungrouped.length + plan.unnamed.length }), /* @__PURE__ */ React.createElement("b", null, "Ungrouped"), " ", /* @__PURE__ */ React.createElement("span", { className: "hint" }, "— answers in no group of the file: graded individually, left out of their group, only annotated, or not in the file")), /* @__PURE__ */ React.createElement("div", { className: "nest" }, ungrouped.map(
+      (s) => {
+        var _a, _b;
+        return ownGrade.has(s) ? /* @__PURE__ */ React.createElement(OwnGrade, { key: s, submission: s }) : /* @__PURE__ */ React.createElement("div", { key: s, className: `row-line ${cropOf(s) ? "with-image" : ""}` }, /* @__PURE__ */ React.createElement(Check, { checked: false, disabled: true, onChange: () => {
+        }, title: "Nothing to upload for this answer (see why beside it)" }), /* @__PURE__ */ React.createElement(AnswerImage, { crop: cropOf(s), submission: s, confidence: (_a = memberOf(s)) == null ? void 0 : _a.confidence, standing: memberOf(s) ? standingOf(memberOf(s), memberOf(s).index) : void 0 }), /* @__PURE__ */ React.createElement("span", { className: "hint" }, memberOf(s) && !memberOf(s).included ? `Not put in “${memberOf(s).group.title}”: ${(_b = memberOf(s).reason) == null ? void 0 : _b.toLowerCase()}. The file gives it no grade.` : memberOf(s) ? `Its group “${memberOf(s).group.title}” isn't uploaded, so the file gives it no grade.` : "The file gives it no grade."));
+      }
+    ), plan.unnamed.length > 0 && /* @__PURE__ */ React.createElement(Details, { className: "external-group unnamed", initiallyOpen: plan.unnamed.length <= 12 }, /* @__PURE__ */ React.createElement("summary", null, /* @__PURE__ */ React.createElement(Count, { n: plan.unnamed.length }), /* @__PURE__ */ React.createElement("b", null, "Not in the file"), " ", /* @__PURE__ */ React.createElement("span", { className: "hint" }, "— left as they are on Gradescope"), /* @__PURE__ */ React.createElement(Deck, { crops: plan.unnamed.map((u) => u.crop) })), /* @__PURE__ */ React.createElement("div", { className: "nest" }, plan.unnamed.map((u) => /* @__PURE__ */ React.createElement("div", { key: u.submission, className: `row-line ${u.crop ? "with-image" : ""}` }, /* @__PURE__ */ React.createElement(Check, { checked: false, disabled: true, onChange: () => {
+    }, title: "The file doesn't name this answer: nothing is uploaded for it" }), /* @__PURE__ */ React.createElement(AnswerImage, { crop: u.crop, submission: u.submission }), /* @__PURE__ */ React.createElement("span", { className: "hint" }, "Not in the file. On Gradescope: ", u.group ? /* @__PURE__ */ React.createElement(React.Fragment, null, "in group “", u.group, "”") : "in no group", ", ", u.graded ? "graded" : "not graded", "."))))))))), plan.answers.some((a) => a.annotations.some((n) => n.ok)) && /* @__PURE__ */ React.createElement(Details, { className: "collapsible", initiallyOpen: true }, /* @__PURE__ */ React.createElement("summary", { className: "external-section" }, /* @__PURE__ */ React.createElement(
+      Check,
+      {
+        checked: parts.annotations && annotationKeys.length > 0 && annotationsOn === annotationKeys.length,
+        some: parts.annotations && annotationsOn > 0,
+        disabled: !parts.annotations || !annotationKeys.length,
+        onChange: (on) => setIncluded(annotationKeys, on),
+        title: !parts.annotations ? "Annotations are turned off (Upload, above)" : "Tick or untick every annotation and comment of this question (but those left out with their grade, which are ticked one by one)"
+      }
+    ), /* @__PURE__ */ React.createElement("b", null, "Annotations and Comments"), /* @__PURE__ */ React.createElement("span", { className: "hint" }, "— comments placed on the answers' pages (not grading: the grades are above)")), /* @__PURE__ */ React.createElement("div", { className: "nest" }, /* @__PURE__ */ React.createElement("div", { className: "question-tabs annotation-tabs", role: "tablist" }, annotationTabs.map((t) => /* @__PURE__ */ React.createElement("div", { key: t.id, role: "tab", "aria-selected": t.id === shownTab, className: `question-tab ${t.id === shownTab ? "on" : ""}` }, /* @__PURE__ */ React.createElement("button", { type: "button", onClick: () => openAnnotationTab(t.id), title: `${t.group ? `Group “${t.label}”` : t.label}: ${plural(t.count, "answer")} with annotations` }, /* @__PURE__ */ React.createElement("span", { className: t.group ? "tab-label group-pill" : "tab-label" }, t.label), /* @__PURE__ */ React.createElement("span", { className: "tab-count" }, "(", t.count, ")"))))), /* @__PURE__ */ React.createElement("div", { ref: annotationPanel, className: "annotation-panel", style: panelMinHeight ? { minHeight: panelMinHeight } : void 0 }, annotationSections.filter((section) => shownTab === "all" || section.id === shownTab).flatMap((section) => {
+      const k = section.group ? Number(section.id.slice("group:".length)) : null;
+      const cards = new Map(section.answers.map((a) => [a.submission, answerCard(a.submission, k !== null)]));
+      const carded = section.answers.filter((a) => cards.get(a.submission));
+      const tiled = section.answers.filter((a) => !cards.get(a.submission));
+      const annotatedRow = (a, card) => /* @__PURE__ */ React.createElement(
+        "div",
+        {
+          key: a.submission,
+          className: `annotated ${card ? "" : "no-card"} ${parts.annotations && !choices.dropped.has(a.submission) && annotationState(a.submission).on > 0 ? "included" : ""}`
+        },
+        (() => {
+          const { keys, on, held, dropped, done: done2, set } = annotationState(a.submission);
+          return /* @__PURE__ */ React.createElement(React.Fragment, null, done2 && /* @__PURE__ */ React.createElement("p", { className: "held callout done" }, "Already uploaded. Uploading again skips these annotations, so they aren't added twice."), held && !done2 && /* @__PURE__ */ React.createElement("p", { className: "held callout" }, held, " However, you may include just the annotations by checking this item."), a.annotations.some((n) => n.ok && n.duplicate) && !duplicatesOn(a.submission) && /* @__PURE__ */ React.createElement("p", { className: "held callout duplicate", title: "The same text (or linked rubric item) at about the same place. Tick the answer's box to add it anyway." }, (() => {
+            const n = a.annotations.filter((x) => x.ok && x.duplicate).length;
+            const all2 = n === a.annotations.filter((x) => x.ok).length;
+            return all2 ? n === 1 ? "This annotation appears to already exist on Gradescope." : "These annotations appear to already exist on Gradescope." : n === 1 ? "One of these annotations appears to already exist on Gradescope." : `${n} of these annotations appear to already exist on Gradescope.`;
+          })()), /* @__PURE__ */ React.createElement("span", { className: "pick-column" }, keys.length ? /* @__PURE__ */ React.createElement(
+            Check,
+            {
+              checked: parts.annotations && on === keys.length,
+              some: parts.annotations && on > 0,
+              disabled: !parts.annotations || dropped || done2,
+              onChange: set,
+              title: done2 ? "Already uploaded: uploading again skips them, so they aren't added twice" : dropped ? "Not uploaded: the submission is taken out (↶ at its top right puts it back)" : held ? `${held} However, you may include just the annotations by checking this item.` : a.annotations.some((n) => n.ok && n.duplicate) && !duplicatesOn(a.submission) ? "Some of these annotations appear to already exist on Gradescope: tick to add them anyway" : on ? "This answer's annotations are uploaded; untick to leave them out" : "This answer's annotations are left out; tick to upload them"
+            }
+          ) : /* @__PURE__ */ React.createElement(
+            Check,
+            {
+              checked: false,
+              disabled: true,
+              onChange: () => {
+              },
+              title: "None of its annotations can be placed (see why below)"
+            }
+          )), /* @__PURE__ */ React.createElement("div", { className: "annotated-body" }, a.views.length ? a.views.map((v) => /* @__PURE__ */ React.createElement(Droppable, { key: v.region, submission: a.submission, className: "block" }, /* @__PURE__ */ React.createElement(
+            RegionView,
+            {
+              key: v.region,
+              view: v,
+              annotations: a.annotations.filter((n) => adding(a.submission)(n) && n.annotation.region === v.region).map((n) => n.annotation),
+              existing: a.existing,
+              item: itemOf,
+              faded: on === 0 || !parts.annotations,
+              label: `Submission ${a.submission}'s answer, with its ${plural(a.annotations.filter((n) => n.ok && n.annotation.region === v.region).length, "annotation")} as Gradescope will show them: ${a.annotations.filter((n) => n.ok && n.annotation.region === v.region).map((n) => `${ANNOTATION_LABELS[n.annotation.kind]} ${annotationWords(n.annotation, describe)}`).join("; ")}`
+            }
+          ))) : /* @__PURE__ */ React.createElement(AnswerImage, { crop: a.crop, submission: a.submission, title: a.problem ?? void 0 }), a.existing.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "hint existing-count" }, "Already on Gradescope: ", plural(a.existing.length, "annotation"), " (grey, dashed)."), a.annotations.filter((n) => !n.ok).map((n, k2) => /* @__PURE__ */ React.createElement("p", { key: k2, className: "hint doubtful-text" }, "Not added: ", ANNOTATION_LABELS[n.annotation.kind], " ", annotationWords(n.annotation, describe), " — ", n.reason))), card);
+        })()
+      );
+      return [
+        // In All, a divider before each group's answers (and the ungrouped ones).
+        ...shownTab === "all" ? [
+          /* @__PURE__ */ React.createElement("div", { key: `divider-${section.id}`, className: "annotation-divider", role: "separator" }, section.group ? /* @__PURE__ */ React.createElement("span", { className: "group-pill" }, section.label) : /* @__PURE__ */ React.createElement("b", null, section.label), /* @__PURE__ */ React.createElement("span", { className: "hint" }, "(", plural(section.answers.length, "submission"), ")"))
+        ] : [],
+        /* @__PURE__ */ React.createElement("div", { key: `section-${section.id}`, className: `annotation-section ${shownTab === "all" ? "in-section" : ""}` }, k !== null && /* @__PURE__ */ React.createElement(SectionGrade, { k }), carded.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "annotated-grid carded" }, carded.map((a) => annotatedRow(a, cards.get(a.submission)))), tiled.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "annotated-grid tiled" }, tiled.map((a) => annotatedRow(a, null))))
+      ];
+    }))))))));
+  }
+  const HOST_ID = "canvas-quiz-stats-external-tool";
+  function gradeSubmissionsRoute(pathname) {
+    const m = pathname.match(/^\/courses\/(\d+)\/assignments\/(\d+)\/grade\/?$/);
+    return m ? { courseId: Number(m[1]), assignmentId: Number(m[2]) } : null;
+  }
+  let mounted = null;
+  function updateExternalTool(options2 = {}) {
+    var _a;
+    const route2 = gradeSubmissionsRoute(window.location.pathname);
     if (mounted && mounted.path !== window.location.pathname) {
       mounted.root.unmount();
       mounted.host.remove();
@@ -28152,8 +44203,8 @@ ${xref}
     if (!route2 || mounted || !document.body) {
       return;
     }
-    const page = readSubmissionsPage(document);
-    if (!page) {
+    const csrfToken = (_a = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : _a.content;
+    if (!csrfToken) {
       return;
     }
     const host = document.createElement("div");
@@ -28163,11 +44214,9 @@ ${xref}
     styleShadowRoot(shadow, rubricCss + css);
     const container = document.createElement("div");
     shadow.appendChild(container);
-    const client2 = new BlindClient({ origin: window.location.origin, submissionPath: page.submissionPath, fetch: options2.fetch });
-    const csrfToken = ((_a = document.querySelector('meta[name="csrf-token"]')) == null ? void 0 : _a.content) ?? "";
-    const gradescope = { origin: window.location.origin, courseId: route2.courseId, csrfToken, fetch: options2.fetch };
+    const client2 = new ExternalClient({ origin: window.location.origin, ...route2, csrfToken, fetch: options2.fetch });
     const root = clientExports.createRoot(container);
-    root.render(/* @__PURE__ */ React.createElement(BlindTool, { client: client2, page, gradescope }));
+    root.render(/* @__PURE__ */ React.createElement(ExternalTool, { client: client2 }));
     mounted = { root, host, path: window.location.pathname };
   }
   async function main() {
@@ -28187,7 +44236,7 @@ ${xref}
     log("Gradescope script started", window.location.href);
     runInGradescope();
     addLocationChangeCallback(() => {
-      for (const update of [updateRubricTool, updateOutlineTool, updateBlindTool]) {
+      for (const update of [updateRubricTool, updateOutlineTool, updateBlindTool, updateExternalTool]) {
         try {
           update();
         } catch (e) {
