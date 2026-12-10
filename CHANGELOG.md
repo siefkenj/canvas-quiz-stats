@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.13.0 (2026-12-10)
+
+### Added
+
+-   *Embed existing grading information* also attaches the assignment's blank exam (Gradescope's
+    template) as `template.pdf`: the printed questions, for whoever grades from the PDF.
+-   *Upload external grading* shows the annotations the answers have on Gradescope already in its
+    previews (grey, dashed, laid out as Gradescope's grader draws comments), and doesn't add a new
+    one that looks like one of them (the same text, or linked item, at about the same place)
+    unless its answer's box is ticked.
+-   Each answer's image and preview has a link that opens its grading on Gradescope in a new tab
+    (through Canvas, when Gradescope is embedded in it).
+-   Each question's upload result opens its log, step by step, and during the upload each step is
+    ticked as it completes (or crossed out, with why).
+
+### Fixed
+
+-   An annotation partly added (a box without its comment) is finished by uploading again, rather
+    than counted as added; one added but not linked to its rubric item says so.
+-   The annotations of a grade that couldn't be saved aren't added (uploading again adds them).
+-   A group Gradescope already has other answers in, outside the upload, isn't graded unless
+    *Include group grading* is ticked: Gradescope's group grading would grade them too.
+-   Adding rubric items to a question with only Gradescope's default item (from *Add them to the
+    rubric*) keeps that item and its grading instead of making the rubric anew.
+-   `gradescope-grading.json` keeps Gradescope's score of an answer with no rubric item applied.
+-   The *Example* button works for a question Gradescope has no answer groups page for (with the
+    last blinded PDF's submissions), or says why it can't.
+
 ## 1.12.0 (2026-12-10)
 
 ### Changed
@@ -25,12 +53,8 @@
     shows what the upload does, with what the grader is unsure of boxed in red and left out.
     Rubric items the file names that don't exist can be added from it, in the Rubric JSON dialog.
     An answer whose grade is left out that way, or by hand, has its annotations left out with it
-    (they can be ticked to upload anyway); one whose grade fails to save doesn't get them either.
-    Uploading again doesn't add the annotations already added (only what failed of them). A grade
-    for a group Gradescope already has other answers in, outside the upload, isn't uploaded unless
-    ticked (it would grade them too). Each question's result opens its log, step by step. The
-    answers' annotations already on Gradescope are shown in the previews, and a new one that looks
-    like one of them isn't added again unless ticked.
+    (they can be ticked to upload anyway). Uploading again doesn't add the annotations already
+    added.
 -   Math in rubric items, comments and annotations is typeset (as MathML, by Temml, with the
     browser's math fonts) instead of shown as Unicode text; LaTeX it can't read is still shown as
     Unicode text.
@@ -38,7 +62,6 @@
 -   Worked-out scores (in `gradescope-grading.json`, and the upload's preview) follow a question's
     floor and ceiling: one allowing extra credit, or a negative score, isn't kept between 0 and
     its points. A question missing from a submission's grading is reported.
--   `gradescope-grading.json` keeps Gradescope's score of an answer with no rubric item applied.
 -   The Rubric JSON tool uploads a rubric that keeps every existing entry and only adds entries
     (*Adds entries*) by making just the new entries: the existing items keep their grading.
 

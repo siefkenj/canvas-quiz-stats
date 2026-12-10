@@ -273,7 +273,8 @@ grading or review by someone who shouldn't know whose work it is.
   submission's page, at once as the sliders move, and as in the PDF once they rest. The file is
   "… - blinded questions 2.1, 3.pdf". A submission without a page a question is on leaves it out,
   and the dialog says which. Only the rubric is attached: the outline's pages are not the PDF's.
-- **Embed existing grading information** attaches `gradescope-grading.json` too: the grading done
+- **Embed existing grading information** attaches `gradescope-grading.json` and `template.pdf` (the
+  assignment's blank exam, from Gradescope's template pages) too. `gradescope-grading.json` is the grading done
   on Gradescope so far, read for the PDF's submissions only, while their pages download (each
   submission's grading on every question, the rubric, and the chosen questions' answer groups).
   For each submission ("Submission N") and question: whether it is graded (a rubric item is

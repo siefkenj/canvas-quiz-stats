@@ -53,6 +53,7 @@ import {
     type Composite,
     type GradedQuestion,
 } from "./questions";
+import { templateAttachment, templatePdf } from "./template";
 import {
     gradingAttachment,
     gradingFile,
@@ -436,8 +437,19 @@ export function BlindTool({
                       return null;
                   })
                 : Promise.resolve(null);
+            // The blank exam, with the grading: read while the pages are made, too. Never rejects.
+            const templatePages = fresh.outline?.template?.pages ?? [];
+            const templateRead: Promise<Uint8Array | null> =
+                embedGrading && templatePages.length
+                    ? templatePdf(client, templatePages, controller.signal).catch((e) => {
+                          if (!controller.signal.aborted) {
+                              problems.push(`The blank exam (the assignment's template) could not be read, so it is not attached: ${message(e)}`);
+                          }
+                          return null;
+                      })
+                    : Promise.resolve(null);
             let gradingDone = false;
-            void gradingRead.then(() => (gradingDone = true));
+            void Promise.all([gradingRead, templateRead]).then(() => (gradingDone = true));
             /** The progress last shown, to show again while waiting for the grading. */
             let latest: Extract<Phase, { kind: "building" }> = { kind: "building", step: null, ...progress };
             // Where each question's answer is on a submission's pages (for the grading).
@@ -462,7 +474,7 @@ export function BlindTool({
                     if (!gradingDone) {
                         setPhase({ ...latest, step: "Reading the grading…" });
                     }
-                    const grading = await gradingRead;
+                    const [grading, template] = await Promise.all([gradingRead, templateRead]);
                     setPhase(latest);
                     return [
                         ...metadataAttachments(
@@ -481,6 +493,7 @@ export function BlindTool({
                                   ),
                               ]
                             : []),
+                        ...(template ? [templateAttachment(template)] : []),
                     ];
                 },
                 onProgress: (submissions, pages, reused) =>
@@ -497,7 +510,7 @@ export function BlindTool({
             const grading = await gradingRead;
             problems.push(...(grading?.problems ?? []));
             // Grading asked for but not all read: made again next time, to read what is missing.
-            const gradingIncomplete = embedGrading && (!grading || grading.problems.length > 0);
+            const gradingIncomplete = embedGrading && (!grading || grading.problems.length > 0 || (templatePages.length > 0 && !(await templateRead)));
             const skipped = result.skipped.length;
             if (!result.parts.length) {
                 setPhase({ kind: "start" });
@@ -673,7 +686,7 @@ export function BlindTool({
                     )}
                     <label
                         className="row tight blind-grading"
-                        title="Attach each submission's scores, rubric items, adjustments, comments, annotations, and answer groups from Gradescope, as gradescope-grading.json"
+                        title="Attach each submission's scores, rubric items, adjustments, comments, annotations, and answer groups from Gradescope, as gradescope-grading.json, and the assignment's blank exam, as template.pdf"
                     >
                         <input
                             type="checkbox"

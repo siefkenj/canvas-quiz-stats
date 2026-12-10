@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name     Canvas Quiz Stats
 // @namespace https://github.com/siefkenj/crowdmark-addons
-// @version  1.12.0
+// @version  1.13.0
 // @description A sample userscript built using react
 // @include https://q.utoronto.ca/courses/*
 // @include https://www.gradescope.ca/*
@@ -39589,6 +39589,25 @@ ${xref}
       };
     });
   }
+  const TEMPLATE_ATTACHMENT_NAME = "template.pdf";
+  const PAGE_WIDTH = 612;
+  async function templatePdf(client2, pages2, signal) {
+    const sorted = [...pages2].sort((a, b) => a.number - b.number);
+    const images = await mapLimit(sorted, 4, (p) => client2.image(p.url, signal));
+    const pdf = new PdfWriter();
+    for (const [k, page] of sorted.entries()) {
+      const jpeg = stripJpegMetadata(images[k]) ?? await redrawn(images[k], () => null);
+      const info = jpegInfo(jpeg);
+      if (!info) {
+        throw new Error(`The template's page ${page.number} is not an image the PDF can hold.`);
+      }
+      pdf.addJpegPage(jpeg, info, PAGE_WIDTH, PAGE_WIDTH * page.height / page.width);
+    }
+    return new Uint8Array(await pdf.finish().arrayBuffer());
+  }
+  function templateAttachment(data) {
+    return { name: TEMPLATE_ATTACHMENT_NAME, data, type: "application/pdf", description: "The assignment's blank exam (Gradescope's template): the printed questions, without any student's writing" };
+  }
   const GRADING_ATTACHMENT_NAME = "gradescope-grading.json";
   const GRADING_FORMAT = "gradescope-grading";
   const GRADING_FORMAT_VERSION = 2;
@@ -39735,7 +39754,7 @@ ${xref}
     };
   }
   const GRADING_ABOUT = [
-    "This file is attached to a blinded PDF of the submissions to a Gradescope assignment: scans with each student's name and ID blacked out. It is the grading done on Gradescope when the PDF was made.",
+    "This file is attached to a blinded PDF of the submissions to a Gradescope assignment: scans with each student's name and ID blacked out. It is the grading done on Gradescope when the PDF was made. The assignment's blank exam (the printed questions, without any student's writing) is attached beside it, as template.pdf.",
     "`submissions` lists the PDF's submissions: \"Submission N\" in its bookmarks (N is `blinded`), starting on PDF page `first_page` (from 1), `pages` pages long. `submission_id` is its Gradescope assignment submission id, and each question's `question_submission_id` its Gradescope question submission id: they tie the grading to Gradescope (to unblind, for whoever can see the course there, or to send grading changed offline back), and say nothing about the student by themselves.",
     "For each question graded by itself (`number`, as Gradescope numbers it: \"3\" or \"2.1\"), a submission has whether it is `graded` (a rubric item is applied, or Gradescope counts it graded), its `score` (Gradescope's, or worked out as Gradescope does; null if not graded and Gradescope gives none), the rubric items applied (`applied_rubric_items`, by id), the point `adjustment` (added to the score), the grader's `comments`, the answer group it is in (`answer_group`, by id), and the group Gradescope's automatic grouping suggests for it (`suggested_answer_group`: its `id`, how sure Gradescope is from 0 to 1, `confidence`, and whether Gradescope counts that as sure, `confident`; Gradescope boxes the unsure ones in red), if any. `where` says where the answer is in this PDF: page `pdf_page`, the rectangle from x1 to x2 across and y1 to y2 down, in percent of the page from its top left; this is the answer's region in Gradescope's outline (a page of questions shows a little around it), one rectangle per region, in the outline's order.",
     '`annotations` are what the grader put on the answer\'s pages: `type` "text" (a comment: `content` is its text, or it is linked to `rubric_items` whose descriptions are its text), "box" (a rectangle), "line" (a pen stroke, its points in order), or "stamp" (`content` is the stamp, an emoji). `page` and `coordinates` are where it is on the submission\'s scan, as Gradescope has it (page from 1; points in pixels at 300 to the inch, x from the page\'s left and y from its bottom); `where` is where it is in this PDF (page `pdf_page`, its points in percent of the page from its top left, like the answers\' rectangles), or null if that part of the scan isn\'t in it. An annotation may lie outside the scan, in its margin.',
@@ -40098,7 +40117,7 @@ ${xref}
       setError(null);
     }
     async function download2() {
-      var _a;
+      var _a, _b, _c;
       if (!(chosen == null ? void 0 : chosen.length)) {
         return;
       }
@@ -40143,8 +40162,15 @@ ${xref}
           }
           return null;
         }) : Promise.resolve(null);
+        const templatePages = ((_b = (_a = fresh.outline) == null ? void 0 : _a.template) == null ? void 0 : _b.pages) ?? [];
+        const templateRead = embedGrading && templatePages.length ? templatePdf(client2, templatePages, controller.signal).catch((e) => {
+          if (!controller.signal.aborted) {
+            problems.push(`The blank exam (the assignment's template) could not be read, so it is not attached: ${message$2(e)}`);
+          }
+          return null;
+        }) : Promise.resolve(null);
         let gradingDone = false;
-        void gradingRead.then(() => gradingDone = true);
+        void Promise.all([gradingRead, templateRead]).then(() => gradingDone = true);
         let latest = { kind: "building", step: null, ...progress };
         const questionRegions = new Map(
           fresh.outline ? gradedQuestions(fresh.outline.outline).map((q) => [
@@ -40163,7 +40189,7 @@ ${xref}
             if (!gradingDone) {
               setPhase({ ...latest, step: "Reading the grading…" });
             }
-            const grading2 = await gradingRead;
+            const [grading2, template] = await Promise.all([gradingRead, templateRead]);
             setPhase(latest);
             return [
               ...metadataAttachments(
@@ -40179,7 +40205,8 @@ ${xref}
                     regions: questionRegions
                   })
                 )
-              ] : []
+              ] : [],
+              ...template ? [templateAttachment(template)] : []
             ];
           },
           onProgress: (submissions, pages2, reused) => setPhase(latest = {
@@ -40194,7 +40221,7 @@ ${xref}
         controller.signal.throwIfAborted();
         const grading = await gradingRead;
         problems.push(...(grading == null ? void 0 : grading.problems) ?? []);
-        const gradingIncomplete = embedGrading && (!grading || grading.problems.length > 0);
+        const gradingIncomplete = embedGrading && (!grading || grading.problems.length > 0 || templatePages.length > 0 && !await templateRead);
         const skipped = result.skipped.length;
         if (!result.parts.length) {
           setPhase({ kind: "start" });
@@ -40205,7 +40232,7 @@ ${xref}
         }
         const names = filenames(
           result.parts.length,
-          ((_a = fresh.outline) == null ? void 0 : _a.assignment.title) ?? null,
+          ((_c = fresh.outline) == null ? void 0 : _c.assignment.title) ?? null,
           questions
         );
         const done2 = {
@@ -40328,7 +40355,7 @@ ${xref}
         "label",
         {
           className: "row tight blind-grading",
-          title: "Attach each submission's scores, rubric items, adjustments, comments, annotations, and answer groups from Gradescope, as gradescope-grading.json"
+          title: "Attach each submission's scores, rubric items, adjustments, comments, annotations, and answer groups from Gradescope, as gradescope-grading.json, and the assignment's blank exam, as template.pdf"
         },
         /* @__PURE__ */ React.createElement(
           "input",
@@ -42693,6 +42720,7 @@ A *blinded PDF* of the answers (made by the *Blinded PDF* tool), with names and 
 
 - \`gradescope-grading.json\`: for each submission in the PDF ("Submission N" in its bookmarks), its Gradescope id (\`submission_id\`: **this is how you name a submission**), where it is in the PDF, and for each question where the answer is (\`where\`: on page \`pdf_page\`, the rectangle x1–x2 across, y1–y2 down, in percent of the page) and any grading already on Gradescope.
 - \`gradescope-rubric.json\`: the rubric.
+- \`template.pdf\`: the blank exam (the printed questions, without any student's writing), to see what each question asks and what is printed in the answers' regions (that isn't the student's).
 
 ## The file
 
