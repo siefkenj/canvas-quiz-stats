@@ -66,7 +66,7 @@ describe("pdfString", () => {
 
 describe("findAttachment", () => {
     const regionsText = JSON.stringify(regions);
-    const rubricFile = JSON.stringify({ format: "gradescope-rubric", version: 1, questions: [] });
+    const rubricFile = JSON.stringify({ format: "grading-rubric", version: 1, questions: [] });
     const names = (m: Map<string, string>, pdf?: string) => {
         const found = findAttachment(m, REGIONS_ATTACHMENT, pdf);
         return found && [found.name, ...found.others];

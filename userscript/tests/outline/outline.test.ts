@@ -65,7 +65,7 @@ describe("parseRegions", () => {
     });
     it("explains other files", () => {
         expect(parseRegions("{").errors[0].message).toMatch(/^Not JSON/);
-        expect(parseRegions('{"format": "gradescope-rubric"}').errors[0].message).toMatch(/Not a regions file/);
+        expect(parseRegions('{"format": "grading-rubric"}').errors[0].message).toMatch(/Not a regions file/);
     });
 });
 

@@ -471,7 +471,7 @@ describe("metadata", () => {
         ],
     } as GsOutlineProps;
     const rubric: RubricFile = {
-        format: "gradescope-rubric",
+        format: "grading-rubric",
         version: 1,
         assignment: { course_id: 1, assignment_id: 2, title: "Midterm" },
         questions: [{ number: "1", weight: 2, scoring: "positive", rubric: [{ type: "item", points: 2, description: "Correct" }] }],

@@ -536,7 +536,7 @@ export function RubricTool({ client, embedded }: { client: GradescopeClient; emb
                                 </div>
                                 <textarea
                                     value={text}
-                                    placeholder={'Paste rubric JSON here (e.g. one written by an AI agent from the AI instructions), or use Autogenerate above.\n\n{ "format": "gradescope-rubric", … }'}
+                                    placeholder={'Paste rubric JSON here (e.g. one written by an AI agent from the AI instructions), or use Autogenerate above.\n\n{ "format": "grading-rubric", … }'}
                                     onChange={(e) => setText(e.target.value)}
                                     spellCheck={false}
                                     title="Rubric JSON to upload. It is checked as you type; nothing is sent until you press Upload."

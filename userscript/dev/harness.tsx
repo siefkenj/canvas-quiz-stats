@@ -39,7 +39,7 @@ const mockFetch: typeof fetch = async (input, init) => {
 };
 
 const VALID_SAMPLE = {
-    format: "gradescope-rubric",
+    format: "grading-rubric",
     version: 1,
     assignment: { course_id: SEED_COURSE_ID, assignment_id: SEED_ASSIGNMENT_ID, title: "Sample Problem Set" },
     questions: [
@@ -86,7 +86,7 @@ const VALID_SAMPLE = {
 
 // Mistakes AI agents make: quoted numbers, renamed keys, single $, LaTeX that lost its backslash.
 const NEAR_MISS_SAMPLE = String.raw`{
-  "format": "gradescope-rubric",
+  "format": "grading-rubric",
   "version": 1,
   "assignment": { "course_id": 1, "assignment_id": 1 },
   "questions": [

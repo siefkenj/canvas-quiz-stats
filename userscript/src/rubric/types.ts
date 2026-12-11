@@ -3,7 +3,9 @@
  * Gradescope's `rubric/edit.json` payload that the rubric tool reads.
  */
 
-export const RUBRIC_FORMAT = "gradescope-rubric";
+export const RUBRIC_FORMAT = "grading-rubric";
+/** The format's earlier name: still read (files downloaded, and PDFs blinded, before 1.13.0), never written. */
+export const LEGACY_RUBRIC_FORMAT = "gradescope-rubric";
 export const RUBRIC_FORMAT_VERSION = 1;
 
 export type Scoring = "positive" | "negative";

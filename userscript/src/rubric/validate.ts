@@ -9,6 +9,7 @@
 import { Assignment, DEFAULT_ITEM_DESCRIPTIONS, sameRubric } from "./assignment";
 import {
     RUBRIC_FORMAT,
+    LEGACY_RUBRIC_FORMAT,
     RUBRIC_FORMAT_VERSION,
     type GsQuestion,
     type RubricEntry,
@@ -166,7 +167,7 @@ export function validateRubricText(text: string, assignment: Assignment): Valida
     if ("about" in data && typeof data.about !== "string") {
         error("about", `Must be a string, not ${typeName(data.about)}.`);
     }
-    if ("format" in data && data.format !== RUBRIC_FORMAT) {
+    if ("format" in data && data.format !== RUBRIC_FORMAT && data.format !== LEGACY_RUBRIC_FORMAT) {
         error("format", `Must be "${RUBRIC_FORMAT}", not ${JSON.stringify(data.format)}.`);
     }
     if ("version" in data && data.version !== RUBRIC_FORMAT_VERSION) {

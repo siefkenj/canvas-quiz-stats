@@ -8,7 +8,7 @@ const assignment = new Assignment(SEED);
 /** A valid file setting Q1 (default item only), Q2.1 (existing rubric) and Q3 (negative). */
 function validFile(): any {
     return {
-        format: "gradescope-rubric",
+        format: "grading-rubric",
         version: 1,
         assignment: { course_id: 1, assignment_id: 1, title: "Sample Problem Set" },
         questions: [
@@ -130,6 +130,14 @@ describe("valid files", () => {
         const r = validateRubricText("﻿" + JSON.stringify(file), assignment);
         expect(messages(r)).toBe("");
     });
+
+    it("accepts the format's earlier name", () => {
+        const file = validFile();
+        file.format = "gradescope-rubric";
+        const r = validateRubricText(JSON.stringify(file), assignment);
+        expect(messages(r)).toBe("");
+        expect(r.file).not.toBeNull();
+    });
 });
 
 describe("structural errors", () => {
@@ -137,7 +145,7 @@ describe("structural errors", () => {
         ["invalid JSON", () => {}, /./], // replaced below
         ["unknown top-level key", (f) => (f.extra = 1), /Unknown key "extra"/],
         ["about not a string", (f) => (f.about = ["text"]), /about: Must be a string/],
-        ["wrong format", (f) => (f.format = "rubric"), /format: Must be "gradescope-rubric"/],
+        ["wrong format", (f) => (f.format = "rubric"), /format: Must be "grading-rubric"/],
         ["string version", (f) => (f.version = "1"), /version: Must be the number 1/],
         ["wrong assignment", (f) => (f.assignment.assignment_id = 2), /this page is assignment 1/],
         ["wrong course", (f) => (f.assignment.course_id = 7), /this page is course 1/],
@@ -194,7 +202,7 @@ describe("structural errors", () => {
     }
 
     it("rejects invalid JSON with a location", () => {
-        const r = validateRubricText('{\n  "format": "gradescope-rubric",\n}', assignment);
+        const r = validateRubricText('{\n  "format": "grading-rubric",\n}', assignment);
         expect(r.file).toBeNull();
         expect(messages(r)).toMatch(/Not valid JSON.*line 3/);
     });

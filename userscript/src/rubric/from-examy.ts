@@ -10,7 +10,7 @@
  * `$$..$$` (display) to Gradescope's `$$..$$` and `$$$..$$$`.
  */
 import type { Assignment } from "./assignment";
-import { RUBRIC_FORMAT, RUBRIC_FORMAT_VERSION, type RubricEntry, type RubricFile, type RubricItem } from "./types";
+import { LEGACY_RUBRIC_FORMAT, RUBRIC_FORMAT, RUBRIC_FORMAT_VERSION, type RubricEntry, type RubricFile, type RubricItem } from "./types";
 import { flatten, planOutline } from "../outline/outline";
 import type { RegionsFile } from "../outline/types";
 import type { AttachmentKind } from "../pdf-attachments";
@@ -103,7 +103,7 @@ export function rubricsKind(text: string): "examy" | "rubric-file" | null {
     if (isExamyRubric(data) || isLegacyExamyRubrics(data)) {
         return "examy";
     }
-    return data && typeof data === "object" && (data as RubricFile).format === RUBRIC_FORMAT ? "rubric-file" : null;
+    return data && typeof data === "object" && [RUBRIC_FORMAT, LEGACY_RUBRIC_FORMAT].includes((data as RubricFile).format) ? "rubric-file" : null;
 }
 
 /**

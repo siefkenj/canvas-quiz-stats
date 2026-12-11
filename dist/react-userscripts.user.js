@@ -21781,7 +21781,8 @@ label.check-line {
     }
 }
 `;
-  const RUBRIC_FORMAT = "gradescope-rubric";
+  const RUBRIC_FORMAT = "grading-rubric";
+  const LEGACY_RUBRIC_FORMAT = "gradescope-rubric";
   const RUBRIC_FORMAT_VERSION = 1;
   const DEFAULT_ITEM_DESCRIPTIONS = [
     "Correct",
@@ -35548,7 +35549,7 @@ page and sees a preview of every question before anything is changed:
     if ("about" in data && typeof data.about !== "string") {
       error("about", `Must be a string, not ${typeName$1(data.about)}.`);
     }
-    if ("format" in data && data.format !== RUBRIC_FORMAT) {
+    if ("format" in data && data.format !== RUBRIC_FORMAT && data.format !== LEGACY_RUBRIC_FORMAT) {
       error("format", `Must be "${RUBRIC_FORMAT}", not ${JSON.stringify(data.format)}.`);
     }
     if ("version" in data && data.version !== RUBRIC_FORMAT_VERSION) {
@@ -36936,7 +36937,7 @@ page and sees a preview of every question before anything is changed:
     if (isExamyRubric(data) || isLegacyExamyRubrics(data)) {
       return "examy";
     }
-    return data && typeof data === "object" && data.format === RUBRIC_FORMAT ? "rubric-file" : null;
+    return data && typeof data === "object" && [RUBRIC_FORMAT, LEGACY_RUBRIC_FORMAT].includes(data.format) ? "rubric-file" : null;
   }
   const RUBRICS_ATTACHMENT = {
     what: "rubrics",
@@ -37657,7 +37658,7 @@ page and sees a preview of every question before anything is changed:
         "textarea",
         {
           value: text2,
-          placeholder: 'Paste rubric JSON here (e.g. one written by an AI agent from the AI instructions), or use Autogenerate above.\n\n{ "format": "gradescope-rubric", … }',
+          placeholder: 'Paste rubric JSON here (e.g. one written by an AI agent from the AI instructions), or use Autogenerate above.\n\n{ "format": "grading-rubric", … }',
           onChange: (e) => setText(e.target.value),
           spellCheck: false,
           title: "Rubric JSON to upload. It is checked as you type; nothing is sent until you press Upload."

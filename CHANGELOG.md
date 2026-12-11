@@ -15,6 +15,11 @@
 -   Each question's upload result opens its log, step by step, and during the upload each step is
     ticked as it completes (or crossed out, with why).
 
+### Changed
+
+-   The rubric JSON's format is now `"grading-rubric"` (was `"gradescope-rubric"`), as in the
+    grading review app. Files with the old name are still read.
+
 ### Fixed
 
 -   An annotation partly added (a box without its comment) is finished by uploading again, rather

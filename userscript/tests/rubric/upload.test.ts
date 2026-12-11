@@ -23,7 +23,7 @@ function setup(options: ConstructorParameters<typeof MockGradescope>[2] = {}) {
 }
 
 const file = (questions: RubricFile["questions"]): RubricFile => ({
-    format: "gradescope-rubric",
+    format: "grading-rubric",
     version: 1,
     assignment: { course_id: 1, assignment_id: 1 },
     questions,
