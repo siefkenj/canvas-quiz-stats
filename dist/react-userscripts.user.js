@@ -21006,6 +21006,8 @@ textarea {
     border: 1px solid #9ca3af;
     border-radius: 4px;
     resize: vertical;
+    /* Dragged taller, it stops at half the screen, so the rest of the dialog stays in view. */
+    max-height: 50vh;
 }
 .banner {
     padding: 0.5em 0.75em;
@@ -21359,6 +21361,7 @@ section.upload .upload-grid {
 .upload-input textarea {
     flex: 1 1 auto;
     min-height: 4em;
+    max-height: none;
     resize: none;
 }
 .check-area {
@@ -21842,7 +21845,7 @@ label.check-line {
       );
       const groupIds = new Set(groups.map((g) => g.id));
       const byPosition = (a, b) => a.position - b.position;
-      const entries = [
+      const entries2 = [
         ...items.filter((i) => i.group_id == null || !groupIds.has(i.group_id)).map((item) => ({ kind: "item", item, position: item.position })),
         ...groups.map((group) => ({
           kind: "group",
@@ -21851,18 +21854,18 @@ label.check-line {
           position: group.position
         }))
       ];
-      return entries.sort(byPosition);
+      return entries2.sort(byPosition);
     }
     /** True if the question has no rubric, or only the item Gradescope creates by default. */
     hasOnlyDefaultRubric(questionId) {
-      const entries = this.entries(questionId);
-      if (entries.length === 0) {
+      const entries2 = this.entries(questionId);
+      if (entries2.length === 0) {
         return true;
       }
-      if (entries.length > 1 || entries[0].kind !== "item") {
+      if (entries2.length > 1 || entries2[0].kind !== "item") {
         return false;
       }
-      const { item } = entries[0];
+      const { item } = entries2[0];
       return parseFloat(item.weight) === 0 && DEFAULT_ITEM_DESCRIPTIONS.includes(item.description.trim());
     }
     /** The question's current rubric in the rubric JSON format. */
@@ -21927,8 +21930,8 @@ label.check-line {
     return typeof content !== "undefined" && typeof (content == null ? void 0 : content.fetch) === "function";
   }
   class HttpError extends Error {
-    constructor(method, url, status, statusText) {
-      super(`${method} ${url} failed: ${status} ${statusText}`);
+    constructor(method, url, status, statusText, detail) {
+      super(`${method} ${url} failed: ${status} ${statusText}`.trim() + (detail ? ` (Gradescope said: ${detail})` : ""));
       this.method = method;
       this.url = url;
       this.status = status;
@@ -22008,6 +22011,10 @@ label.check-line {
       }
       return id;
     }
+    /** Change a rubric item's weight in place (as Gradescope's grading page does): it keeps its id, and so its applications. */
+    async updateItemWeight(questionId, itemId, weight) {
+      await this.request("PUT", `${this.url(questionId, "rubric_item", "rubric_items")}/${itemId}`, { id: itemId, weight });
+    }
     /** Delete a rubric item. A 404 means it is already gone, which is fine. */
     async deleteItem(questionId, itemId) {
       await this.ignore404(
@@ -22024,10 +22031,10 @@ label.check-line {
       );
     }
     /** Set the top-level order of a question's ungrouped items and groups. */
-    async setPositions(questionId, entries) {
+    async setPositions(questionId, entries2) {
       const rubric_items = {};
       const rubric_item_groups = {};
-      entries.forEach(({ kind, id }, position) => {
+      entries2.forEach(({ kind, id }, position) => {
         (kind === "group" ? rubric_item_groups : rubric_items)[id] = { position };
       });
       await this.request(
@@ -23061,7 +23068,7 @@ page and sees a preview of every question before anything is changed:
     }
   }
   const math = "math";
-  const text = "text";
+  const text$1 = "text";
   const accent = "accent-token";
   const bin = "bin";
   const close = "close";
@@ -23117,9 +23124,9 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, punct, ".", "\\ldotp");
   defineSymbol(math, punct, "·", "\\cdotp");
   defineSymbol(math, textord, "#", "\\#");
-  defineSymbol(text, textord, "#", "\\#");
+  defineSymbol(text$1, textord, "#", "\\#");
   defineSymbol(math, textord, "&", "\\&");
-  defineSymbol(text, textord, "&", "\\&");
+  defineSymbol(text$1, textord, "&", "\\&");
   defineSymbol(math, textord, "ℵ", "\\aleph", true);
   defineSymbol(math, textord, "∀", "\\forall", true);
   defineSymbol(math, textord, "ℏ", "\\hbar", true);
@@ -23129,7 +23136,7 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, textord, "ℓ", "\\ell", true);
   defineSymbol(math, textord, "♮", "\\natural", true);
   defineSymbol(math, textord, "Å", "\\Angstrom", true);
-  defineSymbol(text, textord, "Å", "\\Angstrom", true);
+  defineSymbol(text$1, textord, "Å", "\\Angstrom", true);
   defineSymbol(math, textord, "♣", "\\clubsuit", true);
   defineSymbol(math, textord, "♧", "\\varclubsuit", true);
   defineSymbol(math, textord, "℘", "\\wp", true);
@@ -23145,17 +23152,17 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, textord, "♀", "\\female", true);
   defineSymbol(math, textord, "♂", "\\male", true);
   defineSymbol(math, textord, "§", "\\S", true);
-  defineSymbol(text, textord, "§", "\\S");
+  defineSymbol(text$1, textord, "§", "\\S");
   defineSymbol(math, textord, "¶", "\\P", true);
-  defineSymbol(text, textord, "¶", "\\P");
-  defineSymbol(text, textord, "☺", "\\smiley", true);
+  defineSymbol(text$1, textord, "¶", "\\P");
+  defineSymbol(text$1, textord, "☺", "\\smiley", true);
   defineSymbol(math, textord, "☺", "\\smiley", true);
   defineSymbol(math, textord, "†", "\\dag");
-  defineSymbol(text, textord, "†", "\\dag");
-  defineSymbol(text, textord, "†", "\\textdagger");
+  defineSymbol(text$1, textord, "†", "\\dag");
+  defineSymbol(text$1, textord, "†", "\\textdagger");
   defineSymbol(math, textord, "‡", "\\ddag");
-  defineSymbol(text, textord, "‡", "\\ddag");
-  defineSymbol(text, textord, "‡", "\\textdaggerdbl");
+  defineSymbol(text$1, textord, "‡", "\\ddag");
+  defineSymbol(text$1, textord, "‡", "\\textdaggerdbl");
   defineSymbol(math, close, "⎱", "\\rmoustache", true);
   defineSymbol(math, open$1, "⎰", "\\lmoustache", true);
   defineSymbol(math, close, "⟯", "\\rgroup", true);
@@ -23200,7 +23207,7 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, mathord, "↯", "\\lightning", true);
   defineSymbol(math, mathord, "∎", "\\QED", true);
   defineSymbol(math, mathord, "‰", "\\permil", true);
-  defineSymbol(text, textord, "‰", "\\permil");
+  defineSymbol(text$1, textord, "‰", "\\permil");
   defineSymbol(math, mathord, "☉", "\\astrosun", true);
   defineSymbol(math, mathord, "☼", "\\sun", true);
   defineSymbol(math, mathord, "☾", "\\leftmoon", true);
@@ -23266,8 +23273,8 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, textord, "◊", "\\lozenge");
   defineSymbol(math, textord, "Ⓢ", "\\circledS");
   defineSymbol(math, textord, "®", "\\circledR", true);
-  defineSymbol(text, textord, "®", "\\circledR");
-  defineSymbol(text, textord, "®", "\\textregistered");
+  defineSymbol(text$1, textord, "®", "\\circledR");
+  defineSymbol(text$1, textord, "®", "\\textregistered");
   defineSymbol(math, textord, "∡", "\\measuredangle", true);
   defineSymbol(math, textord, "∄", "\\nexists");
   defineSymbol(math, textord, "℧", "\\mho");
@@ -23289,12 +23296,12 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, textord, "□", "\\Box");
   defineSymbol(math, textord, "◊", "\\Diamond");
   defineSymbol(math, textord, "¥", "\\yen", true);
-  defineSymbol(text, textord, "¥", "\\yen", true);
+  defineSymbol(text$1, textord, "¥", "\\yen", true);
   defineSymbol(math, textord, "✓", "\\checkmark", true);
-  defineSymbol(text, textord, "✓", "\\checkmark");
+  defineSymbol(text$1, textord, "✓", "\\checkmark");
   defineSymbol(math, textord, "✗", "\\ballotx", true);
-  defineSymbol(text, textord, "✗", "\\ballotx");
-  defineSymbol(text, textord, "•", "\\textbullet");
+  defineSymbol(text$1, textord, "✗", "\\ballotx");
+  defineSymbol(text$1, textord, "•", "\\textbullet");
   defineSymbol(math, textord, "ℶ", "\\beth", true);
   defineSymbol(math, textord, "ℸ", "\\daleth", true);
   defineSymbol(math, textord, "ℷ", "\\gimel", true);
@@ -23506,16 +23513,16 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, rel, "↾", "\\restriction");
   defineSymbol(math, textord, "‘", "`");
   defineSymbol(math, textord, "$", "\\$");
-  defineSymbol(text, textord, "$", "\\$");
-  defineSymbol(text, textord, "$", "\\textdollar");
+  defineSymbol(text$1, textord, "$", "\\$");
+  defineSymbol(text$1, textord, "$", "\\textdollar");
   defineSymbol(math, textord, "¢", "\\cent");
-  defineSymbol(text, textord, "¢", "\\cent");
+  defineSymbol(text$1, textord, "¢", "\\cent");
   defineSymbol(math, textord, "%", "\\%");
-  defineSymbol(text, textord, "%", "\\%");
+  defineSymbol(text$1, textord, "%", "\\%");
   defineSymbol(math, textord, "_", "\\_");
-  defineSymbol(text, textord, "_", "\\_");
-  defineSymbol(text, textord, "_", "\\textunderscore");
-  defineSymbol(text, textord, "␣", "\\textvisiblespace", true);
+  defineSymbol(text$1, textord, "_", "\\_");
+  defineSymbol(text$1, textord, "_", "\\textunderscore");
+  defineSymbol(text$1, textord, "␣", "\\textvisiblespace", true);
   defineSymbol(math, textord, "∠", "\\angle", true);
   defineSymbol(math, textord, "∞", "\\infty", true);
   defineSymbol(math, textord, "′", "\\prime");
@@ -23523,30 +23530,30 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, textord, "‴", "\\trprime");
   defineSymbol(math, textord, "⁗", "\\qprime");
   defineSymbol(math, textord, "△", "\\triangle");
-  defineSymbol(text, textord, "Α", "\\Alpha", true);
-  defineSymbol(text, textord, "Β", "\\Beta", true);
-  defineSymbol(text, textord, "Γ", "\\Gamma", true);
-  defineSymbol(text, textord, "Δ", "\\Delta", true);
-  defineSymbol(text, textord, "Ε", "\\Epsilon", true);
-  defineSymbol(text, textord, "Ζ", "\\Zeta", true);
-  defineSymbol(text, textord, "Η", "\\Eta", true);
-  defineSymbol(text, textord, "Θ", "\\Theta", true);
-  defineSymbol(text, textord, "Ι", "\\Iota", true);
-  defineSymbol(text, textord, "Κ", "\\Kappa", true);
-  defineSymbol(text, textord, "Λ", "\\Lambda", true);
-  defineSymbol(text, textord, "Μ", "\\Mu", true);
-  defineSymbol(text, textord, "Ν", "\\Nu", true);
-  defineSymbol(text, textord, "Ξ", "\\Xi", true);
-  defineSymbol(text, textord, "Ο", "\\Omicron", true);
-  defineSymbol(text, textord, "Π", "\\Pi", true);
-  defineSymbol(text, textord, "Ρ", "\\Rho", true);
-  defineSymbol(text, textord, "Σ", "\\Sigma", true);
-  defineSymbol(text, textord, "Τ", "\\Tau", true);
-  defineSymbol(text, textord, "Υ", "\\Upsilon", true);
-  defineSymbol(text, textord, "Φ", "\\Phi", true);
-  defineSymbol(text, textord, "Χ", "\\Chi", true);
-  defineSymbol(text, textord, "Ψ", "\\Psi", true);
-  defineSymbol(text, textord, "Ω", "\\Omega", true);
+  defineSymbol(text$1, textord, "Α", "\\Alpha", true);
+  defineSymbol(text$1, textord, "Β", "\\Beta", true);
+  defineSymbol(text$1, textord, "Γ", "\\Gamma", true);
+  defineSymbol(text$1, textord, "Δ", "\\Delta", true);
+  defineSymbol(text$1, textord, "Ε", "\\Epsilon", true);
+  defineSymbol(text$1, textord, "Ζ", "\\Zeta", true);
+  defineSymbol(text$1, textord, "Η", "\\Eta", true);
+  defineSymbol(text$1, textord, "Θ", "\\Theta", true);
+  defineSymbol(text$1, textord, "Ι", "\\Iota", true);
+  defineSymbol(text$1, textord, "Κ", "\\Kappa", true);
+  defineSymbol(text$1, textord, "Λ", "\\Lambda", true);
+  defineSymbol(text$1, textord, "Μ", "\\Mu", true);
+  defineSymbol(text$1, textord, "Ν", "\\Nu", true);
+  defineSymbol(text$1, textord, "Ξ", "\\Xi", true);
+  defineSymbol(text$1, textord, "Ο", "\\Omicron", true);
+  defineSymbol(text$1, textord, "Π", "\\Pi", true);
+  defineSymbol(text$1, textord, "Ρ", "\\Rho", true);
+  defineSymbol(text$1, textord, "Σ", "\\Sigma", true);
+  defineSymbol(text$1, textord, "Τ", "\\Tau", true);
+  defineSymbol(text$1, textord, "Υ", "\\Upsilon", true);
+  defineSymbol(text$1, textord, "Φ", "\\Phi", true);
+  defineSymbol(text$1, textord, "Χ", "\\Chi", true);
+  defineSymbol(text$1, textord, "Ψ", "\\Psi", true);
+  defineSymbol(text$1, textord, "Ω", "\\Omega", true);
   defineSymbol(math, mathord, "Α", "\\Alpha", true);
   defineSymbol(math, mathord, "Β", "\\Beta", true);
   defineSymbol(math, mathord, "Γ", "\\Gamma", true);
@@ -23618,41 +23625,41 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, mathord, "ϛ", "\\stigma", true);
   defineSymbol(math, mathord, "⫫", "\\Bot");
   defineSymbol(math, textord, "ð", "\\eth", true);
-  defineSymbol(text, textord, "ð", "ð");
+  defineSymbol(text$1, textord, "ð", "ð");
   defineSymbol(math, textord, "Å", "\\AA");
-  defineSymbol(text, textord, "Å", "\\AA", true);
+  defineSymbol(text$1, textord, "Å", "\\AA", true);
   defineSymbol(math, textord, "Æ", "\\AE", true);
-  defineSymbol(text, textord, "Æ", "\\AE", true);
+  defineSymbol(text$1, textord, "Æ", "\\AE", true);
   defineSymbol(math, textord, "Ð", "\\DH", true);
-  defineSymbol(text, textord, "Ð", "\\DH", true);
+  defineSymbol(text$1, textord, "Ð", "\\DH", true);
   defineSymbol(math, textord, "Þ", "\\TH", true);
-  defineSymbol(text, textord, "Þ", "\\TH", true);
+  defineSymbol(text$1, textord, "Þ", "\\TH", true);
   defineSymbol(math, textord, "ß", "\\ss", true);
-  defineSymbol(text, textord, "ß", "\\ss", true);
+  defineSymbol(text$1, textord, "ß", "\\ss", true);
   defineSymbol(math, textord, "å", "\\aa");
-  defineSymbol(text, textord, "å", "\\aa", true);
+  defineSymbol(text$1, textord, "å", "\\aa", true);
   defineSymbol(math, textord, "æ", "\\ae", true);
-  defineSymbol(text, textord, "æ", "\\ae", true);
+  defineSymbol(text$1, textord, "æ", "\\ae", true);
   defineSymbol(math, textord, "ð", "\\dh");
-  defineSymbol(text, textord, "ð", "\\dh", true);
+  defineSymbol(text$1, textord, "ð", "\\dh", true);
   defineSymbol(math, textord, "þ", "\\th", true);
-  defineSymbol(text, textord, "þ", "\\th", true);
+  defineSymbol(text$1, textord, "þ", "\\th", true);
   defineSymbol(math, textord, "Đ", "\\DJ", true);
-  defineSymbol(text, textord, "Đ", "\\DJ", true);
+  defineSymbol(text$1, textord, "Đ", "\\DJ", true);
   defineSymbol(math, textord, "đ", "\\dj", true);
-  defineSymbol(text, textord, "đ", "\\dj", true);
+  defineSymbol(text$1, textord, "đ", "\\dj", true);
   defineSymbol(math, textord, "Ł", "\\L", true);
-  defineSymbol(text, textord, "Ł", "\\L", true);
+  defineSymbol(text$1, textord, "Ł", "\\L", true);
   defineSymbol(math, textord, "Ł", "\\l", true);
-  defineSymbol(text, textord, "Ł", "\\l", true);
+  defineSymbol(text$1, textord, "Ł", "\\l", true);
   defineSymbol(math, textord, "Ŋ", "\\NG", true);
-  defineSymbol(text, textord, "Ŋ", "\\NG", true);
+  defineSymbol(text$1, textord, "Ŋ", "\\NG", true);
   defineSymbol(math, textord, "ŋ", "\\ng", true);
-  defineSymbol(text, textord, "ŋ", "\\ng", true);
+  defineSymbol(text$1, textord, "ŋ", "\\ng", true);
   defineSymbol(math, textord, "Œ", "\\OE", true);
-  defineSymbol(text, textord, "Œ", "\\OE", true);
+  defineSymbol(text$1, textord, "Œ", "\\OE", true);
   defineSymbol(math, textord, "œ", "\\oe", true);
-  defineSymbol(text, textord, "œ", "\\oe", true);
+  defineSymbol(text$1, textord, "œ", "\\oe", true);
   defineSymbol(math, bin, "∗", "∗", true);
   defineSymbol(math, bin, "+", "+");
   defineSymbol(math, bin, "∗", "*");
@@ -23729,14 +23736,14 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, spacing, " ", "\\ ");
   defineSymbol(math, spacing, " ", "\\space");
   defineSymbol(math, spacing, " ", "\\nobreakspace");
-  defineSymbol(text, spacing, " ", "\\ ");
-  defineSymbol(text, spacing, " ", " ");
-  defineSymbol(text, spacing, " ", "\\space");
-  defineSymbol(text, spacing, " ", "\\nobreakspace");
+  defineSymbol(text$1, spacing, " ", "\\ ");
+  defineSymbol(text$1, spacing, " ", " ");
+  defineSymbol(text$1, spacing, " ", "\\space");
+  defineSymbol(text$1, spacing, " ", "\\nobreakspace");
   defineSymbol(math, spacing, null, "\\nobreak");
   defineSymbol(math, spacing, null, "\\allowbreak");
   defineSymbol(math, punct, ",", ",");
-  defineSymbol(text, punct, ":", ":");
+  defineSymbol(text$1, punct, ":", ":");
   defineSymbol(math, punct, ";", ";");
   defineSymbol(math, bin, "⊼", "\\barwedge");
   defineSymbol(math, bin, "⊻", "\\veebar");
@@ -23754,23 +23761,23 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, bin, "◃", "\\triangleleft");
   defineSymbol(math, bin, "▹", "\\triangleright");
   defineSymbol(math, open$1, "{", "\\{");
-  defineSymbol(text, textord, "{", "\\{");
-  defineSymbol(text, textord, "{", "\\textbraceleft");
+  defineSymbol(text$1, textord, "{", "\\{");
+  defineSymbol(text$1, textord, "{", "\\textbraceleft");
   defineSymbol(math, close, "}", "\\}");
-  defineSymbol(text, textord, "}", "\\}");
-  defineSymbol(text, textord, "}", "\\textbraceright");
+  defineSymbol(text$1, textord, "}", "\\}");
+  defineSymbol(text$1, textord, "}", "\\textbraceright");
   defineSymbol(math, open$1, "{", "\\lbrace");
   defineSymbol(math, close, "}", "\\rbrace");
   defineSymbol(math, open$1, "[", "\\lbrack", true);
-  defineSymbol(text, textord, "[", "\\lbrack", true);
+  defineSymbol(text$1, textord, "[", "\\lbrack", true);
   defineSymbol(math, close, "]", "\\rbrack", true);
-  defineSymbol(text, textord, "]", "\\rbrack", true);
+  defineSymbol(text$1, textord, "]", "\\rbrack", true);
   defineSymbol(math, open$1, "(", "\\lparen", true);
   defineSymbol(math, close, ")", "\\rparen", true);
   defineSymbol(math, open$1, "⦇", "\\llparenthesis", true);
   defineSymbol(math, close, "⦈", "\\rrparenthesis", true);
-  defineSymbol(text, textord, "<", "\\textless", true);
-  defineSymbol(text, textord, ">", "\\textgreater", true);
+  defineSymbol(text$1, textord, "<", "\\textless", true);
+  defineSymbol(text$1, textord, ">", "\\textgreater", true);
   defineSymbol(math, open$1, "⌊", "\\lfloor", true);
   defineSymbol(math, close, "⌋", "\\rfloor", true);
   defineSymbol(math, open$1, "⌈", "\\lceil", true);
@@ -23778,13 +23785,13 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, textord, "\\", "\\backslash");
   defineSymbol(math, textord, "|", "|");
   defineSymbol(math, textord, "|", "\\vert");
-  defineSymbol(text, textord, "|", "\\textbar", true);
+  defineSymbol(text$1, textord, "|", "\\textbar", true);
   defineSymbol(math, textord, "‖", "\\|");
   defineSymbol(math, textord, "‖", "\\Vert");
-  defineSymbol(text, textord, "‖", "\\textbardbl");
-  defineSymbol(text, textord, "~", "\\textasciitilde");
-  defineSymbol(text, textord, "\\", "\\textbackslash");
-  defineSymbol(text, textord, "^", "\\textasciicircum");
+  defineSymbol(text$1, textord, "‖", "\\textbardbl");
+  defineSymbol(text$1, textord, "~", "\\textasciitilde");
+  defineSymbol(text$1, textord, "\\", "\\textbackslash");
+  defineSymbol(text$1, textord, "^", "\\textasciicircum");
   defineSymbol(math, rel, "↑", "\\uparrow", true);
   defineSymbol(math, rel, "⇑", "\\Uparrow", true);
   defineSymbol(math, rel, "↓", "\\downarrow", true);
@@ -23831,9 +23838,9 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, op, "⨅", "\\bigsqcap");
   defineSymbol(math, op, "⨆", "\\bigsqcup");
   defineSymbol(math, op, "∫", "\\smallint");
-  defineSymbol(text, inner, "…", "\\textellipsis");
+  defineSymbol(text$1, inner, "…", "\\textellipsis");
   defineSymbol(math, inner, "…", "\\mathellipsis");
-  defineSymbol(text, inner, "…", "\\ldots", true);
+  defineSymbol(text$1, inner, "…", "\\ldots", true);
   defineSymbol(math, inner, "…", "\\dotso");
   defineSymbol(math, inner, "…", "\\dotsc");
   defineSymbol(math, inner, "…", "\\ldots", true);
@@ -23841,7 +23848,7 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, inner, "⋯", "\\cdots", true);
   defineSymbol(math, inner, "⋱", "\\ddots", true);
   defineSymbol(math, textord, "⋮", "\\varvdots");
-  defineSymbol(text, textord, "⋮", "\\varvdots");
+  defineSymbol(text$1, textord, "⋮", "\\varvdots");
   defineSymbol(math, accent, "´", "\\acute");
   defineSymbol(math, accent, "`", "\\grave");
   defineSymbol(math, accent, "¨", "\\ddot");
@@ -23859,24 +23866,24 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, mathord, "ȷ", "\\jmath", true);
   defineSymbol(math, textord, "ı", "ı");
   defineSymbol(math, textord, "ȷ", "ȷ");
-  defineSymbol(text, textord, "ı", "\\i", true);
-  defineSymbol(text, textord, "ȷ", "\\j", true);
-  defineSymbol(text, textord, "ø", "\\o", true);
+  defineSymbol(text$1, textord, "ı", "\\i", true);
+  defineSymbol(text$1, textord, "ȷ", "\\j", true);
+  defineSymbol(text$1, textord, "ø", "\\o", true);
   defineSymbol(math, mathord, "ø", "\\o", true);
-  defineSymbol(text, textord, "Ø", "\\O", true);
+  defineSymbol(text$1, textord, "Ø", "\\O", true);
   defineSymbol(math, mathord, "Ø", "\\O", true);
-  defineSymbol(text, accent, "ˊ", "\\'");
-  defineSymbol(text, accent, "ˋ", "\\`");
-  defineSymbol(text, accent, "ˆ", "\\^");
-  defineSymbol(text, accent, "~", "\\~");
-  defineSymbol(text, accent, "ˉ", "\\=");
-  defineSymbol(text, accent, "˘", "\\u");
-  defineSymbol(text, accent, "˙", "\\.");
-  defineSymbol(text, accent, "¸", "\\c");
-  defineSymbol(text, accent, "˚", "\\r");
-  defineSymbol(text, accent, "ˇ", "\\v");
-  defineSymbol(text, accent, "¨", '\\"');
-  defineSymbol(text, accent, "˝", "\\H");
+  defineSymbol(text$1, accent, "ˊ", "\\'");
+  defineSymbol(text$1, accent, "ˋ", "\\`");
+  defineSymbol(text$1, accent, "ˆ", "\\^");
+  defineSymbol(text$1, accent, "~", "\\~");
+  defineSymbol(text$1, accent, "ˉ", "\\=");
+  defineSymbol(text$1, accent, "˘", "\\u");
+  defineSymbol(text$1, accent, "˙", "\\.");
+  defineSymbol(text$1, accent, "¸", "\\c");
+  defineSymbol(text$1, accent, "˚", "\\r");
+  defineSymbol(text$1, accent, "ˇ", "\\v");
+  defineSymbol(text$1, accent, "¨", '\\"');
+  defineSymbol(text$1, accent, "˝", "\\H");
   defineSymbol(math, accent, "ˊ", "\\'");
   defineSymbol(math, accent, "ˋ", "\\`");
   defineSymbol(math, accent, "ˆ", "\\^");
@@ -23895,34 +23902,34 @@ page and sees a preview of every question before anything is changed:
     "``": true,
     "''": true
   };
-  defineSymbol(text, textord, "–", "--", true);
-  defineSymbol(text, textord, "–", "\\textendash");
-  defineSymbol(text, textord, "—", "---", true);
-  defineSymbol(text, textord, "—", "\\textemdash");
-  defineSymbol(text, textord, "‘", "`", true);
-  defineSymbol(text, textord, "‘", "\\textquoteleft");
-  defineSymbol(text, textord, "’", "'", true);
-  defineSymbol(text, textord, "’", "\\textquoteright");
-  defineSymbol(text, textord, "“", "``", true);
-  defineSymbol(text, textord, "“", "\\textquotedblleft");
-  defineSymbol(text, textord, "”", "''", true);
-  defineSymbol(text, textord, "”", "\\textquotedblright");
+  defineSymbol(text$1, textord, "–", "--", true);
+  defineSymbol(text$1, textord, "–", "\\textendash");
+  defineSymbol(text$1, textord, "—", "---", true);
+  defineSymbol(text$1, textord, "—", "\\textemdash");
+  defineSymbol(text$1, textord, "‘", "`", true);
+  defineSymbol(text$1, textord, "‘", "\\textquoteleft");
+  defineSymbol(text$1, textord, "’", "'", true);
+  defineSymbol(text$1, textord, "’", "\\textquoteright");
+  defineSymbol(text$1, textord, "“", "``", true);
+  defineSymbol(text$1, textord, "“", "\\textquotedblleft");
+  defineSymbol(text$1, textord, "”", "''", true);
+  defineSymbol(text$1, textord, "”", "\\textquotedblright");
   defineSymbol(math, textord, "°", "\\degree", true);
-  defineSymbol(text, textord, "°", "\\degree");
-  defineSymbol(text, textord, "°", "\\textdegree", true);
+  defineSymbol(text$1, textord, "°", "\\degree");
+  defineSymbol(text$1, textord, "°", "\\textdegree", true);
   defineSymbol(math, textord, "£", "\\pounds");
   defineSymbol(math, textord, "£", "\\mathsterling", true);
-  defineSymbol(text, textord, "£", "\\pounds");
-  defineSymbol(text, textord, "£", "\\textsterling", true);
+  defineSymbol(text$1, textord, "£", "\\pounds");
+  defineSymbol(text$1, textord, "£", "\\textsterling", true);
   defineSymbol(math, textord, "✠", "\\maltese");
-  defineSymbol(text, textord, "✠", "\\maltese");
+  defineSymbol(text$1, textord, "✠", "\\maltese");
   defineSymbol(math, textord, "€", "\\euro", true);
-  defineSymbol(text, textord, "€", "\\euro", true);
-  defineSymbol(text, textord, "€", "\\texteuro");
+  defineSymbol(text$1, textord, "€", "\\euro", true);
+  defineSymbol(text$1, textord, "€", "\\texteuro");
   defineSymbol(math, textord, "©", "\\copyright", true);
-  defineSymbol(text, textord, "©", "\\textcopyright");
+  defineSymbol(text$1, textord, "©", "\\textcopyright");
   defineSymbol(math, textord, "⌀", "\\diameter", true);
-  defineSymbol(text, textord, "⌀", "\\diameter");
+  defineSymbol(text$1, textord, "⌀", "\\diameter");
   defineSymbol(math, textord, "𝛤", "\\varGamma");
   defineSymbol(math, textord, "𝛥", "\\varDelta");
   defineSymbol(math, textord, "𝛩", "\\varTheta");
@@ -23934,17 +23941,17 @@ page and sees a preview of every question before anything is changed:
   defineSymbol(math, textord, "𝛷", "\\varPhi");
   defineSymbol(math, textord, "𝛹", "\\varPsi");
   defineSymbol(math, textord, "𝛺", "\\varOmega");
-  defineSymbol(text, textord, "𝛤", "\\varGamma");
-  defineSymbol(text, textord, "𝛥", "\\varDelta");
-  defineSymbol(text, textord, "𝛩", "\\varTheta");
-  defineSymbol(text, textord, "𝛬", "\\varLambda");
-  defineSymbol(text, textord, "𝛯", "\\varXi");
-  defineSymbol(text, textord, "𝛱", "\\varPi");
-  defineSymbol(text, textord, "𝛴", "\\varSigma");
-  defineSymbol(text, textord, "𝛶", "\\varUpsilon");
-  defineSymbol(text, textord, "𝛷", "\\varPhi");
-  defineSymbol(text, textord, "𝛹", "\\varPsi");
-  defineSymbol(text, textord, "𝛺", "\\varOmega");
+  defineSymbol(text$1, textord, "𝛤", "\\varGamma");
+  defineSymbol(text$1, textord, "𝛥", "\\varDelta");
+  defineSymbol(text$1, textord, "𝛩", "\\varTheta");
+  defineSymbol(text$1, textord, "𝛬", "\\varLambda");
+  defineSymbol(text$1, textord, "𝛯", "\\varXi");
+  defineSymbol(text$1, textord, "𝛱", "\\varPi");
+  defineSymbol(text$1, textord, "𝛴", "\\varSigma");
+  defineSymbol(text$1, textord, "𝛶", "\\varUpsilon");
+  defineSymbol(text$1, textord, "𝛷", "\\varPhi");
+  defineSymbol(text$1, textord, "𝛹", "\\varPsi");
+  defineSymbol(text$1, textord, "𝛺", "\\varOmega");
   const mathTextSymbols = '0123456789/@."';
   for (let i = 0; i < mathTextSymbols.length; i++) {
     const ch = mathTextSymbols.charAt(i);
@@ -23953,67 +23960,67 @@ page and sees a preview of every question before anything is changed:
   const textSymbols = '0123456789!@*()-=+";:?/.,';
   for (let i = 0; i < textSymbols.length; i++) {
     const ch = textSymbols.charAt(i);
-    defineSymbol(text, textord, ch, ch);
+    defineSymbol(text$1, textord, ch, ch);
   }
   const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
   for (let i = 0; i < letters.length; i++) {
     const ch = letters.charAt(i);
     defineSymbol(math, mathord, ch, ch);
-    defineSymbol(text, textord, ch, ch);
+    defineSymbol(text$1, textord, ch, ch);
   }
   const narrow = "ÇÐÞçþℂℍℕℙℚℝℤℎℏℊℋℌℐℑℒℓ℘ℛℜℬℰℱℳℭℨ";
   for (let i = 0; i < narrow.length; i++) {
     const ch = narrow.charAt(i);
     defineSymbol(math, mathord, ch, ch);
-    defineSymbol(text, textord, ch, ch);
+    defineSymbol(text$1, textord, ch, ch);
   }
   let wideChar = "";
   for (let i = 0; i < letters.length; i++) {
     wideChar = String.fromCharCode(55349, 56320 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 56372 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 56424 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 56580 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 56736 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 56788 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 56840 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 56944 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 56632 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     const ch = letters.charAt(i);
     wideChar = String.fromCharCode(55349, 56476 + i);
     defineSymbol(math, mathord, ch, wideChar);
-    defineSymbol(text, textord, ch, wideChar);
+    defineSymbol(text$1, textord, ch, wideChar);
   }
   for (let i = 0; i < 10; i++) {
     wideChar = String.fromCharCode(55349, 57294 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 57314 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 57324 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
     wideChar = String.fromCharCode(55349, 57334 + i);
     defineSymbol(math, mathord, wideChar, wideChar);
-    defineSymbol(text, textord, wideChar, wideChar);
+    defineSymbol(text$1, textord, wideChar, wideChar);
   }
   function setLineBreaks(expression, wrapMode, isDisplayMode) {
     const mtrs = [];
@@ -35855,7 +35862,7 @@ page and sees a preview of every question before anything is changed:
     for (const next of validQuestions) {
       const question = assignment.question(next.number);
       const current = assignment.toRubricQuestion(question);
-      const status = sameRubric(current.rubric, next.rubric) ? "unchanged" : current.rubric.length > 0 && keptEntries(current.rubric, next.rubric) ? "extend" : assignment.hasOnlyDefaultRubric(question.id) ? "create" : "conflict";
+      const status = sameRubric(current.rubric, next.rubric) ? "unchanged" : current.rubric.length > 0 && rubricChanges(current.rubric, next.rubric).removed === 0 ? "extend" : assignment.hasOnlyDefaultRubric(question.id) ? "create" : "conflict";
       plans.push({ number: next.number, question, current, next, status });
     }
     const unchanged = new Set(plans.filter((p) => p.status === "unchanged").map((p) => p.number));
@@ -35867,19 +35874,31 @@ page and sees a preview of every question before anything is changed:
     }
     return result(errors.length === 0 ? data : null);
   }
-  function keptEntries(current, next) {
-    const at = [];
-    let k = 0;
-    for (const entry of current) {
-      while (k < next.length && !sameRubric([entry], [next[k]])) {
-        k++;
-      }
-      if (k === next.length) {
+  const text = (s) => s.replace(/\r\n/g, "\n").trim();
+  function matchEntries(current, next) {
+    const same2 = (a, b) => a.type === "item" ? b.type === "item" && text(a.description) === text(b.description) : b.type === "group" && text(a.description) === text(b.description) && a.mutually_exclusive === b.mutually_exclusive && a.items.length === b.items.length && a.items.every((x, k) => text(x.description) === text(b.items[k].description));
+    const used = /* @__PURE__ */ new Set();
+    return next.map((e) => {
+      const k = current.findIndex((c, k2) => !used.has(k2) && same2(c, e));
+      if (k < 0) {
         return null;
       }
-      at.push(k++);
-    }
-    return at;
+      used.add(k);
+      return k;
+    });
+  }
+  function rubricChanges(current, next) {
+    const matched = matchEntries(current, next);
+    const points = (e) => e.type === "item" ? [e.points] : e.items.map((i) => i.points);
+    let updated = 0;
+    matched.forEach((k, n) => {
+      if (k !== null) {
+        const [before, after] = [points(current[k]), points(next[n])];
+        updated += after.filter((p, i) => p !== before[i]).length;
+      }
+    });
+    const kept = new Set(matched.filter((k) => k !== null));
+    return { added: matched.filter((k) => k === null).length, updated, removed: current.length - kept.size };
   }
   function maxPositivePoints(rubric) {
     let total = 0;
@@ -36066,11 +36085,11 @@ page and sees a preview of every question before anything is changed:
   function ItemRow({ item }) {
     return /* @__PURE__ */ React.createElement("div", { className: `rb-item ${item.mark}`, title: MARK_TITLES[item.mark] || void 0 }, item.oldPoints !== void 0 ? /* @__PURE__ */ React.createElement("span", { className: "rb-points-change" }, /* @__PURE__ */ React.createElement("s", { title: "Old points" }, /* @__PURE__ */ React.createElement(PointsBadge, { points: item.oldPoints })), /* @__PURE__ */ React.createElement(PointsBadge, { points: item.points })) : /* @__PURE__ */ React.createElement(PointsBadge, { points: item.points }), /* @__PURE__ */ React.createElement("div", { className: "rb-desc" }, /* @__PURE__ */ React.createElement(GsMarkdown, { text: item.description })));
   }
-  function EntryList({ entries }) {
-    if (entries.length === 0) {
+  function EntryList({ entries: entries2 }) {
+    if (entries2.length === 0) {
       return /* @__PURE__ */ React.createElement("div", { className: "rb-empty", title: "This question has no rubric items" }, "No rubric items");
     }
-    return /* @__PURE__ */ React.createElement("div", { className: "rb-entries" }, entries.map(
+    return /* @__PURE__ */ React.createElement("div", { className: "rb-entries" }, entries2.map(
       (e, k) => e.kind === "item" ? /* @__PURE__ */ React.createElement(ItemRow, { key: k, item: e }) : /* @__PURE__ */ React.createElement("div", { key: k, className: `rb-group ${e.mark}`, title: MARK_TITLES[e.mark] || void 0 }, /* @__PURE__ */ React.createElement("div", { className: "rb-group-head" }, /* @__PURE__ */ React.createElement("div", { className: "rb-desc" }, e.oldDescription !== void 0 && /* @__PURE__ */ React.createElement("div", { className: "rb-old", title: "Old group description" }, /* @__PURE__ */ React.createElement(GsMarkdown, { text: e.oldDescription })), /* @__PURE__ */ React.createElement(GsMarkdown, { text: e.description })), e.oldMutuallyExclusive !== void 0 && /* @__PURE__ */ React.createElement("s", { className: "rb-group-kind", title: "Old setting" }, e.oldMutuallyExclusive ? "one of" : "any of"), /* @__PURE__ */ React.createElement(
         "span",
         {
@@ -36310,8 +36329,8 @@ page and sees a preview of every question before anything is changed:
   }
   const message$4 = (e) => e instanceof Error ? e.message : String(e);
   const entryKey = (e) => e.kind === "group" ? `group:${e.group.id}` : `item:${e.item.id}`;
-  async function deleteEntries(client2, questionId, entries, pause) {
-    for (const e of entries) {
+  async function deleteEntries(client2, questionId, entries2, pause) {
+    for (const e of entries2) {
       if (e.kind === "group") {
         await client2.deleteGroup(questionId, e.group.id);
         for (const item of e.items) {
@@ -36353,17 +36372,25 @@ page and sees a preview of every question before anything is changed:
       }
       const { scoring } = plan.next;
       const all2 = assignment.entries(q.id);
-      const kept = plan.status === "extend" ? keptEntries(plan.current.rubric, plan.next.rubric) : null;
-      const keep = new Map((kept ?? []).map((at, k) => [at, all2[k]]));
-      const old = kept ? [] : all2;
+      const matched = matchEntries(plan.current.rubric, plan.next.rubric);
+      const keptAt = new Set(matched.filter((k) => k !== null));
+      const old = all2.filter((_, k) => !keptAt.has(k));
+      const changed = [];
       let step = "creating the new rubric";
       try {
         log2(`Q${plan.number}: ${step}`);
         const created = [];
+        const updates = [];
         for (const [at, e] of plan.next.rubric.entries()) {
-          const existing = keep.get(at);
+          const existing = matched[at] === null ? void 0 : all2[matched[at]];
           if (existing) {
-            created.push(existing.kind === "group" ? { kind: "group", id: existing.group.id } : { kind: "item", id: existing.item.id });
+            if (existing.kind === "group") {
+              created.push({ kind: "group", id: existing.group.id });
+              existing.items.forEach((item, k) => updates.push({ id: item.id, weight: pointsToWeight(e.items[k].points, scoring), from: item.weight }));
+            } else {
+              created.push({ kind: "item", id: existing.item.id });
+              updates.push({ id: existing.item.id, weight: pointsToWeight(e.points, scoring), from: existing.item.weight });
+            }
             continue;
           }
           if (e.type === "item") {
@@ -36383,6 +36410,16 @@ page and sees a preview of every question before anything is changed:
           }
           await pause();
         }
+        step = "updating the points of the items kept";
+        const toUpdate = updates.filter((u) => parseFloat(u.weight) !== parseFloat(u.from));
+        if (toUpdate.length) {
+          log2(`Q${plan.number}: ${step}`);
+        }
+        for (const u of toUpdate) {
+          await client2.updateItemWeight(q.id, u.id, u.weight);
+          changed.push({ id: u.id, weight: u.from });
+          await pause();
+        }
         step = "deleting the old rubric";
         log2(`Q${plan.number}: ${step}`);
         await deleteEntries(client2, q.id, old, pause);
@@ -36393,7 +36430,7 @@ page and sees a preview of every question before anything is changed:
         uploaded.push(plan);
       } catch (e) {
         const failure = `Failed while ${step}: ${message$4(e)}.`;
-        if (step !== "creating the new rubric") {
+        if (step !== "creating the new rubric" && step !== "updating the points of the items kept") {
           results.push({
             number: plan.number,
             ok: false,
@@ -36403,6 +36440,9 @@ page and sees a preview of every question before anything is changed:
         }
         log2(`Q${plan.number}: removing the partly created rubric`);
         try {
+          for (const u of changed) {
+            await client2.updateItemWeight(q.id, u.id, u.weight);
+          }
           const oldKeys = new Set(all2.map(entryKey));
           const now = await client2.load();
           await deleteEntries(client2, q.id, now.entries(q.id).filter((e2) => !oldKeys.has(entryKey(e2))), pause);
@@ -37298,6 +37338,7 @@ page and sees a preview of every question before anything is changed:
   }
   const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "assignment";
   const plural$3 = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+  const entries = (n) => `${n} ${n === 1 ? "entry" : "entries"}`;
   function download(text2, filename, type) {
     FileSaver.saveAs(new Blob([text2], { type: `${type};charset=utf-8` }), filename);
   }
@@ -37516,7 +37557,7 @@ page and sees a preview of every question before anything is changed:
     const summary = selectionSummary(plans, unticked);
     const locked = !!(assignment == null ? void 0 : assignment.payload.rubrics_locked);
     const blockedReason = !text2.trim() ? "Paste or autogenerate rubric JSON to upload it." : pending ? "Checking…" : result.errors.length ? `Fix the ${plural$3(result.errors.length, "error")} first.` : locked ? "Rubrics are locked for this assignment." : summary.selectable === 0 ? "Nothing to upload: every question already matches." : summary.selected === 0 ? "No question is selected." : null;
-    const replacing = summary.replacing === 0 ? "" : summary.replacing === summary.selected ? summary.selected === 1 ? "; it replaces an existing rubric" : "; all of them replace existing rubrics" : summary.replacing === 1 ? "; 1 of them replaces an existing rubric" : `; ${summary.replacing} of them replace existing rubrics`;
+    const replacing = summary.replacing === 0 ? "" : summary.replacing === summary.selected ? summary.selected === 1 ? "; it deletes existing rubric entries" : "; all of them delete existing rubric entries" : summary.replacing === 1 ? "; 1 of them deletes existing rubric entries" : `; ${summary.replacing} of them delete existing rubric entries`;
     const uploadSummary = `${plural$3(summary.selected, "question")} will be uploaded${replacing}.`;
     async function upload() {
       setUploaded(true);
@@ -37788,7 +37829,7 @@ page and sees a preview of every question before anything is changed:
       return /* @__PURE__ */ React.createElement("div", { className: "preview-body" }, /* @__PURE__ */ React.createElement("p", { className: "hint preview-empty" }, "Nothing to preview: no question in the file could be read."), resultsLink);
     }
     const summary = selectionSummary(result.plans, props.unticked);
-    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "preview-bar" }, summary.selectable > 0 ? /* @__PURE__ */ React.createElement(SelectAll, { selected: summary.selected, selectable: summary.selectable, setAll: props.setAll }) : /* @__PURE__ */ React.createElement("span", { className: "hint", title: "Nothing would change" }, "Every question already matches."), resultsLink), /* @__PURE__ */ React.createElement("div", { className: "preview-body rb" }, props.hasSubmissions && summary.replacing > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning", title: "Replacing a rubric deletes its old items" }, "This assignment has submissions. Replacing a rubric deletes its old items, including any already applied to submissions, which changes those scores."), result.plans.map((p) => /* @__PURE__ */ React.createElement(
+    return /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "preview-bar" }, summary.selectable > 0 ? /* @__PURE__ */ React.createElement(SelectAll, { selected: summary.selected, selectable: summary.selectable, setAll: props.setAll }) : /* @__PURE__ */ React.createElement("span", { className: "hint", title: "Nothing would change" }, "Every question already matches."), resultsLink), /* @__PURE__ */ React.createElement("div", { className: "preview-body rb" }, props.hasSubmissions && summary.replacing > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning", title: "Uploading deletes the old entries the new rubric doesn't have" }, "This assignment has submissions. Uploading deletes the old rubric entries the new rubric doesn't have, including any already applied to submissions, which changes those scores."), result.plans.map((p) => /* @__PURE__ */ React.createElement(
       PreviewQuestion,
       {
         key: p.number,
@@ -37802,9 +37843,25 @@ page and sees a preview of every question before anything is changed:
   function PreviewQuestion(props) {
     const { plan } = props;
     const { next } = plan;
-    const changes = plan.status !== "unchanged";
-    const status = plan.status === "unchanged" ? /* @__PURE__ */ React.createElement("span", { className: "tag same", title: "The rubric on Gradescope already matches; nothing will be sent" }, "No change") : plan.status === "create" ? /* @__PURE__ */ React.createElement("span", { className: "tag new", title: "This question only has Gradescope's default item (or none), so the rubric is filled in" }, "New") : plan.status === "extend" ? /* @__PURE__ */ React.createElement("span", { className: "tag new", title: "The rubric on Gradescope is kept as it is (its items keep their grading); only the new entries are added" }, "Adds entries") : /* @__PURE__ */ React.createElement("span", { className: "tag conflict", title: "This question already has a different rubric. Uploading it deletes the old items and adds these." }, "Replaces existing rubric");
-    return /* @__PURE__ */ React.createElement("div", { className: `rb-question ${changes && !props.checked ? "skipped" : ""}` }, /* @__PURE__ */ React.createElement(
+    const changing = plan.status !== "unchanged";
+    const changes = rubricChanges(plan.current.rubric, next.rubric);
+    const status = plan.status === "unchanged" ? /* @__PURE__ */ React.createElement("span", { className: "tag same", title: "The rubric on Gradescope already matches; nothing will be sent" }, "No change") : plan.status === "create" ? /* @__PURE__ */ React.createElement("span", { className: "tag new", title: "This question only has Gradescope's default item (or none), so the rubric is filled in" }, "New") : plan.status === "extend" ? /* @__PURE__ */ React.createElement(
+      "span",
+      {
+        className: "tag new",
+        title: `The rubric on Gradescope is kept, its items with their grading${changes.updated ? ": those whose points change are changed in place, which rescores the answers they're applied to" : ""}${changes.added ? "; the new entries are added" : ""}`
+      },
+      changes.updated && changes.added ? "Changes points, adds entries" : changes.updated ? "Changes points" : "Adds entries"
+    ) : changes.removed < plan.current.rubric.length ? /* @__PURE__ */ React.createElement(
+      "span",
+      {
+        className: "tag conflict",
+        title: `Uploading deletes the ${entries(changes.removed)} of the rubric on Gradescope that this one doesn't have (and their grading). The others are kept, with their grading${changes.updated ? ", their points changed in place where they differ" : ""}.`
+      },
+      "Deletes ",
+      entries(changes.removed)
+    ) : /* @__PURE__ */ React.createElement("span", { className: "tag conflict", title: "This question already has a different rubric. Uploading it deletes the old items and adds these." }, "Replaces existing rubric");
+    return /* @__PURE__ */ React.createElement("div", { className: `rb-question ${changing && !props.checked ? "skipped" : ""}` }, /* @__PURE__ */ React.createElement(
       QuestionHeader,
       {
         number: next.number,
@@ -37812,7 +37869,7 @@ page and sees a preview of every question before anything is changed:
         weight: next.weight,
         scoring: next.scoring,
         rubric: next.rubric,
-        before: changes && /* @__PURE__ */ React.createElement(
+        before: changing && /* @__PURE__ */ React.createElement(
           "input",
           {
             type: "checkbox",
@@ -37825,7 +37882,7 @@ page and sees a preview of every question before anything is changed:
       },
       status,
       props.errors.length > 0 && /* @__PURE__ */ React.createElement("span", { className: "tag error", title: props.errors.map((e) => e.message).join("\n") }, plural$3(props.errors.length, "error"))
-    ), changes && /* @__PURE__ */ React.createElement(EntryList, { entries: diffEntries(plan.current.rubric, next.rubric) }));
+    ), changing && /* @__PURE__ */ React.createElement(EntryList, { entries: diffEntries(plan.current.rubric, next.rubric) }));
   }
   const STYLED_MARKER = "--canvas-quiz-stats-styled";
   function isStyled(shadow) {
@@ -39617,7 +39674,7 @@ ${xref}
   function gradingQuestions(assignment, answerGroups, only = null) {
     return assignment.leafQuestions.filter((q) => !only || only.includes(String(q.full_index))).map((q) => {
       var _a;
-      const entries = assignment.entries(q.id);
+      const entries2 = assignment.entries(q.id);
       return {
         number: String(q.full_index),
         id: q.id,
@@ -39626,8 +39683,8 @@ ${xref}
         scoring: q.scoring_type,
         floor: q.floor !== false,
         ceiling: q.ceiling !== false,
-        rubric_items: entries.flatMap((e) => e.kind === "item" ? [e.item] : e.items).map((i) => ({ id: i.id, description: i.description, points: weightToPoints(i.weight, q.scoring_type), group_id: i.group_id })),
-        rubric_item_groups: entries.flatMap((e) => e.kind === "group" ? [{ id: e.group.id, description: e.group.description, mutually_exclusive: !!e.group.mutually_exclusive }] : []),
+        rubric_items: entries2.flatMap((e) => e.kind === "item" ? [e.item] : e.items).map((i) => ({ id: i.id, description: i.description, points: weightToPoints(i.weight, q.scoring_type), group_id: i.group_id })),
+        rubric_item_groups: entries2.flatMap((e) => e.kind === "group" ? [{ id: e.group.id, description: e.group.description, mutually_exclusive: !!e.group.mutually_exclusive }] : []),
         answer_groups: (((_a = answerGroups.get(q.id)) == null ? void 0 : _a.groups) ?? []).filter((g) => !g.hidden).map((g) => ({ id: g.id, title: g.title ?? null, internal_title: g.internal_title ?? null }))
       };
     });
@@ -39694,7 +39751,7 @@ ${xref}
       ];
     });
   }
-  async function readGrading(client2, options2, entries, only, signal, retryDelays) {
+  async function readGrading(client2, options2, entries2, only, signal, retryDelays) {
     const doFetch = options2.fetch ?? pageFetch();
     const problems = [];
     const message2 = (e) => e instanceof Error ? e.message : String(e);
@@ -39719,7 +39776,7 @@ ${xref}
         return null;
       }
     });
-    const readSubmissions = mapLimit(entries, 6, async (entry) => {
+    const readSubmissions = mapLimit(entries2, 6, async (entry) => {
       try {
         return await retrying(() => client2.viewer(entry.submission, signal), signal, retryDelays);
       } catch (e) {
@@ -39733,7 +39790,7 @@ ${xref}
     const questions = gradingQuestions(assignment, answerGroups, only);
     const grades = /* @__PURE__ */ new Map();
     const pages2 = /* @__PURE__ */ new Map();
-    entries.forEach((entry, k) => {
+    entries2.forEach((entry, k) => {
       var _a;
       const viewer = viewers[k];
       if (viewer) {
@@ -40123,9 +40180,9 @@ ${xref}
         return;
       }
       setError(null);
-      const entries = chosen.map((k) => key[k - 1]);
+      const entries2 = chosen.map((k) => key[k - 1]);
       const madeFrom = JSON.stringify({
-        entries,
+        entries: entries2,
         grow,
         questions: questions && [questions, questionGrow],
         embedGrading
@@ -40139,7 +40196,7 @@ ${xref}
       const controller = abort.current = new AbortController();
       let finish;
       building.current = new Promise((resolve) => finish = resolve);
-      const progress = { total: entries.length, submissions: 0, pages: 0 };
+      const progress = { total: entries2.length, submissions: 0, pages: 0 };
       setPhase({
         kind: "building",
         step: "Reading the outline and rubric…",
@@ -40152,7 +40209,7 @@ ${xref}
         const gradingRead = embedGrading ? readGrading(
           client2,
           gradescopeAssignment,
-          entries,
+          entries2,
           (questions == null ? void 0 : questions.map((q) => q.number)) ?? null,
           controller.signal
         ).catch((e) => {
@@ -40180,7 +40237,7 @@ ${xref}
           ]) : []
         );
         setPhase({ kind: "building", step: null, ...progress });
-        const result = await blindedPdf(client2, entries, regionsFor, {
+        const result = await blindedPdf(client2, entries2, regionsFor, {
           signal: controller.signal,
           grow,
           store: pageStore,
@@ -40200,7 +40257,7 @@ ${xref}
               ),
               ...grading2 ? [
                 gradingAttachment(
-                  gradingFile(grading2, contents, entries, {
+                  gradingFile(grading2, contents, entries2, {
                     part,
                     only: questions == null ? void 0 : questions.map((q) => q.number),
                     regions: questionRegions
@@ -40213,7 +40270,7 @@ ${xref}
           onProgress: (submissions, pages2, reused) => setPhase(latest = {
             kind: "building",
             step: null,
-            total: entries.length,
+            total: entries2.length,
             submissions,
             pages: pages2,
             reused
@@ -40958,7 +41015,7 @@ ${xref}
           ] : []
         )
       ).then(
-        (entries) => live && setSmalls(new Map(entries)),
+        (entries2) => live && setSmalls(new Map(entries2)),
         () => {
         }
       );
@@ -42183,6 +42240,19 @@ ul.members li,
     margin: 0.2em 0 0;
 }
 `;
+  async function errorDetail(res) {
+    const text2 = await res.text().catch(() => "");
+    try {
+      const data = JSON.parse(text2);
+      const said = (data == null ? void 0 : data.errors) ?? (data == null ? void 0 : data.error) ?? (data == null ? void 0 : data.message);
+      if (said && !(typeof said === "object" && !Object.keys(said).length)) {
+        return (typeof said === "string" ? said : JSON.stringify(said)).slice(0, 300);
+      }
+    } catch {
+    }
+    const plain = text2.trim();
+    return plain && !plain.startsWith("<") && plain.length <= 300 ? plain : void 0;
+  }
   class ExternalClient {
     constructor(options2) {
       this.options = options2;
@@ -42205,7 +42275,7 @@ ul.members li,
         body: body === void 0 ? void 0 : JSON.stringify(body)
       });
       if (!res.ok) {
-        throw new HttpError(method, url, res.status, res.statusText);
+        throw new HttpError(method, url, res.status, res.statusText, await errorDetail(res));
       }
       const text2 = await res.text();
       let data = null;
@@ -42322,9 +42392,10 @@ ul.members li,
     const warnings = [];
     const questions = [];
     const missingItems = /* @__PURE__ */ new Map();
+    const newItems = /* @__PURE__ */ new Map();
     const error = (path, message2) => errors.push({ path, message: message2 });
     const warn = (path, message2) => warnings.push({ path, message: message2 });
-    const result = (file) => ({ file, questions, errors, warnings, missingItems });
+    const result = (file) => ({ file, questions, errors, warnings, missingItems, newItems });
     let data;
     try {
       data = JSON.parse(text2.replace(/^﻿/, ""));
@@ -42342,7 +42413,7 @@ ul.members li,
       }
       for (const k of Object.keys(obj)) {
         if (!required.includes(k) && !optional.includes(k)) {
-          error(`${path}.${k}`, `Unknown key "${k}" (allowed: ${[...required, ...optional].map((x) => `"${x}"`).join(", ")}).`);
+          warn(`${path}.${k}`, `Unknown key "${k}", ignored (known: ${[...required, ...optional].map((x) => `"${x}"`).join(", ")}).`);
         }
       }
       return ok;
@@ -42392,7 +42463,7 @@ ul.members li,
         error(qPath, `Each question must be an object, not ${typeName(qData)}.`);
         return;
       }
-      if (!keys(qData, qPath, ["number"], ["groups", "answers"])) {
+      if (!keys(qData, qPath, ["number"], ["new_rubric_items", "groups", "answers"])) {
         return;
       }
       const number = String(qData.number);
@@ -42416,6 +42487,37 @@ ul.members li,
       seenQuestions.add(number);
       const items = assignment.entries(q.id).flatMap((e) => e.kind === "item" ? [e.item] : e.items);
       const order = new Map(items.map((i, k) => [i.id, k]));
+      if ("new_rubric_items" in qData) {
+        const list = qData.new_rubric_items;
+        if (!Array.isArray(list)) {
+          error(`${qPath}.new_rubric_items`, `"new_rubric_items" must be an array of { "description", "points" }.`);
+        } else {
+          const adding = [];
+          list.forEach((n, k) => {
+            const path = `${qPath}.new_rubric_items[${k}]`;
+            if (!isObject(n) || !keys(n, path, ["description", "points"])) {
+              if (!isObject(n)) error(path, `Each new rubric item must be an object with "description" and "points".`);
+              return;
+            }
+            if (typeof n.description !== "string" || !n.description.trim()) {
+              error(`${path}.description`, `"description" must be the item's description (a string).`);
+              return;
+            }
+            if (!isNumber(n.points)) {
+              error(`${path}.points`, `"points" must be a number (the item's change to the score).`);
+              return;
+            }
+            const description = n.description;
+            if (items.some((i) => same(i.description, description))) return;
+            if (adding.some((a) => same(a.description, description))) {
+              error(path, `"${description}" is listed twice.`);
+              return;
+            }
+            adding.push({ description: description.trim(), points: n.points });
+          });
+          if (adding.length) newItems.set(number, adding);
+        }
+      }
       function item(ref, path) {
         if (typeof ref === "number") {
           if (!order.has(ref)) {
@@ -42733,6 +42835,8 @@ ${JSON.stringify(example, null, 2)}
 - \`questions\`: one entry per question you grade, by its \`number\` as a string, as Gradescope numbers it (\`"3"\`, \`"5.1"\`). Only questions without parts can be graded.
 - A submission is named by its Gradescope id, \`submission\` (a number: \`submission_id\` in gradescope-grading.json, **not** the blinded "Submission N").
 - A rubric item is named by its id (a number, from the tables below) or by its exact description (a string). Use ids.
+- A grade may use a rubric item the question doesn't have yet, named by its exact description: list it in that question's \`new_rubric_items\`, with its \`points\`, the change to the score when it is applied (\`[{"description": "Units missing", "points": -1}]\`), and the uploader offers to add it to the rubric with those points. Items the rubric has are left as they are.
+- Keys the format doesn't know are ignored, with a warning.
 
 ### Groups
 
@@ -42944,7 +43048,7 @@ ${questions.join("\n\n")}
   function planUpload(checked, state, threshold, choices = () => NO_CHOICES, considered = []) {
     const { assignment } = state;
     return checked.questions.map((q) => {
-      var _a, _b, _c, _d, _e;
+      var _a, _b, _c, _d;
       const { forced, dropped } = choices(q.number);
       const groupsJson = state.answerGroups.get(q.question.id) ?? null;
       const warnings = [];
@@ -42968,7 +43072,8 @@ ${questions.join("\n\n")}
       if (ungroupable && q.groups.some((g) => g.answers.length)) {
         warnings.push(`Question ${q.number} has no answer groups on Gradescope, so its groups can't be made, nor graded: give their answers grades of their own (in "answers") to grade them.`);
       }
-      if (!ungroupable && q.groups.length && !((_a = groupsJson.question) == null ? void 0 : _a.assisted_grading_type) && !(groupsJson.groups ?? []).length) {
+      const groupingOff = groupsJson.question ? !groupsJson.question.assisted_grading_type : !(groupsJson.groups ?? []).length;
+      if (!ungroupable && q.groups.length && groupingOff) {
         steps.push({ kind: "enableGroups" });
         warnings.push(`Question ${q.number} will be turned into a "Group by hand" question upon upload.`);
       }
@@ -43037,7 +43142,7 @@ ${questions.join("\n\n")}
         const answer = answers.get(s);
         if (answer && !named.has(s)) {
           const group = answer.confirmed_group_id && answer.confirmed_group_id > 0 ? titles.get(answer.confirmed_group_id) ?? "untitled" : null;
-          plan.unnamed.push({ submission: s, crop: ((_b = answer.masked_crop) == null ? void 0 : _b.url) ?? null, graded: answer.graded === true, group });
+          plan.unnamed.push({ submission: s, crop: ((_a = answer.masked_crop) == null ? void 0 : _a.url) ?? null, graded: answer.graded === true, group });
         }
       }
       const regions = state.regions.get(q.question.id) ?? [];
@@ -43046,13 +43151,13 @@ ${questions.join("\n\n")}
         const preview = {
           submission: a.submission,
           questionSubmission: (answer == null ? void 0 : answer.id) ?? null,
-          crop: ((_c = answer == null ? void 0 : answer.masked_crop) == null ? void 0 : _c.url) ?? null,
+          crop: ((_b = answer == null ? void 0 : answer.masked_crop) == null ? void 0 : _b.url) ?? null,
           grade: a.grade,
           score: a.grade ? gradeScore(q, assignment, a.grade) : null,
           gradeIncluded: !!a.grade && sure(a.grade.confidence, forcedGradeKey(a.submission)),
           graded: answer ? graded.get(answer.id) === true : false,
           annotations: [],
-          existing: answer ? ((_d = state.existing) == null ? void 0 : _d.get(answer.id)) ?? [] : [],
+          existing: answer ? ((_c = state.existing) == null ? void 0 : _c.get(answer.id)) ?? [] : [],
           heldBack: null,
           views: [],
           problem: answer ? null : "Not a submission to this question"
@@ -43068,7 +43173,7 @@ ${questions.join("\n\n")}
         const group = gi < 0 ? void 0 : q.groups[gi];
         const fromOwn = preview.gradeIncluded;
         const fromGroup = !fromOwn && !!(group == null ? void 0 : group.grade) && plan.groups[gi].gradeIncluded;
-        const has = new Set((fromOwn ? (_e = a.grade) == null ? void 0 : _e.items : fromGroup ? group.grade.items : null) ?? []);
+        const has = new Set((fromOwn ? (_d = a.grade) == null ? void 0 : _d.items : fromGroup ? group.grade.items : null) ?? []);
         const linkFrom = fromOwn ? { grade: a.submission } : fromGroup ? { group: gi } : null;
         if (!fromOwn && !fromGroup && !dropped.has(a.submission) && !forced.has(forcedAnnotationsKey(a.submission))) {
           const ai = q.groups.findIndex((g) => g.answers.some((m) => m.submission === a.submission));
@@ -43538,7 +43643,12 @@ ${questions.join("\n\n")}
         assignment: { course_id: assignment.courseId, assignment_id: assignment.assignmentId },
         questions: [...checked.missingItems].map(([number, descriptions]) => {
           const q = assignment.toRubricQuestion(assignment.question(number));
-          return { ...q, rubric: [...q.rubric, ...descriptions.map((description) => ({ type: "item", points: 0, description }))] };
+          const given = checked.newItems.get(number) ?? [];
+          const points = (description) => {
+            var _a;
+            return ((_a = given.find((n) => n.description.replace(/\s+/g, " ").trim() === description.replace(/\s+/g, " ").trim())) == null ? void 0 : _a.points) ?? 0;
+          };
+          return { ...q, rubric: [...q.rubric, ...descriptions.map((description) => ({ type: "item", points: points(description), description }))] };
         })
       };
       setRubricText(JSON.stringify(file, null, 2) + "\n");
@@ -43615,7 +43725,7 @@ ${questions.join("\n\n")}
         rows: 4,
         title: "The grading file. Nothing is sent to Gradescope until you press Upload."
       }
-    ))), checked && checked.missingItems.size > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "The file names rubric items the rubric doesn't have:", " ", [...checked.missingItems].map(([n, items]) => `question ${n}: ${items.map((i) => `“${i}”`).join(", ")}`).join("; "), ".", " ", /* @__PURE__ */ React.createElement("button", { type: "button", className: "small", disabled: !!busy, onClick: editRubric, title: "Open the Rubric JSON dialog with these items added to the rubric (at 0 points: set their points), to upload them" }, "Add them to the rubric…")), (checked == null ? void 0 : checked.errors.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues errors" }, checked.errors.map((e, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "✗ ", /* @__PURE__ */ React.createElement("code", null, e.path), ": ", e.message))) : null, (checked == null ? void 0 : checked.warnings.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues warnings" }, checked.warnings.map((w, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "⚠ ", /* @__PURE__ */ React.createElement("code", null, w.path), ": ", w.message))) : null, (read == null ? void 0 : read.problems.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues warnings" }, read.problems.map((p, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "⚠ ", p))) : null, results && /* @__PURE__ */ React.createElement("ul", { className: "results" }, results.map((r) => /* @__PURE__ */ React.createElement("li", { key: r.number, className: r.ok ? "ok" : "bad" }, /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", { title: "Show the log of this question's requests" }, /* @__PURE__ */ React.createElement("b", null, "Q", r.number), ": ", r.message), /* @__PURE__ */ React.createElement(LogSteps, { steps: logSteps.filter((e) => e.question === r.number) }))))), log2.length > 0 && !results && /* @__PURE__ */ React.createElement(LogSteps, { steps: logSteps, follow: true }), plans && plans.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "question-tabs", role: "tablist" }, plans.map((p) => {
+    ))), checked && checked.missingItems.size > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "The file names rubric items the rubric doesn't have:", " ", [...checked.missingItems].map(([n, items]) => `question ${n}: ${items.map((i) => `“${i}”`).join(", ")}`).join("; "), ".", " ", /* @__PURE__ */ React.createElement("button", { type: "button", className: "small", disabled: !!busy, onClick: editRubric, title: "Open the Rubric JSON dialog with these items added to the rubric (at the points the file gives them; any it doesn't, at 0: set their points), to upload them" }, "Add them to the rubric…")), (checked == null ? void 0 : checked.errors.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues errors" }, checked.errors.map((e, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "✗ ", /* @__PURE__ */ React.createElement("code", null, e.path), ": ", e.message))) : null, (checked == null ? void 0 : checked.warnings.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues warnings" }, checked.warnings.map((w, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "⚠ ", /* @__PURE__ */ React.createElement("code", null, w.path), ": ", w.message))) : null, (read == null ? void 0 : read.problems.length) ? /* @__PURE__ */ React.createElement("ul", { className: "issues warnings" }, read.problems.map((p, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "⚠ ", p))) : null, results && /* @__PURE__ */ React.createElement("ul", { className: "results" }, results.map((r) => /* @__PURE__ */ React.createElement("li", { key: r.number, className: r.ok ? "ok" : "bad" }, /* @__PURE__ */ React.createElement("details", null, /* @__PURE__ */ React.createElement("summary", { title: "Show the log of this question's requests" }, /* @__PURE__ */ React.createElement("b", null, "Q", r.number), ": ", r.message), /* @__PURE__ */ React.createElement(LogSteps, { steps: logSteps.filter((e) => e.question === r.number) }))))), log2.length > 0 && !results && /* @__PURE__ */ React.createElement(LogSteps, { steps: logSteps, follow: true }), plans && plans.length > 0 && /* @__PURE__ */ React.createElement("div", { className: "question-tabs", role: "tablist" }, plans.map((p) => {
       const on = !unticked.has(p.number) && !p.blocked;
       const selectable = !p.blocked && p.steps.length > 0;
       return /* @__PURE__ */ React.createElement("div", { key: p.number, role: "tab", "aria-selected": p.number === (shown == null ? void 0 : shown.number), className: `question-tab ${p.number === (shown == null ? void 0 : shown.number) ? "on" : ""} ${on ? "" : "off"}` }, selectable && /* @__PURE__ */ React.createElement(

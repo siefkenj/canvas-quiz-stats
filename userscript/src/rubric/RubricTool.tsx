@@ -10,7 +10,7 @@ import { EntryList, QuestionHeader } from "./RubricView";
 import { selectablePlans, selectedPlans, selectionSummary } from "./selection";
 import { UniformRubricDialog } from "./UniformRubric";
 import { uploadPlans, type UploadResult } from "./upload";
-import { validateRubricText, type Issue, type QuestionPlan, type ValidationResult } from "./validate";
+import { rubricChanges, validateRubricText, type Issue, type QuestionPlan, type ValidationResult } from "./validate";
 import { rubricFromExamy, rubricsKind, RUBRICS_ATTACHMENT, type ExamyRubrics } from "./from-examy";
 import { findAttachment, readFileOrAttachment } from "../pdf-attachments";
 import { parseRegions, REGIONS_ATTACHMENT } from "../outline/outline";
@@ -18,6 +18,7 @@ import { parseRegions, REGIONS_ATTACHMENT } from "../outline/outline";
 const slug = (s: string) =>
     s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "assignment";
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const entries = (n: number) => `${n} ${n === 1 ? "entry" : "entries"}`;
 
 export function download(text: string, filename: string, type: string) {
     FileSaver.saveAs(new Blob([text], { type: `${type};charset=utf-8` }), filename);
@@ -297,11 +298,11 @@ export function RubricTool({ client, embedded }: { client: GradescopeClient; emb
             ? ""
             : summary.replacing === summary.selected
               ? summary.selected === 1
-                  ? "; it replaces an existing rubric"
-                  : "; all of them replace existing rubrics"
+                  ? "; it deletes existing rubric entries"
+                  : "; all of them delete existing rubric entries"
               : summary.replacing === 1
-                ? "; 1 of them replaces an existing rubric"
-                : `; ${summary.replacing} of them replace existing rubrics`;
+                ? "; 1 of them deletes existing rubric entries"
+                : `; ${summary.replacing} of them delete existing rubric entries`;
     const uploadSummary = `${plural(summary.selected, "question")} will be uploaded${replacing}.`;
 
     async function upload() {
@@ -876,8 +877,8 @@ function Preview(props: {
             </div>
             <div className="preview-body rb">
                 {props.hasSubmissions && summary.replacing > 0 && (
-                    <p className="banner warning" title="Replacing a rubric deletes its old items">
-                        This assignment has submissions. Replacing a rubric deletes its old items, including any already applied to submissions, which changes those scores.
+                    <p className="banner warning" title="Uploading deletes the old entries the new rubric doesn't have">
+                        This assignment has submissions. Uploading deletes the old rubric entries the new rubric doesn't have, including any already applied to submissions, which changes those scores.
                     </p>
                 )}
                 {result.plans.map((p) => (
@@ -897,7 +898,8 @@ function Preview(props: {
 function PreviewQuestion(props: { plan: QuestionPlan; errors: Issue[]; checked: boolean; toggle: () => void }) {
     const { plan } = props;
     const { next } = plan;
-    const changes = plan.status !== "unchanged";
+    const changing = plan.status !== "unchanged";
+    const changes = rubricChanges(plan.current.rubric, next.rubric);
     const status =
         plan.status === "unchanged" ? (
             <span className="tag same" title="The rubric on Gradescope already matches; nothing will be sent">
@@ -908,8 +910,18 @@ function PreviewQuestion(props: { plan: QuestionPlan; errors: Issue[]; checked: 
                 New
             </span>
         ) : plan.status === "extend" ? (
-            <span className="tag new" title="The rubric on Gradescope is kept as it is (its items keep their grading); only the new entries are added">
-                Adds entries
+            <span
+                className="tag new"
+                title={`The rubric on Gradescope is kept, its items with their grading${changes.updated ? ": those whose points change are changed in place, which rescores the answers they're applied to" : ""}${changes.added ? "; the new entries are added" : ""}`}
+            >
+                {changes.updated && changes.added ? "Changes points, adds entries" : changes.updated ? "Changes points" : "Adds entries"}
+            </span>
+        ) : changes.removed < plan.current.rubric.length ? (
+            <span
+                className="tag conflict"
+                title={`Uploading deletes the ${entries(changes.removed)} of the rubric on Gradescope that this one doesn't have (and their grading). The others are kept, with their grading${changes.updated ? ", their points changed in place where they differ" : ""}.`}
+            >
+                Deletes {entries(changes.removed)}
             </span>
         ) : (
             <span className="tag conflict" title="This question already has a different rubric. Uploading it deletes the old items and adds these.">
@@ -917,7 +929,7 @@ function PreviewQuestion(props: { plan: QuestionPlan; errors: Issue[]; checked: 
             </span>
         );
     return (
-        <div className={`rb-question ${changes && !props.checked ? "skipped" : ""}`}>
+        <div className={`rb-question ${changing && !props.checked ? "skipped" : ""}`}>
             <QuestionHeader
                 number={next.number}
                 title={plan.current.title}
@@ -925,7 +937,7 @@ function PreviewQuestion(props: { plan: QuestionPlan; errors: Issue[]; checked: 
                 scoring={next.scoring}
                 rubric={next.rubric}
                 before={
-                    changes && (
+                    changing && (
                         <input
                             type="checkbox"
                             className="pick"
@@ -943,7 +955,7 @@ function PreviewQuestion(props: { plan: QuestionPlan; errors: Issue[]; checked: 
                     </span>
                 )}
             </QuestionHeader>
-            {changes && <EntryList entries={diffEntries(plan.current.rubric, next.rubric)} />}
+            {changing && <EntryList entries={diffEntries(plan.current.rubric, next.rubric)} />}
         </div>
     );
 }

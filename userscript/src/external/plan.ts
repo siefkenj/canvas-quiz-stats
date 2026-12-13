@@ -416,7 +416,9 @@ export function planUpload(
         if (ungroupable && q.groups.some((g) => g.answers.length)) {
             warnings.push(`Question ${q.number} has no answer groups on Gradescope, so its groups can't be made, nor graded: give their answers grades of their own (in "answers") to grade them.`);
         }
-        if (!ungroupable && q.groups.length && !groupsJson.question?.assisted_grading_type && !(groupsJson.groups ?? []).length) {
+        // Grouping off: its type null (a question can have a group, "Blank", made by Gradescope, while off). Without its type, by its having no groups.
+        const groupingOff = groupsJson.question ? !groupsJson.question.assisted_grading_type : !(groupsJson.groups ?? []).length;
+        if (!ungroupable && q.groups.length && groupingOff) {
             steps.push({ kind: "enableGroups" });
             warnings.push(`Question ${q.number} will be turned into a "Group by hand" question upon upload.`);
         }

@@ -76,9 +76,11 @@ describe("uploadPlans", () => {
         expect(results[0].ok).toBe(true);
         const a = new Assignment(server.state.payload);
         expect(a.toRubricQuestion(a.question("2.1")!).rubric).toEqual(q21.rubric);
-        for (const id of [1010, 1011, 1012]) {
+        for (const id of [1010, 1011]) {
             expect(server.state.payload.rubric_items.some((i) => i.id === id)).toBe(false);
         }
+        // "Incorrect" is in both: kept, with its id (and so its grading).
+        expect(server.state.payload.rubric_items.some((i) => i.id === 1012)).toBe(true);
         expect(server.state.payload.rubric_item_groups.some((g) => g.id === 501)).toBe(false);
     });
 
@@ -100,6 +102,39 @@ describe("uploadPlans", () => {
         }
         const after = new Assignment(server.state.payload);
         expect(after.toRubricQuestion(after.question("2.1")!).rubric).toEqual(extended.rubric);
+    });
+
+    it("changes the points of an item of the same description in place, keeping its id", async () => {
+        const { server, client } = setup();
+        const before = new Assignment(server.state.payload);
+        const current = before.toRubricQuestion(before.question("2.1")!);
+        // The group's second item and "Incorrect" get new points; the group's heading and items stay.
+        const changed = structuredClone(current);
+        (changed.rubric[0] as any).items[1].points = 0.5;
+        (changed.rubric[1] as any).points = -1;
+        const result = validateRubricText(JSON.stringify(file([changed])), await client.load());
+        expect(result.errors).toEqual([]);
+        expect(result.plans[0].status).toBe("extend");
+        const results = await uploadPlans(client, result.plans, { delayMs: 0 });
+        expect(results).toEqual([{ number: "2.1", ok: true, message: "Uploaded and verified." }]);
+        expect(server.requests.filter((r) => !r.startsWith("GET") && !r.startsWith("PATCH"))).toEqual([
+            "PUT /courses/1/questions/103/rubric_items/1011",
+            "PUT /courses/1/questions/103/rubric_items/1012",
+        ]);
+        const after = new Assignment(server.state.payload);
+        expect(after.toRubricQuestion(after.question("2.1")!).rubric).toEqual(changed.rubric);
+    });
+
+    it("keeps the items it has in common with an otherwise different rubric, deleting the rest", async () => {
+        const { server, client } = setup();
+        const q = { number: "2.1", weight: 2, scoring: "positive" as const, rubric: [{ type: "item" as const, points: 2, description: "Complete" }, { type: "item" as const, points: -1, description: "Incorrect" }] };
+        const result = validateRubricText(JSON.stringify(file([q])), await client.load());
+        expect(result.errors).toEqual([]);
+        expect(result.plans[0].status).toBe("conflict");
+        const results = await uploadPlans(client, result.plans, { delayMs: 0 });
+        expect(results[0].ok).toBe(true);
+        expect(server.state.payload.rubric_items.find((i) => i.id === 1012)).toMatchObject({ description: "Incorrect", weight: "-1.0" });
+        expect(server.state.payload.rubric_item_groups.some((g) => g.id === 501)).toBe(false);
     });
 
     it("also works when deleting a group deletes its items", async () => {

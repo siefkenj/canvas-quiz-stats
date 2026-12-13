@@ -25,6 +25,22 @@ export interface ExternalClientOptions {
  */
 export type AnswerGroups = AnswerGroupsJson & { question?: { assisted_grading_type?: string | null } | null; ungroupable?: boolean };
 
+/** What a failed response says about why: its JSON `errors` (or `error`), or a short plain text; not an error page's HTML. */
+async function errorDetail(res: Response): Promise<string | undefined> {
+    const text = await res.text().catch(() => "");
+    try {
+        const data = JSON.parse(text);
+        const said = data?.errors ?? data?.error ?? data?.message;
+        if (said && !(typeof said === "object" && !Object.keys(said).length)) {
+            return (typeof said === "string" ? said : JSON.stringify(said)).slice(0, 300);
+        }
+    } catch {
+        // Not JSON.
+    }
+    const plain = text.trim();
+    return plain && !plain.startsWith("<") && plain.length <= 300 ? plain : undefined;
+}
+
 export class ExternalClient {
     constructor(readonly options: ExternalClientOptions) {}
 
@@ -47,7 +63,7 @@ export class ExternalClient {
             body: body === undefined ? undefined : JSON.stringify(body),
         });
         if (!res.ok) {
-            throw new HttpError(method, url, res.status, res.statusText);
+            throw new HttpError(method, url, res.status, res.statusText, await errorDetail(res));
         }
         const text = await res.text();
         let data: unknown = null;

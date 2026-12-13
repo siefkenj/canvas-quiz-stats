@@ -74,16 +74,21 @@ On a Gradescope assignment's rubric editor (*Edit Rubric*), *Canvas Quiz Stats* 
 Next to the box, a preview shows every question in the JSON as it will look, marking new
 entries in green, removed ones in red (struck through), and edited ones in amber:
 - questions that only have Gradescope's default item are marked *New*;
-- questions with an existing rubric are marked *Replaces existing rubric*: uploading them deletes
-  the old items, including any already applied to submissions;
-- questions whose rubric keeps every existing entry as it is (in order) and only adds entries are
-  marked *Adds entries*: uploading them only makes the new entries, so the existing items keep
-  their grading;
+- questions whose rubric keeps every existing entry are marked *Adds entries*, *Changes points*,
+  or both: nothing is deleted, so the existing items keep their grading;
+- questions whose rubric leaves out some existing entries are marked *Deletes N entries* (or
+  *Replaces existing rubric*, if it keeps none): uploading them deletes those entries, including
+  any already applied to submissions;
 - questions whose rubric already matches show *No change*.
+
+An existing entry the file has too is kept, whatever its position: an item of the same
+description (its points changed in place if they differ, which rescores the answers it's applied
+to), or a group of the same heading, exclusivity and item descriptions (in the same order). It
+keeps its id on Gradescope, and so its grading. Other entries are made anew.
 
 Every question that would change is ticked; untick the ones to leave as they are (*Select all*
 ticks or unticks them all). The Upload button says how many questions it sends and how many of
-them replace an existing rubric.
+them delete existing entries.
 
 Download and upload round-trip: a downloaded rubric can always be uploaded again unchanged (it
 shows *No change* everywhere), because the checks of descriptions and points only apply to
@@ -102,6 +107,7 @@ There is no public API; these were found by recording Gradescope's own rubric ed
 | `GET /courses/:c/assignments/:a/rubric/edit.json` | questions, rubric items, groups, per-question URLs |
 | `POST /courses/:c/questions/:q/rubric_items` `{"rubric_item": {description, weight, group_id}}` | create an item (response: the item) |
 | `POST /courses/:c/questions/:q/rubric/create_group_with_items` `{"rubric_item_group": {description, mutually_exclusive?}, "rubric_items": [{description, weight}]}` | create a group with its items |
+| `PUT /courses/:c/questions/:q/rubric_items/:id` `{id, weight}` | change an item's points in place (only the fields sent) |
 | `DELETE /courses/:c/questions/:q/rubric_items/:id` | delete an item |
 | `DELETE /courses/:c/questions/:q/rubric_item_groups/:id` | delete a group |
 | `PATCH /courses/:c/questions/:q/rubric/update_entries` `{question_id, rubric_items: {id: {position}}, rubric_item_groups: {id: {position}}}` | order a question's top-level entries |

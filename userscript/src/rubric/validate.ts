@@ -31,9 +31,9 @@ export type PlanStatus =
     | "create"
     /** The question's rubric already equals the uploaded one: nothing to do. */
     | "unchanged"
-    /** The question has other rubric content, all of it kept as it is (in order), with entries added: only those are made. */
+    /** The question has other rubric content, all of it kept (items of the same description keep their grading, their points updated), with entries added. */
     | "extend"
-    /** The question has other rubric content: uploading replaces it. */
+    /** The question has other rubric content, some of it deleted by uploading (what matches is kept, as in "extend"). */
     | "conflict";
 
 export interface QuestionPlan {
@@ -514,10 +514,10 @@ export function validateRubricText(text: string, assignment: Assignment): Valida
     for (const next of validQuestions) {
         const question = assignment.question(next.number)!;
         const current = assignment.toRubricQuestion(question);
-        // Keeping every entry (the default one too) and adding some only adds them: the entries kept keep their grading.
+        // Keeping every entry (the default one too), maybe with new points, and adding some deletes nothing: the entries kept keep their grading.
         const status: PlanStatus = sameRubric(current.rubric, next.rubric)
             ? "unchanged"
-            : current.rubric.length > 0 && keptEntries(current.rubric, next.rubric)
+            : current.rubric.length > 0 && rubricChanges(current.rubric, next.rubric).removed === 0
               ? "extend"
               : assignment.hasOnlyDefaultRubric(question.id)
                 ? "create"
@@ -535,23 +535,48 @@ export function validateRubricText(text: string, assignment: Assignment): Valida
     return result(errors.length === 0 ? (data as unknown as RubricFile) : null);
 }
 
+const text = (s: string) => s.replace(/\r\n/g, "\n").trim();
+
 /**
- * Where each of `current`'s entries is in `next`, if `next` keeps them all as they are and in
- * their order, only adding entries (before, between, or after them); else null.
+ * Which of `current`'s entries each of `next`'s entries is (its index in `current`), or null for a
+ * new one. An item is the item of the same description, whatever its points; a group is the group
+ * of the same heading and exclusivity whose items have the same descriptions, in the same order,
+ * whatever their points. Each entry of `current` is matched once at most, in order. Such an entry
+ * is kept on Gradescope (and so the grading that applies it), its points updated if they changed.
  */
-export function keptEntries(current: RubricEntry[], next: RubricEntry[]): number[] | null {
-    const at: number[] = [];
-    let k = 0;
-    for (const entry of current) {
-        while (k < next.length && !sameRubric([entry], [next[k]])) {
-            k++;
-        }
-        if (k === next.length) {
+export function matchEntries(current: RubricEntry[], next: RubricEntry[]): (number | null)[] {
+    const same = (a: RubricEntry, b: RubricEntry) =>
+        a.type === "item"
+            ? b.type === "item" && text(a.description) === text(b.description)
+            : b.type === "group" &&
+              text(a.description) === text(b.description) &&
+              a.mutually_exclusive === b.mutually_exclusive &&
+              a.items.length === b.items.length &&
+              a.items.every((x, k) => text(x.description) === text(b.items[k].description));
+    const used = new Set<number>();
+    return next.map((e) => {
+        const k = current.findIndex((c, k) => !used.has(k) && same(c, e));
+        if (k < 0) {
             return null;
         }
-        at.push(k++);
-    }
-    return at;
+        used.add(k);
+        return k;
+    });
+}
+
+/** What uploading `next` over `current` does: the entries it adds, the items whose points it changes (in place), and the entries it deletes. */
+export function rubricChanges(current: RubricEntry[], next: RubricEntry[]) {
+    const matched = matchEntries(current, next);
+    const points = (e: RubricEntry) => (e.type === "item" ? [e.points] : e.items.map((i) => i.points));
+    let updated = 0;
+    matched.forEach((k, n) => {
+        if (k !== null) {
+            const [before, after] = [points(current[k]), points(next[n])];
+            updated += after.filter((p, i) => p !== before[i]).length;
+        }
+    });
+    const kept = new Set(matched.filter((k): k is number => k !== null));
+    return { added: matched.filter((k) => k === null).length, updated, removed: current.length - kept.size };
 }
 
 /** The most points obtainable from positive items (an exclusive group counts its best item). */

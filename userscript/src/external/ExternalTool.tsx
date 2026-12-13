@@ -351,7 +351,7 @@ export function ExternalTool({ client }: { client: ExternalClient }) {
         setRead(null);
     }
 
-    /** Open the Rubric JSON dialog with the questions' rubrics and, after their entries, the items the file names that they don't have (at 0 points, to be set). */
+    /** Open the Rubric JSON dialog with the questions' rubrics and, after their entries, the items the file names that they don't have: at the points the file gives them (its `new_rubric_items`), else at 0, to be set. */
     function editRubric() {
         if (!assignment || !checked) {
             return;
@@ -362,7 +362,9 @@ export function ExternalTool({ client }: { client: ExternalClient }) {
             assignment: { course_id: assignment.courseId, assignment_id: assignment.assignmentId },
             questions: [...checked.missingItems].map(([number, descriptions]) => {
                 const q = assignment.toRubricQuestion(assignment.question(number)!);
-                return { ...q, rubric: [...q.rubric, ...descriptions.map((description) => ({ type: "item" as const, points: 0, description }))] };
+                const given = checked.newItems.get(number) ?? [];
+                const points = (description: string) => given.find((n) => n.description.replace(/\s+/g, " ").trim() === description.replace(/\s+/g, " ").trim())?.points ?? 0;
+                return { ...q, rubric: [...q.rubric, ...descriptions.map((description) => ({ type: "item" as const, points: points(description), description }))] };
             }),
         };
         setRubricText(JSON.stringify(file, null, 2) + "\n");
@@ -528,7 +530,7 @@ export function ExternalTool({ client }: { client: ExternalClient }) {
                         <p className="banner warning">
                             The file names rubric items the rubric doesn't have:{" "}
                             {[...checked.missingItems].map(([n, items]) => `question ${n}: ${items.map((i) => `“${i}”`).join(", ")}`).join("; ")}.{" "}
-                            <button type="button" className="small" disabled={!!busy} onClick={editRubric} title="Open the Rubric JSON dialog with these items added to the rubric (at 0 points: set their points), to upload them">
+                            <button type="button" className="small" disabled={!!busy} onClick={editRubric} title="Open the Rubric JSON dialog with these items added to the rubric (at the points the file gives them; any it doesn't, at 0: set their points), to upload them">
                                 Add them to the rubric…
                             </button>
                         </p>

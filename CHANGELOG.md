@@ -22,6 +22,13 @@
 
 ### Fixed
 
+-   *Rubric JSON*: an item whose points change (the same description) is updated in place instead
+    of deleted and made again, so it keeps its grading; so is a group whose items' points change.
+    Entries the new rubric has too are kept even when others are deleted or the order changes; the
+    preview says *Changes points* or *Deletes N entries*.
+-   Answer groups are turned on for a question whose grouping is off even when Gradescope has
+    already made a group for it ("Blank"); before, every group failed to be made (500).
+-   A failed request's message includes what Gradescope said about it, when it says anything.
 -   An annotation partly added (a box without its comment) is finished by uploading again, rather
     than counted as added; one added but not linked to its rubric item says so.
 -   The annotations of a grade that couldn't be saved aren't added (uploading again adds them).

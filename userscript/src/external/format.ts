@@ -10,8 +10,9 @@
  * gradescope-grading.json) and question number; rubric items by id or description; places on an
  * answer as fractions of its region in the outline (the rectangle `where` in gradescope-grading.json).
  *
- * Checked strictly, as the rubric files are (see ../rubric/validate.ts): unknown keys and wrong
- * types are errors, so that a program's near misses are caught rather than half uploaded.
+ * Checked strictly, as the rubric files are (see ../rubric/validate.ts): wrong types are errors,
+ * so that a program's near misses are caught rather than half uploaded. Keys it doesn't know are only
+ * warned of, and ignored: a file may carry more than the upload needs.
  */
 import type { Assignment } from "../rubric/assignment";
 import type { GsQuestion } from "../rubric/types";
@@ -72,8 +73,16 @@ export interface OfflineGroup {
 
 export interface OfflineQuestion {
     number: string;
+    /** Rubric items the grading names (by description) that the question's rubric may not have yet, with their points: for the uploader to add them so. */
+    new_rubric_items?: NewRubricItem[];
     groups?: OfflineGroup[];
     answers?: OfflineAnswer[];
+}
+
+/** A rubric item to add: its description, and its points (the change to the score, as in the rubric). */
+export interface NewRubricItem {
+    description: string;
+    points: number;
 }
 
 export interface OfflineFile {
@@ -124,6 +133,8 @@ export interface CheckedFile {
     warnings: Issue[];
     /** The rubric items named by a description no item of their question has, by question number: to add to the rubric. */
     missingItems: Map<string, string[]>;
+    /** The points the file gives rubric items to add (its questions' `new_rubric_items`), by question number. */
+    newItems: Map<string, NewRubricItem[]>;
 }
 
 type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -138,9 +149,10 @@ export function checkOfflineText(text: string, assignment: Assignment): CheckedF
     const warnings: Issue[] = [];
     const questions: Question[] = [];
     const missingItems = new Map<string, string[]>();
+    const newItems = new Map<string, NewRubricItem[]>();
     const error = (path: string, message: string) => errors.push({ path, message });
     const warn = (path: string, message: string) => warnings.push({ path, message });
-    const result = (file: OfflineFile | null): CheckedFile => ({ file, questions, errors, warnings, missingItems });
+    const result = (file: OfflineFile | null): CheckedFile => ({ file, questions, errors, warnings, missingItems, newItems });
 
     let data: unknown;
     try {
@@ -150,7 +162,7 @@ export function checkOfflineText(text: string, assignment: Assignment): CheckedF
         return result(null);
     }
 
-    /** Report missing and unknown keys. False if a required key is missing. */
+    /** Report missing keys (errors) and unknown ones (warnings: they are ignored). False if a required key is missing. */
     function keys(obj: JsonObject, path: string, required: string[], optional: string[] = []) {
         let ok = true;
         for (const k of required) {
@@ -161,7 +173,7 @@ export function checkOfflineText(text: string, assignment: Assignment): CheckedF
         }
         for (const k of Object.keys(obj)) {
             if (!required.includes(k) && !optional.includes(k)) {
-                error(`${path}.${k}`, `Unknown key "${k}" (allowed: ${[...required, ...optional].map((x) => `"${x}"`).join(", ")}).`);
+                warn(`${path}.${k}`, `Unknown key "${k}", ignored (known: ${[...required, ...optional].map((x) => `"${x}"`).join(", ")}).`);
             }
         }
         return ok;
@@ -213,7 +225,7 @@ export function checkOfflineText(text: string, assignment: Assignment): CheckedF
             error(qPath, `Each question must be an object, not ${typeName(qData)}.`);
             return;
         }
-        if (!keys(qData, qPath, ["number"], ["groups", "answers"])) {
+        if (!keys(qData, qPath, ["number"], ["new_rubric_items", "groups", "answers"])) {
             return;
         }
         const number = String(qData.number);
@@ -239,6 +251,40 @@ export function checkOfflineText(text: string, assignment: Assignment): CheckedF
         // The question's rubric items, by id and by description.
         const items = assignment.entries(q.id).flatMap((e) => (e.kind === "item" ? [e.item] : e.items));
         const order = new Map(items.map((i, k) => [i.id, k]));
+
+        // Items to add to the rubric, with their points (the ones it already has are left as they are).
+        if ("new_rubric_items" in qData) {
+            const list = qData.new_rubric_items;
+            if (!Array.isArray(list)) {
+                error(`${qPath}.new_rubric_items`, `"new_rubric_items" must be an array of { "description", "points" }.`);
+            } else {
+                const adding: NewRubricItem[] = [];
+                list.forEach((n, k) => {
+                    const path = `${qPath}.new_rubric_items[${k}]`;
+                    if (!isObject(n) || !keys(n, path, ["description", "points"])) {
+                        if (!isObject(n)) error(path, `Each new rubric item must be an object with "description" and "points".`);
+                        return;
+                    }
+                    if (typeof n.description !== "string" || !n.description.trim()) {
+                        error(`${path}.description`, `"description" must be the item's description (a string).`);
+                        return;
+                    }
+                    if (!isNumber(n.points)) {
+                        error(`${path}.points`, `"points" must be a number (the item's change to the score).`);
+                        return;
+                    }
+                    const description = n.description;
+                    // Already on the rubric: left as it is.
+                    if (items.some((i) => same(i.description, description))) return;
+                    if (adding.some((a) => same(a.description, description))) {
+                        error(path, `"${description}" is listed twice.`);
+                        return;
+                    }
+                    adding.push({ description: description.trim(), points: n.points as number });
+                });
+                if (adding.length) newItems.set(number, adding);
+            }
+        }
         function item(ref: unknown, path: string): number | null {
             if (typeof ref === "number") {
                 if (!order.has(ref)) {

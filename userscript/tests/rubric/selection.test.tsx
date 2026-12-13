@@ -13,7 +13,8 @@ const assignment = new Assignment(SEED);
 function plans() {
     const file = assignment.toRubricFile();
     const keep = (n: string) => file.questions.find((q) => q.number === n)!;
-    const q1 = { ...keep("1"), rubric: [{ type: "item", points: 2, description: "Correct" }] };
+    // (Not "Correct": that is the default item's, which would be kept, its points changed.)
+    const q1 = { ...keep("1"), rubric: [{ type: "item", points: 2, description: "All correct" }] };
     const q21 = { ...keep("2.1"), rubric: [{ type: "item", points: 2, description: "Correct" }] };
     const result = validateRubricText(JSON.stringify({ ...file, questions: [q1, q21, keep("3")] }), assignment);
     expect(result.errors).toEqual([]);

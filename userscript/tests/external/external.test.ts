@@ -79,10 +79,12 @@ describe("checking a file", () => {
         bad.questions[0].answers[0].annotations[1].rubric_item = 10728771;
         bad.questions[0].answers[0].annotations[2].at = [0.5, 0.5];
         bad.questions.push({ number: "5", answers: [] }, { number: "9" }, { number: 1 });
-        const messages = checkOfflineText(JSON.stringify(bad), assignment).errors.map((e) => `${e.path}: ${e.message}`);
+        const checked = checkOfflineText(JSON.stringify(bad), assignment);
+        const messages = checked.errors.map((e) => `${e.path}: ${e.message}`);
+        // A key it doesn't know is ignored, with a warning.
+        expect(checked.warnings.map((w) => `${w.path}: ${w.message}`)).toContain('questions[0].answers[0].grade.points: Unknown key "points", ignored (known: "rubric_items", "adjustment", "comment", "confidence").');
         expect(messages).toEqual([
             "questions[0].groups[1].answers[1].submission: Submission 5817153 is in two of question 3's groups.",
-            'questions[0].answers[0].grade.points: Unknown key "points" (allowed: "rubric_items", "adjustment", "comment", "confidence").',
             "questions[0].answers[0].annotations[0].rubric_item: Rubric item 3328387 is marked achieved, but the answer's grade doesn't apply it.",
             "questions[0].answers[0].annotations[1].rubric_item: Rubric item 10728771 is marked missing, but the answer's grade applies it.",
             'questions[0].answers[0].annotations[2]: An annotation needs either "at" (a point) or "box" (a rectangle).',
@@ -98,6 +100,21 @@ describe("checking a file", () => {
         missing.questions[0].answers[0].annotations[0] = { kind: "error", rubric_item: "Neat graph", text: "x", at: [0, 0] };
         const checked = checkOfflineText(JSON.stringify(missing), assignment);
         expect([...checked.missingItems]).toEqual([["3", ["Neat graph"]]]);
+        expect([...checked.newItems]).toEqual([]);
+    });
+
+    it("takes the points of the items to add from new_rubric_items, leaving those the rubric has", () => {
+        const f = structuredClone(file) as unknown as Record<string, any>;
+        f.questions[0].groups[0].grade.rubric_items = ["Correct", "Neat graph"];
+        f.questions[0].new_rubric_items = [
+            { description: "Neat graph", points: 1 },
+            { description: "Correct", points: 7 },
+        ];
+        const checked = checkOfflineText(JSON.stringify(f), assignment);
+        expect([...checked.missingItems]).toEqual([["3", ["Neat graph"]]]);
+        expect([...checked.newItems]).toEqual([["3", [{ description: "Neat graph", points: 1 }]]]);
+        f.questions[0].new_rubric_items = [{ description: "Neat graph", points: "one" }];
+        expect(checkOfflineText(JSON.stringify(f), assignment).errors.map((e) => e.path)).toContain("questions[0].new_rubric_items[0].points");
     });
 
     it("tells the AI instructions' readers to group bad scans ungraded, and warns if that group is graded", () => {
@@ -247,6 +264,16 @@ describe("planning the upload", () => {
         expect(plan.blocked).toBeNull();
         expect(plan.steps[0]).toEqual({ kind: "enableGroups" });
         expect(plan.warnings[0]).toBe('Question 3 will be turned into a "Group by hand" question upon upload.');
+    });
+
+    it("turns on answer groups when grouping is off, even with Gradescope's Blank group", () => {
+        const s = state();
+        s.answerGroups.set(838413, { ...s.answerGroups.get(838413)!, question: { assisted_grading_type: null }, groups: [{ id: 34963799, title: "Blank", hidden: false } as any] });
+        const [plan] = planUpload(checked, s, 0.8);
+        expect(plan.steps[0]).toEqual({ kind: "enableGroups" });
+        // Already on: not again.
+        s.answerGroups.set(838413, { ...s.answerGroups.get(838413)!, question: { assisted_grading_type: "complex" }, groups: [] });
+        expect(planUpload(checked, s, 0.8)[0].steps.map((x) => x.kind)).not.toContain("enableGroups");
     });
 
     it("leaves out what is unticked: a group's requests, an answer's own grade, an annotation; and groups aren't turned on for nothing", () => {
@@ -498,6 +525,15 @@ describe("Gradescope's answers", () => {
         const fetch: typeof globalThis.fetch = async () => new Response("<!DOCTYPE html><html>Your session has timed out</html>", { status: 200 });
         const client = new ExternalClient({ origin: "https://gs.example", courseId: 1, assignmentId: 2, csrfToken: "t", fetch });
         await expect(client.createGroup(3, "x")).rejects.toThrow(/its session may have ended/);
+    });
+
+    it("says what Gradescope said about a failed request, but not its error page", async () => {
+        const answer = (body: string) => {
+            const fetch: typeof globalThis.fetch = async () => new Response(body, { status: 500 });
+            return new ExternalClient({ origin: "https://gs.example", courseId: 1, assignmentId: 2, csrfToken: "t", fetch });
+        };
+        await expect(answer('{"errors":{"base":"Grouping is in progress"}}').createGroup(3, "x")).rejects.toThrow(/failed: 500 \(Gradescope said: \{"base":"Grouping is in progress"\}\)$/);
+        await expect(answer("<!DOCTYPE html><html>We're sorry</html>").createGroup(3, "x")).rejects.toThrow(/failed: 500$/);
     });
 });
 

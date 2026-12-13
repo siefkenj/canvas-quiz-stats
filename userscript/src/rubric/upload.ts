@@ -1,19 +1,20 @@
 /**
  * Upload validated rubric plans to Gradescope.
  *
- * Each question is replaced in four steps, so it is never left without a rubric: create the new
- * entries, delete the old ones (and any items a deleted group leaves behind), put the new entries
- * in order, and finally re-read everything and verify it. If creating the new entries fails, the
- * ones already created are removed again, so the question keeps just its old rubric.
+ * Each question is changed in steps, so it is never left without a rubric: create the new
+ * entries, update the points of the items kept, delete the old entries not kept (and any items a
+ * deleted group leaves behind), put the entries in order, and finally re-read everything and
+ * verify it. If creating or updating fails, what was done is undone (the new entries removed, the
+ * points put back), so the question keeps just its old rubric.
  *
- * A rubric that keeps every old entry as it is, in order, and only adds entries ("extend") has
- * only the new entries made, and nothing deleted: the old entries keep their ids, and so the
- * grading that uses them.
+ * An entry of the old rubric that the new one has too (an item of the same description, a group
+ * of the same heading and items; see `matchEntries`) is kept, with its points updated in place:
+ * it keeps its id, and so the grading that applies it.
  */
 import { pointsToWeight, sameRubric } from "./assignment";
 import type { GradescopeClient } from "./api";
 import type { GsEntry } from "./types";
-import { keptEntries, type QuestionPlan } from "./validate";
+import { matchEntries, type QuestionPlan } from "./validate";
 
 const message = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const entryKey = (e: GsEntry) => (e.kind === "group" ? `group:${e.group.id}` : `item:${e.item.id}`);
@@ -85,18 +86,27 @@ export async function uploadPlans(
 
         const { scoring } = plan.next;
         const all = assignment.entries(q.id);
-        // A rubric that only adds entries keeps the old ones (and so the grading that uses them).
-        const kept = plan.status === "extend" ? keptEntries(plan.current.rubric, plan.next.rubric) : null;
-        const keep = new Map((kept ?? []).map((at, k) => [at, all[k]]));
-        const old = kept ? [] : all;
+        // The old entries the new rubric has too are kept (and so the grading that applies them).
+        const matched = matchEntries(plan.current.rubric, plan.next.rubric);
+        const keptAt = new Set(matched.filter((k): k is number => k !== null));
+        const old = all.filter((_, k) => !keptAt.has(k));
+        /** Items whose weight was changed: their old weights, to put back if a later step fails. */
+        const changed: { id: number; weight: string }[] = [];
         let step = "creating the new rubric";
         try {
             log(`Q${plan.number}: ${step}`);
             const created: { kind: "item" | "group"; id: number }[] = [];
+            const updates: { id: number; weight: string; from: string }[] = [];
             for (const [at, e] of plan.next.rubric.entries()) {
-                const existing = keep.get(at);
+                const existing = matched[at] === null ? undefined : all[matched[at]!];
                 if (existing) {
-                    created.push(existing.kind === "group" ? { kind: "group", id: existing.group.id } : { kind: "item", id: existing.item.id });
+                    if (existing.kind === "group") {
+                        created.push({ kind: "group", id: existing.group.id });
+                        existing.items.forEach((item, k) => updates.push({ id: item.id, weight: pointsToWeight((e as typeof e & { type: "group" }).items[k].points, scoring), from: item.weight }));
+                    } else {
+                        created.push({ kind: "item", id: existing.item.id });
+                        updates.push({ id: existing.item.id, weight: pointsToWeight((e as typeof e & { type: "item" }).points, scoring), from: existing.item.weight });
+                    }
                     continue;
                 }
                 if (e.type === "item") {
@@ -117,6 +127,17 @@ export async function uploadPlans(
                 await pause();
             }
 
+            step = "updating the points of the items kept";
+            const toUpdate = updates.filter((u) => parseFloat(u.weight) !== parseFloat(u.from));
+            if (toUpdate.length) {
+                log(`Q${plan.number}: ${step}`);
+            }
+            for (const u of toUpdate) {
+                await client.updateItemWeight(q.id, u.id, u.weight);
+                changed.push({ id: u.id, weight: u.from });
+                await pause();
+            }
+
             step = "deleting the old rubric";
             log(`Q${plan.number}: ${step}`);
             await deleteEntries(client, q.id, old, pause);
@@ -128,7 +149,7 @@ export async function uploadPlans(
             uploaded.push(plan);
         } catch (e) {
             const failure = `Failed while ${step}: ${message(e)}.`;
-            if (step !== "creating the new rubric") {
+            if (step !== "creating the new rubric" && step !== "updating the points of the items kept") {
                 results.push({
                     number: plan.number,
                     ok: false,
@@ -136,9 +157,12 @@ export async function uploadPlans(
                 });
                 continue;
             }
-            // Nothing old was deleted yet: remove whatever new entries were created.
+            // Nothing old was deleted yet: put back the points changed, and remove whatever new entries were created.
             log(`Q${plan.number}: removing the partly created rubric`);
             try {
+                for (const u of changed) {
+                    await client.updateItemWeight(q.id, u.id, u.weight);
+                }
                 const oldKeys = new Set(all.map(entryKey));
                 const now = await client.load();
                 await deleteEntries(client, q.id, now.entries(q.id).filter((e) => !oldKeys.has(entryKey(e))), pause);

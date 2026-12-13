@@ -40,9 +40,11 @@ export class HttpError extends Error {
         readonly method: string,
         readonly url: string,
         readonly status: number,
-        statusText: string
+        statusText: string,
+        /** What the response said about it, if anything readable. */
+        detail?: string
     ) {
-        super(`${method} ${url} failed: ${status} ${statusText}`);
+        super(`${method} ${url} failed: ${status} ${statusText}`.trim() + (detail ? ` (Gradescope said: ${detail})` : ""));
     }
 }
 
@@ -132,6 +134,11 @@ export class GradescopeClient {
             throw new Error(`Creating a group returned no id: ${JSON.stringify(res).slice(0, 200)}`);
         }
         return id;
+    }
+
+    /** Change a rubric item's weight in place (as Gradescope's grading page does): it keeps its id, and so its applications. */
+    async updateItemWeight(questionId: number, itemId: number, weight: string) {
+        await this.request("PUT", `${this.url(questionId, "rubric_item", "rubric_items")}/${itemId}`, { id: itemId, weight });
     }
 
     /** Delete a rubric item. A 404 means it is already gone, which is fine. */

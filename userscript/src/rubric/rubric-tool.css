@@ -225,6 +225,8 @@ textarea {
     border: 1px solid #9ca3af;
     border-radius: 4px;
     resize: vertical;
+    /* Dragged taller, it stops at half the screen, so the rest of the dialog stays in view. */
+    max-height: 50vh;
 }
 .banner {
     padding: 0.5em 0.75em;
@@ -578,6 +580,7 @@ section.upload .upload-grid {
 .upload-input textarea {
     flex: 1 1 auto;
     min-height: 4em;
+    max-height: none;
     resize: none;
 }
 .check-area {

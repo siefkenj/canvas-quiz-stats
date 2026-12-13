@@ -83,6 +83,8 @@ ${JSON.stringify(example, null, 2)}
 - \`questions\`: one entry per question you grade, by its \`number\` as a string, as Gradescope numbers it (\`"3"\`, \`"5.1"\`). Only questions without parts can be graded.
 - A submission is named by its Gradescope id, \`submission\` (a number: \`submission_id\` in gradescope-grading.json, **not** the blinded "Submission N").
 - A rubric item is named by its id (a number, from the tables below) or by its exact description (a string). Use ids.
+- A grade may use a rubric item the question doesn't have yet, named by its exact description: list it in that question's \`new_rubric_items\`, with its \`points\`, the change to the score when it is applied (\`[{"description": "Units missing", "points": -1}]\`), and the uploader offers to add it to the rubric with those points. Items the rubric has are left as they are.
+- Keys the format doesn't know are ignored, with a warning.
 
 ### Groups
 
