@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name     Canvas Quiz Stats
 // @namespace https://github.com/siefkenj/crowdmark-addons
-// @version  1.13.0
+// @version  1.14.0
 // @description A sample userscript built using react
 // @include https://q.utoronto.ca/courses/*
 // @include https://www.gradescope.ca/*
@@ -19829,7 +19829,7 @@
               return pre + this.upcomingInput() + "\n" + c + "^";
             },
             // test the lexed token: return FALSE when not a match, otherwise return token
-            test_match: function(match, indexed_rule) {
+            test_match: function(match2, indexed_rule) {
               var token, lines, backup;
               if (this.options.backtrack_lexer) {
                 backup = {
@@ -19856,7 +19856,7 @@
                   backup.yylloc.range = this.yylloc.range.slice(0);
                 }
               }
-              lines = match[0].match(/(?:\r\n?|\n).*/g);
+              lines = match2[0].match(/(?:\r\n?|\n).*/g);
               if (lines) {
                 this.yylineno += lines.length;
               }
@@ -19864,19 +19864,19 @@
                 first_line: this.yylloc.last_line,
                 last_line: this.yylineno + 1,
                 first_column: this.yylloc.last_column,
-                last_column: lines ? lines[lines.length - 1].length - lines[lines.length - 1].match(/\r?\n?/)[0].length : this.yylloc.last_column + match[0].length
+                last_column: lines ? lines[lines.length - 1].length - lines[lines.length - 1].match(/\r?\n?/)[0].length : this.yylloc.last_column + match2[0].length
               };
-              this.yytext += match[0];
-              this.match += match[0];
-              this.matches = match;
+              this.yytext += match2[0];
+              this.match += match2[0];
+              this.matches = match2;
               this.yyleng = this.yytext.length;
               if (this.options.ranges) {
                 this.yylloc.range = [this.offset, this.offset += this.yyleng];
               }
               this._more = false;
               this._backtrack = false;
-              this._input = this._input.slice(match[0].length);
-              this.matched += match[0];
+              this._input = this._input.slice(match2[0].length);
+              this.matched += match2[0];
               token = this.performAction.call(this, this.yy, this, indexed_rule, this.conditionStack[this.conditionStack.length - 1]);
               if (this.done && this._input) {
                 this.done = false;
@@ -19899,7 +19899,7 @@
               if (!this._input) {
                 this.done = true;
               }
-              var token, match, tempMatch, index;
+              var token, match2, tempMatch, index;
               if (!this._more) {
                 this.yytext = "";
                 this.match = "";
@@ -19907,15 +19907,15 @@
               var rules = this._currentRules();
               for (var i = 0; i < rules.length; i++) {
                 tempMatch = this._input.match(this.rules[rules[i]]);
-                if (tempMatch && (!match || tempMatch[0].length > match[0].length)) {
-                  match = tempMatch;
+                if (tempMatch && (!match2 || tempMatch[0].length > match2[0].length)) {
+                  match2 = tempMatch;
                   index = i;
                   if (this.options.backtrack_lexer) {
                     token = this.test_match(tempMatch, rules[i]);
                     if (token !== false) {
                       return token;
                     } else if (this._backtrack) {
-                      match = false;
+                      match2 = false;
                       continue;
                     } else {
                       return false;
@@ -19925,8 +19925,8 @@
                   }
                 }
               }
-              if (match) {
-                token = this.test_match(match, rules[index]);
+              if (match2) {
+                token = this.test_match(match2, rules[index]);
                 if (token !== false) {
                   return token;
                 }
@@ -20104,15 +20104,15 @@
       this.re = options2.re;
     }
     Matcher.prototype.match = function(path) {
-      var match = this.re.exec(path), matchParams = {};
-      if (!match) {
+      var match2 = this.re.exec(path), matchParams = {};
+      if (!match2) {
         return;
       }
       this.captures.forEach(function(capture, i) {
-        if (typeof match[i + 1] === "undefined") {
+        if (typeof match2[i + 1] === "undefined") {
           matchParams[capture] = void 0;
         } else {
-          matchParams[capture] = decodeURIComponent(match[i + 1]);
+          matchParams[capture] = decodeURIComponent(match2[i + 1]);
         }
       });
       return matchParams;
@@ -20351,8 +20351,8 @@
     React.useEffect(() => {
       setSpinner(true);
       const route2 = RouteParser("*start/courses/:courseId/quizzes/:quizId");
-      const match = route2.match(window.location);
-      quizGlobal.init(match);
+      const match2 = route2.match(window.location);
+      quizGlobal.init(match2);
       quizGlobal.fetchQuestions().then((q) => setQuestions(q)).catch((e) => setResult(e)).finally(() => setSpinner(false));
     }, []);
     function print() {
@@ -20379,8 +20379,8 @@
     function fetchQuizSubmissions() {
       setSpinner(true);
       const route2 = RouteParser("*start/courses/:courseId/quizzes/:quizId");
-      const match = route2.match(window.location);
-      quizGlobal.init(match);
+      const match2 = route2.match(window.location);
+      quizGlobal.init(match2);
       setResult(null);
       quizGlobal.fetchSubmissions(setProgress).then((q) => q).catch((e) => {
         log(e);
@@ -20390,8 +20390,8 @@
     function fetchQuizSubmissionsWithAnswers() {
       setSpinner(true);
       const route2 = RouteParser("*start/courses/:courseId/quizzes/:quizId");
-      const match = route2.match(window.location);
-      quizGlobal.init(match);
+      const match2 = route2.match(window.location);
+      quizGlobal.init(match2);
       setResult(null);
       quizGlobal.fetchSubmissionsWithAnswers(setProgress).then((q) => {
         const data = JSON.stringify(q, null, 4);
@@ -20463,15 +20463,15 @@
     React.useEffect(() => {
       setSpinner(true);
       const route2 = RouteParser("*start/courses/:courseId/quizzes/:quizId");
-      const match = route2.match(window.location);
-      quizGlobal.init(match);
+      const match2 = route2.match(window.location);
+      quizGlobal.init(match2);
       quizGlobal.fetchQuestions({ asFlatList: true }).then((q) => setQuestions(q)).catch((e) => setSubmissions(e)).finally(() => setSpinner(false));
     }, []);
     function fetchQuizSubmissions() {
       setSpinner(true);
       const route2 = RouteParser("*start/courses/:courseId/quizzes/:quizId");
-      const match = route2.match(window.location);
-      quizGlobal.init(match);
+      const match2 = route2.match(window.location);
+      quizGlobal.init(match2);
       setSubmissions([]);
       quizGlobal.fetchSubmissionIds(setProgress).then(setSubmissions).catch((e) => {
         log(e);
@@ -20480,8 +20480,8 @@
     function gradeQuizSubmissions() {
       setSpinner(true);
       const route2 = RouteParser("*start/courses/:courseId/quizzes/:quizId");
-      const match = route2.match(window.location);
-      quizGlobal.init(match);
+      const match2 = route2.match(window.location);
+      quizGlobal.init(match2);
       quizGlobal.gradeSubmissions(
         //[{ attempt: 1, id: "3980153" }],
         submissions,
@@ -22118,10 +22118,10 @@ label.check-line {
       const partners = /* @__PURE__ */ new Map();
       run.forEach((r, idx) => {
         if (r.mark === "added") {
-          const match = run.find((x) => x.mark === "removed" && !used.has(x) && matches(x.value, r.value));
-          if (match) {
-            used.add(match);
-            partners.set(idx, match.value);
+          const match2 = run.find((x) => x.mark === "removed" && !used.has(x) && matches(x.value, r.value));
+          if (match2) {
+            used.add(match2);
+            partners.set(idx, match2.value);
           }
         }
       });
@@ -22465,7 +22465,7 @@ page and sees a preview of every question before anything is changed:
   };
   const ESCAPE_REGEX = /[&><"']/g;
   function escape(text2) {
-    return String(text2).replace(ESCAPE_REGEX, (match) => ESCAPE_LOOKUP[match]);
+    return String(text2).replace(ESCAPE_REGEX, (match2) => ESCAPE_LOOKUP[match2]);
   }
   const getBaseElem = function(group) {
     if (group.type === "ordgroup") {
@@ -25578,25 +25578,25 @@ page and sees a preview of every question before anything is changed:
   defineMacro("\\braket", "\\mathinner{\\langle{#1}\\rangle}");
   defineMacro("\\Bra", "\\left\\langle#1\\right|");
   defineMacro("\\Ket", "\\left|#1\\right\\rangle");
-  const replaceVert = (argStr, match) => {
-    const ch = match[0] === "|" ? "\\vert" : "\\Vert";
+  const replaceVert = (argStr, match2) => {
+    const ch = match2[0] === "|" ? "\\vert" : "\\Vert";
     const replaceStr = `}\\,\\middle${ch}\\,{`;
-    return argStr.slice(0, match.index) + replaceStr + argStr.slice(match.index + match[0].length);
+    return argStr.slice(0, match2.index) + replaceStr + argStr.slice(match2.index + match2[0].length);
   };
   defineMacro("\\Braket", function(context2) {
     let argStr = recreateArgStr(context2);
     const regEx = /\|\||\||\\\|/g;
-    let match;
-    while ((match = regEx.exec(argStr)) !== null) {
-      argStr = replaceVert(argStr, match);
+    let match2;
+    while ((match2 = regEx.exec(argStr)) !== null) {
+      argStr = replaceVert(argStr, match2);
     }
     return "\\left\\langle{" + argStr + "}\\right\\rangle";
   });
   defineMacro("\\Set", function(context2) {
     let argStr = recreateArgStr(context2);
-    const match = /\|\||\||\\\|/.exec(argStr);
-    if (match) {
-      argStr = replaceVert(argStr, match);
+    const match2 = /\|\||\||\\\|/.exec(argStr);
+    if (match2) {
+      argStr = replaceVert(argStr, match2);
     }
     return "\\left\\{\\:{" + argStr + "}\\:\\right\\}";
   });
@@ -25938,16 +25938,16 @@ page and sees a preview of every question before anything is changed:
         "roman numeral": /^[IVX]+/,
         "1/2$": /^[+\-]?(?:[0-9]+|\$[a-z]\$|[a-z])\/[0-9]+(?:\$[a-z]\$|[a-z])?$/,
         "amount": function(input) {
-          var match;
-          match = input.match(/^(?:(?:(?:\([+\-]?[0-9]+\/[0-9]+\)|[+\-]?(?:[0-9]+|\$[a-z]\$|[a-z])\/[0-9]+|[+\-]?[0-9]+[.,][0-9]+|[+\-]?\.[0-9]+|[+\-]?[0-9]+)(?:[a-z](?=\s*[A-Z]))?)|[+\-]?[a-z](?=\s*[A-Z])|\+(?!\s))/);
-          if (match) {
-            return { match_: match[0], remainder: input.substr(match[0].length) };
+          var match2;
+          match2 = input.match(/^(?:(?:(?:\([+\-]?[0-9]+\/[0-9]+\)|[+\-]?(?:[0-9]+|\$[a-z]\$|[a-z])\/[0-9]+|[+\-]?[0-9]+[.,][0-9]+|[+\-]?\.[0-9]+|[+\-]?[0-9]+)(?:[a-z](?=\s*[A-Z]))?)|[+\-]?[a-z](?=\s*[A-Z])|\+(?!\s))/);
+          if (match2) {
+            return { match_: match2[0], remainder: input.substr(match2[0].length) };
           }
           var a = mhchemParser.patterns.findObserveGroups(input, "", "$", "$", "");
           if (a) {
-            match = a.match_.match(/^\$(?:\(?[+\-]?(?:[0-9]*[a-z]?[+\-])?[0-9]*[a-z](?:[+\-][0-9]*[a-z]?)?\)?|\+|-)\$$/);
-            if (match) {
-              return { match_: match[0], remainder: input.substr(match[0].length) };
+            match2 = a.match_.match(/^\$(?:\(?[+\-]?(?:[0-9]*[a-z]?[+\-])?[0-9]*[a-z](?:[+\-][0-9]*[a-z]?)?\)?|\+|-)\$$/);
+            if (match2) {
+              return { match_: match2[0], remainder: input.substr(match2[0].length) };
             }
           }
           return null;
@@ -25960,9 +25960,9 @@ page and sees a preview of every question before anything is changed:
           if (input.match(/^\([a-z]+\)$/)) {
             return null;
           }
-          var match = input.match(/^(?:[a-z]|(?:[0-9\ \+\-\,\.\(\)]+[a-z])+[0-9\ \+\-\,\.\(\)]*|(?:[a-z][0-9\ \+\-\,\.\(\)]+)+[a-z]?)$/);
-          if (match) {
-            return { match_: match[0], remainder: input.substr(match[0].length) };
+          var match2 = input.match(/^(?:[a-z]|(?:[0-9\ \+\-\,\.\(\)]+[a-z])+[0-9\ \+\-\,\.\(\)]*|(?:[a-z][0-9\ \+\-\,\.\(\)]+)+[a-z]?)$/);
+          if (match2) {
+            return { match_: match2[0], remainder: input.substr(match2[0].length) };
           }
           return null;
         },
@@ -25979,20 +25979,20 @@ page and sees a preview of every question before anything is changed:
             }
             return pattern;
           } else {
-            var match2 = input2.match(pattern);
-            if (!match2) {
+            var match3 = input2.match(pattern);
+            if (!match3) {
               return null;
             }
-            return match2[0];
+            return match3[0];
           }
         };
         var _findObserveGroups = function(input2, i, endChars) {
           var braces = 0;
           while (i < input2.length) {
             var a = input2.charAt(i);
-            var match2 = _match(input2.substr(i), endChars);
-            if (match2 !== null && braces === 0) {
-              return { endMatchBegin: i, endMatchEnd: i + match2.length };
+            var match3 = _match(input2.substr(i), endChars);
+            if (match3 !== null && braces === 0) {
+              return { endMatchBegin: i, endMatchEnd: i + match3.length };
             } else if (a === "{") {
               braces++;
             } else if (a === "}") {
@@ -26009,16 +26009,16 @@ page and sees a preview of every question before anything is changed:
           }
           return null;
         };
-        var match = _match(input, begExcl);
-        if (match === null) {
+        var match2 = _match(input, begExcl);
+        if (match2 === null) {
           return null;
         }
-        input = input.substr(match.length);
-        match = _match(input, begIncl);
-        if (match === null) {
+        input = input.substr(match2.length);
+        match2 = _match(input, begIncl);
+        if (match2 === null) {
           return null;
         }
-        var e = _findObserveGroups(input, match.length, endIncl || endExcl);
+        var e = _findObserveGroups(input, match2.length, endIncl || endExcl);
         if (e === null) {
           return null;
         }
@@ -26052,17 +26052,17 @@ page and sees a preview of every question before anything is changed:
         } else if (typeof pattern === "function") {
           return mhchemParser.patterns.patterns[m](input);
         } else {
-          var match = input.match(pattern);
-          if (match) {
+          var match2 = input.match(pattern);
+          if (match2) {
             var mm;
-            if (match[2]) {
-              mm = [match[1], match[2]];
-            } else if (match[1]) {
-              mm = match[1];
+            if (match2[2]) {
+              mm = [match2[1], match2[2]];
+            } else if (match2[1]) {
+              mm = match2[1];
             } else {
-              mm = match[0];
+              mm = match2[0];
             }
-            return { match_: mm, remainder: input.substr(match[0].length) };
+            return { match_: mm, remainder: input.substr(match2[0].length) };
           }
           return null;
         }
@@ -27719,8 +27719,8 @@ page and sees a preview of every question before anything is changed:
     if (typeof arraycolsepStr !== "string") {
       arraycolsepStr = stringFromArg(arraycolsepStr.tokens);
     }
-    const match = sizeRegEx$1.exec(arraycolsepStr);
-    const arraycolsep = match ? { number: +(match[1] + match[2]), unit: match[3] } : null;
+    const match2 = sizeRegEx$1.exec(arraycolsepStr);
+    const arraycolsep = match2 ? { number: +(match2[1] + match2[2]), unit: match2[3] } : null;
     return [arraystretch, arraycolsep];
   };
   const checkCellForLabels = (cell2) => {
@@ -28745,8 +28745,8 @@ page and sees a preview of every question before anything is changed:
   };
   const validateColor = (color, macros2, token) => {
     const macroName = `\\\\color@${color}`;
-    const match = htmlOrNameRegEx.exec(color);
-    if (!match) {
+    const match2 = htmlOrNameRegEx.exec(color);
+    if (!match2) {
       throw new ParseError("Invalid color: '" + color + "'", token);
     }
     if (xcolorHtmlRegEx.test(color)) {
@@ -30788,14 +30788,14 @@ page and sees a preview of every question before anything is changed:
     if (/^[-+]? *(\d+(\.\d*)?|\.\d+)$/.test(str)) {
       return { number: +str, unit: "bp" };
     } else {
-      const match = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/.exec(str);
-      if (!match) {
+      const match2 = /([-+]?) *(\d+(?:\.\d*)?|\.\d+) *([a-z]{2})/.exec(str);
+      if (!match2) {
         throw new ParseError("Invalid size: '" + str + "' in \\includegraphics");
       }
       const data = {
-        number: +(match[1] + match[2]),
+        number: +(match2[1] + match2[2]),
         // sign + magnitude, cast to number
-        unit: match[3]
+        unit: match2[3]
       };
       if (!validUnit(data)) {
         throw new ParseError("Invalid unit: '" + data.unit + "' in \\includegraphics.");
@@ -32897,14 +32897,14 @@ page and sees a preview of every question before anything is changed:
       if (pos === input.length) {
         return new Token("EOF", new SourceLocation(this, pos, pos));
       }
-      const match = this.tokenRegex.exec(input);
-      if (match === null || match.index !== pos) {
+      const match2 = this.tokenRegex.exec(input);
+      if (match2 === null || match2.index !== pos) {
         throw new ParseError(
           `Unexpected character: '${input[pos]}'`,
           new Token(input[pos], new SourceLocation(this, pos, pos + 1))
         );
       }
-      const text2 = match[6] || match[3] || (match[2] ? "\\ " : " ");
+      const text2 = match2[6] || match2[3] || (match2[2] ? "\\ " : " ");
       if (this.catcodes[text2] === 14) {
         const nlIndex = input.indexOf("\n", this.tokenRegex.lastIndex);
         if (nlIndex === -1) {
@@ -33139,7 +33139,7 @@ page and sees a preview of every question before anything is changed:
       const start = this.future();
       let tok;
       let depth = 0;
-      let match = 0;
+      let match2 = 0;
       do {
         tok = this.popToken();
         tokens.push(tok);
@@ -33152,19 +33152,19 @@ page and sees a preview of every question before anything is changed:
           }
         } else if (tok.text === "EOF") {
           throw new ParseError(
-            "Unexpected end of input in a macro argument, expected '" + (delims && isDelimited ? delims[match] : "}") + "'",
+            "Unexpected end of input in a macro argument, expected '" + (delims && isDelimited ? delims[match2] : "}") + "'",
             tok
           );
         }
         if (delims && isDelimited) {
-          if ((depth === 0 || depth === 1 && delims[match] === "{") && tok.text === delims[match]) {
-            ++match;
-            if (match === delims.length) {
-              tokens.splice(-match, match);
+          if ((depth === 0 || depth === 1 && delims[match2] === "{") && tok.text === delims[match2]) {
+            ++match2;
+            if (match2 === delims.length) {
+              tokens.splice(-match2, match2);
               break;
             }
           } else {
-            match = 0;
+            match2 = 0;
           }
         }
       } while (depth !== 0 || isDelimited);
@@ -34367,14 +34367,14 @@ page and sees a preview of every question before anything is changed:
         res.text = "0pt";
         isBlank = true;
       }
-      const match = sizeRegEx.exec(res.text);
-      if (!match) {
+      const match2 = sizeRegEx.exec(res.text);
+      if (!match2) {
         throw new ParseError("Invalid size: '" + res.text + "'", res);
       }
       const data = {
-        number: +(match[1] + match[2]),
+        number: +(match2[1] + match2[2]),
         // sign + magnitude, cast to number
-        unit: match[3]
+        unit: match2[3]
       };
       if (!validUnit(data)) {
         throw new ParseError("Invalid unit: '" + data.unit + "'", res);
@@ -34555,9 +34555,9 @@ page and sees a preview of every question before anything is changed:
         }
         text2 = unicodeSymbols[text2[0]] + text2.slice(1);
       }
-      const match = this.mode === "math" ? combiningDiacriticalMarksEndRegex.exec(text2) : null;
-      if (match) {
-        text2 = text2.substring(0, match.index);
+      const match2 = this.mode === "math" ? combiningDiacriticalMarksEndRegex.exec(text2) : null;
+      if (match2) {
+        text2 = text2.substring(0, match2.index);
         if (text2 === "i") {
           text2 = "ı";
         } else if (text2 === "j") {
@@ -34623,9 +34623,9 @@ page and sees a preview of every question before anything is changed:
         return null;
       }
       this.consume();
-      if (match) {
-        for (let i = 0; i < match[0].length; i++) {
-          const accent2 = match[0][i];
+      if (match2) {
+        for (let i = 0; i < match2[0].length; i++) {
+          const accent2 = match2[0][i];
           if (!unicodeAccents[accent2]) {
             throw new ParseError(`Unknown accent ' ${accent2}'`, nucleus);
           }
@@ -36878,7 +36878,7 @@ page and sees a preview of every question before anything is changed:
   function matchOutline(planned, outline) {
     const tree = existingTree(outline);
     const deleted = [];
-    const match = (p, e, titleFrom) => {
+    const match2 = (p, e, titleFrom) => {
       const q = (e == null ? void 0 : e.question) ?? null;
       const title = titleFrom === "existing" && q ? q.title : p.title;
       const changes = [];
@@ -36901,11 +36901,11 @@ page and sees a preview of every question before anything is changed:
       if (e && !sameKind) {
         deleted.push(e, ...e.children);
       }
-      const top = match(p, sameKind ? e : null, "existing");
+      const top = match2(p, sameKind ? e : null, "existing");
       if (!p.children) {
         return top;
       }
-      const kids = p.children.map((c, j) => match(c, sameKind ? e.children[j] ?? null : null, "plan"));
+      const kids = p.children.map((c, j) => match2(c, sameKind ? e.children[j] ?? null : null, "plan"));
       if (sameKind) {
         deleted.push(...e.children.slice(p.children.length));
         if (e.children.length !== p.children.length && top.status === "same") {
@@ -36934,7 +36934,7 @@ page and sees a preview of every question before anything is changed:
       return { key, rect, existing, status: !existing ? "new" : sameRects([existing], [rect]) ? "same" : "changed" };
     });
   }
-  function outlinePayload(match, props, ids = []) {
+  function outlinePayload(match2, props, ids = []) {
     const regions = { ...props.assignment.id_regions ?? {} };
     for (const id of ids) {
       regions[id.key] = id.rect;
@@ -36948,7 +36948,7 @@ page and sees a preview of every question before anything is changed:
     });
     return {
       assignment: { identification_regions: { name: regions.name ?? null, sid: regions.sid ?? null, ...regions } },
-      question_data: match.questions.map(data)
+      question_data: match2.questions.map(data)
     };
   }
   const isObject$1 = (v) => !!v && typeof v === "object" && !Array.isArray(v);
@@ -38156,15 +38156,15 @@ How the dialog turns it into the outline, to judge whether it is right:
   const plural$2 = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   const ID_SHORT = { name: "Name", sid: "ID" };
   const reloadPage = () => window.location.reload();
-  function summarize(match, ids) {
-    const all2 = flatten(match.questions);
+  function summarize(match2, ids) {
+    const all2 = flatten(match2.questions);
     const added = all2.filter((q) => q.status === "new").length;
     const changed = all2.filter((q) => q.status === "changed").length;
     const idChanged = ids.filter((i) => i.status === "new" || i.status === "changed");
     const parts = [
       added && `${plural$2(added, "question")} added`,
       changed && `${plural$2(changed, "question")} changed`,
-      match.deleted.length && `${plural$2(match.deleted.length, "question")} deleted`,
+      match2.deleted.length && `${plural$2(match2.deleted.length, "question")} deleted`,
       idChanged.length && `${idChanged.map((i) => ID_REGION_LABELS[i.key].toLowerCase()).join(" and ")} region${idChanged.length > 1 ? "s" : ""} set`
     ].filter(Boolean);
     return { text: parts.join(", "), any: parts.length > 0 };
@@ -38223,9 +38223,9 @@ How the dialog turns it into the outline, to judge whether it is right:
     const file = (parsed == null ? void 0 : parsed.file) ?? null;
     const exam = file && examIndex < file.exams.length ? examIndex : 0;
     const plan = React.useMemo(() => file && props ? planOutline(file, props.template, exam) : null, [file, props, exam]);
-    const match = React.useMemo(() => plan && props ? matchOutline(plan.questions, props.outline) : null, [plan, props]);
+    const match2 = React.useMemo(() => plan && props ? matchOutline(plan.questions, props.outline) : null, [plan, props]);
     const ids = React.useMemo(() => plan && props ? matchIdRegions(plan.idRegions, props) : [], [plan, props]);
-    const deletedIds = match ? match.deleted.map((d) => d.question.id) : [];
+    const deletedIds = match2 ? match2.deleted.map((d) => d.question.id) : [];
     const deletedKey = deletedIds.join(",");
     React.useEffect(() => {
       setConfirmed(false);
@@ -38243,13 +38243,13 @@ How the dialog turns it into the outline, to judge whether it is right:
       setGraded(null);
       setGradedAttempt((n) => n + 1);
     }
-    const summary = match ? summarize(match, ids) : null;
+    const summary = match2 ? summarize(match2, ids) : null;
     const gradedFor = (graded == null ? void 0 : graded.ids) === deletedKey ? graded : null;
     const gradedFailed = deletedKey && (gradedFor == null ? void 0 : gradedFor.failed) ? gradedFor.failed : null;
     const gradedKnown = !deletedKey || !!gradedFor && !gradedFailed;
     const needsConfirm = !!(props == null ? void 0 : props.has_submissions_and_students) || gradedKnown && ((gradedFor == null ? void 0 : gradedFor.graded.length) ?? 0) > 0;
     const errors = [...(parsed == null ? void 0 : parsed.errors) ?? [], ...(plan == null ? void 0 : plan.errors) ?? []];
-    const blockedReason = !text2.trim() ? "Paste or open the regions file made from the exam." : errors.length ? `Fix the ${plural$2(errors.length, "error")} first.` : !props || !match ? "Loading…" : !summary.any ? "Nothing to save: Gradescope's outline already matches." : gradedFailed ? `Could not check the questions to delete for grading (${gradedFailed}).` : !gradedKnown ? "Checking the questions to delete for grading…" : needsConfirm && !confirmed ? "Confirm below that the outline may change." : null;
+    const blockedReason = !text2.trim() ? "Paste or open the regions file made from the exam." : errors.length ? `Fix the ${plural$2(errors.length, "error")} first.` : !props || !match2 ? "Loading…" : !summary.any ? "Nothing to save: Gradescope's outline already matches." : gradedFailed ? `Could not check the questions to delete for grading (${gradedFailed}).` : !gradedKnown ? "Checking the questions to delete for grading…" : needsConfirm && !confirmed ? "Confirm below that the outline may change." : null;
     async function onFile(e) {
       var _a2;
       const f = (_a2 = e.target.files) == null ? void 0 : _a2[0];
@@ -38297,12 +38297,12 @@ How the dialog turns it into the outline, to judge whether it is right:
     const iconButton = (title, icon, onClick) => /* @__PURE__ */ React.createElement("button", { type: "button", className: "icon-button", title, onClick }, icon);
     const instructionsTools = /* @__PURE__ */ React.createElement(React.Fragment, null, iconButton("Copy the AI instructions to the clipboard", /* @__PURE__ */ React.createElement(CopyIcon, null), () => copy(instructions, "the AI instructions")), iconButton(`Download the AI instructions (${instructionsFile})`, /* @__PURE__ */ React.createElement(DownloadIcon, null), () => download(instructions, instructionsFile, "text/markdown")));
     async function save2() {
-      if (!match || !props || !plan) {
+      if (!match2 || !props || !plan) {
         return;
       }
       setSaved(true);
       setResults(null);
-      const body = outlinePayload(match, props, ids);
+      const body = outlinePayload(match2, props, ids);
       const ok = await run("Saving the outline…", () => client2.save(body).then(() => true));
       const now = await reload({ keepError: !ok });
       if (!ok || !now) {
@@ -38343,13 +38343,13 @@ How the dialog turns it into the outline, to judge whether it is right:
         rows: 3,
         title: "The regions file. Nothing is sent to Gradescope until you press Save."
       }
-    )), /* @__PURE__ */ React.createElement("div", { className: "row step-row" }, /* @__PURE__ */ React.createElement("h3", null, /* @__PURE__ */ React.createElement("span", { className: "step" }, "2"), " Review the outline"), /* @__PURE__ */ React.createElement("span", { className: "legend new-rect" }, "new region"), /* @__PURE__ */ React.createElement("span", { className: "legend old-rect" }, "Gradescope's region now")), /* @__PURE__ */ React.createElement("div", { className: "outline-grid" }, /* @__PURE__ */ React.createElement("div", { className: "outline-list" }, errors.length > 0 && /* @__PURE__ */ React.createElement("ul", { className: "issues errors" }, errors.map((e, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "✗ ", e.message))), results && /* @__PURE__ */ React.createElement("ul", { className: "results" }, results.map((r, k) => /* @__PURE__ */ React.createElement("li", { key: k, className: r.ok ? "ok" : "bad" }, r.message))), match ? /* @__PURE__ */ React.createElement(QuestionTable, { match, ids, hovered, setHovered, graded: (gradedFor == null ? void 0 : gradedFor.graded) ?? [] }) : !errors.length && /* @__PURE__ */ React.createElement("p", { className: "hint" }, "The questions appear here once there is a regions file."), ((plan == null ? void 0 : plan.warnings.length) ?? 0) > 0 && /* @__PURE__ */ React.createElement("ul", { className: "issues warnings" }, plan.warnings.map((w, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "⚠ ", w.message))), needsConfirm && match && (summary == null ? void 0 : summary.any) && /* @__PURE__ */ React.createElement("label", { className: "check-line confirm" }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: confirmed, onChange: (e) => setConfirmed(e.target.checked) }), (props == null ? void 0 : props.has_submissions_and_students) ? "This assignment has submissions. Change its outline anyway." : "Delete the questions that have grading anyway.")), /* @__PURE__ */ React.createElement("div", { className: "outline-pages", title: "Gradescope's template, with the regions" }, pages2.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "hint" }, props ? "Gradescope has no template pages." : "Loading…"), pages2.map((p) => /* @__PURE__ */ React.createElement(
+    )), /* @__PURE__ */ React.createElement("div", { className: "row step-row" }, /* @__PURE__ */ React.createElement("h3", null, /* @__PURE__ */ React.createElement("span", { className: "step" }, "2"), " Review the outline"), /* @__PURE__ */ React.createElement("span", { className: "legend new-rect" }, "new region"), /* @__PURE__ */ React.createElement("span", { className: "legend old-rect" }, "Gradescope's region now")), /* @__PURE__ */ React.createElement("div", { className: "outline-grid" }, /* @__PURE__ */ React.createElement("div", { className: "outline-list" }, errors.length > 0 && /* @__PURE__ */ React.createElement("ul", { className: "issues errors" }, errors.map((e, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "✗ ", e.message))), results && /* @__PURE__ */ React.createElement("ul", { className: "results" }, results.map((r, k) => /* @__PURE__ */ React.createElement("li", { key: k, className: r.ok ? "ok" : "bad" }, r.message))), match2 ? /* @__PURE__ */ React.createElement(QuestionTable, { match: match2, ids, hovered, setHovered, graded: (gradedFor == null ? void 0 : gradedFor.graded) ?? [] }) : !errors.length && /* @__PURE__ */ React.createElement("p", { className: "hint" }, "The questions appear here once there is a regions file."), ((plan == null ? void 0 : plan.warnings.length) ?? 0) > 0 && /* @__PURE__ */ React.createElement("ul", { className: "issues warnings" }, plan.warnings.map((w, k) => /* @__PURE__ */ React.createElement("li", { key: k }, "⚠ ", w.message))), needsConfirm && match2 && (summary == null ? void 0 : summary.any) && /* @__PURE__ */ React.createElement("label", { className: "check-line confirm" }, /* @__PURE__ */ React.createElement("input", { type: "checkbox", checked: confirmed, onChange: (e) => setConfirmed(e.target.checked) }), (props == null ? void 0 : props.has_submissions_and_students) ? "This assignment has submissions. Change its outline anyway." : "Delete the questions that have grading anyway.")), /* @__PURE__ */ React.createElement("div", { className: "outline-pages", title: "Gradescope's template, with the regions" }, pages2.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "hint" }, props ? "Gradescope has no template pages." : "Loading…"), pages2.map((p) => /* @__PURE__ */ React.createElement(
       PagePreview,
       {
         key: p.number,
         url: p.url,
         number: p.number,
-        match,
+        match: match2,
         ids,
         existing: (props == null ? void 0 : props.outline) ?? [],
         existingIds: (props == null ? void 0 : props.assignment.id_regions) ?? {},
@@ -38660,6 +38660,12 @@ figure.blind-page figcaption {
 figure.blind-page.redrawn figcaption {
     color: #111827;
     font-weight: 600;
+}
+
+/* The download's options, side by side (wrapping when the dialog is narrow). */
+.blind-options {
+    column-gap: 1.5em;
+    row-gap: 0.3em;
 }
 `;
   const isFrameHeader = (marker) => marker >= 192 && marker <= 207 && marker !== 196 && marker !== 200 && marker !== 204;
@@ -38976,6 +38982,298 @@ ${xref}
       return new Blob(this.parts, { type: "application/pdf" });
     }
   }
+  const SAMPLE_WIDTH = 200;
+  const GRID = { width: 40, height: 52 };
+  const BACKGROUND_STEP = 50;
+  const TURN_MARGIN = 0.1;
+  function paperOf(img) {
+    const { width: w, height: h, data } = img;
+    const background = paperWhite(data) - BACKGROUND_STEP;
+    const off = new Uint8Array(w * h);
+    const stack = [];
+    const push = (k) => {
+      if (!off[k] && data[k] < background) {
+        off[k] = 1;
+        stack.push(k);
+      }
+    };
+    for (let x = 0; x < w; x++) {
+      push(x);
+      push((h - 1) * w + x);
+    }
+    for (let y = 0; y < h; y++) {
+      push(y * w);
+      push(y * w + w - 1);
+    }
+    while (stack.length) {
+      const k = stack.pop();
+      const x = k % w;
+      if (x > 0) push(k - 1);
+      if (x < w - 1) push(k + 1);
+      if (k >= w) push(k - w);
+      if (k < (h - 1) * w) push(k + w);
+    }
+    const rowOff = new Array(h).fill(0);
+    const colOff = new Array(w).fill(0);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (off[y * w + x]) {
+          rowOff[y]++;
+          colOff[x]++;
+        }
+      }
+    }
+    const span = (counts, across) => {
+      const paper = (n) => n < across / 2;
+      const first = counts.findIndex(paper);
+      let last = counts.length - 1;
+      while (last > first && !paper(counts[last])) {
+        last--;
+      }
+      return first < 0 ? [0, counts.length] : [first, last + 1];
+    };
+    const [y0, y1] = span(rowOff, w);
+    const [x0, x1] = span(colOff, h);
+    const out = new Uint8Array((x1 - x0) * (y1 - y0));
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const k = y * w + x;
+        out[(y - y0) * (x1 - x0) + (x - x0)] = off[k] ? 255 : data[k];
+      }
+    }
+    return { width: x1 - x0, height: y1 - y0, data: out };
+  }
+  function paperWhite(data) {
+    const counts = new Array(256).fill(0);
+    for (const v of data) {
+      counts[v]++;
+    }
+    let seen = 0;
+    for (let v = 255; v >= 0; v--) {
+      seen += counts[v];
+      if (seen >= data.length / 10) {
+        return v;
+      }
+    }
+    return 255;
+  }
+  function pageSignature(img, grid = GRID) {
+    const paper = paperOf(img);
+    const { width: gw, height: gh } = grid;
+    const ink = new Float64Array(gw * gh);
+    const count = new Float64Array(gw * gh);
+    for (let y = 0; y < paper.height; y++) {
+      const cy = Math.min(gh - 1, Math.floor(y * gh / paper.height));
+      for (let x = 0; x < paper.width; x++) {
+        const cx = Math.min(gw - 1, Math.floor(x * gw / paper.width));
+        ink[cy * gw + cx] += 255 - paper.data[y * paper.width + x];
+        count[cy * gw + cx]++;
+      }
+    }
+    for (let k = 0; k < ink.length; k++) {
+      ink[k] = count[k] ? ink[k] / count[k] : 0;
+    }
+    return normalized({ width: gw, height: gh, cells: blurred(ink, gw, gh) });
+  }
+  function blurred(cells, w, h) {
+    const out = new Float64Array(cells.length);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let sum2 = 0;
+        let n = 0;
+        for (let dy = -1; dy <= 1; dy++) {
+          for (let dx = -1; dx <= 1; dx++) {
+            const yy = y + dy;
+            const xx = x + dx;
+            if (yy >= 0 && yy < h && xx >= 0 && xx < w) {
+              sum2 += cells[yy * w + xx];
+              n++;
+            }
+          }
+        }
+        out[y * w + x] = sum2 / n;
+      }
+    }
+    return out;
+  }
+  function normalized(s) {
+    const n = s.cells.length;
+    const mean = s.cells.reduce((a, b) => a + b, 0) / n;
+    const cells = s.cells.map((v) => v - mean);
+    const length = Math.hypot(...cells);
+    return { ...s, cells: length > 1e-9 ? cells.map((v) => v / length) : cells.fill(0) };
+  }
+  function turned(s) {
+    return { ...s, cells: s.cells.slice().reverse() };
+  }
+  const TILTS = [-4, -2, 0, 2, 4];
+  function tilted(img, degrees2) {
+    const { width: w, height: h, data } = img;
+    const a = degrees2 * Math.PI / 180;
+    const cos = Math.cos(a);
+    const sin = Math.sin(a);
+    const out = new Uint8Array(w * h);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const dx = x - w / 2;
+        const dy = y - h / 2;
+        const sx = Math.round(w / 2 + dx * cos + dy * sin);
+        const sy = Math.round(h / 2 - dx * sin + dy * cos);
+        out[y * w + x] = sx >= 0 && sx < w && sy >= 0 && sy < h ? data[sy * w + sx] : 255;
+      }
+    }
+    return { width: w, height: h, data: out };
+  }
+  function templateSignatures(img) {
+    return TILTS.map((t) => pageSignature(t ? tilted(img, t) : img));
+  }
+  function match(a, b) {
+    const { width: w, height: h } = a;
+    let best = -Infinity;
+    for (let dy = -1; dy <= 1; dy++) {
+      for (let dx = -1; dx <= 1; dx++) {
+        let sum2 = 0;
+        for (let y = Math.max(0, dy); y < Math.min(h, h + dy); y++) {
+          for (let x = Math.max(0, dx); x < Math.min(w, w + dx); x++) {
+            sum2 += a.cells[y * w + x] * b.cells[(y - dy) * w + (x - dx)];
+          }
+        }
+        best = Math.max(best, sum2);
+      }
+    }
+    return best;
+  }
+  function orientation(scan, templates) {
+    let upright = -1;
+    let turn = -1;
+    for (const t of templates) {
+      upright = Math.max(upright, match(scan, t));
+      turn = Math.max(turn, match(scan, turned(t)));
+    }
+    return { upright, turned: turn, isTurned: turn > upright + TURN_MARGIN };
+  }
+  const TILT_SAMPLE_WIDTH = 600;
+  const MAX_TILT = 6;
+  const MIN_TILT = 0.5;
+  const TILT_SHARPNESS = 1.15;
+  function tiltOf(img) {
+    const paper = paperOf(img);
+    const { width: w, height: h, data } = paper;
+    const ink = paperWhite(data) - 90;
+    const xs = [];
+    const ys = [];
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        if (data[y * w + x] < ink) {
+          xs.push(x - w / 2);
+          ys.push(y - h / 2);
+        }
+      }
+    }
+    if (xs.length < 200) {
+      return null;
+    }
+    const reach = Math.ceil(h / 2 + w / 2 * Math.sin(MAX_TILT * Math.PI / 180)) + 2;
+    const rows = new Float64Array(2 * reach + 1);
+    const sharpness = (degrees2) => {
+      const a = degrees2 * Math.PI / 180;
+      const cos = Math.cos(a);
+      const sin = Math.sin(a);
+      rows.fill(0);
+      for (let k = 0; k < xs.length; k++) {
+        rows[Math.round(ys[k] * cos - xs[k] * sin) + reach]++;
+      }
+      let sum2 = 0;
+      for (const n of rows) {
+        sum2 += n * n;
+      }
+      return sum2;
+    };
+    let best = 0;
+    let bestScore = -1;
+    let total = 0;
+    let tried = 0;
+    for (let d = -MAX_TILT; d <= MAX_TILT + 1e-9; d += 0.25) {
+      const score = sharpness(d);
+      total += score;
+      tried++;
+      if (score > bestScore) {
+        best = d;
+        bestScore = score;
+      }
+    }
+    if (bestScore < TILT_SHARPNESS * (total / tried)) {
+      return null;
+    }
+    const coarse = best;
+    for (let d = coarse - 0.25; d <= coarse + 0.25 + 1e-9; d += 0.025) {
+      const score = sharpness(d);
+      if (score > bestScore) {
+        best = d;
+        bestScore = score;
+      }
+    }
+    return Math.abs(best) > MAX_TILT ? null : Math.round(best * 100) / 100;
+  }
+  function shrunk(img, width) {
+    if (img.width <= width) {
+      return img;
+    }
+    const height = Math.max(1, Math.round(img.height * width / img.width));
+    const sum2 = new Float64Array(width * height);
+    const count = new Float64Array(width * height);
+    for (let y = 0; y < img.height; y++) {
+      const cy = Math.min(height - 1, Math.floor(y * height / img.height));
+      for (let x = 0; x < img.width; x++) {
+        const k = cy * width + Math.min(width - 1, Math.floor(x * width / img.width));
+        sum2[k] += img.data[y * img.width + x];
+        count[k]++;
+      }
+    }
+    return { width, height, data: Uint8Array.from(sum2, (s, k) => Math.round(s / count[k])) };
+  }
+  async function sampleOf(bytes, width = SAMPLE_WIDTH) {
+    const bitmap = await createImageBitmap(new Blob([bytes]), { resizeWidth: width, resizeQuality: "high" });
+    const height = bitmap.height;
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = height;
+    try {
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) {
+        throw new Error("This browser can't draw the pages (no canvas).");
+      }
+      ctx.drawImage(bitmap, 0, 0);
+      const rgba = ctx.getImageData(0, 0, bitmap.width, height).data;
+      const data = new Uint8Array(bitmap.width * height);
+      for (let k = 0; k < data.length; k++) {
+        data[k] = Math.round(0.299 * rgba[4 * k] + 0.587 * rgba[4 * k + 1] + 0.114 * rgba[4 * k + 2]);
+      }
+      return { width: bitmap.width, height, data };
+    } finally {
+      bitmap.close();
+      canvas.width = canvas.height = 0;
+    }
+  }
+  async function templateSignaturesOf(images) {
+    const out = [];
+    for (const image of images) {
+      out.push(...templateSignatures(await sampleOf(image)));
+    }
+    return out;
+  }
+  const fixes = (fix) => !!fix && (fix.turned || fix.tilt !== 0);
+  async function pageFixes(images, { templates, straighten }, signal) {
+    const out = [];
+    for (const image of images) {
+      signal == null ? void 0 : signal.throwIfAborted();
+      const sample = await sampleOf(image, straighten ? TILT_SAMPLE_WIDTH : SAMPLE_WIDTH);
+      const turned2 = !!templates && orientation(pageSignature(shrunk(sample, SAMPLE_WIDTH)), templates).isTurned;
+      const tilt = straighten ? tiltOf(sample) ?? 0 : 0;
+      out.push({ turned: turned2, tilt: Math.abs(tilt) >= MIN_TILT ? tilt : 0 });
+    }
+    return out;
+  }
   const GRADESCOPE_DPI = 300;
   const GROW_INCHES = 0.1;
   function blackoutBoxes(regions, width, height, { dpi = GRADESCOPE_DPI, grow = GROW_INCHES } = {}) {
@@ -39226,7 +39524,30 @@ ${xref}
     return Math.min(REDRAW_QUALITY_MOST, jpegQuality(original) ?? REDRAW_QUALITY);
   }
   const isBytes = (source) => ArrayBuffer.isView(source);
-  const decodeImage = (bytes) => createImageBitmap(new Blob([bytes]));
+  async function decodeImage(bytes, fix, options2) {
+    const bitmap = await createImageBitmap(new Blob([bytes]), options2);
+    if (!fixes(fix)) {
+      return bitmap;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    try {
+      const ctx = canvas.getContext("2d");
+      if (!ctx) {
+        throw new Error("This browser can't draw the pages (no canvas).");
+      }
+      ctx.fillStyle = "#fff";
+      ctx.fillRect(0, 0, bitmap.width, bitmap.height);
+      ctx.translate(bitmap.width / 2, bitmap.height / 2);
+      ctx.rotate((fix.turned ? Math.PI : 0) - fix.tilt * Math.PI / 180);
+      ctx.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
+      return await createImageBitmap(canvas);
+    } finally {
+      bitmap.close();
+      canvas.width = canvas.height = 0;
+    }
+  }
   async function redrawn(source, boxFor, quality = REDRAW_QUALITY) {
     const bitmap = isBytes(source) ? await decodeImage(source) : source;
     try {
@@ -39260,15 +39581,38 @@ ${xref}
     return new Uint8Array(await blob.arrayBuffer());
   }
   const hasIdRegions = (page, regions) => Object.values(regions).some((r) => (r == null ? void 0 : r.page_number) === page.number);
-  async function blindedPage(page, original, regions, { grow = GROW_INCHES, decoded } = {}) {
+  async function blindedPage(page, original, regions, { grow = GROW_INCHES, decoded, fix } = {}) {
     const boxFor = (w, h) => blackoutBoxes(regions, w, h, { dpi: GRADESCOPE_DPI * w / page.width, grow }).get(page.number) ?? null;
-    const stripped = hasIdRegions(page, regions) ? null : stripJpegMetadata(original);
-    const jpeg = stripped ?? await redrawn(decoded ?? original, boxFor, redrawQuality(original));
+    const fixed = fixes(fix);
+    const stripped = hasIdRegions(page, regions) || fixed ? null : stripJpegMetadata(original);
+    let jpeg = stripped;
+    if (!jpeg) {
+      const upright = decoded ?? (fixed ? await decodeImage(original, fix) : null);
+      try {
+        jpeg = await redrawn(upright ?? original, boxFor, redrawQuality(original));
+      } finally {
+        if (upright && upright !== decoded) {
+          upright.close();
+        }
+      }
+    }
     const info = jpegInfo(jpeg);
     if (!info) {
       throw new Error(`Page ${page.number} is not an image the PDF can hold.`);
     }
-    return { page, jpeg, info, redrawn: !stripped, width: page.width * 72 / GRADESCOPE_DPI, height: page.height * 72 / GRADESCOPE_DPI };
+    return {
+      page,
+      jpeg,
+      info,
+      redrawn: !stripped,
+      width: page.width * 72 / GRADESCOPE_DPI,
+      height: page.height * 72 / GRADESCOPE_DPI,
+      ...(fix == null ? void 0 : fix.turned) ? { turned: [page.number] } : {},
+      ...(fix == null ? void 0 : fix.tilt) ? { straightened: [{ page: page.number, degrees: fix.tilt }] } : {}
+    };
+  }
+  async function withFixes(s, options2, signal) {
+    return { ...s, fixes: await pageFixes(s.images, options2, signal) };
   }
   function sleep(ms, signal) {
     return new Promise((resolve, reject) => {
@@ -39313,18 +39657,19 @@ ${xref}
     );
   }
   async function blindedPages(s, regions, { grow = GROW_INCHES, signal } = {}) {
+    var _a;
     const out = [];
     for (const [j, page] of s.pages.entries()) {
       signal == null ? void 0 : signal.throwIfAborted();
-      out.push(await blindedPage(page, s.images[j], regions, { grow }));
+      out.push(await blindedPage(page, s.images[j], regions, { grow, fix: (_a = s.fixes) == null ? void 0 : _a[j] }));
     }
     return out;
   }
   const BLINDING_VERSION = 1;
-  function blindingSignature(regions, grow, pages2, recomposed = null) {
+  function blindingSignature(regions, grow, pages2, recomposed = null, fixing = { upright: false, straighten: false }) {
     const sorted = Object.keys(regions).sort().map((k) => [k, regions[k]]);
     const scan = pages2.map((p) => [p.number, p.width, p.height, p.url.split("?")[0]]);
-    return JSON.stringify({ version: BLINDING_VERSION, grow, regions: sorted, scan, recomposed });
+    return JSON.stringify({ version: BLINDING_VERSION, grow, regions: sorted, scan, recomposed, ...fixing });
   }
   const PART_LIMITS = { soft: 25e7, hard: 3e8 };
   function partition(sizes, limits = PART_LIMITS) {
@@ -39349,9 +39694,12 @@ ${xref}
     return parts;
   }
   const PAGE_OVERHEAD = 400;
-  async function blindedPdf(client2, submissions, regions, { signal, onProgress, grow = GROW_INCHES, attach, store: store2, retryDelays, limits = PART_LIMITS, concurrency = 10, recompose } = {}) {
+  async function blindedPdf(client2, submissions, regions, { signal, onProgress, grow = GROW_INCHES, attach, store: store2, retryDelays, limits = PART_LIMITS, concurrency = 10, recompose, templates, straighten = false } = {}) {
     const regionsOf = typeof regions === "function" ? regions : () => regions;
     const lacking = [];
+    const turned2 = [];
+    const straightened = [];
+    const fixing = !!templates || straighten;
     let drawing = Promise.resolve();
     const drawn = (f) => {
       const run = drawing.then(f);
@@ -39381,7 +39729,7 @@ ${xref}
         if (placed) {
           places.set(s.submission, placed);
         }
-        const signature = blindingSignature(own, grow, gsPages, recompose == null ? void 0 : recompose.signature);
+        const signature = blindingSignature(own, grow, gsPages, recompose == null ? void 0 : recompose.signature, { upright: !!templates, straighten });
         if (store2 && !storeProblem) {
           pages2 = await store2.get(s.submission, signature).catch((e) => (problem(e), null));
         }
@@ -39389,16 +39737,22 @@ ${xref}
           reused++;
         } else {
           const images = await submissionImages(client2, s.submission, stopped, retryDelays, gsPages, recompose && ((p) => recompose.needs(p)));
-          const blinded = await drawn(() => {
+          const blinded = await drawn(async () => {
             stopped.throwIfAborted();
-            return recompose ? recompose.make(images, own, grow) : blindedPages(images, own, { grow, signal: stopped });
+            const upright = fixing ? await withFixes(images, { templates, straighten }, stopped) : images;
+            return recompose ? recompose.make(upright, own, grow) : blindedPages(upright, own, { grow, signal: stopped });
           });
-          const fresh = blinded.map((p) => ({
-            jpeg: new Blob([p.jpeg], { type: "image/jpeg" }),
-            info: p.info,
-            width: p.width,
-            height: p.height
-          }));
+          const fresh = blinded.map((p) => {
+            var _a2, _b;
+            return {
+              jpeg: new Blob([p.jpeg], { type: "image/jpeg" }),
+              info: p.info,
+              width: p.width,
+              height: p.height,
+              ...((_a2 = p.turned) == null ? void 0 : _a2.length) ? { turned: p.turned } : {},
+              ...((_b = p.straightened) == null ? void 0 : _b.length) ? { straightened: p.straightened } : {}
+            };
+          });
           pages2 = fresh;
           if (store2 && !storeProblem) {
             pages2 = await store2.put(s.submission, signature, fresh).catch((e) => (problem(e), fresh));
@@ -39408,6 +39762,14 @@ ${xref}
         if (!(e instanceof NotReadyError)) {
           throw e;
         }
+      }
+      const turnedHere = [...new Set((pages2 == null ? void 0 : pages2.flatMap((p) => p.turned ?? [])) ?? [])].sort((a, b) => a - b);
+      if (turnedHere.length) {
+        turned2.push({ entry: s, pages: turnedHere });
+      }
+      const straightHere = [...new Map((pages2 == null ? void 0 : pages2.flatMap((p) => p.straightened ?? []).map((t) => [t.page, t])) ?? []).values()].sort((a, b) => a.page - b.page);
+      if (straightHere.length) {
+        straightened.push({ entry: s, pages: straightHere });
       }
       pageCount += (pages2 == null ? void 0 : pages2.length) ?? 0;
       onProgress == null ? void 0 : onProgress(++done2, pageCount, reused);
@@ -39446,7 +39808,9 @@ ${xref}
       parts.push({ pdf: pdf.finish(), key: indexes.map((k) => made[k].entry), pages: pdf.pageCount });
     }
     lacking.sort((a, b) => a.entry.blinded - b.entry.blinded);
-    return { parts, skipped, reused, storeProblem, lacking };
+    turned2.sort((a, b) => a.entry.blinded - b.entry.blinded);
+    straightened.sort((a, b) => a.entry.blinded - b.entry.blinded);
+    return { parts, skipped, reused, storeProblem, lacking, turned: turned2, straightened };
   }
   const RUBRIC_ATTACHMENT_NAME = "gradescope-rubric.json";
   const OUTLINE_ATTACHMENT_NAME = "gradescope-outline.json";
@@ -39599,12 +39963,13 @@ ${xref}
     const used = new Set(c.pieces.map((p) => p.page));
     const quality = Math.min(1, ...s.pages.flatMap((p, j) => used.has(p.number) ? [redrawQuality(s.images[j])] : []));
     const jpeg = await canvasJpeg(Math.max(1, Math.round(c.width * scale)), Math.max(1, Math.round(c.height * scale)), quality, async (ctx) => {
+      var _a;
       drawFrame(ctx, c, scale);
       for (const [j, page] of s.pages.entries()) {
         if (!used.has(page.number)) {
           continue;
         }
-        const bitmap = await decodeImage(s.images[j]);
+        const bitmap = await decodeImage(s.images[j], (_a = s.fixes) == null ? void 0 : _a[j]);
         try {
           drawPieces(ctx, c, page, bitmap, idRegions, idGrow, scale);
         } finally {
@@ -39616,7 +39981,20 @@ ${xref}
     if (!info) {
       throw new Error("A page of questions is not an image the PDF can hold.");
     }
-    return { jpeg, info, width: c.width * 72 / GRADESCOPE_DPI, height: c.height * 72 / GRADESCOPE_DPI };
+    const fixed = s.pages.flatMap((p, j) => {
+      var _a;
+      return used.has(p.number) && ((_a = s.fixes) == null ? void 0 : _a[j]) ? [{ page: p.number, fix: s.fixes[j] }] : [];
+    });
+    const turned2 = fixed.filter((f) => f.fix.turned).map((f) => f.page);
+    const straightened = fixed.filter((f) => f.fix.tilt).map((f) => ({ page: f.page, degrees: f.fix.tilt }));
+    return {
+      jpeg,
+      info,
+      width: c.width * 72 / GRADESCOPE_DPI,
+      height: c.height * 72 / GRADESCOPE_DPI,
+      ...turned2.length ? { turned: turned2 } : {},
+      ...straightened.length ? { straightened } : {}
+    };
   }
   function questionRecomposer(questions, grow) {
     const pages2 = new Set(questions.flatMap((q) => q.regions.map((r) => r.page_number)));
@@ -39649,9 +40027,11 @@ ${xref}
   }
   const TEMPLATE_ATTACHMENT_NAME = "template.pdf";
   const PAGE_WIDTH = 612;
-  async function templatePdf(client2, pages2, signal) {
+  async function templateImages(client2, pages2, signal) {
     const sorted = [...pages2].sort((a, b) => a.number - b.number);
-    const images = await mapLimit(sorted, 4, (p) => client2.image(p.url, signal));
+    return { pages: sorted, images: await mapLimit(sorted, 4, (p) => client2.image(p.url, signal)) };
+  }
+  async function templatePdf({ pages: sorted, images }) {
     const pdf = new PdfWriter();
     for (const [k, page] of sorted.entries()) {
       const jpeg = stripJpegMetadata(images[k]) ?? await redrawn(images[k], () => null);
@@ -40047,6 +40427,9 @@ ${xref}
       [outline, picked]
     );
     const [embedGrading, setEmbedGrading] = React.useState(false);
+    const [checkTurned, setCheckTurned] = React.useState(true);
+    const [straighten, setStraighten] = React.useState(true);
+    const [templates, setTemplates] = React.useState(void 0);
     const questions = mode === "questions" ? pickedQuestions : null;
     const [rangeText, setRangeText] = React.useState("");
     const range = React.useMemo(
@@ -40125,6 +40508,20 @@ ${xref}
         live = false;
       };
     }, [open2, mode, outline, gradescopeAssignment]);
+    React.useEffect(() => {
+      if (!open2 || !checkTurned) {
+        setTemplates(null);
+        return;
+      }
+      setTemplates(void 0);
+      const controller = new AbortController();
+      new OutlineClient(gradescopeAssignment).load().then(async (props) => {
+        var _a;
+        const pages2 = ((_a = props.template) == null ? void 0 : _a.pages) ?? [];
+        return pages2.length ? templateSignaturesOf((await templateImages(client2, pages2, controller.signal)).images) : null;
+      }).catch(() => null).then((t) => !controller.signal.aborted && setTemplates(t));
+      return () => controller.abort();
+    }, [open2, checkTurned, gradescopeAssignment, client2]);
     const rangeHelp = React.useId();
     useModal(dialog, open2);
     const regions = Object.entries(page.idRegions).filter(([, r]) => r);
@@ -40185,7 +40582,9 @@ ${xref}
         entries: entries2,
         grow,
         questions: questions && [questions, questionGrow],
-        embedGrading
+        embedGrading,
+        checkTurned,
+        straighten
       });
       const before = made.current.get(madeFrom);
       if (before) {
@@ -40221,7 +40620,18 @@ ${xref}
           return null;
         }) : Promise.resolve(null);
         const templatePages = ((_b = (_a = fresh.outline) == null ? void 0 : _a.template) == null ? void 0 : _b.pages) ?? [];
-        const templateRead = embedGrading && templatePages.length ? templatePdf(client2, templatePages, controller.signal).catch((e) => {
+        const templateDownload = (embedGrading || checkTurned) && templatePages.length ? templateImages(client2, templatePages, controller.signal) : null;
+        let templates2;
+        if (checkTurned && templateDownload) {
+          setPhase({ kind: "building", step: "Reading the blank exam…", ...progress });
+          try {
+            templates2 = await templateSignaturesOf((await templateDownload).images);
+          } catch (e) {
+            controller.signal.throwIfAborted();
+            throw new Error(`The blank exam (the assignment's template) could not be read, so pages scanned upside down can't be found: ${message$2(e)}`);
+          }
+        }
+        const templateRead = embedGrading && templateDownload ? templateDownload.then(templatePdf).catch((e) => {
           if (!controller.signal.aborted) {
             problems.push(`The blank exam (the assignment's template) could not be read, so it is not attached: ${message$2(e)}`);
           }
@@ -40242,6 +40652,8 @@ ${xref}
           grow,
           store: pageStore,
           recompose: questions ? questionRecomposer(questions, questionGrow) : void 0,
+          templates: templates2,
+          straighten,
           // Not the outline with questions: its pages aren't the PDF's.
           attach: async (contents, part) => {
             if (!gradingDone) {
@@ -40409,7 +40821,7 @@ ${xref}
           disabled: busy,
           onChange: changeQuestionGrow
         }
-      ), /* @__PURE__ */ React.createElement(
+      ), /* @__PURE__ */ React.createElement("div", { className: "row blind-options" }, /* @__PURE__ */ React.createElement(
         "label",
         {
           className: "row tight blind-grading",
@@ -40428,7 +40840,45 @@ ${xref}
           }
         ),
         "Embed existing grading information"
-      ), /* @__PURE__ */ React.createElement("div", { className: "row tight blind-download" }, /* @__PURE__ */ React.createElement(
+      ), /* @__PURE__ */ React.createElement(
+        "label",
+        {
+          className: "row tight blind-upright",
+          title: "Compare each page with the blank exam, and turn those scanned upside down the right way up before the name and student ID are blacked out"
+        },
+        /* @__PURE__ */ React.createElement(
+          "input",
+          {
+            type: "checkbox",
+            checked: checkTurned,
+            disabled: busy,
+            onChange: (e) => {
+              setCheckTurned(e.target.checked);
+              changed();
+            }
+          }
+        ),
+        "Fix upside-down pages"
+      ), /* @__PURE__ */ React.createElement(
+        "label",
+        {
+          className: "row tight blind-straighten",
+          title: "Find how crooked each page was scanned, and straighten those more than half a degree off before the name and student ID are blacked out"
+        },
+        /* @__PURE__ */ React.createElement(
+          "input",
+          {
+            type: "checkbox",
+            checked: straighten,
+            disabled: busy,
+            onChange: (e) => {
+              setStraighten(e.target.checked);
+              changed();
+            }
+          }
+        ),
+        "Straighten crooked pages"
+      )), /* @__PURE__ */ React.createElement("div", { className: "row tight blind-download" }, /* @__PURE__ */ React.createElement(
         "button",
         {
           type: "button",
@@ -40476,7 +40926,11 @@ ${xref}
           max: phase.total,
           "aria-label": "Submissions put in the PDF"
         }
-      ), /* @__PURE__ */ React.createElement("span", { className: "hint" }, phase.step ?? `${phase.submissions} of ${plural$1(phase.total, "submission")} (${plural$1(phase.pages, "page")})${phase.reused ? `; ${phase.reused} kept from before` : ""}`))), /* @__PURE__ */ React.createElement("div", { className: "blind-messages", "aria-live": "polite" }, regions.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "This assignment has no name or student ID region (as when students upload their own work), so nothing is blacked out: check the preview for names before sharing the PDF."), error && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, error), mode === "questions" && outline && "error" in outline && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, outline.error), phase.kind === "done" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "banner ok" }, /* @__PURE__ */ React.createElement("p", null, "Saved", " ", phase.result.parts.length > 1 && `in ${phase.result.parts.length} parts, as one PDF would be over ${megabytes(PART_LIMITS.hard)}`, phase.result.reused > 0 && `${phase.result.parts.length > 1 ? "; " : ""}${phase.result.reused} ${phase.result.reused === 1 ? "submission was" : "submissions were"} kept from an earlier download`, (phase.result.parts.length > 1 || phase.result.reused > 0) && ":"), /* @__PURE__ */ React.createElement("ul", { className: "blind-parts" }, phase.result.parts.map((part, k) => /* @__PURE__ */ React.createElement("li", { key: k }, phase.filenames[k], ": submissions", " ", formatRange(part.key.map((e) => e.blinded)), ", ", plural$1(part.pages, "page"), ",", " ", megabytes(part.pdf.size))))), phase.result.skipped.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "Gradescope hasn't finished processing", " ", phase.result.skipped.length === 1 ? "submission" : "submissions", " ", formatRange(phase.result.skipped.map((k) => k.blinded)), ", so", " ", phase.result.skipped.length === 1 ? "it isn't" : "they aren't", " ", "in the PDF: download", " ", phase.result.skipped.length === 1 ? "it" : "them", " later."), phase.result.lacking.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, phase.result.lacking.length === 1 ? "Submission" : "Submissions", " ", formatRange(phase.result.lacking.map((l) => l.entry.blinded)), " ", phase.result.lacking.length === 1 ? "has" : "have", " ", "no page for some of the questions (", [...new Set(phase.result.lacking.flatMap((l) => l.lacks))].join(", "), "), so ", phase.result.lacking.length === 1 ? "its page leaves" : "their pages leave", " ", "them out."), phase.result.storeProblem && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "The pages couldn't be kept in this browser, so they were held in memory instead:", " ", phase.result.storeProblem), phase.problems.map((p) => /* @__PURE__ */ React.createElement("p", { key: p, className: "banner warning" }, p))), !canKeep && estimate !== null && estimate > BIG_PDF && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "This browser can't keep the pages on disk as they are made, so a PDF this big may not fit in memory: download it in ranges (Submissions: 1-50, then 51-100, …)."), !ordering.kept && /* @__PURE__ */ React.createElement("p", { className: "hint" }, "This browser won't keep the order, so it will be different next time: download every range you want now.")), open2 && ids.length > 0 && ((questions == null ? void 0 : questions.length) === 0 ? /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Choose the questions to see them here.") : /* @__PURE__ */ React.createElement(
+      ), /* @__PURE__ */ React.createElement("span", { className: "hint" }, phase.step ?? `${phase.submissions} of ${plural$1(phase.total, "submission")} (${plural$1(phase.pages, "page")})${phase.reused ? `; ${phase.reused} kept from before` : ""}`))), /* @__PURE__ */ React.createElement("div", { className: "blind-messages", "aria-live": "polite" }, regions.length === 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "This assignment has no name or student ID region (as when students upload their own work), so nothing is blacked out: check the preview for names before sharing the PDF."), error && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, error), mode === "questions" && outline && "error" in outline && /* @__PURE__ */ React.createElement("p", { className: "banner error" }, outline.error), phase.kind === "done" && /* @__PURE__ */ React.createElement(React.Fragment, null, /* @__PURE__ */ React.createElement("div", { className: "banner ok" }, /* @__PURE__ */ React.createElement("p", null, "Saved", " ", phase.result.parts.length > 1 && `in ${phase.result.parts.length} parts, as one PDF would be over ${megabytes(PART_LIMITS.hard)}`, phase.result.reused > 0 && `${phase.result.parts.length > 1 ? "; " : ""}${phase.result.reused} ${phase.result.reused === 1 ? "submission was" : "submissions were"} kept from an earlier download`, (phase.result.parts.length > 1 || phase.result.reused > 0) && ":"), /* @__PURE__ */ React.createElement("ul", { className: "blind-parts" }, phase.result.parts.map((part, k) => /* @__PURE__ */ React.createElement("li", { key: k }, phase.filenames[k], ": submissions", " ", formatRange(part.key.map((e) => e.blinded)), ", ", plural$1(part.pages, "page"), ",", " ", megabytes(part.pdf.size))))), phase.result.skipped.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "Gradescope hasn't finished processing", " ", phase.result.skipped.length === 1 ? "submission" : "submissions", " ", formatRange(phase.result.skipped.map((k) => k.blinded)), ", so", " ", phase.result.skipped.length === 1 ? "it isn't" : "they aren't", " ", "in the PDF: download", " ", phase.result.skipped.length === 1 ? "it" : "them", " later."), phase.result.lacking.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, phase.result.lacking.length === 1 ? "Submission" : "Submissions", " ", formatRange(phase.result.lacking.map((l) => l.entry.blinded)), " ", phase.result.lacking.length === 1 ? "has" : "have", " ", "no page for some of the questions (", [...new Set(phase.result.lacking.flatMap((l) => l.lacks))].join(", "), "), so ", phase.result.lacking.length === 1 ? "its page leaves" : "their pages leave", " ", "them out."), phase.result.turned.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner ok" }, "Auto-rotated:", " ", phase.result.turned.map(
+        (t) => `submission ${t.entry.blinded} ${t.pages.length === 1 ? "page" : "pages"} ${formatRange(t.pages)}`
+      ).join("; "), "."), phase.result.straightened.length > 0 && /* @__PURE__ */ React.createElement("p", { className: "banner ok" }, "Straightened:", " ", phase.result.straightened.map(
+        (t) => `submission ${t.entry.blinded} ${t.pages.map((p) => `page ${p.page} (${degrees(p.degrees)})`).join(", ")}`
+      ).join("; "), "."), phase.result.storeProblem && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "The pages couldn't be kept in this browser, so they were held in memory instead:", " ", phase.result.storeProblem), phase.problems.map((p) => /* @__PURE__ */ React.createElement("p", { key: p, className: "banner warning" }, p))), !canKeep && estimate !== null && estimate > BIG_PDF && /* @__PURE__ */ React.createElement("p", { className: "banner warning" }, "This browser can't keep the pages on disk as they are made, so a PDF this big may not fit in memory: download it in ranges (Submissions: 1-50, then 51-100, …)."), !ordering.kept && /* @__PURE__ */ React.createElement("p", { className: "hint" }, "This browser won't keep the order, so it will be different next time: download every range you want now.")), open2 && ids.length > 0 && ((questions == null ? void 0 : questions.length) === 0 ? /* @__PURE__ */ React.createElement("p", { className: "hint" }, "Choose the questions to see them here.") : /* @__PURE__ */ React.createElement(
         BlindPreview,
         {
           client: client2,
@@ -40485,6 +40939,8 @@ ${xref}
           grow,
           questions,
           questionGrow,
+          templates,
+          straighten,
           onMeasure
         }
       ))),
@@ -40605,6 +41061,8 @@ ${xref}
     grow,
     questions,
     questionGrow,
+    templates,
+    straighten,
     onMeasure
   }) {
     const [size2, setSize] = React.useState(ZOOM);
@@ -40691,6 +41149,8 @@ ${xref}
         settledQuestionGrow,
         size: size2,
         reserve,
+        templates,
+        straighten,
         onMeasure
       }
     ))));
@@ -40708,6 +41168,8 @@ ${xref}
     settledQuestionGrow,
     size: size2,
     reserve,
+    templates,
+    straighten,
     onMeasure
   }) {
     const regions = React.useMemo(() => regionsFor(id), [regionsFor, id]);
@@ -40728,19 +41190,21 @@ ${xref}
       return () => observer.disconnect();
     }, [root]);
     React.useEffect(() => {
-      if (!near2) {
+      if (!near2 || templates === void 0) {
         return;
       }
       setError(null);
       const controller = new AbortController();
       let made = null;
       (async () => {
-        const images = await store2.get(id, controller.signal);
+        var _a, _b;
+        const scanned = await store2.get(id, controller.signal);
+        const images = templates || straighten ? await store2.drawing(() => withFixes(scanned, { templates, straighten }, controller.signal), controller.signal) : scanned;
         const pages2 = [];
         try {
           for (const [j, page] of images.pages.entries()) {
             const box = hasIdRegions(page, regions);
-            const p = box ? null : await blindedPage(page, images.images[j], regions);
+            const p = box ? null : await blindedPage(page, images.images[j], regions, { fix: (_a = images.fixes) == null ? void 0 : _a[j] });
             pages2.push({
               page,
               box,
@@ -40759,7 +41223,7 @@ ${xref}
         made = { images, pages: pages2 };
         for (const [j, p] of pages2.entries()) {
           if (p.box) {
-            decoded.current.set(p.page.number, decodeImage(images.images[j]));
+            decoded.current.set(p.page.number, decodeImage(images.images[j], (_b = images.fixes) == null ? void 0 : _b[j]));
           }
         }
         setLoaded(made);
@@ -40786,7 +41250,7 @@ ${xref}
         setLoaded(null);
         setDrawn(null);
       };
-    }, [near2]);
+    }, [near2, templates, straighten]);
     React.useEffect(() => {
       var _a;
       if (!loaded || questions || !loaded.pages.some((p) => p.box) || ((_a = drawnRef.current) == null ? void 0 : _a.grow) === settled) {
@@ -40803,14 +41267,17 @@ ${xref}
             }
             const original = loaded.images.images[j];
             const p = await store2.drawing(async () => {
+              var _a3;
+              const fix = (_a3 = loaded.images.fixes) == null ? void 0 : _a3[j];
               let bitmap = decoded.current.get(page.number);
               if (!bitmap) {
-                bitmap = decodeImage(original);
+                bitmap = decodeImage(original, fix);
                 decoded.current.set(page.number, bitmap);
               }
               return blindedPage(page, original, regions, {
                 grow: settled,
-                decoded: await bitmap
+                decoded: await bitmap,
+                fix
               });
             }, controller.signal);
             pages2.set(page.number, {
@@ -40873,7 +41340,8 @@ ${xref}
           onMeasure
         }
       ),
-      !questions && (loaded == null ? void 0 : loaded.pages.map((p) => {
+      !questions && (loaded == null ? void 0 : loaded.pages.map((p, j) => {
+        var _a, _b;
         const d = p.box ? fresh == null ? void 0 : fresh.pages.get(p.page.number) : void 0;
         const label = `Submission ${number}, page ${p.page.number}${p.box ? ", with the name and student ID blacked out" : ""}`;
         return /* @__PURE__ */ React.createElement(
@@ -40900,11 +41368,18 @@ ${xref}
               alt: ""
             }
           )),
-          /* @__PURE__ */ React.createElement("figcaption", null, "Page ", p.page.number)
+          /* @__PURE__ */ React.createElement("figcaption", null, "Page ", p.page.number, fixCaption((_a = loaded.images.fixes) == null ? void 0 : _a[j]) && /* @__PURE__ */ React.createElement("span", { className: "hint" }, " ", "· ", fixCaption((_b = loaded.images.fixes) == null ? void 0 : _b[j])))
         );
       }))
     ));
   });
+  const degrees = (tilt) => `${Math.abs(tilt).toFixed(1)}°`;
+  function fixCaption(fix) {
+    if ((fix == null ? void 0 : fix.turned) && fix.tilt) {
+      return `Auto-rotated, straightened ${degrees(fix.tilt)}`;
+    }
+    return (fix == null ? void 0 : fix.turned) ? "Auto-rotated" : (fix == null ? void 0 : fix.tilt) ? `Straightened ${degrees(fix.tilt)}` : null;
+  }
   const CANVAS_WIDTH = 1e3;
   function PageCanvas({
     bitmap,
@@ -41001,18 +41476,18 @@ ${xref}
       const made = [];
       Promise.all(
         images.pages.flatMap(
-          (p, j) => wanted.has(p.number) ? [
-            createImageBitmap(
-              new Blob([images.images[j]]),
-              {
+          (p, j) => {
+            var _a;
+            return wanted.has(p.number) ? [
+              decodeImage(images.images[j], (_a = images.fixes) == null ? void 0 : _a[j], {
                 resizeWidth: Math.min(p.width, CANVAS_WIDTH),
                 resizeQuality: "high"
-              }
-            ).then((b) => {
-              made.push(b);
-              return [p.number, b];
-            })
-          ] : []
+              }).then((b) => {
+                made.push(b);
+                return [p.number, b];
+              })
+            ] : [];
+          }
         )
       ).then(
         (entries2) => live && setSmalls(new Map(entries2)),
@@ -44362,9 +44837,9 @@ ${questions.join("\n\n")}
     const body = await awaitElement(".header-bar");
     const container = document.createElement("div");
     const route2 = RouteParser("*start/courses/:courseId/quizzes/:quizId");
-    const match = route2.match(window.location);
-    if (match) {
-      quizGlobal.init(match);
+    const match2 = route2.match(window.location);
+    if (match2) {
+      quizGlobal.init(match2);
       log(quizGlobal);
       body.appendChild(container);
       const root = clientExports.createRoot(container);

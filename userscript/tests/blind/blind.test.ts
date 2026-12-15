@@ -674,14 +674,16 @@ describe("questions", () => {
 
 describe("the blank exam", () => {
     it("is a PDF of the template's pages, in order, each a letter page's width", async () => {
-        const { templatePdf, templateAttachment } = await import("../../src/blind/template");
+        const { templateImages, templatePdf, templateAttachment } = await import("../../src/blind/template");
         const images: Record<string, Uint8Array> = { "https://s3.example/p2.jpg": GRAY, "https://s3.example/p1.jpg": COLOR };
         const requested: string[] = [];
         const client = { image: async (url: string) => (requested.push(url), images[url]) };
-        const pdf = await templatePdf(client, [
+        const template = await templateImages(client, [
             { number: 2, width: 2550, height: 3300, url: "https://s3.example/p2.jpg" },
             { number: 1, width: 2550, height: 3300, url: "https://s3.example/p1.jpg" },
         ]);
+        expect(template.pages.map((p) => p.number)).toEqual([1, 2]);
+        const pdf = await templatePdf(template);
         const text = new TextDecoder("latin1").decode(pdf);
         expect(text.startsWith("%PDF-")).toBe(true);
         expect(requested.sort()).toEqual(["https://s3.example/p1.jpg", "https://s3.example/p2.jpg"]);

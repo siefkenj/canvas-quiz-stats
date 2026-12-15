@@ -12,6 +12,7 @@ import type { CropRect } from "../outline/types";
 import { jpegInfo, jpegQuality, stripJpegMetadata, type JpegInfo } from "./jpeg";
 import { PdfWriter, type PdfAttachment } from "./pdf";
 import type { GsSubmissionViewer } from "./grading";
+import { fixes, pageFixes, type FixOptions, type PageFix, type PageSignature } from "./upright";
 
 /** Gradescope's page images are 300 pixels to the inch (a letter page is 2550 by 3300). */
 export const GRADESCOPE_DPI = 300;
@@ -417,8 +418,37 @@ export function redrawQuality(original: Uint8Array): number {
  */
 export const isBytes = (source: Uint8Array | ImageBitmap): source is Uint8Array => ArrayBuffer.isView(source);
 
-/** A page image decoded, to draw (see `redrawn`); `close()` it when done. */
-export const decodeImage = (bytes: Uint8Array) => createImageBitmap(new Blob([bytes as Uint8Array<ArrayBuffer>]));
+/**
+ * A page image decoded, to draw (see `redrawn`), put right as `fix` says (turned half way round,
+ * straightened; the corners that come from beyond the scan white), at the size `options` asks
+ * for; `close()` it when done.
+ */
+export async function decodeImage(bytes: Uint8Array, fix?: PageFix, options?: ImageBitmapOptions): Promise<ImageBitmap> {
+    const bitmap = await createImageBitmap(new Blob([bytes as Uint8Array<ArrayBuffer>]), options);
+    if (!fixes(fix)) {
+        return bitmap;
+    }
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    try {
+        const ctx = canvas.getContext("2d");
+        if (!ctx) {
+            throw new Error("This browser can't draw the pages (no canvas).");
+        }
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, bitmap.width, bitmap.height);
+        ctx.translate(bitmap.width / 2, bitmap.height / 2);
+        // Its print slopes `tilt` clockwise (the same either way up): turned back by as much.
+        ctx.rotate((fix.turned ? Math.PI : 0) - (fix.tilt * Math.PI) / 180);
+        ctx.drawImage(bitmap, -bitmap.width / 2, -bitmap.height / 2);
+        return await createImageBitmap(canvas);
+    } finally {
+        bitmap.close();
+        // Let go of the canvas's pixels now, not when it is collected.
+        canvas.width = canvas.height = 0;
+    }
+}
 
 /**
  * The page image `source` (its bytes, or decoded by `decodeImage`) drawn again on a canvas, with
@@ -472,6 +502,16 @@ export interface BlindedPage {
     /** Its size in the PDF, in points. */
     width: number;
     height: number;
+    /** The scan's pages in it that were upside down, turned the right way up (see upright.ts). */
+    turned?: number[];
+    /** The scan's pages in it that were crooked, straightened, and by how much (see upright.ts). */
+    straightened?: Straightened[];
+}
+
+/** A page of the scan straightened: it was `degrees` crooked, clockwise. */
+export interface Straightened {
+    page: number;
+    degrees: number;
 }
 
 /** Whether page `page` has ID regions (`regions`) on it, so is drawn again with a black box. */
@@ -480,31 +520,60 @@ export const hasIdRegions = (page: GsPage, regions: SubmissionsPage["idRegions"]
 /**
  * Page `page` (its image `original`) as it goes in the blinded PDF: drawn again with the black box
  * on it if it has ID regions (`regions`; the box `grow` inches past them), at the original's
- * quality, else Gradescope's image without its metadata. `decoded`, if given, is `original`
- * already decoded (by `decodeImage`), to draw again and again without decoding it each time.
+ * quality, else Gradescope's image without its metadata. If it is to be put right (`fix`: scanned
+ * upside down, or crooked), it is drawn again put right first, so that the box is where the regions
+ * are. `decoded`, if given, is `original` already decoded (by `decodeImage`, put right as `fix`
+ * says), to draw again and again without decoding it each time.
  */
 export async function blindedPage(
     page: GsPage,
     original: Uint8Array,
     regions: SubmissionsPage["idRegions"],
-    { grow = GROW_INCHES, decoded }: { grow?: number; decoded?: ImageBitmap } = {}
+    { grow = GROW_INCHES, decoded, fix }: { grow?: number; decoded?: ImageBitmap; fix?: PageFix } = {}
 ): Promise<BlindedPage> {
     // The black box, in the image's own pixels (scaled, should it not be Gradescope's size).
     const boxFor = (w: number, h: number) => blackoutBoxes(regions, w, h, { dpi: (GRADESCOPE_DPI * w) / page.width, grow }).get(page.number) ?? null;
-    const stripped = hasIdRegions(page, regions) ? null : stripJpegMetadata(original);
-    const jpeg = stripped ?? (await redrawn(decoded ?? original, boxFor, redrawQuality(original)));
+    const fixed = fixes(fix);
+    const stripped = hasIdRegions(page, regions) || fixed ? null : stripJpegMetadata(original);
+    let jpeg = stripped;
+    if (!jpeg) {
+        const upright = decoded ?? (fixed ? await decodeImage(original, fix) : null);
+        try {
+            jpeg = await redrawn(upright ?? original, boxFor, redrawQuality(original));
+        } finally {
+            if (upright && upright !== decoded) {
+                upright.close();
+            }
+        }
+    }
     const info = jpegInfo(jpeg);
     if (!info) {
         throw new Error(`Page ${page.number} is not an image the PDF can hold.`);
     }
     // Gradescope's page size, in pixels at 300 to the inch, as points.
-    return { page, jpeg, info, redrawn: !stripped, width: (page.width * 72) / GRADESCOPE_DPI, height: (page.height * 72) / GRADESCOPE_DPI };
+    return {
+        page,
+        jpeg,
+        info,
+        redrawn: !stripped,
+        width: (page.width * 72) / GRADESCOPE_DPI,
+        height: (page.height * 72) / GRADESCOPE_DPI,
+        ...(fix?.turned ? { turned: [page.number] } : {}),
+        ...(fix?.tilt ? { straightened: [{ page: page.number, degrees: fix.tilt }] } : {}),
+    };
 }
 
 /** A submission's pages, in order, with their images as Gradescope has them. */
 export interface SubmissionImages {
     pages: GsPage[];
     images: Uint8Array[];
+    /** How each is put right (turned the right way up, straightened), if they are (see `withFixes`). */
+    fixes?: PageFix[];
+}
+
+/** Submission images `s`, with how each is put right (`fixes`), as `options` asks (see upright.ts). */
+export async function withFixes(s: SubmissionImages, options: FixOptions, signal?: AbortSignal): Promise<SubmissionImages> {
+    return { ...s, fixes: await pageFixes(s.images, options, signal) };
 }
 
 /** Wait `ms` milliseconds, unless stopped by `signal`. */
@@ -577,13 +646,13 @@ export async function blindedPages(s: SubmissionImages, regions: SubmissionsPage
     const out: BlindedPage[] = [];
     for (const [j, page] of s.pages.entries()) {
         signal?.throwIfAborted();
-        out.push(await blindedPage(page, s.images[j], regions, { grow }));
+        out.push(await blindedPage(page, s.images[j], regions, { grow, fix: s.fixes?.[j] }));
     }
     return out;
 }
 
-/** A page as it goes in the PDF: its image, and its size in the PDF, in points. */
-export type MadePage = Pick<BlindedPage, "jpeg" | "info" | "width" | "height">;
+/** A page as it goes in the PDF: its image, and its size in the PDF, in points (and the scan's pages put right for it). */
+export type MadePage = Pick<BlindedPage, "jpeg" | "info" | "width" | "height" | "turned" | "straightened">;
 
 /**
  * What goes in the PDF for each submission instead of its pages, made from them (see
@@ -637,6 +706,10 @@ export interface StoredPage {
     /** Its size in the PDF, in points. */
     width: number;
     height: number;
+    /** The scan's pages in it that were upside down, turned the right way up. */
+    turned?: number[];
+    /** The scan's pages in it that were crooked, straightened. */
+    straightened?: Straightened[];
 }
 
 /**
@@ -657,13 +730,13 @@ const BLINDING_VERSION = 1;
  * How a submission's pages (`pages`, as Gradescope has them) are blinded with ID regions `regions`
  * and growth `grow`, for `PageStore`: so that pages kept from before a rescan aren't used.
  */
-export function blindingSignature(regions: IdRegions, grow: number, pages: GsPage[], recomposed: string | null = null): string {
+export function blindingSignature(regions: IdRegions, grow: number, pages: GsPage[], recomposed: string | null = null, fixing: { upright: boolean; straighten: boolean } = { upright: false, straighten: false }): string {
     const sorted = Object.keys(regions)
         .sort()
         .map((k) => [k, regions[k]]);
     // Each page's link without its query, which signs it and changes each time it is asked for.
     const scan = pages.map((p) => [p.number, p.width, p.height, p.url.split("?")[0]]);
-    return JSON.stringify({ version: BLINDING_VERSION, grow, regions: sorted, scan, recomposed });
+    return JSON.stringify({ version: BLINDING_VERSION, grow, regions: sorted, scan, recomposed, ...fixing });
 }
 
 /** One PDF of a blinded download (a download too big for one is in parts). */
@@ -685,6 +758,10 @@ export interface BlindedPdf {
     storeProblem: string | null;
     /** The submissions that lack something for `recompose`, and what (see `Recomposer.lacks`). */
     lacking: { entry: KeyEntry; lacks: string[] }[];
+    /** The submissions with pages scanned upside down (turned the right way up in the PDF), and which, in order. */
+    turned: { entry: KeyEntry; pages: number[] }[];
+    /** The submissions with crooked pages (straightened in the PDF), and which, in order. */
+    straightened: { entry: KeyEntry; pages: Straightened[] }[];
 }
 
 /** Which part of a download a PDF is (from 1), of how many. */
@@ -745,6 +822,13 @@ export interface BlindedPdfOptions {
     concurrency?: number;
     /** What goes in the PDF for each submission instead of its pages, if not them. */
     recompose?: Recomposer;
+    /**
+     * The blank exam's pages (see `templateSignatures` in upright.ts), if pages scanned upside down
+     * are to be turned the right way up: before the black box is drawn, so that it covers the name.
+     */
+    templates?: PageSignature[];
+    /** Whether crooked pages are straightened (see `tiltOf` in upright.ts): before the black box is drawn, too. */
+    straighten?: boolean;
 }
 
 /**
@@ -759,10 +843,13 @@ export async function blindedPdf(
     client: BlindClient,
     submissions: KeyEntry[],
     regions: IdRegions | ((submission: number) => IdRegions),
-    { signal, onProgress, grow = GROW_INCHES, attach, store, retryDelays, limits = PART_LIMITS, concurrency = 10, recompose }: BlindedPdfOptions = {}
+    { signal, onProgress, grow = GROW_INCHES, attach, store, retryDelays, limits = PART_LIMITS, concurrency = 10, recompose, templates, straighten = false }: BlindedPdfOptions = {}
 ): Promise<BlindedPdf> {
     const regionsOf = typeof regions === "function" ? regions : () => regions;
     const lacking: BlindedPdf["lacking"] = [];
+    const turned: BlindedPdf["turned"] = [];
+    const straightened: BlindedPdf["straightened"] = [];
+    const fixing = !!templates || straighten;
     // Drawn one at a time: a page decoded, and the canvas it is drawn on, are big.
     let drawing: Promise<unknown> = Promise.resolve();
     const drawn = <T>(f: () => Promise<T>): Promise<T> => {
@@ -794,7 +881,7 @@ export async function blindedPdf(
             if (placed) {
                 places.set(s.submission, placed);
             }
-            const signature = blindingSignature(own, grow, gsPages, recompose?.signature);
+            const signature = blindingSignature(own, grow, gsPages, recompose?.signature, { upright: !!templates, straighten });
             if (store && !storeProblem) {
                 pages = await store.get(s.submission, signature).catch((e) => (problem(e), null));
             }
@@ -802,15 +889,19 @@ export async function blindedPdf(
                 reused++;
             } else {
                 const images = await submissionImages(client, s.submission, stopped, retryDelays, gsPages, recompose && ((p) => recompose.needs(p)));
-                const blinded = await drawn(() => {
+                const blinded = await drawn(async () => {
                     stopped.throwIfAborted();
-                    return recompose ? recompose.make(images, own, grow) : blindedPages(images, own, { grow, signal: stopped });
+                    // Put right first (the right way up, straight), so that the black box goes where the name is.
+                    const upright = fixing ? await withFixes(images, { templates, straighten }, stopped) : images;
+                    return recompose ? recompose.make(upright, own, grow) : blindedPages(upright, own, { grow, signal: stopped });
                 });
                 const fresh = blinded.map((p) => ({
                     jpeg: new Blob([p.jpeg as Uint8Array<ArrayBuffer>], { type: "image/jpeg" }),
                     info: p.info,
                     width: p.width,
                     height: p.height,
+                    ...(p.turned?.length ? { turned: p.turned } : {}),
+                    ...(p.straightened?.length ? { straightened: p.straightened } : {}),
                 }));
                 pages = fresh;
                 if (store && !storeProblem) {
@@ -821,6 +912,14 @@ export async function blindedPdf(
             if (!(e instanceof NotReadyError)) {
                 throw e;
             }
+        }
+        const turnedHere = [...new Set(pages?.flatMap((p) => p.turned ?? []) ?? [])].sort((a, b) => a - b);
+        if (turnedHere.length) {
+            turned.push({ entry: s, pages: turnedHere });
+        }
+        const straightHere = [...new Map(pages?.flatMap((p) => p.straightened ?? []).map((t) => [t.page, t]) ?? []).values()].sort((a, b) => a.page - b.page);
+        if (straightHere.length) {
+            straightened.push({ entry: s, pages: straightHere });
         }
         pageCount += pages?.length ?? 0;
         onProgress?.(++done, pageCount, reused);
@@ -860,7 +959,9 @@ export async function blindedPdf(
         parts.push({ pdf: pdf.finish(), key: indexes.map((k) => made[k].entry), pages: pdf.pageCount });
     }
     lacking.sort((a, b) => a.entry.blinded - b.entry.blinded);
-    return { parts, skipped, reused, storeProblem, lacking };
+    turned.sort((a, b) => a.entry.blinded - b.entry.blinded);
+    straightened.sort((a, b) => a.entry.blinded - b.entry.blinded);
+    return { parts, skipped, reused, storeProblem, lacking, turned, straightened };
 }
 
 /** The key as CSV: which submission (and whose) each blinded one is. */

@@ -219,6 +219,17 @@ grading or review by someone who shouldn't know whose work it is.
   keeps), and kept on the page. That page is drawn again on a canvas with the box on it and saved
   as a new JPEG, at the quality of Gradescope's (read from its quantization table), so what was
   under the box is not in the PDF at all.
+- **Fix upside-down pages** (on at first) compares each page, small, with the assignment's blank
+  exam (Gradescope's template pages), as it is and turned half way round, and turns the pages
+  scanned upside down the right way up. **Straighten crooked pages** (on at first) finds the angle
+  a page's lines of print slope at (to about a tenth of a degree, up to 6° either way), and
+  straightens pages more than half a degree off, filling the corners white. Both are done before
+  the black box is drawn, so that it covers the name on those pages too; the scanner's background
+  round the paper (black or grey) is left out, and a page that is mostly the student's writing is
+  still told. A page put right is drawn again as a new JPEG, like a page with the box. The preview
+  says *Auto-rotated* or *Straightened 2.5°* under such a page, and the dialog lists them once
+  the PDF is saved. If the blank exam can't be read, the download stops rather than leave an
+  upside-down page with the box in the wrong place; an assignment without a template isn't checked.
 - The dialog's **preview** shows the submissions in a window that scrolls, in the PDF's order, each
   page exactly as it goes in the PDF (made by the same code). A submission's images
   are downloaded as it scrolls near, and let go of as it scrolls away. A page with the box is shown

@@ -1,19 +1,18 @@
 # Changelog
 
-## 1.13.0 (2026-12-10)
+## 1.14.0 (2026-12-15)
 
 ### Added
 
--   *Embed existing grading information* also attaches the assignment's blank exam (Gradescope's
-    template) as `template.pdf`: the printed questions, for whoever grades from the PDF.
--   *Upload external grading* shows the annotations the answers have on Gradescope already in its
-    previews (grey, dashed, laid out as Gradescope's grader draws comments), and doesn't add a new
-    one that looks like one of them (the same text, or linked item, at about the same place)
-    unless its answer's box is ticked.
--   Each answer's image and preview has a link that opens its grading on Gradescope in a new tab
-    (through Canvas, when Gradescope is embedded in it).
--   Each question's upload result opens its log, step by step, and during the upload each step is
-    ticked as it completes (or crossed out, with why).
+-   *Blinded PDF*: *Fix upside-down pages* (on by default) compares each page with the blank exam,
+    as it is and turned round, and turns those scanned upside down before the black box is drawn,
+    so that the box covers the name on them too. A page fed in a little crooked, on the scanner's
+    black background, or covered in writing is still told. The preview marks them *Auto-rotated*,
+    and the download says which pages were.
+-   *Blinded PDF*: *Straighten crooked pages* (on by default) finds how crooked each page was
+    scanned (from its lines of print, to about a tenth of a degree) and straightens those more than
+    half a degree off, before the black box is drawn. The preview marks them *Straightened 2.5°*,
+    and the download says which pages were. The dialog's options are side by side.
 
 ### Changed
 
@@ -29,6 +28,24 @@
 -   Answer groups are turned on for a question whose grouping is off even when Gradescope has
     already made a group for it ("Blank"); before, every group failed to be made (500).
 -   A failed request's message includes what Gradescope said about it, when it says anything.
+
+## 1.13.0 (2026-12-10)
+
+### Added
+
+-   *Embed existing grading information* also attaches the assignment's blank exam (Gradescope's
+    template) as `template.pdf`: the printed questions, for whoever grades from the PDF.
+-   *Upload external grading* shows the annotations the answers have on Gradescope already in its
+    previews (grey, dashed, laid out as Gradescope's grader draws comments), and doesn't add a new
+    one that looks like one of them (the same text, or linked item, at about the same place)
+    unless its answer's box is ticked.
+-   Each answer's image and preview has a link that opens its grading on Gradescope in a new tab
+    (through Canvas, when Gradescope is embedded in it).
+-   Each question's upload result opens its log, step by step, and during the upload each step is
+    ticked as it completes (or crossed out, with why).
+
+### Fixed
+
 -   An annotation partly added (a box without its comment) is finished by uploading again, rather
     than counted as added; one added but not linked to its rubric item says so.
 -   The annotations of a grade that couldn't be saved aren't added (uploading again adds them).

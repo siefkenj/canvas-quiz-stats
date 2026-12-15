@@ -203,3 +203,9 @@ figure.blind-page.redrawn figcaption {
     color: #111827;
     font-weight: 600;
 }
+
+/* The download's options, side by side (wrapping when the dialog is narrow). */
+.blind-options {
+    column-gap: 1.5em;
+    row-gap: 0.3em;
+}

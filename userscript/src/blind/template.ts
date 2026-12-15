@@ -13,10 +13,20 @@ export const TEMPLATE_ATTACHMENT_NAME = "template.pdf";
 /** A US letter page's width, in points: each page is as wide (its height in proportion). */
 const PAGE_WIDTH = 612;
 
-/** The blank exam's pages (`pages`) as a PDF, in order. Its images are JPEGs as Gradescope has them (without their metadata), or drawn again as JPEGs. */
-export async function templatePdf(client: Pick<BlindClient, "image">, pages: GsTemplatePage[], signal?: AbortSignal): Promise<Uint8Array> {
+/** The blank exam's pages, in order, with their images as Gradescope has them. */
+export interface TemplateImages {
+    pages: GsTemplatePage[];
+    images: Uint8Array[];
+}
+
+/** The blank exam's pages (`pages`) and their images, in order. */
+export async function templateImages(client: Pick<BlindClient, "image">, pages: GsTemplatePage[], signal?: AbortSignal): Promise<TemplateImages> {
     const sorted = [...pages].sort((a, b) => a.number - b.number);
-    const images = await mapLimit(sorted, 4, (p) => client.image(p.url, signal));
+    return { pages: sorted, images: await mapLimit(sorted, 4, (p) => client.image(p.url, signal)) };
+}
+
+/** The blank exam (its pages, `template`) as a PDF, in order. Its images are JPEGs as Gradescope has them (without their metadata), or drawn again as JPEGs. */
+export async function templatePdf({ pages: sorted, images }: TemplateImages): Promise<Uint8Array> {
     const pdf = new PdfWriter();
     for (const [k, page] of sorted.entries()) {
         const jpeg = stripJpegMetadata(images[k]) ?? (await redrawn(images[k], () => null));

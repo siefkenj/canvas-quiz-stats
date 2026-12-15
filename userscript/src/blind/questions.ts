@@ -153,8 +153,8 @@ export function drawPieces(ctx: CanvasRenderingContext2D, c: Composite, page: Gs
 }
 
 /**
- * Composite `c` of a submission (the images of its pages: `s`) as it goes in the PDF, the black
- * box `idGrow` inches past `idRegions`: drawn on a canvas, so nothing of the originals is left but
+ * Composite `c` of a submission (the images of its pages: `s`, each the right way up) as it goes in
+ * the PDF, the black box `idGrow` inches past `idRegions`: drawn on a canvas, so nothing of the originals is left but
  * what is drawn, and saved at their quality.
  */
 export async function blindedComposite(s: SubmissionImages, c: Composite, idRegions: IdRegions, idGrow: number): Promise<MadePage> {
@@ -168,7 +168,7 @@ export async function blindedComposite(s: SubmissionImages, c: Composite, idRegi
             if (!used.has(page.number)) {
                 continue;
             }
-            const bitmap = await decodeImage(s.images[j]);
+            const bitmap = await decodeImage(s.images[j], s.fixes?.[j]);
             try {
                 drawPieces(ctx, c, page, bitmap, idRegions, idGrow, scale);
             } finally {
@@ -180,7 +180,17 @@ export async function blindedComposite(s: SubmissionImages, c: Composite, idRegi
     if (!info) {
         throw new Error("A page of questions is not an image the PDF can hold.");
     }
-    return { jpeg, info, width: (c.width * 72) / GRADESCOPE_DPI, height: (c.height * 72) / GRADESCOPE_DPI };
+    const fixed = s.pages.flatMap((p, j) => (used.has(p.number) && s.fixes?.[j] ? [{ page: p.number, fix: s.fixes[j] }] : []));
+    const turned = fixed.filter((f) => f.fix.turned).map((f) => f.page);
+    const straightened = fixed.filter((f) => f.fix.tilt).map((f) => ({ page: f.page, degrees: f.fix.tilt }));
+    return {
+        jpeg,
+        info,
+        width: (c.width * 72) / GRADESCOPE_DPI,
+        height: (c.height * 72) / GRADESCOPE_DPI,
+        ...(turned.length ? { turned } : {}),
+        ...(straightened.length ? { straightened } : {}),
+    };
 }
 
 /** Each submission as one composite page of questions `questions`, their boxes `grow` inches past their regions. */

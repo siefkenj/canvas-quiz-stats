@@ -29,6 +29,7 @@ import {
     PART_LIMITS,
     REDRAWN_RATIO,
     submissionImages,
+    withFixes,
     type BlindClient,
     type BlindedPdf,
     type GsPage,
@@ -53,7 +54,8 @@ import {
     type Composite,
     type GradedQuestion,
 } from "./questions";
-import { templateAttachment, templatePdf } from "./template";
+import { templateAttachment, templateImages, templatePdf, type TemplateImages } from "./template";
+import { templateSignaturesOf, type PageFix, type PageSignature } from "./upright";
 import {
     gradingAttachment,
     gradingFile,
@@ -219,6 +221,15 @@ export function BlindTool({
     );
     /** Whether to attach the grading done on Gradescope so far (see grading.ts). */
     const [embedGrading, setEmbedGrading] = React.useState(false);
+    /** Whether to turn pages scanned upside down the right way up, by the blank exam (see upright.ts). */
+    const [checkTurned, setCheckTurned] = React.useState(true);
+    /** Whether to straighten crooked pages (see upright.ts). */
+    const [straighten, setStraighten] = React.useState(true);
+    /**
+     * The blank exam's pages, for the preview to turn pages scanned upside down by: undefined while
+     * they are read, null if they aren't to be (or the assignment has none, or they can't be read).
+     */
+    const [templates, setTemplates] = React.useState<PageSignature[] | null | undefined>(undefined);
     /** The questions to download, or null for the submissions' pages. */
     const questions = mode === "questions" ? pickedQuestions : null;
     /** Which submissions to download, as a print dialog's pages: "1-5, 8, 11-13" (empty: all). */
@@ -311,6 +322,24 @@ export function BlindTool({
             live = false;
         };
     }, [open, mode, outline, gradescopeAssignment]);
+    React.useEffect(() => {
+        if (!open || !checkTurned) {
+            setTemplates(null);
+            return;
+        }
+        setTemplates(undefined);
+        const controller = new AbortController();
+        new OutlineClient(gradescopeAssignment)
+            .load()
+            .then(async (props) => {
+                const pages = props.template?.pages ?? [];
+                return pages.length ? templateSignaturesOf((await templateImages(client, pages, controller.signal)).images) : null;
+            })
+            // Not turned in the preview, then; the download says if the blank exam can't be read.
+            .catch(() => null)
+            .then((t) => !controller.signal.aborted && setTemplates(t));
+        return () => controller.abort();
+    }, [open, checkTurned, gradescopeAssignment, client]);
     const rangeHelp = React.useId();
     useModal(dialog, open);
 
@@ -397,6 +426,8 @@ export function BlindTool({
             grow,
             questions: questions && [questions, questionGrow],
             embedGrading,
+            checkTurned,
+            straighten,
         });
         const before = made.current.get(madeFrom);
         if (before) {
@@ -437,11 +468,25 @@ export function BlindTool({
                       return null;
                   })
                 : Promise.resolve(null);
-            // The blank exam, with the grading: read while the pages are made, too. Never rejects.
+            // The blank exam: to find pages scanned upside down, and with the grading.
             const templatePages = fresh.outline?.template?.pages ?? [];
+            const templateDownload: Promise<TemplateImages> | null =
+                (embedGrading || checkTurned) && templatePages.length ? templateImages(client, templatePages, controller.signal) : null;
+            // Needed before any page is made: a page upside down is turned before its black box is drawn.
+            let templates: PageSignature[] | undefined;
+            if (checkTurned && templateDownload) {
+                setPhase({ kind: "building", step: "Reading the blank exam…", ...progress });
+                try {
+                    templates = await templateSignaturesOf((await templateDownload).images);
+                } catch (e) {
+                    controller.signal.throwIfAborted();
+                    throw new Error(`The blank exam (the assignment's template) could not be read, so pages scanned upside down can't be found: ${message(e)}`);
+                }
+            }
+            // With the grading: read while the pages are made. Never rejects.
             const templateRead: Promise<Uint8Array | null> =
-                embedGrading && templatePages.length
-                    ? templatePdf(client, templatePages, controller.signal).catch((e) => {
+                embedGrading && templateDownload
+                    ? templateDownload.then(templatePdf).catch((e) => {
                           if (!controller.signal.aborted) {
                               problems.push(`The blank exam (the assignment's template) could not be read, so it is not attached: ${message(e)}`);
                           }
@@ -469,6 +514,8 @@ export function BlindTool({
                 recompose: questions
                     ? questionRecomposer(questions, questionGrow)
                     : undefined,
+                templates,
+                straighten,
                 // Not the outline with questions: its pages aren't the PDF's.
                 attach: async (contents, part) => {
                     if (!gradingDone) {
@@ -684,21 +731,53 @@ export function BlindTool({
                             onChange={changeQuestionGrow}
                         />
                     )}
-                    <label
-                        className="row tight blind-grading"
-                        title="Attach each submission's scores, rubric items, adjustments, comments, annotations, and answer groups from Gradescope, as gradescope-grading.json, and the assignment's blank exam, as template.pdf"
-                    >
-                        <input
-                            type="checkbox"
-                            checked={embedGrading}
-                            disabled={busy}
-                            onChange={(e) => {
-                                setEmbedGrading(e.target.checked);
-                                changed();
-                            }}
-                        />
-                        Embed existing grading information
-                    </label>
+                    <div className="row blind-options">
+                        <label
+                            className="row tight blind-grading"
+                            title="Attach each submission's scores, rubric items, adjustments, comments, annotations, and answer groups from Gradescope, as gradescope-grading.json, and the assignment's blank exam, as template.pdf"
+                        >
+                            <input
+                                type="checkbox"
+                                checked={embedGrading}
+                                disabled={busy}
+                                onChange={(e) => {
+                                    setEmbedGrading(e.target.checked);
+                                    changed();
+                                }}
+                            />
+                            Embed existing grading information
+                        </label>
+                        <label
+                            className="row tight blind-upright"
+                            title="Compare each page with the blank exam, and turn those scanned upside down the right way up before the name and student ID are blacked out"
+                        >
+                            <input
+                                type="checkbox"
+                                checked={checkTurned}
+                                disabled={busy}
+                                onChange={(e) => {
+                                    setCheckTurned(e.target.checked);
+                                    changed();
+                                }}
+                            />
+                            Fix upside-down pages
+                        </label>
+                        <label
+                            className="row tight blind-straighten"
+                            title="Find how crooked each page was scanned, and straighten those more than half a degree off before the name and student ID are blacked out"
+                        >
+                            <input
+                                type="checkbox"
+                                checked={straighten}
+                                disabled={busy}
+                                onChange={(e) => {
+                                    setStraighten(e.target.checked);
+                                    changed();
+                                }}
+                            />
+                            Straighten crooked pages
+                        </label>
+                    </div>
                     <div className="row tight blind-download">
                         <button
                             type="button"
@@ -840,6 +919,30 @@ export function BlindTool({
                                         them out.
                                     </p>
                                 )}
+                                {phase.result.turned.length > 0 && (
+                                    <p className="banner ok">
+                                        Auto-rotated:{" "}
+                                        {phase.result.turned
+                                            .map(
+                                                (t) =>
+                                                    `submission ${t.entry.blinded} ${t.pages.length === 1 ? "page" : "pages"} ${formatRange(t.pages)}`,
+                                            )
+                                            .join("; ")}
+                                        .
+                                    </p>
+                                )}
+                                {phase.result.straightened.length > 0 && (
+                                    <p className="banner ok">
+                                        Straightened:{" "}
+                                        {phase.result.straightened
+                                            .map(
+                                                (t) =>
+                                                    `submission ${t.entry.blinded} ${t.pages.map((p) => `page ${p.page} (${degrees(p.degrees)})`).join(", ")}`,
+                                            )
+                                            .join("; ")}
+                                        .
+                                    </p>
+                                )}
                                 {phase.result.storeProblem && (
                                     <p className="banner warning">
                                         The pages couldn't be kept in this browser,
@@ -885,6 +988,8 @@ export function BlindTool({
                                 grow={grow}
                                 questions={questions}
                                 questionGrow={questionGrow}
+                                templates={templates}
+                                straighten={straighten}
                                 onMeasure={onMeasure}
                             />
                         ))}
@@ -1084,6 +1189,8 @@ function BlindPreview({
     grow,
     questions,
     questionGrow,
+    templates,
+    straighten,
     onMeasure,
 }: {
     client: BlindClient;
@@ -1095,6 +1202,10 @@ function BlindPreview({
     questions: GradedQuestion[] | null;
     /** How far the questions' boxes reach past their regions, in inches. */
     questionGrow: number;
+    /** The blank exam's pages, to turn pages scanned upside down by: undefined while read, null if not. */
+    templates: PageSignature[] | null | undefined;
+    /** Whether crooked pages are straightened. */
+    straighten: boolean;
     /** Told each submission's size in the PDF, in bytes, as it is measured. */
     onMeasure: (id: number, bytes: number) => void;
 }) {
@@ -1198,6 +1309,8 @@ function BlindPreview({
                             settledQuestionGrow={settledQuestionGrow}
                             size={size}
                             reserve={reserve}
+                            templates={templates}
+                            straighten={straighten}
                             onMeasure={onMeasure}
                         />
                     ))}
@@ -1225,6 +1338,8 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
     settledQuestionGrow,
     size,
     reserve,
+    templates,
+    straighten,
     onMeasure,
 }: {
     id: number;
@@ -1240,6 +1355,10 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
     size: number;
     /** The room it takes before its images are in, in pixels. */
     reserve: number;
+    /** The blank exam's pages, to turn pages scanned upside down by: undefined while read, null if not. */
+    templates: PageSignature[] | null | undefined;
+    /** Whether crooked pages are straightened. */
+    straighten: boolean;
     onMeasure: (id: number, bytes: number) => void;
 }) {
     const regions = React.useMemo(() => regionsFor(id), [regionsFor, id]);
@@ -1265,14 +1384,19 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
 
     // Near: its images (kept, or downloaded). Away: let go of everything but what the store keeps.
     React.useEffect(() => {
-        if (!near) {
+        // Not until it is known which pages to turn, so that they aren't shown upside down first.
+        if (!near || templates === undefined) {
             return;
         }
         setError(null);
         const controller = new AbortController();
         let made: Loaded | null = null;
         (async () => {
-            const images = await store.get(id, controller.signal);
+            const scanned = await store.get(id, controller.signal);
+            const images =
+                templates || straighten
+                    ? await store.drawing(() => withFixes(scanned, { templates, straighten }, controller.signal), controller.signal)
+                    : scanned;
             const pages: Loaded["pages"] = [];
             try {
                 for (const [j, page] of images.pages.entries()) {
@@ -1280,7 +1404,7 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
                     // A page without the box: as it goes in the PDF. With it: drawn on a canvas, with the box.
                     const p = box
                         ? null
-                        : await blindedPage(page, images.images[j], regions);
+                        : await blindedPage(page, images.images[j], regions, { fix: images.fixes?.[j] });
                     pages.push({
                         page,
                         box,
@@ -1299,7 +1423,7 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
             made = { images, pages };
             for (const [j, p] of pages.entries()) {
                 if (p.box) {
-                    decoded.current.set(p.page.number, decodeImage(images.images[j]));
+                    decoded.current.set(p.page.number, decodeImage(images.images[j], images.fixes?.[j]));
                 }
             }
             setLoaded(made);
@@ -1324,7 +1448,7 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
             setLoaded(null);
             setDrawn(null);
         };
-    }, [near]);
+    }, [near, templates, straighten]);
 
     // Draw its pages with ID regions again, with the box at the slider's growth, once it rests.
     React.useEffect(() => {
@@ -1346,14 +1470,16 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
                     }
                     const original = loaded.images.images[j];
                     const p = await store.drawing(async () => {
+                        const fix = loaded.images.fixes?.[j];
                         let bitmap = decoded.current.get(page.number);
                         if (!bitmap) {
-                            bitmap = decodeImage(original);
+                            bitmap = decodeImage(original, fix);
                             decoded.current.set(page.number, bitmap);
                         }
                         return blindedPage(page, original, regions, {
                             grow: settled,
                             decoded: await bitmap,
+                            fix,
                         });
                     }, controller.signal);
                     pages.set(page.number, {
@@ -1437,7 +1563,7 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
                         onMeasure={onMeasure}
                     />
                 )}
-                {!questions && loaded?.pages.map((p) => {
+                {!questions && loaded?.pages.map((p, j) => {
                     const d = p.box
                         ? fresh?.pages.get(p.page.number)
                         : undefined;
@@ -1469,7 +1595,15 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
                                     />
                                 )}
                             </div>
-                            <figcaption>Page {p.page.number}</figcaption>
+                            <figcaption>
+                                Page {p.page.number}
+                                {fixCaption(loaded.images.fixes?.[j]) && (
+                                    <span className="hint">
+                                        {" "}
+                                        · {fixCaption(loaded.images.fixes?.[j])}
+                                    </span>
+                                )}
+                            </figcaption>
                         </figure>
                     );
                 })}
@@ -1477,6 +1611,17 @@ const SubmissionPreview = React.memo(function SubmissionPreview({
         </article>
     );
 });
+
+/** How crooked a page was, in degrees, either way: "2.5°". */
+const degrees = (tilt: number) => `${Math.abs(tilt).toFixed(1)}°`;
+
+/** What was done to a page to put it right (`fix`), as its caption says; null if nothing. */
+function fixCaption(fix: PageFix | undefined): string | null {
+    if (fix?.turned && fix.tilt) {
+        return `Auto-rotated, straightened ${degrees(fix.tilt)}`;
+    }
+    return fix?.turned ? "Auto-rotated" : fix?.tilt ? `Straightened ${degrees(fix.tilt)}` : null;
+}
 
 /** The widest a page is drawn on a preview's canvas, in pixels (the zoom's widest). */
 const CANVAS_WIDTH = 1000;
@@ -1611,13 +1756,10 @@ function CompositePreview({
             images.pages.flatMap((p, j) =>
                 wanted.has(p.number)
                     ? [
-                          createImageBitmap(
-                              new Blob([images.images[j] as Uint8Array<ArrayBuffer>]),
-                              {
-                                  resizeWidth: Math.min(p.width, CANVAS_WIDTH),
-                                  resizeQuality: "high",
-                              },
-                          ).then((b) => {
+                          decodeImage(images.images[j], images.fixes?.[j], {
+                              resizeWidth: Math.min(p.width, CANVAS_WIDTH),
+                              resizeQuality: "high",
+                          }).then((b) => {
                               made.push(b);
                               return [p.number, b] as const;
                           }),
